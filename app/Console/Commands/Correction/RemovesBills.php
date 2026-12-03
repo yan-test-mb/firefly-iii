@@ -41,7 +41,11 @@ final class RemovesBills extends Command
     protected $signature   = 'correction:bills';
 
     /**
+     * Remove subscription links from journals that are not withdrawals.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after unlinking invalid journals, or skipping when the withdrawal type is unavailable.
      */
     public function handle(): int
     {

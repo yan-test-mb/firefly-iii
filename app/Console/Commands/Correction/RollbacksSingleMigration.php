@@ -50,7 +50,11 @@ final class RollbacksSingleMigration extends Command
     protected $signature   = 'correction:rollback-single-migration {--force}';
 
     /**
+     * After confirmation, forget the most recent migration without reversing its schema changes.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 1 if the migration table has no entries; 0 after removing the entry or declining confirmation.
      */
     public function handle(): int
     {

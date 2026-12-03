@@ -66,7 +66,13 @@ final class ShowController extends Controller
     }
 
     /**
+     * List accounts matching the requested type, status, and search filters.
+     *
      * Display a listing of the resource.
+     *
+     * @param ShowRequest $request Account types, active filter, search and sort options, pagination, and dates for balance enrichment.
+     *
+     * @return JsonResponse Paginated account resources with balance information for the requested dates.
      */
     public function index(ShowRequest $request): JsonResponse
     {
@@ -122,10 +128,17 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show a single account with balance information for the requested dates.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/accounts/getAccount
      *
      * Show single instance.
+     *
+     * @param ShowRequest $request Balance date and start and end dates used to enrich the account.
+     * @param Account $account Account selected by the route.
+     *
+     * @return JsonResponse Account resource enriched with its balances.
      */
     public function show(ShowRequest $request, Account $account): JsonResponse
     {

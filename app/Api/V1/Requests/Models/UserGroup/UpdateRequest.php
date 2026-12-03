@@ -40,6 +40,11 @@ final class UpdateRequest extends FormRequest
     // because the clankers keep complaining about this impossible to reach endpoint:
     protected array $acceptedRoles = [UserRoleEnum::FULL];
 
+    /**
+     * Normalize changes to a user group's title and primary currency.
+     *
+     * @return array Map of submitted title and primary currency ID or code changes.
+     */
     public function getData(): array
     {
         $fields = [
@@ -52,7 +57,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate the title and primary currency for a user group update.
+     *
      * Rules for this request.
+     *
+     * @return array Field rules for title and the primary currency ID or code.
      */
     public function rules(): array
     {

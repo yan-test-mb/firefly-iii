@@ -33,7 +33,11 @@ final class UserLoggedInFromNewIpAddress extends Event
     use SerializesModels;
 
     /**
+     * Identify the account that signed in from a previously unrecognized IP address.
+     *
      * Create a new event instance. This event is triggered when a new user registers.
+     *
+     * @param User $user User who signed in from the new address.
      */
     public function __construct(
         public User $user

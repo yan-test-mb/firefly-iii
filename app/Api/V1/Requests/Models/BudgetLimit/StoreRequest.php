@@ -48,7 +48,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the fields used to create a spending limit for a budget period.
+     *
      * Get all data from the request.
+     *
+     * @return array Period dates, spending amount, currency ID or code, notes, and webhook option.
      */
     public function getAll(): array
     {
@@ -66,7 +70,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the period and spending amount before creating a budget limit.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for period dates, amount, currency identifiers, notes, and webhook option.
      */
     public function rules(): array
     {
@@ -84,7 +92,13 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Reject a duplicate spending limit for the same budget, date range, and currency.
+     *
      * Configure the validator instance.
+     *
+     * @param Validator $validator Validator providing the proposed period and currency and receiving a duplicate-limit error.
+     *
+     * @return void No value; the duplicate-limit check is registered.
      */
     public function withValidator(Validator $validator): void
     {

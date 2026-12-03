@@ -32,7 +32,12 @@ final class DestroyedSingleTransactionGroup extends Event
     use SerializesModels;
 
     /**
+     * Capture the models and processing options associated with a deleted transaction group.
+     *
      * Create a new event instance.
+     *
+     * @param TransactionGroupEventFlags $flags Switches for downstream work such as webhooks, recalculation, and batch processing.
+     * @param TransactionGroupEventObjects $objects Deleted group and the related models collected for listeners.
      */
     public function __construct(
         public TransactionGroupEventFlags $flags,

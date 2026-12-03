@@ -39,7 +39,13 @@ final class AttachmentFactory
     private User $user;
 
     /**
+     * Create a pending attachment record and persist any supplied notes.
+     *
      * @throws FireflyException
+     *
+     * @param array $data Attachment target ID and type, filename, title and file metadata, with optional notes.
+     *
+     * @return Attachment New attachment record marked as not yet uploaded.
      */
     public function create(array $data): Attachment
     {
@@ -83,6 +89,13 @@ final class AttachmentFactory
         return $attachment;
     }
 
+    /**
+     * Select the owner of subsequent attachment records and transaction lookups.
+     *
+     * @param User $user User who will own attachments and whose transactions can be attached to.
+     *
+     * @return static Same attachment factory configured for this user.
+     */
     public function setUser(User $user): static
     {
         $this->user = $user;

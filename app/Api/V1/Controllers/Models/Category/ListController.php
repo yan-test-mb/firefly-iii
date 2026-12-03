@@ -63,8 +63,14 @@ final class ListController extends Controller
     }
 
     /**
+     * List files attached to a transaction category.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/listAttachmentByCategory
+     *
+     * @param Category $category Category whose linked files are requested.
+     *
+     * @return JsonResponse Paginated attachment resources for the category.
      */
     public function attachments(Category $category): JsonResponse
     {
@@ -90,10 +96,17 @@ final class ListController extends Controller
     }
 
     /**
+     * List transaction groups assigned to a category.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/listTransactionByCategory
      *
      * Show all transactions.
+     *
+     * @param Request $request HTTP request supplying an optional transaction type filter.
+     * @param Category $category Category whose transactions are requested.
+     *
+     * @return JsonResponse Paginated, enriched transaction groups for the category.
      */
     public function transactions(Request $request, Category $category): JsonResponse
     {

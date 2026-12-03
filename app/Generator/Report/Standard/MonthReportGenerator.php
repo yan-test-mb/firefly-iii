@@ -46,9 +46,13 @@ final class MonthReportGenerator implements ReportGeneratorInterface
     private ?Carbon $start        = null;
 
     /**
+     * Render a monthly overview for the selected accounts.
+     *
      * Generates the report.
      *
      * @throws FireflyException
+     *
+     * @return string Rendered HTML for the monthly overview, or a diagnostic string if the view cannot be rendered.
      */
     #[Override]
     public function generate(): string
@@ -72,7 +76,13 @@ final class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Select the accounts whose activity is included.
+     *
      * Sets the accounts involved in the report.
+     *
+     * @param Collection $accounts Account models included in the report.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the monthly overview.
      */
     #[Override]
     public function setAccounts(Collection $accounts): ReportGeneratorInterface
@@ -83,7 +93,13 @@ final class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the monthly overview.
+     *
      * Unused budget setter.
+     *
+     * @param Collection $budgets Budget models whose spending is included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the monthly overview does not use this selection.
      */
     #[Override]
     public function setBudgets(Collection $budgets): ReportGeneratorInterface
@@ -92,7 +108,13 @@ final class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the monthly overview.
+     *
      * Unused category setter.
+     *
+     * @param Collection $categories Category models whose income or spending is included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the monthly overview does not use this selection.
      */
     #[Override]
     public function setCategories(Collection $categories): ReportGeneratorInterface
@@ -101,7 +123,13 @@ final class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the final date covered by the report.
+     *
      * Set the end date of the report.
+     *
+     * @param Carbon $date Carbon date marking the end of the report period.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the monthly overview.
      */
     #[Override]
     public function setEndDate(Carbon $date): ReportGeneratorInterface
@@ -112,7 +140,13 @@ final class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the monthly overview.
+     *
      * Set the expenses used in this report.
+     *
+     * @param Collection $expense Counterpart account models, such as expense or revenue accounts for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the monthly overview does not use this selection.
      */
     #[Override]
     public function setExpense(Collection $expense): ReportGeneratorInterface
@@ -121,7 +155,13 @@ final class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the first date covered by the report.
+     *
      * Set the start date of this report.
+     *
+     * @param Carbon $date Carbon date marking the start of the report period.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the monthly overview.
      */
     #[Override]
     public function setStartDate(Carbon $date): ReportGeneratorInterface
@@ -132,7 +172,13 @@ final class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the monthly overview.
+     *
      * Set the tags used in this report.
+     *
+     * @param Collection $tags Tag models whose transactions are included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the monthly overview does not use this selection.
      */
     #[Override]
     public function setTags(Collection $tags): ReportGeneratorInterface

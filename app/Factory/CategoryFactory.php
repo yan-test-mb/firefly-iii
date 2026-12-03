@@ -36,6 +36,13 @@ final class CategoryFactory
 {
     private User $user;
 
+    /**
+     * Find a category in the user's categories by exact name.
+     *
+     * @param string $name Category name to match against the stored name.
+     *
+     * @return Category|null First matching category or null if none has that name.
+     */
     public function findByName(string $name): ?Category
     {
         /** @var null|Category */
@@ -43,7 +50,15 @@ final class CategoryFactory
     }
 
     /**
+     * Resolve a user's category by ID or name and create one if the supplied name is new.
+     *
      * @throws FireflyException
+     *
+     * @param int|null $categoryId Positive category ID to try first, or null when not supplied.
+     * @param string|null $categoryName Exact name to look up or create when the ID does not resolve.
+     * @param string|null $color Optional color for a newly created category; unused when reusing one.
+     *
+     * @return Category|null Existing or newly created category, or null when no category can be resolved or created.
      */
     public function findOrCreate(?int $categoryId, ?string $categoryName, ?string $color = null): ?Category
     {
@@ -88,6 +103,13 @@ final class CategoryFactory
         return null;
     }
 
+    /**
+     * Select the owner for category lookups and creation.
+     *
+     * @param User $user User whose categories should be used.
+     *
+     * @return void No value; the user is retained for subsequent operations.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;

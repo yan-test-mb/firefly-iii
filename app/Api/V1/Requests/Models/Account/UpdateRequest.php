@@ -49,6 +49,11 @@ final class UpdateRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Normalize only the account values supplied for update.
+     *
+     * @return array Map of submitted account changes, including converted balance, currency, and account metadata fields.
+     */
     public function getUpdateData(): array
     {
         $fields = [
@@ -84,7 +89,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate edits to the route-bound account.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for account updates, including identity, balances, currency, role, and liability options.
      */
     public function rules(): array
     {
@@ -124,7 +133,13 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Check whether the selected account can change currencies given its linked savings goals.
+     *
      * Configure the validator instance with special rules for after the basic validation rules.
+     *
+     * @param FireflyValidator $validator Validator providing the requested currency and receiving any prohibited currency change error.
+     *
+     * @return void No value; a currency compatibility check is registered.
      */
     public function withValidator(FireflyValidator $validator): void
     {

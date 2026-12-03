@@ -36,18 +36,32 @@ final class UpdateRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Parse the effective date submitted with an exchange rate update.
+     *
+     * @return Carbon|null New effective date, or null when omitted or unparseable.
+     */
     public function getDate(): ?Carbon
     {
         return $this->getCarbonDate('date');
     }
 
+    /**
+     * Read the new conversion multiplier as a string.
+     *
+     * @return string Submitted decimal rate without a conversion to floating point.
+     */
     public function getRate(): string
     {
         return (string) $this->get('rate');
     }
 
     /**
+     * Validate changes submitted for an existing exchange rate.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for effective date, decimal rate, and currency codes accepted by the request.
      */
     public function rules(): array
     {

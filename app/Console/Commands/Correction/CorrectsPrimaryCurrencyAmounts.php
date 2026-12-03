@@ -42,7 +42,11 @@ final class CorrectsPrimaryCurrencyAmounts extends Command
     protected $signature   = 'correction:recalculate-pc-amounts';
 
     /**
+     * Recalculate amounts in primary currency when exchange rates are enabled.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after recalculating or skipping the work because exchange rates are disabled.
      */
     public function handle(): int
     {

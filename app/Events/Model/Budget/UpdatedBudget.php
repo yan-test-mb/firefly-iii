@@ -32,6 +32,12 @@ final class UpdatedBudget extends Event
 {
     use SerializesModels;
 
+    /**
+     * Capture a budget update for downstream listeners.
+     *
+     * @param Budget $budget Budget with its updated values.
+     * @param bool $createWebhookMessages Whether listeners should generate webhook messages for the update.
+     */
     public function __construct(
         public Budget $budget,
         public bool $createWebhookMessages

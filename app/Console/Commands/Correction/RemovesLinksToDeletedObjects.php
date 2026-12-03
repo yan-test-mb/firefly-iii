@@ -56,7 +56,11 @@ final class RemovesLinksToDeletedObjects extends Command
     protected $signature   = 'correction:remove-links-to-deleted-objects';
 
     /**
+     * Remove associations from join tables when their tags, journals, budgets, or categories are deleted.
+     *
      * Execute the console command.
+     *
+     * @return void No value; stale links are removed in storage.
      */
     public function handle(): void
     {

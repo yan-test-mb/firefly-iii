@@ -48,9 +48,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     private Carbon $start;
 
     /**
+     * Render a monthly audit of the selected accounts and their journal balances.
+     *
      * Generates the report.
      *
      * @throws FireflyException
+     *
+     * @return string Rendered HTML for the account audit, or a diagnostic string if the view cannot be rendered.
      */
     #[Override]
     public function generate(): string
@@ -127,9 +131,16 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Assemble an account's audit journals with opening, per-journal, and closing balances.
+     *
      * Get the audit report.
      *
      * @throws FireflyException
+     *
+     * @param Account $account Account whose journals and balances are audited.
+     * @param Carbon $date Day preceding the report period, used to calculate the opening balance.
+     *
+     * @return array Journal rows with before and after balances and metadata dates, the account currency, date labels, opening and closing balances, and whether journals exist.
      */
     public function getAuditReport(Account $account, Carbon $date): array
     {
@@ -210,7 +221,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Select the accounts whose activity is included.
+     *
      * Account collection setter.
+     *
+     * @param Collection $accounts Account models included in the report.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the account audit.
      */
     #[Override]
     public function setAccounts(Collection $accounts): ReportGeneratorInterface
@@ -221,7 +238,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the account audit.
+     *
      * Budget collection setter.
+     *
+     * @param Collection $budgets Budget models whose spending is included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the account audit does not use this selection.
      */
     #[Override]
     public function setBudgets(Collection $budgets): ReportGeneratorInterface
@@ -230,7 +253,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the account audit.
+     *
      * Category collection setter.
+     *
+     * @param Collection $categories Category models whose income or spending is included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the account audit does not use this selection.
      */
     #[Override]
     public function setCategories(Collection $categories): ReportGeneratorInterface
@@ -239,7 +268,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the final date covered by the report.
+     *
      * End date setter.
+     *
+     * @param Carbon $date Carbon date marking the end of the report period.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the account audit.
      */
     #[Override]
     public function setEndDate(Carbon $date): ReportGeneratorInterface
@@ -250,7 +285,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the account audit.
+     *
      * Expenses collection setter.
+     *
+     * @param Collection $expense Counterpart account models, such as expense or revenue accounts for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the account audit does not use this selection.
      */
     #[Override]
     public function setExpense(Collection $expense): ReportGeneratorInterface
@@ -260,7 +301,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the first date covered by the report.
+     *
      * Start date collection setter.
+     *
+     * @param Carbon $date Carbon date marking the start of the report period.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the account audit.
      */
     #[Override]
     public function setStartDate(Carbon $date): ReportGeneratorInterface
@@ -271,7 +318,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the account audit.
+     *
      * Tags collection setter.
+     *
+     * @param Collection $tags Tag models whose transactions are included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the account audit does not use this selection.
      */
     #[Override]
     public function setTags(Collection $tags): ReportGeneratorInterface

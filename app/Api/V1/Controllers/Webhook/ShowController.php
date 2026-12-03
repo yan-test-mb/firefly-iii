@@ -53,6 +53,10 @@ final class ShowController extends Controller
 
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Initialize the repository used to list and show webhooks.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -65,10 +69,14 @@ final class ShowController extends Controller
     }
 
     /**
+     * List webhook configurations using the configured pagination.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/listWebhook
      *
      * Display a listing of the webhooks of the user.
+     *
+     * @return JsonResponse Paginated webhook resources for the authenticated user.
      */
     public function index(): JsonResponse
     {
@@ -107,10 +115,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the configuration for one webhook.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/getWebhook
      *
      * Show single instance.
+     *
+     * @param Webhook $webhook Webhook selected by the route.
+     *
+     * @return JsonResponse Resource representing the specified webhook.
      */
     public function show(Webhook $webhook): JsonResponse
     {
@@ -139,10 +153,17 @@ final class ShowController extends Controller
     }
 
     /**
+     * Generate messages for the selected webhook and transaction group, then request delivery.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/triggerWebhookTransaction
      *
      * This method recycles part of the code of the StoredGroupEventHandler.
+     *
+     * @param Webhook $webhook Webhook whose configured triggers should be processed.
+     * @param TransactionGroup $group Transaction group to include in generated messages.
+     *
+     * @return JsonResponse Empty HTTP 204 after generating messages and dispatching the delivery event.
      */
     public function triggerTransaction(Webhook $webhook, TransactionGroup $group): JsonResponse
     {

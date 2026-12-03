@@ -63,10 +63,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete the selected transaction group through the group repository.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/deleteTransaction
      *
      * Remove the specified resource from storage.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(TransactionGroup $transactionGroup): JsonResponse
     {
@@ -78,10 +84,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete the selected journal through the journal repository.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/deleteTransactionJournal
      *
      * Remove the specified resource from storage.
+     *
+     * @param TransactionJournal $transactionJournal Individual transaction journal selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroyJournal(TransactionJournal $transactionJournal): JsonResponse
     {

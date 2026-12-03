@@ -31,12 +31,26 @@ use Illuminate\Support\Facades\Log;
 
 final class AutoBudgetObserver
 {
+    /**
+     * Update the primary-currency amount after an automatic budget is created.
+     *
+     * @param AutoBudget $autoBudget New automatic budget and its configured amount.
+     *
+     * @return void No value; the converted automatic budget amount is saved when applicable.
+     */
     public function created(AutoBudget $autoBudget): void
     {
         Log::debug('Observe "created" of an auto budget.');
         $this->updatePrimaryCurrencyAmount($autoBudget);
     }
 
+    /**
+     * Refresh the primary-currency amount when an automatic budget changes.
+     *
+     * @param AutoBudget $autoBudget Updated automatic budget and its current configured amount.
+     *
+     * @return void No value; the stored converted amount is refreshed when applicable.
+     */
     public function updated(AutoBudget $autoBudget): void
     {
         Log::debug('Observe "updated" of an auto budget.');

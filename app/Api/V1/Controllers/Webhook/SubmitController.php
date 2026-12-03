@@ -40,6 +40,10 @@ final class SubmitController extends Controller
 {
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Initialize the repository used to find webhook messages ready to send.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -52,8 +56,14 @@ final class SubmitController extends Controller
     }
 
     /**
+     * Queue delivery of every ready message for the selected webhook after responding to the request.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/submitWebook
+     *
+     * @param Webhook $webhook Webhook whose ready messages should be queued.
+     *
+     * @return JsonResponse Empty JSON response when deliveries are queued, or HTTP 204 when there is nothing to send.
      */
     public function submit(Webhook $webhook): JsonResponse
     {

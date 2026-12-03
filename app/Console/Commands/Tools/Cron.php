@@ -63,6 +63,11 @@ final class Cron extends Command
 
     private Collection $users;
 
+    /**
+     * Run the selected scheduled tasks, or all scheduled tasks if none are selected.
+     *
+     * @return int Exit status 1 if there is no owner; 0 after running the jobs, with individual job errors logged separately.
+     */
     public function handle(): int
     {
         /** @var UserRepositoryInterface $repository */

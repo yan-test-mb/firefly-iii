@@ -41,7 +41,11 @@ final class CorrectsTransferBudgets extends Command
     protected $signature   = 'correction:transfer-budgets';
 
     /**
+     * Remove budget associations from transfer journals.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after removing any transfer-to-budget links.
      */
     public function handle(): int
     {

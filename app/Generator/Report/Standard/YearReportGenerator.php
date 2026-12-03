@@ -46,9 +46,13 @@ final class YearReportGenerator implements ReportGeneratorInterface
     private ?Carbon $start        = null;
 
     /**
+     * Render a yearly financial overview for the selected accounts.
+     *
      * Generates the report.
      *
      * @throws FireflyException
+     *
+     * @return string Rendered HTML for the yearly overview, or a diagnostic string if the view cannot be rendered.
      */
     #[Override]
     public function generate(): string
@@ -76,7 +80,13 @@ final class YearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Select the accounts whose activity is included.
+     *
      * Set the accounts.
+     *
+     * @param Collection $accounts Account models included in the report.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the yearly overview.
      */
     #[Override]
     public function setAccounts(Collection $accounts): ReportGeneratorInterface
@@ -87,7 +97,13 @@ final class YearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the yearly overview.
+     *
      * Unused budget setter.
+     *
+     * @param Collection $budgets Budget models whose spending is included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the yearly overview does not use this selection.
      */
     #[Override]
     public function setBudgets(Collection $budgets): ReportGeneratorInterface
@@ -96,7 +112,13 @@ final class YearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the yearly overview.
+     *
      * Unused categories setter.
+     *
+     * @param Collection $categories Category models whose income or spending is included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the yearly overview does not use this selection.
      */
     #[Override]
     public function setCategories(Collection $categories): ReportGeneratorInterface
@@ -105,7 +127,13 @@ final class YearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the final date covered by the report.
+     *
      * Set the end date.
+     *
+     * @param Carbon $date Carbon date marking the end of the report period.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the yearly overview.
      */
     #[Override]
     public function setEndDate(Carbon $date): ReportGeneratorInterface
@@ -116,7 +144,13 @@ final class YearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the yearly overview.
+     *
      * Set the expenses used.
+     *
+     * @param Collection $expense Counterpart account models, such as expense or revenue accounts for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the yearly overview does not use this selection.
      */
     #[Override]
     public function setExpense(Collection $expense): ReportGeneratorInterface
@@ -125,7 +159,13 @@ final class YearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the first date covered by the report.
+     *
      * Set the start date.
+     *
+     * @param Carbon $date Carbon date marking the start of the report period.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the yearly overview.
      */
     #[Override]
     public function setStartDate(Carbon $date): ReportGeneratorInterface
@@ -136,7 +176,13 @@ final class YearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the yearly overview.
+     *
      * Unused tags setter.
+     *
+     * @param Collection $tags Tag models whose transactions are included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the yearly overview does not use this selection.
      */
     #[Override]
     public function setTags(Collection $tags): ReportGeneratorInterface

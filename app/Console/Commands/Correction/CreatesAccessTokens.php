@@ -43,9 +43,13 @@ final class CreatesAccessTokens extends Command
     protected $signature   = 'correction:access-tokens';
 
     /**
+     * Create missing access tokens for users who need command-line access.
+     *
      * Execute the console command.
      *
      * @throws Exception
+     *
+     * @return int Exit status 0 after checking the users' token records.
      */
     public function handle(): int
     {

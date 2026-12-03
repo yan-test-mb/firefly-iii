@@ -105,6 +105,10 @@ final class TransactionJournalFactory
      *
      * @throws DuplicateTransactionException
      * @throws FireflyException
+     *
+     * @param array $data Split transaction payloads under transactions and an optional batch_submission flag.
+     *
+     * @return Collection<int,TransactionJournal> Journals created from the submitted splits; empty when there are no transactions to create.
      */
     public function create(array $data): Collection
     {
@@ -150,6 +154,13 @@ final class TransactionJournalFactory
         return $collection;
     }
 
+    /**
+     * Set whether duplicate transaction hashes should cause an error.
+     *
+     * @param bool $errorOnHash True to reject a duplicate hash; false to permit duplicates.
+     *
+     * @return void No value; the duplicate policy is retained by the factory.
+     */
     public function setErrorOnHash(bool $errorOnHash): void
     {
         $this->errorOnHash = $errorOnHash;
@@ -160,6 +171,10 @@ final class TransactionJournalFactory
 
     /**
      * Set the user.
+     *
+     * @param User $user User who will own the new journals; their administration is selected by default.
+     *
+     * @return void No value; the journal factory retains the user and administration.
      */
     public function setUser(User $user): void
     {
@@ -174,6 +189,13 @@ final class TransactionJournalFactory
         $this->accountRepository->setUser($this->user);
     }
 
+    /**
+     * Override the administration selected for new transaction journals.
+     *
+     * @param UserGroup $userGroup Administration that will own the journals created by the factory.
+     *
+     * @return void No value; the supplied administration is retained for journal creation.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

@@ -75,7 +75,13 @@ final class AccountController extends Controller
     }
 
     /**
+     * Build individual account chart series across the full requested days.
+     *
      * @throws FireflyException
+     *
+     * @param ChartRequest $request Account selection, reporting dates, and chart options used to construct the account series.
+     *
+     * @return JsonResponse Cleaned chart series for the selected accounts.
      */
     public function overview(ChartRequest $request): JsonResponse
     {

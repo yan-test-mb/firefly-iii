@@ -28,11 +28,23 @@ use Illuminate\Contracts\Validation\Validator;
 
 final class DateRequest extends ApiRequest
 {
+    /**
+     * Restrict the requested date to the supported calendar range.
+     *
+     * @return array Date field rules, including whether it is required by the request configuration.
+     */
     public function rules(): array
     {
         return ['date' => 'date|after:1970-01-02|before:2038-01-17|'.$this->required];
     }
 
+    /**
+     * Store the date as an end-of-day attribute and reject dates outside an available range.
+     *
+     * @param Validator $validator Validator that receives a date error when the parsed date falls outside the start and end attributes.
+     *
+     * @return void No value; a hook adds any range error and updates the date attribute.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

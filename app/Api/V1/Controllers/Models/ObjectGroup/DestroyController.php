@@ -55,10 +55,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Remove the specified group used to organize financial objects.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/object_groups/deleteObjectGroup
      *
      * Remove the specified resource from storage.
+     *
+     * @param ObjectGroup $objectGroup Object group selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(ObjectGroup $objectGroup): JsonResponse
     {

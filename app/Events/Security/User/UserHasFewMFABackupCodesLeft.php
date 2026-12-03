@@ -36,6 +36,12 @@ final class UserHasFewMFABackupCodesLeft extends Event
 
     public User $user;
 
+    /**
+     * Capture a low backup-code balance for a user of multi-factor authentication.
+     *
+     * @param Authenticatable|User|null $user User model whose backup codes are running low; other authenticatable values and null are rejected.
+     * @param int $count Number of unused backup codes remaining.
+     */
     public function __construct(
         Authenticatable|User|null $user,
         public int $count

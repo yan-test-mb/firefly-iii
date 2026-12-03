@@ -74,9 +74,13 @@ final class ExportsData extends Command
     private JournalRepositoryInterface $journalRepository;
 
     /**
+     * Export selected financial records for the user identified by the access token.
+     *
      * Execute the console command.
      *
      * @throws FireflyException
+     *
+     * @return int Exit status 1 for an invalid token, unusable options, or a write failure; 0 otherwise, including when no data is selected.
      */
     public function handle(): int
     {

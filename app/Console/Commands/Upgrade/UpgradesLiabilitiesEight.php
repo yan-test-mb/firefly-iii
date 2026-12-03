@@ -51,7 +51,11 @@ final class UpgradesLiabilitiesEight extends Command
     protected $signature            = 'upgrade:600-liabilities {--F|force : Force the execution of this command.}';
 
     /**
+     * Migrate liability accounts to the structure introduced in version 6.0.0.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing liabilities or skipping an already completed upgrade.
      */
     public function handle(): int
     {

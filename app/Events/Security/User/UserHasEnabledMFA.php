@@ -36,6 +36,11 @@ final class UserHasEnabledMFA extends Event
 
     public User $user;
 
+    /**
+     * Capture the account that enabled multi-factor authentication.
+     *
+     * @param Authenticatable|User|null $user User model for the affected account; other authenticatable values and null are rejected.
+     */
     public function __construct(Authenticatable|User|null $user)
     {
         if ($user instanceof User) {

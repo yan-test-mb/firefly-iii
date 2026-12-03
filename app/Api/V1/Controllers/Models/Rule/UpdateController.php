@@ -58,10 +58,17 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Update an automation rule's options, conditions, or actions.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/updateRule
      *
      * Update a rule.
+     *
+     * @param UpdateRequest $request Rule fields to change, including any submitted trigger and action definitions.
+     * @param Rule $rule Rule selected for update.
+     *
+     * @return JsonResponse Resource for the updated automation rule.
      */
     public function update(UpdateRequest $request, Rule $rule): JsonResponse
     {

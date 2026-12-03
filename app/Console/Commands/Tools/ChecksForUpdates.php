@@ -52,7 +52,11 @@ final class ChecksForUpdates extends Command
     protected $signature   = 'firefly-iii:check-for-updates {--force}';
 
     /**
+     * Check for a newer Firefly III release and report the result.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 1 if retrieving the update information fails; 0 when skipped or after reporting availability.
      */
     public function handle(): int
     {

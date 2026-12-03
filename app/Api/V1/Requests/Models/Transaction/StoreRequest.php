@@ -57,7 +57,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize transaction group options and each journal to store.
+     *
      * Get all data. Is pretty complex because of all the ??-statements.
+     *
+     * @return array Group title, duplicate handling, batch, rule and webhook flags, and the list of normalized journals.
      */
     public function getAll(): array
     {
@@ -76,7 +80,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the top-level options for storing a transaction group.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for the group title and duplicate, webhook, and rule flags.
      */
     public function rules(): array
     {
@@ -172,7 +180,13 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the submitted journal list, including consistency between accounts, currencies, and transaction types.
+     *
      * Configure the validator instance.
+     *
+     * @param Validator $validator Validator providing the transaction group and journal data and receiving any consistency errors.
+     *
+     * @return void No value; the group and journal checks are registered.
      */
     public function withValidator(Validator $validator): void
     {

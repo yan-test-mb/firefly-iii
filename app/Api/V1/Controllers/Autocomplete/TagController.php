@@ -58,6 +58,13 @@ final class TagController extends Controller
         });
     }
 
+    /**
+     * Find tags for autocomplete.
+     *
+     * @param AutocompleteApiRequest $request Tag search text and maximum number of matches.
+     *
+     * @return JsonResponse Matching tag IDs and labels, with each label exposed as both name and tag.
+     */
     public function tags(AutocompleteApiRequest $request): JsonResponse
     {
         $result = $this->repository->searchTags($request->attributes->get('query'), $request->attributes->get('limit'));

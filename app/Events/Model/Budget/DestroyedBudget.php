@@ -32,6 +32,10 @@ final class DestroyedBudget extends Event
 {
     use SerializesModels;
 
+    /**
+     * Signal that budget deletion has completed, without carrying the deleted model.
+     *
+     */
     public function __construct()
     {
         Log::debug('Created event DestroyedBudget');

@@ -68,10 +68,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * List a budget's spending limits for the configured date range.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listBudgetLimitByBudget
      *
      * Display a listing of the budget limits for this budget.
+     *
+     * @param Budget $budget Budget whose limits should be listed.
+     *
+     * @return JsonResponse Paginated spending limit resources belonging to that budget.
      */
     public function index(Budget $budget): JsonResponse
     {
@@ -111,12 +117,18 @@ final class ShowController extends Controller
     }
 
     /**
+     * List spending limits across budgets within the requested date range.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listBudgetLimit
      *
      * Display a listing of the budget limits for this budget.
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param DateRangeRequest $request Start and end dates used to select spending limit periods.
+     *
+     * @return JsonResponse Paginated spending limit resources across budgets.
      */
     public function indexAll(DateRangeRequest $request): JsonResponse
     {
@@ -147,10 +159,17 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show a budget limit after checking it belongs to the supplied budget.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/getBudgetLimit
      *
      * @throws FireflyException
+     *
+     * @param Budget $budget Budget expected to own the limit.
+     * @param BudgetLimit $budgetLimit Budget limit selected by the route.
+     *
+     * @return JsonResponse Resource for the specified limit.
      */
     public function show(Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {

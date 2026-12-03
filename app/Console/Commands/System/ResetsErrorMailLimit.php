@@ -53,7 +53,11 @@ final class ResetsErrorMailLimit extends Command
     protected $signature   = 'firefly-iii:reset-error-mail-limit';
 
     /**
+     * Create or reset the file used to limit error email frequency.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 1 if the directory or existing file is unwritable; 0 after creating or resetting the file.
      */
     public function handle(): int
     {

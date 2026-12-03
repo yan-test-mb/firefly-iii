@@ -42,9 +42,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     private Carbon $start;
 
     /**
+     * Render a monthly comparison between the selected primary and counterpart accounts.
+     *
      * Generate the report.
      *
      * @throws FireflyException
+     *
+     * @return string Rendered HTML for the account-comparison report, or a diagnostic string if the view cannot be rendered.
      */
     #[Override]
     public function generate(): string
@@ -78,7 +82,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Select the accounts whose activity is included.
+     *
      * Set accounts.
+     *
+     * @param Collection $accounts Account models included in the report.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the account-comparison report.
      */
     #[Override]
     public function setAccounts(Collection $accounts): ReportGeneratorInterface
@@ -89,7 +99,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the account-comparison report.
+     *
      * Set budgets.
+     *
+     * @param Collection $budgets Budget models whose spending is included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the account-comparison report does not use this selection.
      */
     #[Override]
     public function setBudgets(Collection $budgets): ReportGeneratorInterface
@@ -98,7 +114,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the account-comparison report.
+     *
      * Set categories.
+     *
+     * @param Collection $categories Category models whose income or spending is included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the account-comparison report does not use this selection.
      */
     #[Override]
     public function setCategories(Collection $categories): ReportGeneratorInterface
@@ -107,7 +129,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the final date covered by the report.
+     *
      * Set end date.
+     *
+     * @param Carbon $date Carbon date marking the end of the report period.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the account-comparison report.
      */
     #[Override]
     public function setEndDate(Carbon $date): ReportGeneratorInterface
@@ -118,7 +146,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Select the counterpart accounts to compare against the primary accounts.
+     *
      * Set expense collection.
+     *
+     * @param Collection $expense Counterpart account models, such as expense or revenue accounts.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the account-comparison report.
      */
     #[Override]
     public function setExpense(Collection $expense): ReportGeneratorInterface
@@ -129,7 +163,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the first date covered by the report.
+     *
      * Set start date.
+     *
+     * @param Carbon $date Carbon date marking the start of the report period.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the account-comparison report.
      */
     #[Override]
     public function setStartDate(Carbon $date): ReportGeneratorInterface
@@ -140,7 +180,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the account-comparison report.
+     *
      * Set collection of tags.
+     *
+     * @param Collection $tags Tag models whose transactions are included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the account-comparison report does not use this selection.
      */
     #[Override]
     public function setTags(Collection $tags): ReportGeneratorInterface

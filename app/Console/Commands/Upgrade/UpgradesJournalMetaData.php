@@ -48,7 +48,11 @@ final class UpgradesJournalMetaData extends Command
     protected $signature            = 'upgrade:480-journal-meta-data {--F|force : Force the execution of this command.}';
 
     /**
+     * Move legacy budget and category associations from individual transactions to their journals.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after repairing journal associations or skipping an already completed upgrade.
      */
     public function handle(): int
     {

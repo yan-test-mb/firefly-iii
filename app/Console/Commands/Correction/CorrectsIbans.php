@@ -43,7 +43,11 @@ final class CorrectsIbans extends Command
     private int $count     = 0;
 
     /**
+     * Remove spaces from stored international bank account numbers.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing the account metadata.
      */
     public function handle(): int
     {

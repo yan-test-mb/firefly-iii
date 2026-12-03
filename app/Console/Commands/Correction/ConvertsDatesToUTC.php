@@ -43,6 +43,11 @@ final class ConvertsDatesToUTC extends Command
     #[Override]
     protected $signature   = 'correction:convert-to-utc';
 
+    /**
+     * Warn that date conversion is disabled in the standard locale; otherwise convert configured fields to UTC.
+     *
+     * @return int Exit status 0 after skipping or completing the UTC conversion.
+     */
     public function handle(): int
     {
         $this->friendlyWarning('Please do not use this command right now.');

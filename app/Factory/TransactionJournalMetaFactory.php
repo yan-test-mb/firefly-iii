@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class TransactionJournalMetaFactory
 {
+    /**
+     * Save or remove a journal metadata entry identified by its name.
+     *
+     * @param array $data Owning journal, metadata name, and data to store, with date values formatted as strings.
+     *
+     * @return TransactionJournalMeta|null Saved journal metadata row, or null when the value is empty and the row is absent or removed.
+     */
     public function updateOrCreate(array $data): ?TransactionJournalMeta
     {
         // Log::debug('In updateOrCreate()');

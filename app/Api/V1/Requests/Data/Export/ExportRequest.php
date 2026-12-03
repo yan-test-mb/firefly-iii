@@ -41,6 +41,11 @@ final class ExportRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Normalize the export format, reporting dates, and selected accounts.
+     *
+     * @return array Export type, start and end dates defaulting to a year ago and today, and any resolved accounts.
+     */
     public function getAll(): array
     {
         $result             = [
@@ -68,7 +73,11 @@ final class ExportRequest extends FormRequest
     }
 
     /**
+     * Validate the CSV format and optional account and date filters for an export.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Rules for CSV export type, account filter length, and a start date before the end date.
      */
     public function rules(): array
     {

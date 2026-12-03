@@ -52,6 +52,10 @@ final class PiggyBankFactory
     private CurrencyRepositoryInterface $currencyRepository;
     private PiggyBankRepositoryInterface $piggyBankRepository;
 
+    /**
+     * Resolve the repositories used to look up accounts and manage savings goals.
+     *
+     */
     public function __construct()
     {
         $this->currencyRepository  = app(CurrencyRepositoryInterface::class);
@@ -59,6 +63,14 @@ final class PiggyBankFactory
         $this->piggyBankRepository = app(PiggyBankRepositoryInterface::class);
     }
 
+    /**
+     * Find a savings goal by ID before trying its name.
+     *
+     * @param int|null $piggyBankId Positive piggy bank ID to search for, or null when not supplied.
+     * @param string|null $piggyBankName Piggy bank name to search if the ID does not resolve.
+     *
+     * @return PiggyBank|null Matching piggy bank accessible to the user, or null if neither identifier resolves.
+     */
     public function find(?int $piggyBankId, ?string $piggyBankName): ?PiggyBank
     {
         $piggyBankId   = (int) $piggyBankId;
@@ -91,6 +103,13 @@ final class PiggyBankFactory
         return null;
     }
 
+    /**
+     * Find a piggy bank by name through its linked accounts.
+     *
+     * @param string $name Name of the savings goal to match.
+     *
+     * @return PiggyBank|null First matching piggy bank associated with the user's accounts, or null if none matches.
+     */
     public function findByName(string $name): ?PiggyBank
     {
         return PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
@@ -101,6 +120,14 @@ final class PiggyBankFactory
         ;
     }
 
+    /**
+     * Update the accounts associated with a piggy bank and adjust its saved amounts.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose account links and saved amounts should be updated.
+     * @param array $accounts Entries containing account_id and optional current_amount, where explicit null clears the saved amount.
+     *
+     * @return void No value; account links and saved amounts are updated in storage.
+     */
     public function linkToAccountIds(PiggyBank $piggyBank, array $accounts): void
     {
         Log::debug(sprintf('Linking piggy bank #%d to %d accounts.', $piggyBank->id, count($accounts)), $accounts);
@@ -198,6 +225,11 @@ final class PiggyBankFactory
         }
     }
 
+    /**
+     * Reassign consecutive display positions to the user's piggy banks.
+     *
+     * @return void No value; changed display positions are persisted.
+     */
     public function resetOrder(): void
     {
         // TODO duplicate code
@@ -219,6 +251,13 @@ final class PiggyBankFactory
         }
     }
 
+    /**
+     * Configure savings goal and account queries for a user.
+     *
+     * @param User $user User who owns the linked accounts used to find or manage piggy banks.
+     *
+     * @return void No value; the factory and its repositories are configured for the user.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;
@@ -229,6 +268,10 @@ final class PiggyBankFactory
 
     /**
      * Store a piggy bank or come back with an exception.
+     *
+     * @param array $data Piggy bank settings including the goal name and target amount, account associations, and optional object group ID or title.
+     *
+     * @return PiggyBank Persisted savings goal with the supplied account associations and optional object group.
      */
     public function store(array $data): PiggyBank
     {

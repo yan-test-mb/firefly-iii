@@ -36,7 +36,13 @@ use Illuminate\Support\Facades\Log;
 final class TransactionCurrencyFactory
 {
     /**
+     * Reuse a currency with the same code or insert a new currency definition.
+     *
      * @throws FireflyException
+     *
+     * @param array $data Currency code, name, display symbol, decimal precision, and enabled flag.
+     *
+     * @return TransactionCurrency Existing matching currency or newly inserted currency definition.
      */
     public function create(array $data): TransactionCurrency
     {
@@ -73,6 +79,14 @@ final class TransactionCurrencyFactory
         return $result;
     }
 
+    /**
+     * Look up a currency by ID, falling back to its code when needed.
+     *
+     * @param int|null $currencyId Positive transaction currency ID to try first, or null when absent.
+     * @param string|null $currencyCode Currency code to look up if the ID is absent or not found.
+     *
+     * @return TransactionCurrency|null Matching transaction currency, or null when the identifiers do not resolve.
+     */
     public function find(?int $currencyId, ?string $currencyCode): ?TransactionCurrency
     {
         $currencyCode = e($currencyCode);

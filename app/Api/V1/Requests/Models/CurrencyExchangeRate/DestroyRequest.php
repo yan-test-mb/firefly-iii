@@ -36,13 +36,22 @@ final class DestroyRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Parse the optional date of an exchange rate to remove.
+     *
+     * @return Carbon|null Effective date supplied for deletion, or null when the date does not parse or is omitted.
+     */
     public function getDate(): ?Carbon
     {
         return $this->getCarbonDate('date');
     }
 
     /**
+     * Validate the date for deleting an exchange rate.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Validation rules for the exchange rate's effective date.
      */
     public function rules(): array
     {

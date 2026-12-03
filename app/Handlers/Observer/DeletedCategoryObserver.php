@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedCategoryObserver
 {
+    /**
+     * Delete a category's attachments and notes before removing the category.
+     *
+     * @param Category $category Category whose attachments and notes should be removed.
+     *
+     * @return void No value; related files and notes are deleted.
+     */
     public function deleting(Category $category): void
     {
         Log::debug('Observe "deleting" of a category.');

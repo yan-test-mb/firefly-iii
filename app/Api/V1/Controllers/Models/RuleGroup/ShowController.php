@@ -60,9 +60,13 @@ final class ShowController extends Controller
     }
 
     /**
+     * List the configured groups of automation rules.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rule_groups/listRuleGroup
      * List all of them.
+     *
+     * @return JsonResponse Paginated rule group resources for the user.
      */
     public function index(): JsonResponse
     {
@@ -90,10 +94,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the selected rule group in resource format.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rule_groups/getRuleGroup
      *
      * List single resource.
+     *
+     * @param RuleGroup $ruleGroup Rule group selected by the route.
+     *
+     * @return JsonResponse Resource for the specified rule group.
      */
     public function show(RuleGroup $ruleGroup): JsonResponse
     {

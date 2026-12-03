@@ -47,7 +47,11 @@ final class CorrectsRecurringTransactions extends Command
     private UserRepositoryInterface $userRepos;
 
     /**
+     * Correct transaction types stored on recurring transaction definitions.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing the recurring transactions.
      */
     public function handle(): int
     {

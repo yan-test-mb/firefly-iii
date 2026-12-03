@@ -47,10 +47,16 @@ final class ShowController extends Controller
     use TransactionFilter;
 
     /**
+     * List transaction groups matching the selected date range and types.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/listTransaction
      *
      * Show all transactions.
+     *
+     * @param Request $request HTTP request supplying an optional transaction type filter.
+     *
+     * @return JsonResponse Paginated, enriched transaction group resources within the effective date range.
      */
     public function index(Request $request): JsonResponse
     {
@@ -100,10 +106,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Fetch and enrich the transaction group selected by the route.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/getTransaction
      *
      * Show a single transaction.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group whose journal details should be returned.
+     *
+     * @return JsonResponse Resource for the transaction group and its journal data.
      */
     public function show(TransactionGroup $transactionGroup): JsonResponse
     {
@@ -142,10 +154,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Resolve an individual journal to its parent transaction group and show that group.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/getTransactionByJournal
      *
      * Show a single transaction, by transaction journal.
+     *
+     * @param TransactionJournal $transactionJournal Journal whose parent group should be shown.
+     *
+     * @return JsonResponse Resource for the journal's parent group, including its journal data.
      */
     public function showJournal(TransactionJournal $transactionJournal): JsonResponse
     {

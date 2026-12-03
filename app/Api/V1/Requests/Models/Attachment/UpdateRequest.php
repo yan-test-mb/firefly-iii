@@ -40,7 +40,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the submitted changes to an attachment's metadata.
+     *
      * Get all data from the request.
+     *
+     * @return array Map of supplied filename, title, notes, and attachable type and ID fields.
      */
     public function getAll(): array
     {
@@ -56,7 +60,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate edits to an existing attachment's metadata and linked record.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for changing filename, title, notes, attachable type, or attachable ID.
      */
     public function rules(): array
     {

@@ -62,10 +62,16 @@ final class ExportController extends Controller
     }
 
     /**
+     * Export accounts as a downloadable CSV file.
+     *
      * @throws DatetimeException
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Validated export request; this endpoint does not apply its date or account filters.
+     *
+     * @return LaravelResponse CSV attachment containing the exported accounts.
      */
     public function accounts(ExportRequest $request): LaravelResponse
     {
@@ -75,10 +81,16 @@ final class ExportController extends Controller
     }
 
     /**
+     * Export subscriptions as a downloadable CSV file.
+     *
      * @throws DatetimeException
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Validated export request; this endpoint does not apply its date or account filters.
+     *
+     * @return LaravelResponse CSV attachment containing the exported subscriptions.
      */
     public function bills(ExportRequest $request): LaravelResponse
     {
@@ -88,10 +100,16 @@ final class ExportController extends Controller
     }
 
     /**
+     * Export budgets as a downloadable CSV file.
+     *
      * @throws DatetimeException
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Validated export request; this endpoint does not apply its date or account filters.
+     *
+     * @return LaravelResponse CSV attachment containing the exported budgets.
      */
     public function budgets(ExportRequest $request): LaravelResponse
     {
@@ -101,10 +119,16 @@ final class ExportController extends Controller
     }
 
     /**
+     * Export categories as a downloadable CSV file.
+     *
      * @throws DatetimeException
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Validated export request; this endpoint does not apply its date or account filters.
+     *
+     * @return LaravelResponse CSV attachment containing the exported categories.
      */
     public function categories(ExportRequest $request): LaravelResponse
     {
@@ -114,10 +138,16 @@ final class ExportController extends Controller
     }
 
     /**
+     * Export piggy bank savings goals as a downloadable CSV file.
+     *
      * @throws DatetimeException
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Validated export request; this endpoint does not apply its date or account filters.
+     *
+     * @return LaravelResponse CSV attachment containing the exported piggy banks.
      */
     public function piggyBanks(ExportRequest $request): LaravelResponse
     {
@@ -127,10 +157,16 @@ final class ExportController extends Controller
     }
 
     /**
+     * Export recurring transaction definitions as a downloadable CSV file.
+     *
      * @throws DatetimeException
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Validated export request; this endpoint does not apply its date or account filters.
+     *
+     * @return LaravelResponse CSV attachment containing the exported recurrences.
      */
     public function recurring(ExportRequest $request): LaravelResponse
     {
@@ -140,10 +176,16 @@ final class ExportController extends Controller
     }
 
     /**
+     * Export transaction automation rules as a downloadable CSV file.
+     *
      * @throws DatetimeException
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Validated export request; this endpoint does not apply its date or account filters.
+     *
+     * @return LaravelResponse CSV attachment containing the exported rules.
      */
     public function rules(ExportRequest $request): LaravelResponse
     {
@@ -153,10 +195,16 @@ final class ExportController extends Controller
     }
 
     /**
+     * Export transaction tags as a downloadable CSV file.
+     *
      * @throws DatetimeException
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Validated export request; this endpoint does not apply its date or account filters.
+     *
+     * @return LaravelResponse CSV attachment containing the exported tags.
      */
     public function tags(ExportRequest $request): LaravelResponse
     {
@@ -166,8 +214,14 @@ final class ExportController extends Controller
     }
 
     /**
+     * Export transactions for the requested accounts and date range.
+     *
      * @throws DatetimeException
      * @throws FireflyException
+     *
+     * @param ExportRequest $request Start date, end date, and account filters to apply to the transaction export.
+     *
+     * @return LaravelResponse CSV attachment containing the matching transactions.
      */
     public function transactions(ExportRequest $request): LaravelResponse
     {

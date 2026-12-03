@@ -44,7 +44,11 @@ final class ReportsEmptyObjects extends Command
     protected $signature   = 'integrity:empty-objects';
 
     /**
+     * Report database records that are missing their expected related objects.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after printing the empty-object report.
      */
     public function handle(): int
     {

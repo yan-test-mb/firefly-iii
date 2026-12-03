@@ -49,7 +49,11 @@ final class CorrectsCurrencies extends Command
     protected $signature   = 'correction:currencies';
 
     /**
+     * Enable any disabled currency that existing financial records use.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after checking the currencies in use.
      */
     public function handle(): int
     {

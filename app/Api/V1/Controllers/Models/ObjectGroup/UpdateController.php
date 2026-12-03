@@ -57,8 +57,15 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Update an object group's title or position and normalize the group ordering.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/object_groups/updateObjectGroup
+     *
+     * @param UpdateRequest $request Submitted title and order changes.
+     * @param ObjectGroup $objectGroup Object group selected for update.
+     *
+     * @return JsonResponse Resource representing the updated object group.
      */
     public function update(UpdateRequest $request, ObjectGroup $objectGroup): JsonResponse
     {

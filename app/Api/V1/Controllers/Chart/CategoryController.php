@@ -57,6 +57,10 @@ final class CategoryController extends Controller
     private AccountRepositoryInterface $accountRepos;
     private CurrencyRepositoryInterface $currencyRepos;
 
+    /**
+     * Register middleware that scopes the account and currency repositories used for category charts.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -74,12 +78,18 @@ final class CategoryController extends Controller
     }
 
     /**
+     * Compare income and expenses by category for transactions crossing the asset and liability accounts.
+     *
      * TODO may be worth to move to a handler but the data is simple enough.
      * TODO see autoComplete/account controller
      *
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param DateRangeRequest $request Parsed start and end dates for collecting withdrawals and deposits.
+     *
+     * @return JsonResponse Currency-aware chart bars for spending and income by category, including an uncategorized label and primary-currency totals when enabled.
      */
     public function overview(DateRangeRequest $request): JsonResponse
     {

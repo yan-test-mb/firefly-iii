@@ -60,10 +60,16 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a currency and optionally make it the primary currency.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/storeCurrency
      *
      * Store new currency.
+     *
+     * @param StoreRequest $request Currency code, display name, symbol, decimal precision, enabled status, and primary currency flag.
+     *
+     * @return JsonResponse Resource representing the newly stored currency.
      */
     public function store(StoreRequest $request): JsonResponse
     {

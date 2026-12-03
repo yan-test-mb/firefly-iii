@@ -41,7 +41,11 @@ final class ReportsSums extends Command
     protected $signature   = 'integrity:total-sums';
 
     /**
+     * Report whether the total transaction amount sums to zero.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after printing the balance report, regardless of the total.
      */
     public function handle(): int
     {

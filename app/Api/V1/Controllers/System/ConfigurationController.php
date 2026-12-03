@@ -42,7 +42,11 @@ use Illuminate\Validation\ValidationException;
 final class ConfigurationController extends Controller
 {
     /**
+     * List configuration entries and identify which settings can be changed.
+     *
      * @throws FireflyException
+     *
+     * @return JsonResponse Configuration entries containing a key, current value, and editable flag.
      */
     public function index(): JsonResponse
     {
@@ -75,8 +79,14 @@ final class ConfigurationController extends Controller
     }
 
     /**
+     * Resolve a dynamic, webhook, or static configuration key.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/configuration/getSingleConfiguration
+     *
+     * @param string $configKey Configuration key whose value and editability are requested.
+     *
+     * @return JsonResponse Data object with the setting's key, value, and editable flag.
      */
     public function show(string $configKey): JsonResponse
     {
@@ -112,6 +122,8 @@ final class ConfigurationController extends Controller
     }
 
     /**
+     * Save a new value for an editable configuration setting.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/configuration/setConfiguration
      *
@@ -119,6 +131,11 @@ final class ConfigurationController extends Controller
      *
      * @throws FireflyException
      * @throws ValidationException
+     *
+     * @param UpdateRequest $request Validated configuration update payload containing the new value.
+     * @param string $name Full configuration key identifying the editable setting.
+     *
+     * @return JsonResponse Data object with the updated setting's key, value, and editable flag.
      */
     public function update(UpdateRequest $request, string $name): JsonResponse
     {

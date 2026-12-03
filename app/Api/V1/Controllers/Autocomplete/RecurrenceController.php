@@ -58,6 +58,13 @@ final class RecurrenceController extends Controller
         });
     }
 
+    /**
+     * Find recurring transaction definitions for autocomplete.
+     *
+     * @param AutocompleteApiRequest $request Recurrence search text and maximum number of matches.
+     *
+     * @return JsonResponse Matching recurrence IDs, titles, descriptions, and active flags.
+     */
     public function recurring(AutocompleteApiRequest $request): JsonResponse
     {
         $recurrences = $this->repository->searchRecurrence($request->attributes->get('query'), $request->attributes->get('limit'));

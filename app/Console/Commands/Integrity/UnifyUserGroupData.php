@@ -64,7 +64,11 @@ final class UnifyUserGroupData extends Command
     ];
 
     /**
+     * Consolidate user group data when single-user-group mode is enabled.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing the groups or skipping when the feature is disabled.
      */
     public function handle(): int
     {

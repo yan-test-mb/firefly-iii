@@ -48,7 +48,11 @@ final class UpgradesWebhooks extends Command
     protected $signature            = 'upgrade:640-upgrade-webhooks {--F|force : Force the execution of this command.}';
 
     /**
+     * Migrate webhook configurations from singular settings to the multi-option representation.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after migrating webhooks or skipping an already completed upgrade.
      */
     public function handle(): int
     {

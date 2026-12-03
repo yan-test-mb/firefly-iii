@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedRuleGroupObserver
 {
+    /**
+     * Delete the rules belonging to a rule group before removing the group.
+     *
+     * @param RuleGroup $ruleGroup Rule group whose member rules should be removed.
+     *
+     * @return void No value; the member rules are deleted.
+     */
     public function deleting(RuleGroup $ruleGroup): void
     {
         Log::debug('Observe "deleting" of a rule group.');

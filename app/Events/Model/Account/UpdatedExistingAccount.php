@@ -33,7 +33,12 @@ final class UpdatedExistingAccount extends Event
     use SerializesModels;
 
     /**
+     * Capture an account update and its previous state.
+     *
      * Create a new event instance.
+     *
+     * @param Account $account Account after the update.
+     * @param array $oldData Account attributes before the update; may be empty when emitted after recalculation.
      */
     public function __construct(
         public Account $account,

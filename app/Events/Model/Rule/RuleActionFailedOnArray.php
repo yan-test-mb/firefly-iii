@@ -35,6 +35,13 @@ final class RuleActionFailedOnArray
 {
     use SerializesModels;
 
+    /**
+     * Capture a rule action failure when the input journal is represented as an array.
+     *
+     * @param RuleAction $ruleAction Rule action that did not complete.
+     * @param array $journal Extracted transaction journal data supplied to the action.
+     * @param string $error Message explaining why the action did not complete.
+     */
     public function __construct(
         public RuleAction $ruleAction,
         public array $journal,

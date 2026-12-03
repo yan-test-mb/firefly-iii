@@ -35,7 +35,12 @@ final class OwnerTestsNotificationChannel
     public string $channel;
 
     /**
+     * Request a test notification for the system owner on a specific channel.
+     *
      * Create a new event instance.
+     *
+     * @param string $channel Delivery channel identifier to test.
+     * @param OwnerNotifiable $owner System owner that should receive the test notification.
      */
     public function __construct(
         string $channel,

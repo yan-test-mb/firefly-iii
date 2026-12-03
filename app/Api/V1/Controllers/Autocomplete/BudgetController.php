@@ -59,8 +59,14 @@ final class BudgetController extends Controller
     }
 
     /**
+     * Find budgets whose names match the autocomplete query.
+     *
      * Documentation for this endpoint is at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/autocomplete/getBudgetsAC
+     *
+     * @param AutocompleteApiRequest $request Budget search text and maximum number of matches.
+     *
+     * @return JsonResponse Matching budgets with string IDs, names, and active flags.
      */
     public function budgets(AutocompleteApiRequest $request): JsonResponse
     {

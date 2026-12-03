@@ -41,6 +41,11 @@ final class AutocompleteRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Parse the search text, comma-separated account type filters, and date used for autocomplete.
+     *
+     * @return array Map with account type tokens, search text, and the balance date at end of day, defaulting to today.
+     */
     public function getData(): array
     {
         $types = $this->convertString('types');
@@ -57,6 +62,11 @@ final class AutocompleteRequest extends FormRequest
         return ['types' => $array, 'query' => $this->convertString('query'), 'date' => $date->endOfDay()];
     }
 
+    /**
+     * Restrict the optional autocomplete balance date to the supported date range.
+     *
+     * @return array Rules requiring the date, when supplied, to be after January 2, 1970 and before January 17, 2038.
+     */
     public function rules(): array
     {
         return ['date' => ['date', 'after:1970-01-02', 'before:2038-01-17']];

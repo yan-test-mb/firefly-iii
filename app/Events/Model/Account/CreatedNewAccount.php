@@ -33,7 +33,11 @@ final class CreatedNewAccount extends Event
     use SerializesModels;
 
     /**
+     * Capture the account created by the account service.
+     *
      * Create a new event instance.
+     *
+     * @param Account $account Newly persisted account.
      */
     public function __construct(
         public Account $account

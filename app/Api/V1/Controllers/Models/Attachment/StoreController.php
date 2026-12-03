@@ -64,12 +64,18 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create an attachment metadata record before uploading file contents.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/attachments/uploadAttachment
      *
      * Store a newly created resource in storage.
      *
      * @throws FireflyException
+     *
+     * @param StoreRequest $request Filename, title, notes, and the type and ID of the attached financial record.
+     *
+     * @return JsonResponse Resource for the newly created attachment record.
      */
     public function store(StoreRequest $request): JsonResponse
     {
@@ -92,7 +98,14 @@ final class StoreController extends Controller
     }
 
     /**
+     * Store the raw request body as the contents of an existing attachment.
+     *
      * Upload an attachment.
+     *
+     * @param Request $request HTTP request whose raw body contains the file bytes.
+     * @param Attachment $attachment Attachment metadata record to associate with the file.
+     *
+     * @return JsonResponse Empty HTTP 204 when stored, or HTTP 422 when the body is empty or saving fails.
      */
     public function upload(Request $request, Attachment $attachment): JsonResponse
     {

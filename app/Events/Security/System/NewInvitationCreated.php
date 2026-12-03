@@ -32,6 +32,11 @@ final class NewInvitationCreated extends Event
 {
     use SerializesModels;
 
+    /**
+     * Capture a new invitation for the system security notification.
+     *
+     * @param InvitedUser $invitee Invitation record identifying the prospective user.
+     */
     public function __construct(
         public InvitedUser $invitee
     ) {}

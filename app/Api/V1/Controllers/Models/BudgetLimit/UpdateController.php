@@ -63,11 +63,19 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Update a spending limit after checking it belongs to the supplied budget.
+     *
      * Update the specified resource in storage.
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/updateBudgetLimit
      *
      * @throws FireflyException
+     *
+     * @param UpdateRequest $request New spending limit amount, currency, period bounds, notes, and webhook option.
+     * @param Budget $budget Budget expected to own the limit.
+     * @param BudgetLimit $budgetLimit Budget limit selected for update.
+     *
+     * @return JsonResponse Resource for the updated budget limit.
      */
     public function update(UpdateRequest $request, Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {

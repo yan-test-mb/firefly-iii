@@ -44,6 +44,10 @@ final class UpdateController extends Controller
 {
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Initialize the repository used to update webhook configurations.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -56,8 +60,15 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Apply the submitted changes to an existing webhook configuration.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/updateWebhook
+     *
+     * @param Webhook $webhook Webhook selected for update.
+     * @param UpdateRequest $request Changes to the webhook title, destination URL, active flag, or trigger, response, and delivery settings.
+     *
+     * @return JsonResponse Resource representing the updated webhook.
      */
     public function update(Webhook $webhook, UpdateRequest $request): JsonResponse
     {

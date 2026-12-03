@@ -36,6 +36,11 @@ final class UserFailedLoginAttempt extends Event
 
     public User $user;
 
+    /**
+     * Capture a failed login attempt for a known user.
+     *
+     * @param Authenticatable|User|null $user User model for the attempted login; other authenticatable values and null are rejected.
+     */
     public function __construct(Authenticatable|User|null $user)
     {
         if ($user instanceof User) {

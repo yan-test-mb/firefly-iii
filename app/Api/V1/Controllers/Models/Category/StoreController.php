@@ -56,12 +56,18 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a transaction category with the submitted attributes.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/storeCategory
      *
      * Store new category.
      *
      * @throws FireflyException
+     *
+     * @param StoreRequest $request Category name, color, notes, and optional object group title or ID.
+     *
+     * @return JsonResponse Resource for the newly stored category.
      */
     public function store(StoreRequest $request): JsonResponse
     {

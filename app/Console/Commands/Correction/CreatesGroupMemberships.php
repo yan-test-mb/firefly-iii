@@ -42,7 +42,11 @@ final class CreatesGroupMemberships extends Command
     protected $signature            = 'correction:create-group-memberships';
 
     /**
+     * Bring user group membership records into line with users' group assignments.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing membership records.
      */
     public function handle(): int
     {

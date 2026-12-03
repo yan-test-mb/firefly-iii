@@ -45,7 +45,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the fields needed to create a subscription and its payment schedule.
+     *
      * Get all data from the request.
+     *
+     * @return array Subscription details with amount bounds, currency, payment frequency and dates, status, and optional grouping.
      */
     public function getAll(): array
     {
@@ -72,7 +76,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the payment amounts and schedule for a new subscription.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for the subscription name, amount bounds, currency, schedule, status, and notes.
      */
     public function rules(): array
     {
@@ -94,7 +102,13 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Check that the new subscription's minimum and maximum amounts can form a valid range.
+     *
      * Configure the validator instance.
+     *
+     * @param Validator $validator Validator providing both amounts and receiving errors for an invalid range or amounts.
+     *
+     * @return void No value; the amount comparison is registered on the validator.
      */
     public function withValidator(Validator $validator): void
     {

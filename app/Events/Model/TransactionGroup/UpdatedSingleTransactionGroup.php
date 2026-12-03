@@ -32,7 +32,12 @@ final class UpdatedSingleTransactionGroup extends Event
     use SerializesModels;
 
     /**
+     * Capture a transaction group update and the options for processing its consequences.
+     *
      * Create a new event instance.
+     *
+     * @param TransactionGroupEventFlags $flags Switches for downstream work such as webhooks, recalculation, and batch processing.
+     * @param TransactionGroupEventObjects $objects Updated group and the related models collected for listeners.
      */
     public function __construct(
         public TransactionGroupEventFlags $flags,

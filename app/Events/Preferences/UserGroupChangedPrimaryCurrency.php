@@ -33,6 +33,11 @@ final class UserGroupChangedPrimaryCurrency extends Event
 {
     use SerializesModels;
 
+    /**
+     * Identify the user group whose primary currency has changed.
+     *
+     * @param UserGroup $userGroup User group with the updated primary-currency preference.
+     */
     public function __construct(
         public UserGroup $userGroup
     ) {

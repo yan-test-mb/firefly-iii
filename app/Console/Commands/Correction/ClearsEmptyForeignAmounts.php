@@ -50,7 +50,11 @@ final class ClearsEmptyForeignAmounts extends Command
     protected $signature   = 'correction:clears-empty-foreign-amounts';
 
     /**
+     * Clear foreign amounts without currencies and foreign currency IDs without amounts.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after clearing inconsistent foreign amounts and currency IDs.
      */
     public function handle(): int
     {

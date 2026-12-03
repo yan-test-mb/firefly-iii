@@ -44,7 +44,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the fields supplied for updating a subscription.
+     *
      * Get all data from the request.
+     *
+     * @return array Map of changes to subscription amounts, currency, payment schedule, status, or metadata.
      */
     public function getAll(): array
     {
@@ -70,7 +74,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate modifications to a subscription's payment schedule and details.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for edits to the name, amount range, currency, dates, frequency, and status.
      */
     public function rules(): array
     {
@@ -95,7 +103,13 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Reject subscription amount changes when the minimum exceeds the maximum.
+     *
      * Configure the validator instance.
+     *
+     * @param Validator $validator Validator providing the submitted amounts and receiving any minimum-over-maximum error.
+     *
+     * @return void No value; the amount-order check is registered on the validator.
      */
     public function withValidator(Validator $validator): void
     {

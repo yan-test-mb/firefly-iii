@@ -46,7 +46,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize submitted changes to the budget and its automatic allocation.
+     *
      * Get all data from the request.
+     *
+     * @return array Budget update fields, including converted auto-budget type, amount, period, currency, and webhook option.
      */
     public function getAll(): array
     {
@@ -75,7 +79,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate changes to budget settings and automatic funding.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for budget edits, including auto-budget currency, policy, amount, period, and webhook option.
      */
     public function rules(): array
     {
@@ -99,7 +107,13 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Check a budget update for incompatible auto-budget amounts.
+     *
      * Configure the validator instance with special rules for after the basic validation rules.
+     *
+     * @param Validator $validator Validator whose data contains the submitted funding settings and receives any amount errors.
+     *
+     * @return void No value; the auto-budget check is registered.
      */
     public function withValidator(Validator $validator): void
     {

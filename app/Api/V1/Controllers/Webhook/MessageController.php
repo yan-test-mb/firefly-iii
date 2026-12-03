@@ -48,6 +48,10 @@ final class MessageController extends Controller
 
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Initialize the repository used to retrieve webhook messages.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -60,8 +64,14 @@ final class MessageController extends Controller
     }
 
     /**
+     * List messages generated for the specified webhook.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/getWebhookMessages
+     *
+     * @param Webhook $webhook Webhook whose messages are requested.
+     *
+     * @return JsonResponse Paginated webhook message resources.
      */
     public function index(Webhook $webhook): JsonResponse
     {
@@ -93,12 +103,19 @@ final class MessageController extends Controller
     }
 
     /**
+     * Show one message generated for a webhook.
+     *
      * This endpoint is documented:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/getSingleWebhookMessage
      *
      * Show single instance.
      *
      * @throws FireflyException
+     *
+     * @param Webhook $webhook Webhook identified by the enclosing route.
+     * @param WebhookMessage $message Webhook message selected by the route.
+     *
+     * @return JsonResponse Resource representing the specified webhook message.
      */
     public function show(Webhook $webhook, WebhookMessage $message): JsonResponse
     {

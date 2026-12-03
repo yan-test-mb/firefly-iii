@@ -47,10 +47,14 @@ final class VerifySecurityAlerts extends Command
     protected $signature   = 'firefly-iii:verify-security-alerts';
 
     /**
+     * Read the local security advisories and print the advisory for the current version, if one applies.
+     *
      * Execute the console command.
      *
      * @throws FilesystemException
      * @throws JsonException
+     *
+     * @return int Exit status 0 whether an advisory is printed, none applies, or the advisory file is missing.
      */
     public function handle(): int
     {

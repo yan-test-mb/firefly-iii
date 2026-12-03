@@ -13,6 +13,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotificationsController extends Controller
 {
+    /**
+     * Test the selected delivery channel for an authorized user.
+     *
+     * @param string $channel Notification channel identifier to test.
+     *
+     * @return JsonResponse Empty HTTP 204 after handling the test, regardless of a test failure reported via the session.
+     */
     public function testNotification(string $channel): JsonResponse
     {
         if (true === auth()->user()->hasRole('demo')) {

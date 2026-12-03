@@ -62,10 +62,14 @@ final class ShowController extends Controller
     }
 
     /**
+     * List the user's budgets with the current pagination and enrichment parameters.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listBudget
      *
      * Display a listing of the resource.
+     *
+     * @return JsonResponse Paginated budget resources for the user.
      */
     public function index(): JsonResponse
     {
@@ -103,7 +107,13 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the selected budget in the API's budget resource format.
+     *
      * Show a budget.
+     *
+     * @param Budget $budget Budget selected by the route.
+     *
+     * @return JsonResponse Resource for the specified budget.
      */
     public function show(Budget $budget): JsonResponse
     {

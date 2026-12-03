@@ -39,7 +39,11 @@ final class InvitationCreated extends Event
     public TransactionGroup $transactionGroup;
 
     /**
+     * Capture the invitation created for a prospective user.
+     *
      * Create a new event instance.
+     *
+     * @param InvitedUser $invitee Invitation record identifying the recipient.
      */
     public function __construct(
         public InvitedUser $invitee

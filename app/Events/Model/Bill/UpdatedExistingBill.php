@@ -33,7 +33,12 @@ final class UpdatedExistingBill extends Event
     use SerializesModels;
 
     /**
+     * Capture a subscription update and its previous state.
+     *
      * Create a new event instance.
+     *
+     * @param Bill $bill Subscription after the update.
+     * @param array $oldData Subscription attributes before the update.
      */
     public function __construct(
         public Bill $bill,

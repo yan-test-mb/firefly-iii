@@ -54,6 +54,13 @@ final class AccountController extends Controller
         });
     }
 
+    /**
+     * Total transfers involving the selected asset accounts.
+     *
+     * @param GenericRequest $request Reporting date range and asset account selection.
+     *
+     * @return JsonResponse Transfer totals computed for the selected asset accounts during the period.
+     */
     public function asset(GenericRequest $request): JsonResponse
     {
         $start         = $request->getStart();

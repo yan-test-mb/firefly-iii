@@ -59,12 +59,18 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a subscription with a payment schedule and amount range.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/storeBill
      *
      * Store a bill.
      *
      * @throws FireflyException
+     *
+     * @param StoreRequest $request Subscription details including amount bounds, currency, scheduling, and optional metadata.
+     *
+     * @return JsonResponse Resource for the newly stored subscription.
      */
     public function store(StoreRequest $request): JsonResponse
     {

@@ -36,6 +36,11 @@ final class UserHasNoMFABackupCodesLeft extends Event
 
     public User $user;
 
+    /**
+     * Capture that a user has exhausted their multi-factor authentication backup codes.
+     *
+     * @param Authenticatable|User|null $user User model with no unused codes; other authenticatable values and null are rejected.
+     */
     public function __construct(Authenticatable|User|null $user)
     {
         if ($user instanceof User) {

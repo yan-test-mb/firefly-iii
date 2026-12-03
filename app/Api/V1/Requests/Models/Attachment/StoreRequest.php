@@ -40,7 +40,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize metadata for an attachment before its content is uploaded.
+     *
      * Get all data from the request.
+     *
+     * @return array Filename, display title, notes, and the type and ID of the financial record to attach to.
      */
     public function getAll(): array
     {
@@ -54,7 +58,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the metadata and owner reference for a new attachment.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for filename, title, notes, attachable object type, and attachable object ID.
      */
     public function rules(): array
     {

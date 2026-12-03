@@ -54,8 +54,12 @@ final class UpgradesAccountCurrencies extends Command
     private UserRepositoryInterface $userRepos;
 
     /**
+     * Fill in missing or obsolete currency information on financial accounts.
+     *
      * Each (asset) account must have a reference to a preferred currency. If the account does not have one, it's
      * forced upon the account.
+     *
+     * @return int Exit status 0 after correcting account currencies or skipping an already completed upgrade.
      */
     public function handle(): int
     {

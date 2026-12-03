@@ -51,7 +51,11 @@ final class UpdateRequest extends FormRequest
     private array $integers        = ['configuration.permission_update_check', 'configuration.last_update_check'];
 
     /**
+     * Convert the submitted configuration value according to the named setting.
+     *
      * Get all data from the request.
+     *
+     * @return array Single value entry containing a boolean, integer, or string for the selected configuration key.
      */
     public function getAll(): array
     {
@@ -67,7 +71,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Select validation rules for the value of the configuration key being changed.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Rules requiring a value and applying the selected key's boolean, numeric, or general constraint.
      */
     public function rules(): array
     {

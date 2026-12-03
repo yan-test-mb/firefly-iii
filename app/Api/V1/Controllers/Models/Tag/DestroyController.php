@@ -56,10 +56,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete the specified transaction tag.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/tags/deleteTag
      *
      * Delete the resource.
+     *
+     * @param Tag $tag Tag selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(Tag $tag): JsonResponse
     {

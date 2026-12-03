@@ -39,11 +39,21 @@ final class TriggerRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Normalize filters for executing the active rules in a group.
+     *
+     * @return array Start and end dates and resolved account filters for rule group execution.
+     */
     public function getTriggerParameters(): array
     {
         return ['start' => $this->getDate('start'), 'end' => $this->getDate('end'), 'accounts' => $this->getAccounts()];
     }
 
+    /**
+     * Validate the optional date range for running a rule group.
+     *
+     * @return array Rules for supported date boundaries and an end date on or after the start.
+     */
     public function rules(): array
     {
         return [

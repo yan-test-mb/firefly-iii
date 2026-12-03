@@ -62,6 +62,8 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Update the name or direction labels of a journal relationship type.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/updateLinkType
      *
@@ -69,6 +71,11 @@ final class UpdateController extends Controller
      *
      * @throws FireflyException
      * @throws ValidationException
+     *
+     * @param UpdateRequest $request Changes to the link type name, inward label, or outward label.
+     * @param LinkType $linkType Link type selected for update.
+     *
+     * @return JsonResponse Resource representing the updated link type.
      */
     public function update(UpdateRequest $request, LinkType $linkType): JsonResponse
     {

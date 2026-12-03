@@ -40,6 +40,11 @@ final class PreferenceStoreRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Extract the preference name and data payload to store.
+     *
+     * @return array Preference name as a string and the submitted data value without conversion.
+     */
     public function getAll(): array
     {
         $array = ['name' => $this->convertString('name'), 'data' => $this->get('data')];
@@ -56,11 +61,23 @@ final class PreferenceStoreRequest extends FormRequest
         return $array;
     }
 
+    /**
+     * Require a bounded preference name and allow nullable preference data.
+     *
+     * @return array Rules for a required preference name of 1 to 255 characters and optional nullable data.
+     */
     public function rules(): array
     {
         return ['name' => ['required', 'min:1', 'max:255'], 'data' => ['nullable']];
     }
 
+    /**
+     * Validate submitted preference data against the rules for its named preference.
+     *
+     * @param Validator $validator Validator providing the preference name and data and receiving any preference-specific data errors.
+     *
+     * @return void No value; the preference-specific check is registered.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

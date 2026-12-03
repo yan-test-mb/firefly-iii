@@ -52,10 +52,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Remove the selected piggy bank through the repository.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/piggy_banks/deletePiggyBank
      *
      * Delete the resource.
+     *
+     * @param PiggyBank $piggyBank Piggy bank savings goal selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(PiggyBank $piggyBank): JsonResponse
     {

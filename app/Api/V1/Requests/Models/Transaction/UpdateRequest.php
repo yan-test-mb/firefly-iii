@@ -61,9 +61,13 @@ final class UpdateRequest extends FormRequest
     private array $textareaFields;
 
     /**
+     * Normalize supplied changes to transaction group settings and journals.
+     *
      * Get all data. Is pretty complex because of all the ??-statements.
      *
      * @throws FireflyException
+     *
+     * @return array Map of submitted journal edits, title, and flags for applying rules, dispatching webhooks, or batching.
      */
     public function getAll(): array
     {
@@ -137,7 +141,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate the group title and rule option submitted with a transaction update.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for updating the transaction group title and apply-rules flag.
      */
     public function rules(): array
     {
@@ -220,7 +228,13 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Check that journal IDs belong to the selected group and validate updated types and accounts.
+     *
      * Configure the validator instance.
+     *
+     * @param Validator $validator Validator providing the proposed group and journal changes and receiving errors for inconsistent edits.
+     *
+     * @return void No value; the group update checks are registered.
      */
     public function withValidator(Validator $validator): void
     {

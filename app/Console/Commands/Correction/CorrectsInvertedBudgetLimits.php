@@ -52,7 +52,11 @@ final class CorrectsInvertedBudgetLimits extends Command
     protected $signature   = 'correction:corrects-inverted-budget-limits';
 
     /**
+     * Swap the start and end dates of budget limits whose dates are reversed.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after checking and correcting inverted periods, including when there were none.
      */
     public function handle(): int
     {

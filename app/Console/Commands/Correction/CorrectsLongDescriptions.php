@@ -43,7 +43,11 @@ final class CorrectsLongDescriptions extends Command
     protected $signature         = 'correction:long-descriptions';
 
     /**
+     * Truncate overlong journal descriptions and transaction group titles to the configured limit.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after checking both tables.
      */
     public function handle(): int
     {

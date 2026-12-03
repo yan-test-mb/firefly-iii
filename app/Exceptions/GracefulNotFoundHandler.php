@@ -47,10 +47,15 @@ final class GracefulNotFoundHandler extends ExceptionHandler
      * Render an exception into an HTTP response.
      *
      * @param Request $request
+     *     Request whose route and session determine the missing-resource redirect.
      *
      * @throws Throwable
      *
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
+     *
+     * @param Throwable $e Exception raised while resolving or handling the requested resource.
+     *
+     * @return Response Redirect to a safe page for handled missing-resource routes, or the response produced by Laravel's exception handler.
      */
     #[Override]
     public function render($request, Throwable $e): Response

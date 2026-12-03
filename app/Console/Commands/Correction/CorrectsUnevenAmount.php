@@ -51,7 +51,11 @@ final class CorrectsUnevenAmount extends Command
     private int $count;
 
     /**
+     * Repair unbalanced journals and refresh running balances when corrections require it.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing journals and any running balance recalculation.
      */
     public function handle(): int
     {

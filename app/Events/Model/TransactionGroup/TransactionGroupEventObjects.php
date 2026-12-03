@@ -47,6 +47,10 @@ final class TransactionGroupEventObjects
     public Collection $transactionGroups;
     public Collection $transactionJournals;
 
+    /**
+     * Initialize empty collections for groups, journals, accounts, budgets, categories, and tags.
+     *
+     */
     public function __construct()
     {
         $this->accounts            = new Collection();
@@ -57,6 +61,13 @@ final class TransactionGroupEventObjects
         $this->transactionJournals = new Collection();
     }
 
+    /**
+     * Collect a transaction group's journals and related models into a new event payload.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group whose journals and related models should be loaded.
+     *
+     * @return self New payload containing the group, journals, accounts, budgets, categories, and tags.
+     */
     public static function collectFromTransactionGroup(TransactionGroup $transactionGroup): self
     {
         Log::debug(sprintf('collectFromTransactionGroup(#%d)', $transactionGroup->id));
@@ -66,6 +77,13 @@ final class TransactionGroupEventObjects
         return $object;
     }
 
+    /**
+     * Merge a group's journals and related models into this payload, deduplicating each collection by model ID.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group to add along with its journals, journal accounts, budgets, categories, and tags.
+     *
+     * @return void No value; the collections on this payload are updated in place.
+     */
     public function appendFromTransactionGroup(TransactionGroup $transactionGroup): void
     {
         // Log::debug(sprintf('Appended transaction group #%d', $transactionGroup->id));
@@ -94,6 +112,13 @@ final class TransactionGroupEventObjects
         $this->accounts            = $this->accounts->unique('id');
     }
 
+    /**
+     * Populate this payload from groups and group IDs, skipping IDs that do not resolve.
+     *
+     * @param Collection $collection Collection of transaction group models or arrays with an id field identifying a transaction group.
+     *
+     * @return void No value; the collections on this payload are updated in place.
+     */
     public function collectFromCollection(Collection $collection): void
     {
         Log::debug('Will now collect info from collection.');

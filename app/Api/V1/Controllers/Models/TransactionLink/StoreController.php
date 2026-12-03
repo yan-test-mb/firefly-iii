@@ -67,12 +67,18 @@ final class StoreController extends Controller
     }
 
     /**
+     * Link two transaction journals using the selected relationship type.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/storeTransactionLink
      *
      * Store new object.
      *
      * @throws FireflyException
+     *
+     * @param StoreRequest $request Inward and outward journal IDs, link type ID or name, and optional notes.
+     *
+     * @return JsonResponse Resource representing the newly stored journal link.
      */
     public function store(StoreRequest $request): JsonResponse
     {

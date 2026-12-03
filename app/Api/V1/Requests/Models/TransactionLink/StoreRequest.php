@@ -44,7 +44,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the relationship type and the journal IDs to link.
+     *
      * Get all data from the request.
+     *
+     * @return array Link type ID or name, inward and outward journal IDs, and optional notes.
      */
     public function getAll(): array
     {
@@ -58,7 +62,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the submitted type and endpoints of a new journal link.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for link type identifiers, inward and outward journal IDs, and notes.
      */
     public function rules(): array
     {
@@ -72,7 +80,13 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Reject a new link between journals when the same relationship already exists.
+     *
      * Configure the validator instance.
+     *
+     * @param Validator $validator Validator providing link type and journal IDs and receiving any existing-link errors.
+     *
+     * @return void No value; the duplicate-link check is registered.
      */
     public function withValidator(Validator $validator): void
     {

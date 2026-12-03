@@ -35,7 +35,12 @@ final class UserTestsNotificationChannel
     public string $channel;
 
     /**
+     * Request a test notification for a user on a specific channel.
+     *
      * Create a new event instance.
+     *
+     * @param string $channel  Delivery channel identifier to test.
+     * @param User $user User that should receive the test notification.
      */
     public function __construct(
         string $channel,

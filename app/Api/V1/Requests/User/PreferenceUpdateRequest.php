@@ -38,6 +38,11 @@ final class PreferenceUpdateRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Extract the name and raw data supplied for a preference update.
+     *
+     * @return array Preference name as a string and the submitted data value without conversion.
+     */
     public function getAll(): array
     {
         $array = [
@@ -57,6 +62,11 @@ final class PreferenceUpdateRequest extends FormRequest
         return $array;
     }
 
+    /**
+     * Apply the route-bound preference's rules to its replacement data.
+     *
+     * @return array Validation rules for the data field of the preference being updated.
+     */
     public function rules(): array
     {
         return [

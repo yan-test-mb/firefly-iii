@@ -41,6 +41,11 @@ final class RepairsAccountBalances extends Command
     #[Override]
     protected $signature            = 'upgrade:610-account-balances {--F|force : Force the execution of this command.}';
 
+    /**
+     * Rebuild recorded account balances if running balances are enabled and a repair is needed or forced.
+     *
+     * @return int Exit status 0 after recalculating or skipping an unnecessary or disabled repair.
+     */
     public function handle(): int
     {
         if ($this->isExecuted() && true !== $this->option('force')) {

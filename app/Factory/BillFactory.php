@@ -45,7 +45,13 @@ final class BillFactory
     private User $user;
 
     /**
+     * Create a subscription in the user's administration and resolve its transaction currency.
+     *
      * @throws FireflyException
+     *
+     * @param array $data Subscription name, match pattern, minimum and maximum amounts, billing schedule, and optional currency and status fields.
+     *
+     * @return Bill Persisted subscription with the selected currency, or the administration's primary currency when no currency resolves.
      */
     public function create(array $data): Bill
     {
@@ -114,6 +120,14 @@ final class BillFactory
         return $bill;
     }
 
+    /**
+     * Find a user's subscription by ID before falling back to the name.
+     *
+     * @param int|null $billId Positive subscription ID to try first, or null when not supplied.
+     * @param string|null $billName Subscription name fragment to search for if the ID lookup does not resolve.
+     *
+     * @return Bill|null Subscription selected by ID or first name match, or null if neither resolves.
+     */
     public function find(?int $billId, ?string $billName): ?Bill
     {
         $billId   = (int) $billId;
@@ -133,12 +147,26 @@ final class BillFactory
         return $bill;
     }
 
+    /**
+     * Find the user's first subscription whose name contains the search text.
+     *
+     * @param string $name Name fragment placed between SQL LIKE wildcards.
+     *
+     * @return Bill|null First matching subscription, or null when no subscription matches.
+     */
     public function findByName(string $name): ?Bill
     {
         /** @var null|Bill */
         return $this->user->bills()->whereLike('name', sprintf('%%%s%%', $name))->first();
     }
 
+    /**
+     * Select the user for subscription searches and creation.
+     *
+     * @param User $user User whose subscriptions this factory manages.
+     *
+     * @return void No value; the user is retained by the factory.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;

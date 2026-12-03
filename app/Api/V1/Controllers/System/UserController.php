@@ -61,12 +61,18 @@ final class UserController extends Controller
     }
 
     /**
+     * Delete the specified user unless it is the currently authenticated account.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/users/deleteUser
      *
      * Remove the specified resource from storage.
      *
      * @throws FireflyException
+     *
+     * @param User $user User account selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 after deletion, or empty HTTP 500 when attempting to delete the signed-in account.
      */
     public function destroy(User $user): JsonResponse
     {
@@ -82,10 +88,14 @@ final class UserController extends Controller
     }
 
     /**
+     * List user accounts using the configured pagination.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/users/listUser
      *
      * Display a listing of the resource.
+     *
+     * @return JsonResponse Paginated user account resources returned by the user repository.
      */
     public function index(): JsonResponse
     {
@@ -114,10 +124,16 @@ final class UserController extends Controller
     }
 
     /**
+     * Show the user account selected by the route.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/users/getUser
      *
      * Show a single user.
+     *
+     * @param User $user User account whose details should be returned.
+     *
+     * @return JsonResponse Resource representing the specified user account.
      */
     public function show(User $user): JsonResponse
     {
@@ -135,10 +151,16 @@ final class UserController extends Controller
     }
 
     /**
+     * Create a user with the submitted email, role, and block settings.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/users/storeUser
      *
      * Store a new user.
+     *
+     * @param UserStoreRequest $request User email address, role, blocked flag, and optional block reason code.
+     *
+     * @return JsonResponse Resource representing the newly stored user.
      */
     public function store(UserStoreRequest $request): JsonResponse
     {
@@ -162,10 +184,17 @@ final class UserController extends Controller
     }
 
     /**
+     * Apply the submitted email, role, or block settings to a user.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/users/updateUser
      *
      * Update a user.
+     *
+     * @param UserUpdateRequest $request New user email, role, blocked flag, or block reason code.
+     * @param User $user User account selected for update.
+     *
+     * @return JsonResponse Resource representing the updated user.
      */
     public function update(UserUpdateRequest $request, User $user): JsonResponse
     {

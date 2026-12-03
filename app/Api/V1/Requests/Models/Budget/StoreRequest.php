@@ -45,7 +45,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize settings for a new budget and its automatic funding.
+     *
      * Get all data from the request.
+     *
+     * @return array Budget name, status, order, notes, currency, auto-budget policy and amount, and webhook option.
      */
     public function getAll(): array
     {
@@ -70,7 +74,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate settings used to create a budget and configure automatic funding.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for budget identity, currency, auto-budget policy, amount, period, and webhook option.
      */
     public function rules(): array
     {
@@ -102,7 +110,13 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Check that the automatic funding amount is compatible with the selected auto-budget type.
+     *
      * Configure the validator instance with special rules for after the basic validation rules.
+     *
+     * @param Validator $validator Validator whose data contains the auto-budget fields and receives any amount errors.
+     *
+     * @return void No value; the auto-budget check is registered.
      */
     public function withValidator(Validator $validator): void
     {

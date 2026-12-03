@@ -59,8 +59,14 @@ final class CategoryController extends Controller
     }
 
     /**
+     * Find categories whose names match the autocomplete query.
+     *
      * Documentation for this endpoint is at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/autocomplete/getCategoriesAC
+     *
+     * @param AutocompleteGenericApiRequest $request Category search text and maximum number of matches.
+     *
+     * @return JsonResponse Matching categories with string IDs and names.
      */
     public function categories(AutocompleteGenericApiRequest $request): JsonResponse
     {

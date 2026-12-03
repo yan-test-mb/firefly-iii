@@ -43,6 +43,10 @@ final class DestroyController extends Controller
 {
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Initialize the repository used to delete webhooks, messages, and delivery attempts.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -55,10 +59,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete the specified webhook through the webhook repository.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/deleteWebhook
      *
      * Remove the specified resource from storage.
+     *
+     * @param Webhook $webhook Webhook configuration selected for removal.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(Webhook $webhook): JsonResponse
     {
@@ -76,12 +86,20 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete one attempt to deliver a webhook message.
+     *
      * This webhook is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/deleteWebhookMessageAttempt
      *
      * Remove the specified resource from storage.
      *
      * @throws FireflyException
+     *
+     * @param Webhook $webhook Webhook identified by the enclosing route.
+     * @param WebhookMessage $message Message identified by the enclosing route.
+     * @param WebhookAttempt $attempt Delivery attempt selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroyAttempt(Webhook $webhook, WebhookMessage $message, WebhookAttempt $attempt): JsonResponse
     {
@@ -112,12 +130,19 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete the specified message from a webhook's message history.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/deleteWebhookMessage
      *
      * Remove the specified resource from storage.
      *
      * @throws FireflyException
+     *
+     * @param Webhook $webhook Webhook identified by the enclosing route.
+     * @param WebhookMessage $message Webhook message selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroyMessage(Webhook $webhook, WebhookMessage $message): JsonResponse
     {

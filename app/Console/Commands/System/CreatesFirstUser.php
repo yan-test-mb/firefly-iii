@@ -46,7 +46,11 @@ final class CreatesFirstUser extends Command
     private UserRepositoryInterface $repository;
 
     /**
+     * Create the first owner account in an empty testing database.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 1 outside testing or when a user already exists; 0 after creating the first owner.
      */
     public function handle(): int
     {

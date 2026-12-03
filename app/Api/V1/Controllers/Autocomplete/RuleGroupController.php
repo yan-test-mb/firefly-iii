@@ -58,6 +58,13 @@ final class RuleGroupController extends Controller
         });
     }
 
+    /**
+     * Find automation rule groups for autocomplete.
+     *
+     * @param AutocompleteApiRequest $request Rule group search text and maximum number of matches.
+     *
+     * @return JsonResponse Matching rule group IDs, titles, descriptions, and active flags.
+     */
     public function ruleGroups(AutocompleteApiRequest $request): JsonResponse
     {
         $groups   = $this->repository->searchRuleGroup($request->attributes->get('query'), $request->attributes->get('limit'));

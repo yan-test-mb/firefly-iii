@@ -54,8 +54,14 @@ final class AccountController extends Controller
     ];
 
     /**
+     * Search accounts by a supported field and enrich the matches with balances.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/search/searchAccounts
+     *
+     * @param Request $request Search text, account field to match, and optional account type filter.
+     *
+     * @return JsonResponse|Response Single-page list of matching account resources, or empty HTTP 422 for blank text or an unsupported field.
      */
     public function search(Request $request): JsonResponse|Response
     {

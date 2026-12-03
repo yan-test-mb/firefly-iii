@@ -52,6 +52,14 @@ final class UpdateController extends Controller
         });
     }
 
+    /**
+     * Update a user group's title or primary currency.
+     *
+     * @param UpdateRequest $request Title and primary currency changes, with the currency identified by code or ID.
+     * @param UserGroup $userGroup User group selected for update.
+     *
+     * @return JsonResponse Resource representing the updated user group.
+     */
     public function update(UpdateRequest $request, UserGroup $userGroup): JsonResponse
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

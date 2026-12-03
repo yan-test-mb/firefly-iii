@@ -57,10 +57,16 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create an automation rule with the submitted triggers, actions, and settings.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/storeRule
      *
      * Store new object.
+     *
+     * @param StoreRequest $request Rule group, title, trigger mode, trigger and action definitions, and execution options.
+     *
+     * @return JsonResponse Resource for the newly stored automation rule.
      */
     public function store(StoreRequest $request): JsonResponse
     {

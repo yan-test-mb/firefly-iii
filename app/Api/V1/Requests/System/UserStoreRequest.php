@@ -40,7 +40,11 @@ final class UserStoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Restrict user creation to signed-in owners.
+     *
      * Logged in + owner
+     *
+     * @return bool True for an authenticated owner; false for guests and authenticated non-owners.
      */
     public function authorize(): bool
     {
@@ -48,7 +52,11 @@ final class UserStoreRequest extends FormRequest
     }
 
     /**
+     * Normalize the credentials and account status fields used to create a user.
+     *
      * Get all data from the request.
+     *
+     * @return array New user email, role, blocked flag, and reason code.
      */
     public function getAll(): array
     {
@@ -66,7 +74,11 @@ final class UserStoreRequest extends FormRequest
     }
 
     /**
+     * Validate the submitted details of a new user account.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for email, blocked flag, block reason code, and role.
      */
     public function rules(): array
     {

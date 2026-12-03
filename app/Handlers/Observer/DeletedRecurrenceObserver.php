@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedRecurrenceObserver
 {
+    /**
+     * Remove a recurrence's attachments, repetitions, metadata, transactions, and notes before deletion.
+     *
+     * @param Recurrence $recurrence Recurring transaction definition whose dependent records should be removed.
+     *
+     * @return void No value; dependent records and attachments are deleted.
+     */
     public function deleting(Recurrence $recurrence): void
     {
         Log::debug('Observe "deleting" of a recurrence.');

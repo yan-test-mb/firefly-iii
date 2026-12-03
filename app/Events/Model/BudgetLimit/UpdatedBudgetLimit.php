@@ -33,6 +33,12 @@ final class UpdatedBudgetLimit extends Event
 {
     use SerializesModels;
 
+    /**
+     * Capture a change to an existing budget period's spending limit.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit with its updated values.
+     * @param bool $createWebhookMessages Whether listeners should generate webhook messages for the update.
+     */
     public function __construct(
         public BudgetLimit $budgetLimit,
         public bool $createWebhookMessages

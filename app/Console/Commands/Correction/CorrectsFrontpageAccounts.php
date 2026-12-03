@@ -43,7 +43,11 @@ final class CorrectsFrontpageAccounts extends Command
     protected $signature   = 'correction:frontpage-accounts';
 
     /**
+     * Remove deleted and unsupported account IDs from the front-page preference.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing the front-page account selections.
      */
     public function handle(): int
     {

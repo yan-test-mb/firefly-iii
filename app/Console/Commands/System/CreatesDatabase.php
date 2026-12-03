@@ -42,6 +42,11 @@ final class CreatesDatabase extends Command
     #[Override]
     protected $signature   = 'firefly-iii:create-database';
 
+    /**
+     * Create the configured MySQL database if it is missing and the server is reachable.
+     *
+     * @return int Exit status 1 on a connection failure; 0 when the database is ready or the driver is not MySQL.
+     */
     public function handle(): int
     {
         $connected = $this->verifyDatabaseConnection();

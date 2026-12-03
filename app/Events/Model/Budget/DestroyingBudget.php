@@ -33,6 +33,11 @@ final class DestroyingBudget extends Event
 {
     use SerializesModels;
 
+    /**
+     * Capture the budget while it is still available, before deletion.
+     *
+     * @param Budget $budget Budget about to be deleted.
+     */
     public function __construct(
         public Budget $budget
     ) {

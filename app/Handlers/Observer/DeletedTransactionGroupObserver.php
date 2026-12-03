@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedTransactionGroupObserver
 {
+    /**
+     * Delete a transaction group's journals before removing the group.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group whose constituent journals should be deleted.
+     *
+     * @return void No value; the journals are deleted.
+     */
     public function deleting(TransactionGroup $transactionGroup): void
     {
         Log::debug('Observe "deleting" of a transaction group.');

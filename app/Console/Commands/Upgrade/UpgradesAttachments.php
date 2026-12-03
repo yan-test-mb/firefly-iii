@@ -46,9 +46,13 @@ final class UpgradesAttachments extends Command
     protected $signature            = 'upgrade:480-attachments {--F|force : Force the execution of this command.}';
 
     /**
+     * Move legacy attachment notes into the current note records.
+     *
      * Execute the console command.
      *
      * @throws FireflyException
+     *
+     * @return int Exit status 0 after migrating attachment notes or skipping an already completed upgrade.
      */
     public function handle(): int
     {

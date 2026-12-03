@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedRecurrenceTransactionObserver
 {
+    /**
+     * Delete the metadata for a recurrence transaction before removing it.
+     *
+     * @param RecurrenceTransaction $transaction Transaction definition within a recurrence whose metadata should be removed.
+     *
+     * @return void No value; its metadata rows are deleted.
+     */
     public function deleting(RecurrenceTransaction $transaction): void
     {
         Log::debug('Observe "deleting" of a recurrence transaction.');

@@ -67,6 +67,13 @@ final class TransactionController extends Controller
         });
     }
 
+    /**
+     * Find individual transaction journals by description.
+     *
+     * @param AutocompleteTransactionApiRequest $request Description search text and maximum number of matches.
+     *
+     * @return JsonResponse Matching journal IDs, parent transaction group IDs, and descriptions.
+     */
     public function transactions(AutocompleteTransactionApiRequest $request): JsonResponse
     {
         $result   = $this->repository->searchJournalDescriptions($request->attributes->get('query'), $request->attributes->get('limit'));
@@ -88,6 +95,13 @@ final class TransactionController extends Controller
         return response()->api($array);
     }
 
+    /**
+     * Find transaction journals by description or, for numeric input, by parent group ID.
+     *
+     * @param AutocompleteTransactionApiRequest $request Group ID or description search text, plus the limit used for description searches.
+     *
+     * @return JsonResponse Matching journal and group IDs, descriptions, dates, currency codes, and positive amounts.
+     */
     public function transactionsWithMeta(AutocompleteTransactionApiRequest $request): JsonResponse
     {
         $query  = $request->attributes->get('query');

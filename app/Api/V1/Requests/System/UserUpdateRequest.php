@@ -43,7 +43,11 @@ final class UserUpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Require authentication before validating a user update.
+     *
      * Logged in + owner
+     *
+     * @return bool True when signed in; false for a guest. Ownership checks are performed by the validation hook.
      */
     public function authorize(): bool
     {
@@ -51,7 +55,11 @@ final class UserUpdateRequest extends FormRequest
     }
 
     /**
+     * Normalize email, role, and block information submitted for a user update.
+     *
      * Get all data from the request.
+     *
+     * @return array Submitted email, role, blocked flag, and reason code.
      */
     public function getAll(): array
     {
@@ -69,7 +77,11 @@ final class UserUpdateRequest extends FormRequest
     }
 
     /**
+     * Validate edits to the selected user's account settings.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for updated email, blocked flag, block reason code, and role.
      */
     public function rules(): array
     {
@@ -85,7 +97,13 @@ final class UserUpdateRequest extends FormRequest
     }
 
     /**
+     * Reject a non-owner's attempt to update someone else's user account.
+     *
      * Configure the validator instance.
+     *
+     * @param Validator $validator Validator receiving an error when the selected account does not belong to the authenticated non-owner.
+     *
+     * @return void No value; the account access check is registered.
      */
     public function withValidator(Validator $validator): void
     {

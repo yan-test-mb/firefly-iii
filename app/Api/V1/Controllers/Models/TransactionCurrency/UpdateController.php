@@ -62,12 +62,18 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Disable a currency only when it is unused and another currency will remain enabled.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/disableCurrency
      *
      * Disable a currency.
      *
      * @throws FireflyException
+     *
+     * @param TransactionCurrency $currency Currency selected for disabling.
+     *
+     * @return JsonResponse Updated currency resource on success, or empty HTTP 409 if the currency is in use or is the only enabled one.
      */
     public function disable(TransactionCurrency $currency): JsonResponse
     {
@@ -96,10 +102,16 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Enable the selected currency for use.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/enableCurrency
      *
      * Enable a currency.
+     *
+     * @param TransactionCurrency $currency Currency selected for enabling.
+     *
+     * @return JsonResponse Resource representing the newly enabled currency.
      */
     public function enable(TransactionCurrency $currency): JsonResponse
     {
@@ -120,6 +132,13 @@ final class UpdateController extends Controller
         return response()->json($manager->createData($resource)->toArray())->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * Enable the selected currency and set it as primary.
+     *
+     * @param TransactionCurrency $currency Currency to activate and set as primary.
+     *
+     * @return JsonResponse Resource representing the new primary currency.
+     */
     public function makePrimary(TransactionCurrency $currency): JsonResponse
     {
         /** @var User $user */
@@ -142,12 +161,19 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Update a currency while preventing a request from disabling a currency that must remain enabled.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/updateCurrency
      *
      * Update a currency.
      *
      * @throws FireflyException
+     *
+     * @param UpdateRequest $request Changes to currency identifiers, display details, precision, or enabled status.
+     * @param TransactionCurrency $currency Currency selected for update.
+     *
+     * @return JsonResponse Updated currency resource, or empty HTTP 409 if the requested disable conflicts with use or leaves no enabled currency.
      */
     public function update(UpdateRequest $request, TransactionCurrency $currency): JsonResponse
     {

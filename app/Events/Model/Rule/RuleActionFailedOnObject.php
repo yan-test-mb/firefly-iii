@@ -36,6 +36,13 @@ final class RuleActionFailedOnObject
 {
     use SerializesModels;
 
+    /**
+     * Capture a rule action failure against a transaction journal model.
+     *
+     * @param RuleAction $ruleAction Rule action that did not complete.
+     * @param TransactionJournal $journal Transaction journal the action attempted to change.
+     * @param string $error Message explaining why the action did not complete.
+     */
     public function __construct(
         public RuleAction $ruleAction,
         public TransactionJournal $journal,

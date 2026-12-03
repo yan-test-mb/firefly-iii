@@ -31,12 +31,26 @@ use Illuminate\Support\Facades\Log;
 
 final class BudgetLimitObserver
 {
+    /**
+     * Update the primary-currency spending limit after a budget limit is created.
+     *
+     * @param BudgetLimit $budgetLimit New spending limit for a budget period.
+     *
+     * @return void No value; the converted spending limit is saved when applicable.
+     */
     public function created(BudgetLimit $budgetLimit): void
     {
         Log::debug('Observe "created" of a budget limit.');
         $this->updatePrimaryCurrencyAmount($budgetLimit);
     }
 
+    /**
+     * Refresh the primary-currency spending limit after a budget limit changes.
+     *
+     * @param BudgetLimit $budgetLimit Updated spending limit for a budget period.
+     *
+     * @return void No value; the converted spending limit is refreshed when applicable.
+     */
     public function updated(BudgetLimit $budgetLimit): void
     {
         Log::debug('Observe "updated" of a budget limit.');

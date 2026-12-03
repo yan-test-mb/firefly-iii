@@ -61,12 +61,21 @@ final class StandardMessageGenerator implements MessageGeneratorInterface
     private int $version = 0;
     private Collection $webhooks;
 
+    /**
+     * Initialize empty collections for affected models and target webhooks.
+     *
+     */
     public function __construct()
     {
         $this->objects  = new Collection();
         $this->webhooks = new Collection();
     }
 
+    /**
+     * Generate and store webhook payloads for the configured event models.
+     *
+     * @return void No value; messages are persisted for the selected webhooks and models.
+     */
     #[Override]
     public function generateMessages(): void
     {
@@ -85,30 +94,63 @@ final class StandardMessageGenerator implements MessageGeneratorInterface
         $this->run();
     }
 
+    /**
+     * Expose the version number used by this webhook message generator.
+     *
+     * @return int Integer payload version used by this generator.
+     */
     #[Override]
     public function getVersion(): int
     {
         return $this->version;
     }
 
+    /**
+     * Set the affected models to turn into webhook messages.
+     *
+     * @param Collection<int,Model> $objects Models affected by the event, such as transaction journals, used as payload sources.
+     *
+     * @return void No value; the models are retained for message generation.
+     */
     #[Override]
     public function setObjects(Collection $objects): void
     {
         $this->objects = $objects;
     }
 
+    /**
+     * Set the event trigger used to resolve applicable webhooks and build payloads.
+     *
+     * @param WebhookTrigger $trigger Webhook trigger enum value representing the event that occurred.
+     *
+     * @return void No value; the trigger is retained for matching and payload generation.
+     */
     #[Override]
     public function setTrigger(WebhookTrigger $trigger): void
     {
         $this->trigger = $trigger;
     }
 
+    /**
+     * Set the owner whose active webhook configurations may be selected.
+     *
+     * @param User $user User whose configured webhooks are used when none are supplied explicitly.
+     *
+     * @return void No value; the owning user is retained for message generation.
+     */
     #[Override]
     public function setUser(User $user): void
     {
         $this->user = $user;
     }
 
+    /**
+     * Supply an explicit set of webhook configurations for message generation.
+     *
+     * @param Collection<int,Webhook> $webhooks Webhook models to use; an empty collection allows the generator to resolve the user's active matching webhooks.
+     *
+     * @return void No value; the supplied configurations are retained for message generation.
+     */
     #[Override]
     public function setWebhooks(Collection $webhooks): void
     {

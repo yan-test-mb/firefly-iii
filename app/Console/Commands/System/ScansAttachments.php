@@ -52,11 +52,15 @@ final class ScansAttachments extends Command
     protected $signature   = 'firefly-iii:scan-attachments';
 
     /**
+     * Scan attachments and refresh their stored checksum and media type.
+     *
      * Execute the console command.
      *
      * @throws FilesystemException
      * @throws StringsException
      * @throws FileinfoException
+     *
+     * @return int Exit status 0 after processing the attachment records.
      */
     public function handle(): int
     {

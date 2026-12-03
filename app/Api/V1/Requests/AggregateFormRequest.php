@@ -39,6 +39,19 @@ abstract class AggregateFormRequest extends ApiRequest
      */
     protected array $requests      = [];
 
+    /**
+     * Initialize the HTTP request and share its input bags with each configured subrequest.
+     *
+     * @param array $query URL query parameters.
+     * @param array $request Parsed request body parameters.
+     * @param array $attributes Route and other request attributes.
+     * @param array $cookies Cookies received with the request.
+     * @param array $files Files uploaded with the request.
+     * @param array $server Server and HTTP header variables.
+     * @param mixed $content Raw HTTP request body passed to the parent initializer, or null if not supplied.
+     *
+     * @return void No value; the request bags and configured subrequests are initialized in place.
+     */
     #[Override]
     public function initialize(
         array $query = [],
@@ -81,6 +94,11 @@ abstract class AggregateFormRequest extends ApiRequest
         // Log::debug('Done initializing AggregateFormRequest.');
     }
 
+    /**
+     * Combine the validation rules from the configured subrequests, keeping the first rule for duplicate fields.
+     *
+     * @return array Field-to-rule map assembled from subrequests that define rules.
+     */
     public function rules(): array
     {
         // check all subrequests for rules and combine them
@@ -91,6 +109,13 @@ abstract class AggregateFormRequest extends ApiRequest
         );
     }
 
+    /**
+     * Register the validation hooks supplied by the configured subrequests.
+     *
+     * @param Validator $validator Shared validator passed to each subrequest that defines a validation hook.
+     *
+     * @return void No value; subrequests register their hooks on the supplied validator.
+     */
     public function withValidator(Validator $validator): void
     {
         // register all subrequests' validators

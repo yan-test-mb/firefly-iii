@@ -63,8 +63,15 @@ final class ListController extends Controller
     }
 
     /**
+     * List transaction groups whose journals participate in the specified link type.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/listTransactionByLinkType
+     *
+     * @param Request $request HTTP request supplying an optional transaction type filter.
+     * @param LinkType $linkType Relationship type used to identify linked journals.
+     *
+     * @return JsonResponse Paginated transaction groups for the matching journal IDs.
      */
     public function transactions(Request $request, LinkType $linkType): JsonResponse
     {

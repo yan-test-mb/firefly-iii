@@ -58,6 +58,13 @@ final class RuleController extends Controller
         });
     }
 
+    /**
+     * Find automation rules for autocomplete.
+     *
+     * @param AutocompleteApiRequest $request Rule search text and maximum number of matches.
+     *
+     * @return JsonResponse Matching rule IDs, titles, descriptions, and active flags.
+     */
     public function rules(AutocompleteApiRequest $request): JsonResponse
     {
         $rules    = $this->repository->searchRule($request->attributes->get('query'), $request->attributes->get('limit'));

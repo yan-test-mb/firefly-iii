@@ -39,11 +39,21 @@ final class TriggerRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Normalize the optional filters for running one automation rule.
+     *
+     * @return array Start and end dates and resolved account filters for rule execution.
+     */
     public function getTriggerParameters(): array
     {
         return ['start' => $this->getDate('start'), 'end' => $this->getDate('end'), 'accounts' => $this->getAccounts()];
     }
 
+    /**
+     * Validate date and account filters for executing one rule.
+     *
+     * @return array Field rules for the optional date range and owned account IDs.
+     */
     public function rules(): array
     {
         return [

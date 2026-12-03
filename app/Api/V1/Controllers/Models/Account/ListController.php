@@ -68,6 +68,14 @@ final class ListController extends Controller
         });
     }
 
+    /**
+     * List the attachments linked to an account.
+     *
+     * @param PaginationRequest $request Page number, limit, and offset for slicing the attachments.
+     * @param Account $account Account whose linked files are requested.
+     *
+     * @return JsonResponse Paginated attachment resources for the account.
+     */
     public function attachments(PaginationRequest $request, Account $account): JsonResponse
     {
         $manager                                                  = $this->getManager();
@@ -90,6 +98,14 @@ final class ListController extends Controller
         return response()->json($manager->createData($resource)->toArray())->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * List the savings goals linked to an account.
+     *
+     * @param PaginationRequest $request Page number, limit, and offset for slicing the savings goals.
+     * @param Account $account Account whose linked piggy banks are requested.
+     *
+     * @return JsonResponse Paginated piggy bank resources associated with the account.
+     */
     public function piggyBanks(PaginationRequest $request, Account $account): JsonResponse
     {
         // create some objects:
@@ -124,7 +140,14 @@ final class ListController extends Controller
     }
 
     /**
+     * List transaction groups involving the specified account.
+     *
      * Show all transaction groups related to the account.
+     *
+     * @param PaginationDateRangeRequest $request Page and limit, optional date range, and transaction type filter.
+     * @param Account $account Account to match against the groups' transactions.
+     *
+     * @return JsonResponse Paginated, enriched transaction groups involving the account.
      */
     public function transactions(PaginationDateRangeRequest $request, Account $account): JsonResponse
     {

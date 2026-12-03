@@ -53,6 +53,10 @@ final class TransactionGroupFactory
      *
      * @throws DuplicateTransactionException
      * @throws FireflyException
+     *
+     * @param array $data Owner and administration, optional group title, split transaction data, and the duplicate-hash policy.
+     *
+     * @return TransactionGroup Persisted group containing the journals created from the submitted transactions.
      */
     public function create(array $data): TransactionGroup
     {
@@ -91,6 +95,10 @@ final class TransactionGroupFactory
 
     /**
      * Set the user.
+     *
+     * @param User $user User who will own new transaction groups; their administration is selected by default.
+     *
+     * @return void No value; user and administration are retained by the factory.
      */
     public function setUser(User $user): void
     {
@@ -98,6 +106,13 @@ final class TransactionGroupFactory
         $this->userGroup = $user->userGroup;
     }
 
+    /**
+     * Override the administration for newly created transaction groups.
+     *
+     * @param UserGroup $userGroup Administration that will own the new group.
+     *
+     * @return void No value; group creation uses the supplied administration on subsequent calls.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

@@ -59,6 +59,14 @@ final class TriggerController extends Controller
         });
     }
 
+    /**
+     * Run the selected recurrence for the requested date and collect the generated groups.
+     *
+     * @param DateRequest $request Parsed date to use for the recurrence run.
+     * @param Recurrence $recurrence Recurring transaction definition to execute.
+     *
+     * @return JsonResponse Paginated resources for groups created by the run, empty when none were generated.
+     */
     public function trigger(DateRequest $request, Recurrence $recurrence): JsonResponse
     {
         // find recurrence occurrence for this date and trigger it.

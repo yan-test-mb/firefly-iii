@@ -61,10 +61,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List subscriptions assigned to the specified object group.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/object_groups/listBillByObjectGroup
      *
      * List all bills in this object group
+     *
+     * @param ObjectGroup $objectGroup Group whose subscriptions should be listed.
+     *
+     * @return JsonResponse Paginated subscription resources for that group.
      */
     public function bills(ObjectGroup $objectGroup): JsonResponse
     {
@@ -100,10 +106,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List piggy bank savings goals assigned to the specified object group.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/object_groups/listPiggyBankByObjectGroup
      *
      * List all piggies under the object group.
+     *
+     * @param ObjectGroup $objectGroup Group whose savings goals should be listed.
+     *
+     * @return JsonResponse Paginated piggy bank resources for that group.
      */
     public function piggyBanks(ObjectGroup $objectGroup): JsonResponse
     {

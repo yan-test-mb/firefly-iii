@@ -37,6 +37,11 @@ final class ValidateExpressionRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Validate the expression submitted for an automation syntax check.
+     *
+     * @return array Field rules for the submitted expression.
+     */
     public function rules(): array
     {
         return ['expression' => ['required', new IsValidActionExpression()]];

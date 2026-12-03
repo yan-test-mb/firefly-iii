@@ -45,7 +45,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize a new piggy bank's savings target and account allocations.
+     *
      * Get all data from the request.
+     *
+     * @return array Savings goal details with linked account allocations, dates, target, currency, and optional grouping.
      */
     public function getAll(): array
     {
@@ -66,7 +70,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the savings target and linked accounts for a new piggy bank.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for the goal name, accounts, amount, dates, currency, notes, order, and group.
      */
     public function rules(): array
     {
@@ -89,7 +97,13 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Check that eligible linked accounts are compatible with the savings goal's currency.
+     *
      * Can only store money on liabilities and asset accounts.
+     *
+     * @param Validator $validator Validator providing currency and account inputs and receiving any incompatibility errors.
+     *
+     * @return void No value; account and currency checks are added to the validator.
      */
     public function withValidator(Validator $validator): void
     {

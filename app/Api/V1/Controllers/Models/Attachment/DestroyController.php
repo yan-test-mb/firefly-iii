@@ -59,10 +59,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Remove an attachment through the attachment repository.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/attachments/deleteAttachment
      *
      * Remove the specified resource from storage.
+     *
+     * @param Attachment $attachment Attachment selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(Attachment $attachment): JsonResponse
     {

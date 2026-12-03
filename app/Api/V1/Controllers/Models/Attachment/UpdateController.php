@@ -61,10 +61,17 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Update attachment metadata without uploading file contents.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/attachments/updateAttachment
      *
      * Update the specified resource in storage.
+     *
+     * @param UpdateRequest $request Changes to attachment metadata such as title, filename, notes, or linked record.
+     * @param Attachment $attachment Attachment selected for update.
+     *
+     * @return JsonResponse Resource reflecting the saved attachment metadata.
      */
     public function update(UpdateRequest $request, Attachment $attachment): JsonResponse
     {

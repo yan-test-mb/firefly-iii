@@ -49,6 +49,10 @@ final class UpdateController extends Controller
     protected array $acceptedRoles   = [UserRoleEnum::OWNER];
     private ExchangeRateRepositoryInterface $repository;
 
+    /**
+     * Register middleware that scopes exchange-rate updates to the validated user group.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -60,6 +64,16 @@ final class UpdateController extends Controller
         });
     }
 
+    /**
+     * Find an exchange rate by currency pair and original date, then apply the submitted changes.
+     *
+     * @param UpdateRequest $request New decimal rate and effective date supplied for the update.
+     * @param TransactionCurrency $from Source currency of the original rate.
+     * @param TransactionCurrency $to Target currency of the original rate.
+     * @param Carbon $date Original effective date used to look up the rate.
+     *
+     * @return JsonResponse Updated exchange-rate resource; a missing original rate raises a not-found exception.
+     */
     public function updateByDate(UpdateRequest $request, TransactionCurrency $from, TransactionCurrency $to, Carbon $date): JsonResponse
     {
         $exchangeRate = $this->repository->getSpecificRateOnDate($from, $to, $date);
@@ -75,6 +89,14 @@ final class UpdateController extends Controller
         return response()->api($this->jsonApiObject(self::RESOURCE_KEY, $exchangeRate, $transformer))->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * Apply the submitted rate and effective date to the route-bound exchange rate.
+     *
+     * @param UpdateRequest $request New decimal rate and effective date supplied for the update.
+     * @param CurrencyExchangeRate $exchangeRate Existing exchange-rate record selected by ID.
+     *
+     * @return JsonResponse Resource representing the updated rate.
+     */
     public function updateById(UpdateRequest $request, CurrencyExchangeRate $exchangeRate): JsonResponse
     {
         $date         = $request->getDate();

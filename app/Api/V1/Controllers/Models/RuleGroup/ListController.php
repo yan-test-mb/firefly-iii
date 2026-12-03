@@ -59,8 +59,14 @@ final class ListController extends Controller
     }
 
     /**
+     * List the automation rules assigned to one rule group.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rule_groups/listRuleByGroup
+     *
+     * @param RuleGroup $group Rule group whose members are requested.
+     *
+     * @return JsonResponse Paginated rule resources for the specified group.
      */
     public function rules(RuleGroup $group): JsonResponse
     {

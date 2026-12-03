@@ -34,10 +34,16 @@ use Illuminate\Http\JsonResponse;
 final class ExpressionController extends Controller
 {
     /**
+     * Confirm validation of an automation expression without executing it.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/validateExpression
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ValidateExpressionRequest $request Request whose validation checks the submitted rule expression.
+     *
+     * @return JsonResponse JSON object with valid set to true; invalid input fails request validation first.
      */
     public function validateExpression(ValidateExpressionRequest $request): JsonResponse
     {

@@ -47,6 +47,11 @@ final class TransactionRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Decode the JSON clause used to update multiple transactions.
+     *
+     * @return array Map containing the decoded query clause, or an empty array if decoding fails.
+     */
     public function getAll(): array
     {
         $data = [];
@@ -61,11 +66,23 @@ final class TransactionRequest extends FormRequest
         return $data;
     }
 
+    /**
+     * Require a JSON bulk update query that satisfies the transaction clause rules.
+     *
+     * @return array Validation rules for the required, length-limited transaction update query.
+     */
     public function rules(): array
     {
         return ['query' => ['required', 'min:1', 'max:255', 'json', new IsValidBulkClause(ClauseType::TRANSACTION->value)]];
     }
 
+    /**
+     * Register the additional checks for the decoded bulk transaction query.
+     *
+     * @param Validator $validator Validator that provides query data and receives any transaction query errors.
+     *
+     * @return void No value; the check is registered on the validator.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

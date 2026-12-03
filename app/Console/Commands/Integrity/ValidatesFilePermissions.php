@@ -50,7 +50,11 @@ final class ValidatesFilePermissions extends Command
     protected $signature   = 'integrity:file-permissions';
 
     /**
+     * Report missing or nonwritable directories needed by the application.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after printing permission results, even if a path failed a check.
      */
     public function handle(): int
     {

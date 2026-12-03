@@ -56,10 +56,17 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Update the selected recurring transaction definition.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/recurrences/updateRecurrence
      *
      * Update single recurrence.
+     *
+     * @param UpdateRequest $request Recurrence fields to change, such as schedule, template, or rule application setting.
+     * @param Recurrence $recurrence Recurrence selected for update.
+     *
+     * @return JsonResponse Resource for the updated recurrence.
      */
     public function update(UpdateRequest $request, Recurrence $recurrence): JsonResponse
     {

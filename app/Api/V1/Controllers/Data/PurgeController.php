@@ -51,6 +51,10 @@ final class PurgeController extends Controller
     #[Override]
     protected array $acceptedRoles = [UserRoleEnum::FULL];
 
+    /**
+     * Register user-group validation before purging data.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -62,7 +66,11 @@ final class PurgeController extends Controller
     }
 
     /**
+     * Permanently remove soft-deleted financial records and notes.
+     *
      * TODO cleanup and use repositories.
+     *
+     * @return JsonResponse Empty HTTP 204 response after the purge completes.
      */
     public function purge(): JsonResponse
     {

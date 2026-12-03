@@ -96,6 +96,13 @@ final class BasicController extends Controller
         });
     }
 
+    /**
+     * Summarize balances, subscriptions, spending allowance, and net worth for the requested period and currency.
+     *
+     * @param BasicRequest $request Start and end dates and the selected currency code.
+     *
+     * @return JsonResponse Summary entries keyed by the measures computed for the requested period and currency.
+     */
     public function basic(BasicRequest $request): JsonResponse
     {
         // parameters for boxes:

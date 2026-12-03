@@ -36,6 +36,12 @@ final class UserKeepsFailingMFA extends Event
 
     public User $user;
 
+    /**
+     * Capture repeated attempts that failed multi-factor authentication for a user.
+     *
+     * @param Authenticatable|User|null $user User model for the failed attempts; other authenticatable values and null are rejected.
+     * @param int $count Number of failed attempts counted by the authentication controller.
+     */
     public function __construct(
         Authenticatable|User|null $user,
         public int $count

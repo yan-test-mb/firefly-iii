@@ -39,6 +39,10 @@ final class ShowController extends Controller
 
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Register middleware that initializes the webhook repository for the signed-in user.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -50,6 +54,13 @@ final class ShowController extends Controller
         });
     }
 
+    /**
+     * Show the user group selected by the route.
+     *
+     * @param UserGroup $userGroup User group whose details should be serialized.
+     *
+     * @return JsonResponse Resource representing the selected user group.
+     */
     public function show(UserGroup $userGroup): JsonResponse
     {
         $transformer = new UserGroupTransformer();

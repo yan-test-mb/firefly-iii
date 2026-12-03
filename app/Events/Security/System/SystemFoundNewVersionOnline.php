@@ -31,6 +31,11 @@ final class SystemFoundNewVersionOnline extends Event
 {
     use SerializesModels;
 
+    /**
+     * Carry the notification text for a newer version found online.
+     *
+     * @param string $message Message describing the available version.
+     */
     public function __construct(
         public string $message
     ) {}

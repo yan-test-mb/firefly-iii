@@ -40,7 +40,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the attributes used to create a group of automation rules.
+     *
      * Get all data from the request.
+     *
+     * @return array Title, description, optional active status, and optional display order for the group.
      */
     public function getAll(): array
     {
@@ -62,7 +66,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the details of a new group of automation rules.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for the group's title, description, order, and active flag.
      */
     public function rules(): array
     {

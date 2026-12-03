@@ -64,8 +64,15 @@ final class TriggerController extends Controller
     }
 
     /**
+     * Find transactions matching a rule without applying its actions.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/testRule
+     *
+     * @param TestRequest $request Date range and account filters for testing the rule, plus the requested page.
+     * @param Rule $rule Automation rule whose conditions to test.
+     *
+     * @return JsonResponse Paginated transaction groups matching the rule.
      */
     public function testRule(TestRequest $request, Rule $rule): JsonResponse
     {
@@ -115,10 +122,17 @@ final class TriggerController extends Controller
     }
 
     /**
+     * Apply the selected rule's actions to transactions matching its conditions and filters.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/fireRule
      *
      * Execute the given rule group on a set of existing transactions.
+     *
+     * @param TriggerRequest $request Date range and account restrictions for executing the rule.
+     * @param Rule $rule Automation rule to execute.
+     *
+     * @return JsonResponse Empty HTTP 204 response after the rule engine finishes.
      */
     public function triggerRule(TriggerRequest $request, Rule $rule): JsonResponse
     {

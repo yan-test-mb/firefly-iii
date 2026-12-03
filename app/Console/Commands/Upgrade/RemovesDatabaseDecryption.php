@@ -49,7 +49,11 @@ final class RemovesDatabaseDecryption extends Command
     protected $signature   = 'upgrade:480-decrypt-all';
 
     /**
+     * Convert selected legacy encrypted fields to unencrypted database values.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing the legacy fields.
      */
     public function handle(): int
     {

@@ -36,6 +36,13 @@ class ApiRequest extends FormRequest
 
     protected string $required     = '';
 
+    /**
+     * Enable required-field validation when the subrequest configuration contains the required marker.
+     *
+     * @param array $config Subrequest options; the literal value required sets the required rule.
+     *
+     * @return void No value; the required rule setting is updated in place.
+     */
     public function handleConfig(array $config): void
     {
         if (in_array('required', $config, strict: true)) {

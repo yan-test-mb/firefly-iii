@@ -35,6 +35,15 @@ final class DestroyedBudgetLimit extends Event
 {
     use SerializesModels;
 
+    /**
+     * Capture the identity and period of a removed budget limit without retaining the deleted limit model.
+     *
+     * @param User $user User on whose behalf the limit was removed.
+     * @param Budget $budget Budget that contained the removed limit.
+     * @param Carbon $start Start of the deleted limit's period.
+     * @param Carbon $end End of the deleted limit's period.
+     * @param bool $createWebhookMessages Whether listeners should generate webhook messages for the deletion.
+     */
     public function __construct(
         public User $user,
         public Budget $budget,

@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedRuleObserver
 {
+    /**
+     * Delete a rule's actions and triggers before removing the rule.
+     *
+     * @param Rule $rule Rule whose configured actions and triggers should be removed.
+     *
+     * @return void No value; its actions and triggers are deleted.
+     */
     public function deleting(Rule $rule): void
     {
         Log::debug('Observe "deleting" of a rule.');

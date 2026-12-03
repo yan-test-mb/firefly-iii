@@ -39,11 +39,21 @@ final class TestRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Normalize filters for previewing transactions that match active rules in a group.
+     *
+     * @return array Start and end dates and resolved account filters for the preview.
+     */
     public function getTestParameters(): array
     {
         return ['start' => $this->getDate('start'), 'end' => $this->getDate('end'), 'accounts' => $this->getAccounts()];
     }
 
+    /**
+     * Validate the filters submitted for a rule group preview.
+     *
+     * @return array Field rules for the optional dates and account IDs belonging to the user.
+     */
     public function rules(): array
     {
         return [

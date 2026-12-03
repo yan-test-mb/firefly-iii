@@ -48,6 +48,10 @@ final class DestroyController extends Controller
     protected array $acceptedRoles   = [UserRoleEnum::OWNER];
     private ExchangeRateRepositoryInterface $repository;
 
+    /**
+     * Register middleware that scopes exchange-rate deletion to the validated user group.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -59,6 +63,15 @@ final class DestroyController extends Controller
         });
     }
 
+    /**
+     * Remove all stored exchange rates for the ordered currency pair and emit a deletion event.
+     *
+     * @param DestroyRequest $request Request used to identify the user group for the deletion event.
+     * @param TransactionCurrency $from Currency converted from by the deleted rates.
+     * @param TransactionCurrency $to Currency converted to by the deleted rates.
+     *
+     * @return JsonResponse Empty HTTP 204 response after removing the rates.
+     */
     public function destroy(DestroyRequest $request, TransactionCurrency $from, TransactionCurrency $to): JsonResponse
     {
         $first = Carbon::create(1970, 1, 1);
@@ -68,6 +81,16 @@ final class DestroyController extends Controller
         return response()->json([], 204);
     }
 
+    /**
+     * Remove the exchange rate for an ordered currency pair on a specified day.
+     *
+     * @param Request $request Request used to identify the user group for the deletion event.
+     * @param TransactionCurrency $from Currency converted from by the rate.
+     * @param TransactionCurrency $to Currency converted to by the rate.
+     * @param Carbon $date Day on which the selected rate applies.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deleting the rate.
+     */
     public function destroySingleByDate(Request $request, TransactionCurrency $from, TransactionCurrency $to, Carbon $date): JsonResponse
     {
         $exchangeRate = $this->repository->getSpecificRateOnDate($from, $to, $date);
@@ -82,6 +105,14 @@ final class DestroyController extends Controller
         return response()->json([], 204);
     }
 
+    /**
+     * Remove the route-bound exchange rate and dispatch a deletion event for its currency pair and date.
+     *
+     * @param Request $request Request used to identify the user group for the deletion event.
+     * @param CurrencyExchangeRate $exchangeRate Exchange rate record selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deleting the record.
+     */
     public function destroySingleById(Request $request, CurrencyExchangeRate $exchangeRate): JsonResponse
     {
         $from = $exchangeRate->fromCurrency;

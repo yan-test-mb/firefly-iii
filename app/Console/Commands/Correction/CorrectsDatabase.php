@@ -39,7 +39,11 @@ final class CorrectsDatabase extends Command
     protected $signature   = 'firefly-iii:correct-database';
 
     /**
+     * Run the database correction commands in sequence and log their durations.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 1 if the users table is missing; 0 after invoking the correction commands.
      */
     public function handle(): int
     {

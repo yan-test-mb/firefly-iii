@@ -50,10 +50,14 @@ final class PreferencesController extends Controller
     public const string RESOURCE_KEY = 'preferences';
 
     /**
+     * List settings exposed by the preference API for the current user.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/listPreference
      *
      * List all of them.
+     *
+     * @return JsonResponse Paginated resources for API-visible preferences.
      */
     public function index(): JsonResponse
     {
@@ -78,10 +82,16 @@ final class PreferencesController extends Controller
     }
 
     /**
+     * Show one preference and its stored data.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/getPreference
      *
      * Return a single preference by name.
+     *
+     * @param Preference $preference Preference selected by the route.
+     *
+     * @return JsonResponse Resource representing the specified preference.
      */
     public function show(Preference $preference): JsonResponse
     {
@@ -108,6 +118,13 @@ final class PreferencesController extends Controller
         return response()->json($manager->createData($resource)->toArray())->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * Serialize several requested preferences in one response.
+     *
+     * @param Collection $preferenceList Collection of preference models resolved for the requested names.
+     *
+     * @return JsonResponse Preference resources for the supplied collection.
+     */
     public function showList(Collection $preferenceList): JsonResponse
     {
         $manager     = $this->getManager();
@@ -128,10 +145,16 @@ final class PreferencesController extends Controller
     }
 
     /**
+     * Store a preference with its name and data payload.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/storePreference
      *
      * @throws FireflyException
+     *
+     * @param PreferenceStoreRequest $request Preference name and submitted data to store.
+     *
+     * @return JsonResponse Resource representing the saved preference.
      */
     public function store(PreferenceStoreRequest $request): JsonResponse
     {
@@ -166,10 +189,17 @@ final class PreferencesController extends Controller
     }
 
     /**
+     * Replace data associated with an existing preference.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/updatePreference
      *
      * @throws FireflyException
+     *
+     * @param PreferenceUpdateRequest $request Preference update payload containing the submitted data.
+     * @param Preference $preference Preference selected for update.
+     *
+     * @return JsonResponse Resource representing the updated preference.
      */
     public function update(PreferenceUpdateRequest $request, Preference $preference): JsonResponse
     {

@@ -65,6 +65,13 @@ final class PiggyBankController extends Controller
         });
     }
 
+    /**
+     * Find savings goals for autocomplete and include their current saved amounts in the display labels.
+     *
+     * @param AutocompleteApiRequest $request Piggy bank search text and maximum number of matches.
+     *
+     * @return JsonResponse Matching piggy bank IDs, names, balance labels, currencies, and nullable object group details.
+     */
     public function piggyBanks(AutocompleteApiRequest $request): JsonResponse
     {
         $piggies  = $this->piggyRepository->searchPiggyBank($request->attributes->get('query'), $request->attributes->get('limit'));

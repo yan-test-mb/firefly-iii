@@ -61,6 +61,10 @@ final class DestroyController extends Controller
     protected array $acceptedRoles = [UserRoleEnum::FULL];
     private bool $unused;
 
+    /**
+     * Register user-group validation before allowing bulk data deletion.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -71,6 +75,13 @@ final class DestroyController extends Controller
         });
     }
 
+    /**
+     * Delete the requested class of financial objects and mark preferences for refresh.
+     *
+     * @param DestroyRequest $request Object class to delete and the unused flag used to restrict applicable deletions.
+     *
+     * @return JsonResponse Empty HTTP 204 response after the selected deletion completes.
+     */
     public function destroy(DestroyRequest $request): JsonResponse
     {
         $objects         = $request->getObjects();

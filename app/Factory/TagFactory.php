@@ -38,6 +38,13 @@ final class TagFactory
     private User $user;
     private UserGroup $userGroup;
 
+    /**
+     * Persist a transaction tag and add its location when coordinates are provided.
+     *
+     * @param array $data Tag text and optional date, description, latitude, longitude, and zoom level.
+     *
+     * @return Tag|null Stored tag model, with location when applicable, or null if creation yields no tag.
+     */
     public function create(array $data): ?Tag
     {
         $zoomLevel = 0 === (int) $data['zoom_level'] ? null : (int) $data['zoom_level'];
@@ -70,6 +77,13 @@ final class TagFactory
         return $tag;
     }
 
+    /**
+     * Look up a tag by label or create it if absent.
+     *
+     * @param string $tag Tag label to search for or store on a new tag.
+     *
+     * @return Tag|null Existing or newly created tag, or null if creation does not produce a tag.
+     */
     public function findOrCreate(string $tag): ?Tag
     {
         $tag    = trim($tag);
@@ -100,12 +114,26 @@ final class TagFactory
         return $newTag;
     }
 
+    /**
+     * Configure tag operations for the user and their administration.
+     *
+     * @param User $user User whose tags are queried and who owns newly created tags.
+     *
+     * @return void No value; the current owner and administration are assigned.
+     */
     public function setUser(User $user): void
     {
         $this->user      = $user;
         $this->userGroup = $user->userGroup;
     }
 
+    /**
+     * Override the administration used to scope tag operations.
+     *
+     * @param UserGroup $userGroup Administration whose tag records the factory should use.
+     *
+     * @return void No value; the administration is retained for later tag operations.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

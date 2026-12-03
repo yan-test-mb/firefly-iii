@@ -92,7 +92,11 @@ final class ForcesDecimalSize extends Command
     ];
 
     /**
+     * Resize decimal columns after confirmation unless forced by the caller.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after applying the resize or declining confirmation.
      */
     public function handle(): int
     {

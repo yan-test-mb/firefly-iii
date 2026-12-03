@@ -32,9 +32,17 @@ use FireflyIII\Exceptions\FireflyException;
 final class ReportGeneratorFactory
 {
     /**
+     * Select a report generator by type and the span between its date bounds.
+     *
      * Static report generator class.
      *
      * @throws FireflyException
+     *
+     * @param string $type Report family name, such as Standard, Budget, or Audit.
+     * @param Carbon $start Beginning of the requested report period.
+     * @param Carbon $end End of the requested report period.
+     *
+     * @return ReportGeneratorInterface Generator for the selected family and period with both dates set; an unsupported combination raises an exception.
      */
     public static function reportGenerator(string $type, Carbon $start, Carbon $end): ReportGeneratorInterface
     {

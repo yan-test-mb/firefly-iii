@@ -61,8 +61,14 @@ final class CurrencyController extends Controller
     }
 
     /**
+     * Find currencies for autocomplete without modifying their display names.
+     *
      * Documentation for this endpoint is at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/autocomplete/getCurrenciesAC
+     *
+     * @param AutocompleteApiRequest $request Currency search text and maximum number of matches.
+     *
+     * @return JsonResponse Matching currencies with string IDs, names, codes, symbols, and decimal precision.
      */
     public function currencies(AutocompleteApiRequest $request): JsonResponse
     {
@@ -84,8 +90,14 @@ final class CurrencyController extends Controller
     }
 
     /**
+     * Find currencies for autocomplete and append the code to each display name.
+     *
      * Documentation for this endpoint is at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/autocomplete/getCurrenciesCodeAC
+     *
+     * @param AutocompleteRequest $request Currency search text; the result limit comes from the controller's parameters.
+     *
+     * @return JsonResponse Matching currencies with string IDs, code-suffixed names, codes, symbols, and decimal precision.
      */
     #[Deprecated]
     public function currenciesWithCode(AutocompleteRequest $request): JsonResponse

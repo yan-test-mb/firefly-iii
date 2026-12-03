@@ -33,15 +33,53 @@ use Illuminate\Support\Collection;
  */
 interface MessageGeneratorInterface
 {
+    /**
+     * Generate and store webhook payloads for the configured event models.
+     *
+     * @return void No value; messages are persisted for the selected webhooks and models.
+     */
     public function generateMessages(): void;
 
+    /**
+     * Expose the version number used by this webhook message generator.
+     *
+     * @return int Integer payload version used by this generator.
+     */
     public function getVersion(): int;
 
+    /**
+     * Set the affected models to turn into webhook messages.
+     *
+     * @param Collection<int,\Illuminate\Database\Eloquent\Model> $objects Models affected by the event, such as transaction journals, used as payload sources.
+     *
+     * @return void No value; the models are retained for message generation.
+     */
     public function setObjects(Collection $objects): void;
 
+    /**
+     * Set the event trigger used to resolve applicable webhooks and build payloads.
+     *
+     * @param WebhookTrigger $trigger Webhook trigger enum value representing the event that occurred.
+     *
+     * @return void No value; the trigger is retained for matching and payload generation.
+     */
     public function setTrigger(WebhookTrigger $trigger): void;
 
+    /**
+     * Set the owner whose active webhook configurations may be selected.
+     *
+     * @param User $user User whose configured webhooks are used when none are supplied explicitly.
+     *
+     * @return void No value; the owning user is retained for message generation.
+     */
     public function setUser(User $user): void;
 
+    /**
+     * Supply an explicit set of webhook configurations for message generation.
+     *
+     * @param Collection<int,\FireflyIII\Models\Webhook> $webhooks Webhook models to use; an empty collection allows the generator to resolve the user's active matching webhooks.
+     *
+     * @return void No value; the supplied configurations are retained for message generation.
+     */
     public function setWebhooks(Collection $webhooks): void;
 }

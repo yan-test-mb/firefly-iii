@@ -50,6 +50,13 @@ final class IndexController extends Controller
         });
     }
 
+    /**
+     * List the user groups available through the repository.
+     *
+     * @param PaginationRequest $request Page number, limit, and offset for slicing the available groups.
+     *
+     * @return JsonResponse Paginated user group resources.
+     */
     public function index(PaginationRequest $request): JsonResponse
     {
         $administrations                                          = $this->repository->get();

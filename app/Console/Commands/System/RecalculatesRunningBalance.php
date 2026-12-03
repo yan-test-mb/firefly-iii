@@ -51,7 +51,11 @@ final class RecalculatesRunningBalance extends Command
     protected $signature   = 'firefly-iii:refresh-running-balance {--F|force : Force the execution of this command.}';
 
     /**
+     * Recalculate running transaction balances when the feature is enabled.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after recalculating or skipping because running balances are disabled.
      */
     public function handle(): int
     {

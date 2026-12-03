@@ -29,11 +29,23 @@ use FireflyIII\Validation\FireflyValidator;
 
 final class CurrencyCodeRequest extends ApiRequest
 {
+    /**
+     * Validate the currency code used as a request filter.
+     *
+     * @return array Rules for the optional currency code.
+     */
     public function rules(): array
     {
         return ['code' => sprintf('exists:transaction_currencies,code|%s', $this->required)];
     }
 
+    /**
+     * Store the converted currency code as an attribute for later handlers.
+     *
+     * @param FireflyValidator $validator Validator whose valid inputs determine whether to populate the currency code.
+     *
+     * @return void No value; the hook sets the code attribute, defaulting to the empty string.
+     */
     public function withValidator(FireflyValidator $validator): void
     {
         $validator->after(function (FireflyValidator $validator): void {

@@ -56,12 +56,18 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a recurring transaction definition from a schedule and transaction template.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/recurrences/storeRecurrence
      *
      * Store new object.
      *
      * @throws FireflyException
+     *
+     * @param StoreRequest $request Recurrence title, schedule and limits, transaction template, and rule application settings.
+     *
+     * @return JsonResponse Resource for the newly stored recurrence.
      */
     public function store(StoreRequest $request): JsonResponse
     {

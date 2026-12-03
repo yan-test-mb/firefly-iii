@@ -64,8 +64,14 @@ final class ListController extends Controller
     }
 
     /**
+     * List files attached to the individual journals in a transaction group.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/listAttachmentByTransaction
+     *
+     * @param TransactionGroup $transactionGroup Transaction group whose journals should be searched for attachments.
+     *
+     * @return JsonResponse Paginated attachment resources collected across the group's journals.
      */
     public function attachments(TransactionGroup $transactionGroup): JsonResponse
     {
@@ -94,8 +100,14 @@ final class ListController extends Controller
     }
 
     /**
+     * List piggy bank changes linked to journals in the transaction group.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/listEventByTransaction
+     *
+     * @param TransactionGroup $transactionGroup Transaction group whose journals should be searched for savings events.
+     *
+     * @return JsonResponse Paginated, enriched piggy bank event resources from the group's journals.
      */
     public function piggyBankEvents(TransactionGroup $transactionGroup): JsonResponse
     {
@@ -135,8 +147,14 @@ final class ListController extends Controller
     }
 
     /**
+     * List the links connecting an individual journal to other journals.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/listLinksByJournal
+     *
+     * @param TransactionJournal $transactionJournal Transaction journal whose inward and outward links are requested.
+     *
+     * @return JsonResponse Paginated transaction link resources for the journal.
      */
     public function transactionLinks(TransactionJournal $transactionJournal): JsonResponse
     {

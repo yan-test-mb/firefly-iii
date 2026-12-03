@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedWebhookObserver
 {
+    /**
+     * Delete a webhook's messages before removing its configuration.
+     *
+     * @param Webhook $webhook Webhook whose queued and previously stored messages should be removed.
+     *
+     * @return void No value; its message records are deleted.
+     */
     public function deleting(Webhook $webhook): void
     {
         Log::debug('Observe "deleting" of a webhook.');

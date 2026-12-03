@@ -34,11 +34,23 @@ final class QueryRequest extends ApiRequest
     use ChecksLogin;
     use ConvertsDataTypes;
 
+    /**
+     * Validate the query text accepted by generic API searches.
+     *
+     * @return array Query field rules with a 1,024-character maximum and configurable required status.
+     */
     public function rules(): array
     {
         return ['query' => sprintf('min:0|max:1024|%s', $this->required)];
     }
 
+    /**
+     * Normalize generic search text into an attribute for downstream handlers.
+     *
+     * @param Validator $validator Validator whose field failures prevent query normalization.
+     *
+     * @return void No value; the hook stores the converted query text.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

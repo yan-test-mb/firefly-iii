@@ -62,8 +62,12 @@ final class ShowController extends Controller
     }
 
     /**
+     * List supported types of relationships between transaction journals.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/listLinkType
+     *
+     * @return JsonResponse Paginated link type resources, including their inward and outward labels.
      */
     public function index(): JsonResponse
     {
@@ -91,10 +95,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show one type of relationship between journals.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/getLinkType
      *
      * List single resource.
+     *
+     * @param LinkType $linkType Link type selected by the route.
+     *
+     * @return JsonResponse Resource representing the specified link type.
      */
     public function show(LinkType $linkType): JsonResponse
     {

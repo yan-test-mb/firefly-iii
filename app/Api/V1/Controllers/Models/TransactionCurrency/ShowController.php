@@ -62,10 +62,14 @@ final class ShowController extends Controller
     }
 
     /**
+     * List transaction currencies with the configured pagination.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listCurrency
      *
      * Display a listing of the resource.
+     *
+     * @return JsonResponse Paginated currency resources, including their status and display details.
      */
     public function index(): JsonResponse
     {
@@ -90,10 +94,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the selected transaction currency in resource format.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/getCurrency
      *
      * Show a currency.
+     *
+     * @param TransactionCurrency $currency Currency selected by the route.
+     *
+     * @return JsonResponse Resource representing the specified currency.
      */
     public function show(TransactionCurrency $currency): JsonResponse
     {
@@ -115,7 +125,11 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the primary currency configured for the request.
+     *
      * Show a currency.
+     *
+     * @return JsonResponse Resource representing the primary currency.
      */
     public function showPrimary(): JsonResponse
     {

@@ -43,7 +43,11 @@ final class UpgradesPrimaryCurrencyAmounts extends Command
     protected $signature            = 'upgrade:620-pc-amounts {--F|force : Force the execution of this command.}';
 
     /**
+     * Backfill amounts expressed in the primary currency through the currency recalculation service.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after recalculating or skipping an already completed upgrade.
      */
     public function handle(): int
     {

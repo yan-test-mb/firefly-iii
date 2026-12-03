@@ -28,6 +28,11 @@ use Illuminate\Contracts\Validation\Validator;
 
 final class MandatoryDateRangeRequest extends ApiRequest
 {
+    /**
+     * Require explicit start and end dates for the reporting period.
+     *
+     * @return array Validation rules for both required dates and their permitted order.
+     */
     public function rules(): array
     {
         return [
@@ -36,6 +41,13 @@ final class MandatoryDateRangeRequest extends ApiRequest
         ];
     }
 
+    /**
+     * Store parsed mandatory range boundaries as request attributes after basic validation succeeds.
+     *
+     * @param Validator $validator Validator whose field failures determine whether the date attributes should be populated.
+     *
+     * @return void No value; the hook sets the start to the beginning and end to the close of their days.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

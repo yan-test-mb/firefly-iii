@@ -40,7 +40,11 @@ final class CallsLaravelPassportKeys extends Command
     protected $signature   = 'firefly-iii:laravel-passport-keys';
 
     /**
+     * Invoke Passport key generation and treat already-existing keys as a normal result.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after handling the key generation command's output.
      */
     public function handle(): int
     {

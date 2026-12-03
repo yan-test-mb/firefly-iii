@@ -36,7 +36,11 @@ final class OutputsVersion extends Command
     protected $signature   = 'firefly-iii:output-version';
 
     /**
+     * Print the current Firefly III version.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after writing the version.
      */
     public function handle(): int
     {

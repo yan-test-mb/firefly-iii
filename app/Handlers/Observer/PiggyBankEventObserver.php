@@ -31,12 +31,26 @@ use Illuminate\Support\Facades\Log;
 
 final class PiggyBankEventObserver
 {
+    /**
+     * Update the primary-currency amount for a newly recorded piggy bank event.
+     *
+     * @param PiggyBankEvent $event New event recording an amount added to or removed from a piggy bank.
+     *
+     * @return void No value; the converted event amount is saved when applicable.
+     */
     public function created(PiggyBankEvent $event): void
     {
         Log::debug('Observe "created" of a piggy bank event.');
         $this->updatePrimaryCurrencyAmount($event);
     }
 
+    /**
+     * Refresh the primary-currency amount after a piggy bank event changes.
+     *
+     * @param PiggyBankEvent $event Updated piggy bank contribution or withdrawal event.
+     *
+     * @return void No value; the converted event amount is refreshed when applicable.
+     */
     public function updated(PiggyBankEvent $event): void
     {
         Log::debug('Observe "updated" of a piggy bank event.');

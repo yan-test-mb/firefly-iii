@@ -38,7 +38,11 @@ final class ValidatesEnvironmentVariables extends Command
     protected $signature   = 'integrity:validates-environment-variables';
 
     /**
+     * Check whether the application environment variables meet the configured requirements.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 1 if any of the required environment checks fail; 0 if they all pass.
      */
     public function handle(): int
     {

@@ -49,6 +49,10 @@ final class AttemptController extends Controller
 
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Initialize the webhook repository used for delivery attempt lookups.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -61,10 +65,17 @@ final class AttemptController extends Controller
     }
 
     /**
+     * List attempts to deliver a specified webhook message.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/getWebhookMessageAttempts
      *
      * @throws FireflyException
+     *
+     * @param Webhook $webhook Webhook identified by the enclosing route.
+     * @param WebhookMessage $message Webhook message whose delivery attempts are requested.
+     *
+     * @return JsonResponse Paginated webhook attempt resources for the message.
      */
     public function index(Webhook $webhook, WebhookMessage $message): JsonResponse
     {
@@ -103,12 +114,20 @@ final class AttemptController extends Controller
     }
 
     /**
+     * Show the details of a single webhook delivery attempt.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/getSingleWebhookMessageAttempt
      *
      * Show single instance.
      *
      * @throws FireflyException
+     *
+     * @param Webhook $webhook Webhook identified by the enclosing route.
+     * @param WebhookMessage $message Message identified by the enclosing route.
+     * @param WebhookAttempt $attempt Delivery attempt selected by the route.
+     *
+     * @return JsonResponse Resource representing the specified delivery attempt.
      */
     public function show(Webhook $webhook, WebhookMessage $message, WebhookAttempt $attempt): JsonResponse
     {

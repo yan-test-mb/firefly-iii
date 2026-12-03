@@ -29,6 +29,11 @@ use Illuminate\Contracts\Validation\Validator;
 
 final class ActiveObjectRequest extends ApiRequest
 {
+    /**
+     * Validate the active status filter for list requests.
+     *
+     * @return array Rules for the optional active field.
+     */
     public function rules(): array
     {
         return [
@@ -36,6 +41,13 @@ final class ActiveObjectRequest extends ApiRequest
         ];
     }
 
+    /**
+     * Normalize the active filter to a boolean when the request supplies it.
+     *
+     * @param Validator $validator Validator on which the active attribute normalization is registered.
+     *
+     * @return void No value; the hook writes the active attribute only when supplied.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

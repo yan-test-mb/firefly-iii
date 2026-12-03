@@ -61,6 +61,13 @@ final class CategoryController extends Controller
         });
     }
 
+    /**
+     * Total deposits attributable to each selected category.
+     *
+     * @param GenericRequest $request Reporting date range, destination asset accounts, and categories to include.
+     *
+     * @return JsonResponse Deposit totals by category and currency, with category IDs and names.
+     */
     public function category(GenericRequest $request): JsonResponse
     {
         $start         = $request->getStart();
@@ -92,6 +99,13 @@ final class CategoryController extends Controller
         return response()->json($result);
     }
 
+    /**
+     * Total deposits with no assigned category.
+     *
+     * @param GenericRequest $request Reporting date range and destination asset accounts.
+     *
+     * @return JsonResponse Uncategorized deposit totals grouped by currency.
+     */
     public function noCategory(GenericRequest $request): JsonResponse
     {
         $start         = $request->getStart();

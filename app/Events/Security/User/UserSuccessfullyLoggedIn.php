@@ -36,6 +36,11 @@ final class UserSuccessfullyLoggedIn extends Event
 
     public User $user;
 
+    /**
+     * Capture a completed sign-in for security notification listeners.
+     *
+     * @param Authenticatable|User|null $user User model that signed in; other authenticatable values and null are rejected.
+     */
     public function __construct(Authenticatable|User|null $user)
     {
         if ($user instanceof User) {

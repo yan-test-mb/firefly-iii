@@ -38,6 +38,10 @@ final class ConversionParameters
     public string $primaryAmountField;
     public Carbon $date;
 
+    /**
+     * Default the exchange-rate lookup date to the time these conversion parameters are created.
+     *
+     */
     public function __construct()
     {
         $this->date = now();

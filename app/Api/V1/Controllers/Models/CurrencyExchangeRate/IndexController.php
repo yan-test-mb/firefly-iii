@@ -47,6 +47,10 @@ final class IndexController extends Controller
     protected array $acceptedRoles   = [UserRoleEnum::OWNER];
     private ExchangeRateRepositoryInterface $repository;
 
+    /**
+     * Register middleware that scopes exchange-rate listings to the validated user group.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -58,6 +62,11 @@ final class IndexController extends Controller
         });
     }
 
+    /**
+     * List stored exchange rates without filtering by currency pair.
+     *
+     * @return JsonResponse Paginated exchange-rate resources for the validated user group.
+     */
     public function index(): JsonResponse
     {
         $entries     = $this->repository->getAll();

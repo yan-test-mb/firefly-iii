@@ -33,7 +33,12 @@ final class TransactionGroupsRequestedReporting extends Event
     use SerializesModels;
 
     /**
+     * Request a report on transactions generated from recurrences for one user.
+     *
      * Create a new event instance.
+     *
+     * @param int $userId ID of the user whose recurring transactions were generated.
+     * @param Collection $groups Collection of transaction groups created from that user's recurrences.
      */
     public function __construct(
         public int $userId,

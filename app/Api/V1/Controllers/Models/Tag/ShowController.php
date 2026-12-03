@@ -60,10 +60,14 @@ final class ShowController extends Controller
     }
 
     /**
+     * List the available transaction tags.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/tags/listTag
      *
      * List all of them.
+     *
+     * @return JsonResponse Paginated tag resources for the user.
      */
     public function index(): JsonResponse
     {
@@ -91,10 +95,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the selected transaction tag in resource format.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/tags/getTag
      *
      * List single resource.
+     *
+     * @param Tag $tag Tag selected by the route.
+     *
+     * @return JsonResponse Resource for the specified tag.
      */
     public function show(Tag $tag): JsonResponse
     {

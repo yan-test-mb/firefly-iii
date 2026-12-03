@@ -59,7 +59,11 @@ final class UpgradesToGroups extends Command
     private JournalDestroyService $service;
 
     /**
+     * Create transaction groups for journals stored in the pre-4.7.8 structure.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing the legacy journals or skipping an already migrated database.
      */
     public function handle(): int
     {

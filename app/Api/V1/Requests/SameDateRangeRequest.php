@@ -27,6 +27,11 @@ use Illuminate\Contracts\Validation\Validator;
 
 final class SameDateRangeRequest extends ApiRequest
 {
+    /**
+     * Validate range dates that can fall on the same calendar day.
+     *
+     * @return array Field rules for start and end dates, permitting the end to equal the start.
+     */
     public function rules(): array
     {
         return [
@@ -35,6 +40,13 @@ final class SameDateRangeRequest extends ApiRequest
         ];
     }
 
+    /**
+     * Populate the same-day-capable range attributes after validation.
+     *
+     * @param Validator $validator Validator whose field failures prevent the range attributes being populated.
+     *
+     * @return void No value; the hook sets the parsed start-of-day and end-of-day boundaries.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

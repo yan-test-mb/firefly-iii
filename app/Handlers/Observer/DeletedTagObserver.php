@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedTagObserver
 {
+    /**
+     * Remove a tag's attachments and location records before deleting the tag.
+     *
+     * @param Tag $tag Tag whose files and locations should be removed.
+     *
+     * @return void No value; its files and location records are deleted.
+     */
     public function deleting(Tag $tag): void
     {
         Log::debug('Observe "deleting" of a tag.');

@@ -40,7 +40,11 @@ final class CorrectsPiggyBanks extends Command
     protected $signature   = 'correction:piggy-banks';
 
     /**
+     * Repair inconsistent piggy bank event records.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after scanning and correcting the savings events.
      */
     public function handle(): int
     {

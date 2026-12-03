@@ -59,6 +59,11 @@ final class CorrectsAmounts extends Command
     private GenericDestroyService $genericService;
     private JournalDestroyService $service;
 
+    /**
+     * Correct transaction amounts whose sign does not match their side of the journal.
+     *
+     * @return int Exit status 0 after checking the recorded amount signs.
+     */
     public function handle(): int
     {
         $this->service        = new JournalDestroyService();

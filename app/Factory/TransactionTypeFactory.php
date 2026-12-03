@@ -31,6 +31,13 @@ use FireflyIII\Models\TransactionType;
  */
 final class TransactionTypeFactory
 {
+    /**
+     * Resolve a transaction type after capitalizing its first character.
+     *
+     * @param string $type Transaction type name such as withdrawal, deposit, or transfer.
+     *
+     * @return TransactionType|null Matching transaction type model, or null if the normalized name is unknown.
+     */
     public function find(string $type): ?TransactionType
     {
         return TransactionType::whereType(ucfirst($type))->first();

@@ -44,7 +44,11 @@ final class UpgradesTagLocations extends Command
     protected $signature            = 'upgrade:500-tag-locations {--F|force : Force the execution of this command.}';
 
     /**
+     * Migrate legacy tag location data to the current representation.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing tag locations or skipping an already completed upgrade.
      */
     public function handle(): int
     {

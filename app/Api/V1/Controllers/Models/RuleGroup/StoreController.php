@@ -62,10 +62,16 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a group for organizing automation rules.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rule_groups/storeRuleGroup
      *
      * Store new object.
+     *
+     * @param StoreRequest $request Rule group title, description, order, and active flag.
+     *
+     * @return JsonResponse Resource for the newly stored rule group.
      */
     public function store(StoreRequest $request): JsonResponse
     {

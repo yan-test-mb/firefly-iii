@@ -42,7 +42,11 @@ final class CorrectsAccountOrder extends Command
     private AccountRepositoryInterface $repository;
 
     /**
+     * Normalize stored account ordering.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after processing account order corrections.
      */
     public function handle(): int
     {

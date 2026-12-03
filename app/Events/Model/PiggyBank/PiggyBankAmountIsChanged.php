@@ -42,7 +42,14 @@ final class PiggyBankAmountIsChanged extends Event
     public PiggyBank $piggyBank;
 
     /**
+     * Capture the change in money saved toward a piggy bank.
+     *
      * Create a new event instance.
+     *
+     * @param PiggyBank $piggyBank Savings goal whose saved amount changed.
+     * @param string $amount Signed decimal change in the saved amount; negative for a removal.
+     * @param TransactionJournal|null $transactionJournal Journal associated with the change, or null when none is supplied.
+     * @param TransactionGroup|null $transactionGroup Group associated with the change, or null when none is supplied.
      */
     public function __construct(
         PiggyBank $piggyBank,

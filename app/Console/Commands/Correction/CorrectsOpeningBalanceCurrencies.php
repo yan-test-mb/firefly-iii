@@ -48,7 +48,11 @@ final class CorrectsOpeningBalanceCurrencies extends Command
     protected $signature   = 'correction:opening-balance-currencies';
 
     /**
+     * Make the transaction currency of an opening balance match its account's currency.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after checking opening balance transactions.
      */
     public function handle(): int
     {

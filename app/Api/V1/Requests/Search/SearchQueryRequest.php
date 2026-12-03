@@ -29,11 +29,23 @@ use Illuminate\Contracts\Validation\Validator;
 
 final class SearchQueryRequest extends ApiRequest
 {
+    /**
+     * Validate the expression used to search for transactions.
+     *
+     * @return array Query field rules with a 500-character maximum and configurable required status.
+     */
     public function rules(): array
     {
         return ['query' => sprintf('min:0|max:500|%s', $this->required)];
     }
 
+    /**
+     * Store the normalized transaction search expression as a request attribute.
+     *
+     * @param Validator $validator Validator whose field failures prevent the search expression from being saved.
+     *
+     * @return void No value; the hook sets the query attribute.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

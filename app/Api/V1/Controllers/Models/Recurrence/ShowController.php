@@ -58,10 +58,14 @@ final class ShowController extends Controller
     }
 
     /**
+     * List recurring transaction definitions with the configured pagination.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/recurrences/listRecurrence
      *
      * List all of them.
+     *
+     * @return JsonResponse Paginated recurrence resources for the current user.
      */
     public function index(): JsonResponse
     {
@@ -97,10 +101,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the selected recurring transaction definition.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/recurrences/getRecurrence
      *
      * List single resource.
+     *
+     * @param Recurrence $recurrence Recurrence selected by the route.
+     *
+     * @return JsonResponse Resource for the specified recurrence and its definition.
      */
     public function show(Recurrence $recurrence): JsonResponse
     {

@@ -58,10 +58,14 @@ final class ShowController extends Controller
     }
 
     /**
+     * List savings goals using the configured pagination.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/piggy_banks/listPiggyBank
      *
      * List all of them.
+     *
+     * @return JsonResponse Paginated piggy bank resources belonging to the user.
      */
     public function index(): JsonResponse
     {
@@ -96,10 +100,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show one piggy bank in the savings goal resource format.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/piggy_banks/getPiggyBank
      *
      * List single resource.
+     *
+     * @param PiggyBank $piggyBank Piggy bank selected by the route.
+     *
+     * @return JsonResponse Resource for the selected savings goal.
      */
     public function show(PiggyBank $piggyBank): JsonResponse
     {

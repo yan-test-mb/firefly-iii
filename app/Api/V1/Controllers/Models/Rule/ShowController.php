@@ -60,10 +60,14 @@ final class ShowController extends Controller
     }
 
     /**
+     * List automation rules with the configured pagination.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/listRule
      *
      * List all of them.
+     *
+     * @return JsonResponse Paginated rule resources for the user.
      */
     public function index(): JsonResponse
     {
@@ -92,10 +96,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the selected automation rule in resource format.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/getRule
      *
      * List single resource.
+     *
+     * @param Rule $rule Rule selected by the route.
+     *
+     * @return JsonResponse Resource for the specified rule.
      */
     public function show(Rule $rule): JsonResponse
     {

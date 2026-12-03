@@ -40,7 +40,11 @@ final class CreatesLinkTypes extends Command
     protected $signature   = 'correction:link-types';
 
     /**
+     * Create or update the built-in relationship types for transaction journal links.
+     *
      * Execute the console command.
+     *
+     * @return int Exit status 0 after saving the built-in link types.
      */
     public function handle(): int
     {

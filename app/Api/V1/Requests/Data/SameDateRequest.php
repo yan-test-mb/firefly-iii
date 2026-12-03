@@ -43,7 +43,11 @@ final class SameDateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Parse the submitted date range without adjusting the start or end time.
+     *
      * Get all data from the request.
+     *
+     * @return array Start and end dates parsed from the request.
      */
     public function getAll(): array
     {
@@ -51,7 +55,11 @@ final class SameDateRequest extends FormRequest
     }
 
     /**
+     * Require both dates while allowing the range to start and end on the same day.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Rules for required dates and an end date on or after the start date.
      */
     public function rules(): array
     {

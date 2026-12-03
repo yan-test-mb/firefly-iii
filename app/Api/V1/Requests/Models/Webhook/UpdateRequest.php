@@ -45,6 +45,11 @@ final class UpdateRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Normalize submitted changes to the existing webhook's destination and processing options.
+     *
+     * @return array Webhook title, status, URL, and submitted trigger, response, and delivery key lists.
+     */
     public function getData(): array
     {
         $fields               = ['title' => ['title', 'convertString'], 'active' => ['active', 'boolean'], 'url' => ['url', 'convertString']];
@@ -66,7 +71,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate the destination and supported option keys when updating a webhook.
+     *
      * Rules for this request.
+     *
+     * @return array Field rules for the updated webhook title, status, URL, and trigger, response, and delivery choices.
      */
     public function rules(): array
     {

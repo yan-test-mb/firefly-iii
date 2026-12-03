@@ -36,7 +36,13 @@ use FireflyIII\Models\UserRole;
 final class UserGroupFactory
 {
     /**
+     * Create an administration and the initial membership for the supplied user.
+     *
      * @throws FireflyException
+     *
+     * @param array $data Administration title and user model for the initial membership.
+     *
+     * @return UserGroup Persisted user group with its initial user membership.
      */
     public function create(array $data): UserGroup
     {

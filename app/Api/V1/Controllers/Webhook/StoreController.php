@@ -45,6 +45,10 @@ final class StoreController extends Controller
 
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Initialize the repository used to create webhook configurations.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -57,8 +61,14 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a webhook using the submitted destination and delivery settings.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/storeWebhook
+     *
+     * @param CreateRequest $request Webhook title, destination URL, active flag, and trigger, response, and delivery settings.
+     *
+     * @return JsonResponse Resource representing the newly stored webhook.
      */
     public function store(CreateRequest $request): JsonResponse
     {

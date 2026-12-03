@@ -62,6 +62,10 @@ final class BudgetController extends Controller
     private array $currencies      = [];
     private BudgetRepositoryInterface $repository;
 
+    /**
+     * Register middleware that scopes the budget, budget limit, and operations repositories to the requesting user and group.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -82,7 +86,13 @@ final class BudgetController extends Controller
     }
 
     /**
+     * Build spending chart series for active budgets in the requested range.
+     *
      * @throws FireflyException
+     *
+     * @param DateRangeRequest $request Parsed start and end dates for totaling budget spending.
+     *
+     * @return JsonResponse Cleaned chart data showing spending within each active budget.
      */
     public function overview(DateRangeRequest $request): JsonResponse
     {
@@ -106,7 +116,13 @@ final class BudgetController extends Controller
     }
 
     /**
+     * Build spending and limit chart series for active budgets in an explicit date range.
+     *
      * @throws FireflyException
+     *
+     * @param MandatoryDateRangeRequest $request Required start and end dates for comparing budget spending with limits.
+     *
+     * @return JsonResponse Cleaned chart data with spending and budget limit information for each active budget.
      */
     public function overviewWithBudgetLimits(MandatoryDateRangeRequest $request): JsonResponse
     {

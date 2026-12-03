@@ -66,7 +66,11 @@ final class CorrectsTimezoneInformation extends Command
     protected $signature        = 'correction:timezones';
 
     /**
+     * Backfill timezone fields on stored dates and leave the application out of UTC mode.
+     *
      * Execute the console command.
+     *
+     * @return void No value; timezone information and the UTC mode setting are updated in storage.
      */
     public function handle(): void
     {

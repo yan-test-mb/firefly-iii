@@ -52,10 +52,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Remove the specified transaction category through the category repository.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/deleteCategory
      *
      * Remove the specified resource from storage.
+     *
+     * @param Category $category Category selected for deletion.
+     *
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(Category $category): JsonResponse
     {

@@ -47,9 +47,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     private Carbon $start;
 
     /**
+     * Render monthly income and spending for the selected accounts and categories.
+     *
      * Generates the report.
      *
      * @throws FireflyException
+     *
+     * @return string Rendered HTML for the category report, or a diagnostic string if the view cannot be rendered.
      */
     #[Override]
     public function generate(): string
@@ -77,7 +81,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Select the accounts whose activity is included.
+     *
      * Set the involved accounts.
+     *
+     * @param Collection $accounts Account models included in the report.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the category report.
      */
     #[Override]
     public function setAccounts(Collection $accounts): ReportGeneratorInterface
@@ -88,7 +98,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the category report.
+     *
      * Empty budget setter.
+     *
+     * @param Collection $budgets Budget models whose spending is included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the category report does not use this selection.
      */
     #[Override]
     public function setBudgets(Collection $budgets): ReportGeneratorInterface
@@ -97,7 +113,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Select the categories whose activity is reported.
+     *
      * Set the categories involved in this report.
+     *
+     * @param Collection $categories Category models whose income or spending is included.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the category report.
      */
     #[Override]
     public function setCategories(Collection $categories): ReportGeneratorInterface
@@ -108,7 +130,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the final date covered by the report.
+     *
      * Set the end date for this report.
+     *
+     * @param Carbon $date Carbon date marking the end of the report period.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the category report.
      */
     #[Override]
     public function setEndDate(Carbon $date): ReportGeneratorInterface
@@ -119,7 +147,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the category report.
+     *
      * Set the expenses involved in this report.
+     *
+     * @param Collection $expense Counterpart account models, such as expense or revenue accounts for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the category report does not use this selection.
      */
     #[Override]
     public function setExpense(Collection $expense): ReportGeneratorInterface
@@ -128,7 +162,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the first date covered by the report.
+     *
      * Set the start date for this report.
+     *
+     * @param Carbon $date Carbon date marking the start of the report period.
+     *
+     * @return ReportGeneratorInterface Same generator with this selection set for the category report.
      */
     #[Override]
     public function setStartDate(Carbon $date): ReportGeneratorInterface
@@ -139,7 +179,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the category report.
+     *
      * Unused tag setter.
+     *
+     * @param Collection $tags Tag models whose transactions are included for report types that use this option; ignored here.
+     *
+     * @return ReportGeneratorInterface Same generator, unchanged because the category report does not use this selection.
      */
     #[Override]
     public function setTags(Collection $tags): ReportGeneratorInterface

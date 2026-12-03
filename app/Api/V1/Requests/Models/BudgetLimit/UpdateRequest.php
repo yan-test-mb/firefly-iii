@@ -44,7 +44,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the submitted changes to a spending limit.
+     *
      * Get all data from the request.
+     *
+     * @return array Map of submitted period dates, amount, currency identifiers, notes, and webhook option.
      */
     public function getAll(): array
     {
@@ -68,7 +72,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate changes to the amount or period of an existing budget limit.
+     *
      * The rules that the incoming request must be matched against.
+     *
+     * @return array Field rules for limit date, amount, currency, notes, and webhook changes.
      */
     public function rules(): array
     {
@@ -86,8 +94,14 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Check that an updated budget limit does not end before it begins.
+     *
      * Configure the validator instance with special rules for after the basic validation rules.
      * TODO duplicate code.
+     *
+     * @param Validator $validator Validator providing submitted limit dates and receiving any end-date error.
+     *
+     * @return void No value; the date-order check is registered.
      */
     public function withValidator(Validator $validator): void
     {
