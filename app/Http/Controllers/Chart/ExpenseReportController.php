@@ -70,12 +70,12 @@ final class ExpenseReportController extends Controller
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $expense Expense.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $expense Collection of expense/revenue Account models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON chart dataset of income and expenses for the selected counterparty accounts.
      */
     public function mainChart(Collection $accounts, Collection $expense, Carbon $start, Carbon $end): JsonResponse
     {

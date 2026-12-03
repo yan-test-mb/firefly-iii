@@ -55,8 +55,8 @@ final class TransactionController extends Controller
     /**
      * @return JsonResponse
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Carbon $start Inclusive start date of the chart period.
+     * @param Carbon $end Inclusive end date of the chart period.
      */
     public function budgets(Carbon $start, Carbon $end)
     {
@@ -100,9 +100,9 @@ final class TransactionController extends Controller
     /**
      * @return JsonResponse
      *
-     * @param string $objectType Object type.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param string $objectType Transaction type slug ("withdrawal", "deposit", or "transfers") to chart.
+     * @param Carbon $start Inclusive start date of the chart period.
+     * @param Carbon $end Inclusive end date of the chart period.
      */
     public function categories(string $objectType, Carbon $start, Carbon $end)
     {
@@ -156,9 +156,9 @@ final class TransactionController extends Controller
     /**
      * @return JsonResponse
      *
-     * @param string $objectType Object type.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param string $objectType Transaction type slug ("withdrawal", "deposit", or "transfers") to chart.
+     * @param Carbon $start Inclusive start date of the chart period.
+     * @param Carbon $end Inclusive end date of the chart period.
      */
     public function destinationAccounts(string $objectType, Carbon $start, Carbon $end)
     {
@@ -212,9 +212,9 @@ final class TransactionController extends Controller
     /**
      * @return JsonResponse
      *
-     * @param string $objectType Object type.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param string $objectType Transaction type slug ("withdrawal", "deposit", or "transfers") to chart.
+     * @param Carbon $start Inclusive start date of the chart period.
+     * @param Carbon $end Inclusive end date of the chart period.
      */
     public function sourceAccounts(string $objectType, Carbon $start, Carbon $end)
     {

@@ -47,7 +47,7 @@ final class Installer
      *
      * @throws FireflyException
      *
-     * @param Closure $next Next.
+     * @param Closure $next Next middleware callback invoked when no installation or upgrade redirect is required.
      */
     public function handle($request, Closure $next)
     {

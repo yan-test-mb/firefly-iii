@@ -63,7 +63,7 @@ final class DeleteController extends Controller
      *
      * @return Factory|View
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Bill model to confirm deletion for.
      */
     public function delete(Bill $bill): Factory|\Illuminate\Contracts\View\View
     {
@@ -77,10 +77,10 @@ final class DeleteController extends Controller
     /**
      * Destroy a bill.
      *
-     * @param Request $request Request.
-     * @param Bill $bill Bill.
+     * @param Request $request Incoming HTTP request used to resolve the post-delete redirect URL.
+     * @param Bill $bill Bill model to delete.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the previous bills URL after deleting the bill.
      */
     public function destroy(Request $request, Bill $bill): RedirectResponse
     {

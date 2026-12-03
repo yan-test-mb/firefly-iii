@@ -39,10 +39,10 @@ final class IntroController extends Controller
     /**
      * Returns the introduction wizard for a page.
      *
-     * @param string $route Route.
-     * @param string|null $specificPage Specific page.
+     * @param string $route Laravel route name identifying the page whose guided tour steps are requested.
+     * @param string|null $specificPage Optional sub-page or account-type key refining the tour steps.
      *
-     * @return JsonResponse The intro steps.
+     * @return JsonResponse JSON array of intro.js step definitions for the requested page.
      */
     public function getIntroSteps(string $route, ?string $specificPage = null): JsonResponse
     {
@@ -74,9 +74,9 @@ final class IntroController extends Controller
     /**
      * Returns true if there is a general outro step.
      *
-     * @param string $route Route.
+     * @param string $route Laravel route name to check for a configured outro step.
      *
-     * @return bool True if "has outro step" applies, false otherwise.
+     * @return bool True when the route has a non-empty outro step in intro configuration, false otherwise.
      */
     public function hasOutroStep(string $route): bool
     {
@@ -99,10 +99,10 @@ final class IntroController extends Controller
     /**
      * Enable the boxes for a specific page again.
      *
-     * @param string $route Route.
-     * @param string|null $specialPage Special page.
+     * @param string $route Laravel route name whose intro tour is re-enabled.
+     * @param string|null $specialPage Optional sub-page key for the tour.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response containing a translated confirmation message.
      */
     public function postEnable(string $route, ?string $specialPage = null): JsonResponse
     {
@@ -122,10 +122,10 @@ final class IntroController extends Controller
     /**
      * Set that you saw them.
      *
-     * @param string $route Route.
-     * @param string|null $specialPage Special page.
+     * @param string $route Laravel route name whose intro tour was completed.
+     * @param string|null $specialPage Optional sub-page key for the tour.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response confirming the watched state was recorded.
      */
     public function postFinished(string $route, ?string $specialPage = null): JsonResponse
     {

@@ -44,7 +44,7 @@ final class BillUpdateRequest extends FormRequest
     /**
      * Returns the data required by the controller.
      *
-     * @return array The bill data.
+     * @return array Validated bill attributes (name, amount bounds, currency, schedule dates, repeat frequency, skip, notes, active, and object group).
      */
     public function getBillData(): array
     {
@@ -68,7 +68,7 @@ final class BillUpdateRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for updating an existing bill.
      */
     public function rules(): array
     {
@@ -91,11 +91,11 @@ final class BillUpdateRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

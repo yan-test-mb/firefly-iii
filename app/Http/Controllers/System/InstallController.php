@@ -71,9 +71,9 @@ final class InstallController extends Controller
     ];
 
     /**
-     * Index.
+     * Display the web installer/upgrade page or redirect home when already installed.
      *
-     * @return Factory|RedirectResponse|View The resulting Factory|RedirectResponse|View.
+     * @return Factory|RedirectResponse|View Rendered install.index view when installation/upgrade is needed, otherwise redirect to home.
      */
     public function index(): Factory|RedirectResponse|View
     {
@@ -89,11 +89,11 @@ final class InstallController extends Controller
     }
 
     /**
-     * Run command.
+     * Execute an allowed Artisan installation or upgrade step via AJAX.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request naming the installation command to run.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response containing command output and status, or HTTP 403 when disallowed.
      */
     public function runCommand(Request $request): JsonResponse
     {

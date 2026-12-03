@@ -43,7 +43,7 @@ final class TestRuleFormRequest extends FormRequest
      * Rules for this request.
      * TODO these rules are not valid anymore.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for rule trigger types and values when testing a rule.
      */
     public function rules(): array
     {
@@ -57,11 +57,11 @@ final class TestRuleFormRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

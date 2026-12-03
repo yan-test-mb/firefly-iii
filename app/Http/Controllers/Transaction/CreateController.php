@@ -64,11 +64,11 @@ final class CreateController extends Controller
     }
 
     /**
-     * Clone group.
+     * Clone an existing transaction group and return the redirect URL to edit the copy.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing the source transaction group ID to clone.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response containing a "redirect" URL to the cloned transaction edit page or index.
      */
     public function cloneGroup(Request $request): JsonResponse
     {
@@ -105,9 +105,9 @@ final class CreateController extends Controller
      * @throws NotFoundExceptionInterface
      * @throws UrlException
      *
-     * @param string|null $objectType Object type.
+     * @param string|null $objectType Optional transaction type slug ("withdrawal", "deposit", or "transfer") to preselect.
      *
-     * @return Factory|View The resulting Factory|View.
+     * @return Factory|View Rendered transactions.create view.
      */
     public function create(?string $objectType): Factory|View
     {

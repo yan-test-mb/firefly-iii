@@ -38,13 +38,13 @@ use Override;
 trait AccountCollection
 {
     /**
-     * Account balance is.
+     * Filter transactions by comparing the source or destination account balance immediately before the transaction date.
      *
-     * @param string $direction Direction.
-     * @param string $operator Operator.
-     * @param string $value Value.
+     * @param string $direction Account leg to evaluate ("source" or "destination").
+     * @param string $operator Comparison operator ("==", "!=", ">", ">=", "<", or "<=").
+     * @param string $value Decimal balance threshold to compare against.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function accountBalanceIs(string $direction, string $operator, string $value): GroupCollectorInterface
@@ -137,9 +137,9 @@ trait AccountCollection
     /**
      * These accounts must not be included.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Accounts whose IDs are excluded from both source and destination legs.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -157,9 +157,9 @@ trait AccountCollection
     /**
      * These accounts must not be destination accounts.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Accounts whose IDs are excluded from the destination leg.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeDestinationAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -176,9 +176,9 @@ trait AccountCollection
     /**
      * These accounts must not be source accounts.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Accounts whose IDs are excluded from the source leg.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeSourceAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -195,9 +195,9 @@ trait AccountCollection
     /**
      * Define which accounts can be part of the source and destination transactions.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Accounts where at least one of source or destination must match an account ID.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -217,9 +217,9 @@ trait AccountCollection
     /**
      * Both source AND destination must be in this list of accounts.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Accounts whose IDs must match both source and destination legs.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setBothAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -238,9 +238,9 @@ trait AccountCollection
     /**
      * Define which accounts can be part of the source and destination transactions.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Accounts whose IDs must match the destination leg.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setDestinationAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -257,9 +257,9 @@ trait AccountCollection
     /**
      * Define which accounts can NOT be part of the source and destination transactions.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Accounts whose IDs must not appear as either source or destination.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setNotAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -279,9 +279,9 @@ trait AccountCollection
     /**
      * Define which accounts can be part of the source and destination transactions.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Accounts whose IDs must match the source leg.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setSourceAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -298,9 +298,9 @@ trait AccountCollection
     /**
      * Either account can be set, but NOT both. This effectively excludes internal transfers.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Accounts where exactly one of source or destination must match an account ID.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setXorAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -329,7 +329,7 @@ trait AccountCollection
     /**
      * Will include the source and destination account names and types.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withAccountInformation(): GroupCollectorInterface
     {

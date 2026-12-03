@@ -39,8 +39,8 @@ final class IsDemoUser
      *
      * @return mixed
      *
-     * @param Request $request Request.
-     * @param Closure $next Next.
+     * @param Request $request Incoming HTTP request checked to block actions disallowed for demo users.
+     * @param Closure $next Next middleware callback invoked when the user is not a demo user.
      */
     public function handle(Request $request, Closure $next)
     {

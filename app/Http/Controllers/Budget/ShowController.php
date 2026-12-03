@@ -80,9 +80,9 @@ final class ShowController extends Controller
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
      *
-     * @param Request $request Request.
-     * @param Carbon|null $start Start.
-     * @param Carbon|null $end End.
+     * @param Request $request Incoming HTTP request carrying pagination parameters.
+     * @param Carbon|null $start Inclusive start date of the period, or null to use the session range.
+     * @param Carbon|null $end Inclusive end date of the period, or null to use the session range.
      */
     public function noBudget(Request $request, ?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -129,7 +129,7 @@ final class ShowController extends Controller
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request carrying pagination parameters.
      */
     public function noBudgetAll(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -166,8 +166,8 @@ final class ShowController extends Controller
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      *
-     * @param Request $request Request.
-     * @param Budget $budget Budget.
+     * @param Request $request Incoming HTTP request carrying pagination parameters.
+     * @param Budget $budget Budget model whose transactions and limits are displayed.
      */
     public function show(Request $request, Budget $budget): Factory|\Illuminate\Contracts\View\View
     {
@@ -218,9 +218,9 @@ final class ShowController extends Controller
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      *
-     * @param Request $request Request.
-     * @param Budget $budget Budget.
-     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param Request $request Incoming HTTP request carrying pagination parameters.
+     * @param Budget $budget Budget model being viewed.
+     * @param BudgetLimit $budgetLimit Specific BudgetLimit whose date range filters the displayed transactions.
      */
     public function showByBudgetLimit(Request $request, Budget $budget, BudgetLimit $budgetLimit): Factory|\Illuminate\Contracts\View\View
     {

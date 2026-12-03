@@ -41,9 +41,9 @@ final class RuleController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing the row index for a new rule action partial.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response containing the rendered HTML for a rule action form row.
      */
     public function action(Request $request): JsonResponse
     {
@@ -78,9 +78,9 @@ final class RuleController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing the row index for a new rule trigger partial.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response containing the rendered HTML for a rule trigger form row.
      */
     public function trigger(Request $request): JsonResponse
     {

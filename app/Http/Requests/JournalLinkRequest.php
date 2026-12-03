@@ -43,7 +43,7 @@ final class JournalLinkRequest extends FormRequest
     /**
      * Returns the data required by the controller.
      *
-     * @return array The link info.
+     * @return array Parsed journal link data containing the link type ID, direction, and opposing journal ID.
      */
     public function getLinkInfo(): array
     {
@@ -61,7 +61,7 @@ final class JournalLinkRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for linking two transaction journals.
      */
     public function rules(): array
     {
@@ -81,11 +81,11 @@ final class JournalLinkRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

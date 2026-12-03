@@ -40,7 +40,7 @@ final class UserRegistrationRequest extends FormRequest
     /**
      * Verify the request.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool Always true because public user registration is open to unauthenticated visitors.
      */
     public function authorize(): bool
     {
@@ -51,7 +51,7 @@ final class UserRegistrationRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for new user email and confirmed secure password.
      */
     public function rules(): array
     {
@@ -60,11 +60,11 @@ final class UserRegistrationRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

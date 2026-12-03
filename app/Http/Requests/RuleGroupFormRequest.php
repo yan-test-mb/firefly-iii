@@ -44,7 +44,7 @@ final class RuleGroupFormRequest extends FormRequest
     /**
      * Get all data for controller.
      *
-     * @return array The rule group data.
+     * @return array Validated rule group attributes containing title, description, and active flag.
      */
     public function getRuleGroupData(): array
     {
@@ -59,7 +59,7 @@ final class RuleGroupFormRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for creating or updating a rule group.
      */
     public function rules(): array
     {
@@ -76,11 +76,11 @@ final class RuleGroupFormRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

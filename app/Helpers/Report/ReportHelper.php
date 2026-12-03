@@ -43,11 +43,11 @@ final class ReportHelper implements ReportHelperInterface
      *
      * Excludes bills which have not had a payment on the mentioned accounts.
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Accounts whose linked bills and payments are reported.
+     * @param Carbon $start Start date of the reporting period.
+     * @param Carbon $end End date of the reporting period.
      *
-     * @return array The bill report.
+     * @return array Report keyed by 'bills' mapping each bill ID to bill metadata, expected pay dates, and extracted payment journals.
      */
     #[Override]
     public function getBillReport(Collection $accounts, Carbon $start, Carbon $end): array
@@ -98,9 +98,9 @@ final class ReportHelper implements ReportHelperInterface
     /**
      * Generate a list of months for the report.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date Earliest date to include; months are listed from its start of month through today.
      *
-     * @return array The array of months.
+     * @return array Fiscal years keyed by ending year, each with fiscal/calendar date bounds and monthly start/end entries.
      */
     #[Override]
     public function listOfMonths(Carbon $date): array

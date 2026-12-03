@@ -76,8 +76,8 @@ final class CreateController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
-     * @param RuleGroup|null $ruleGroup Rule group.
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param RuleGroup|null $ruleGroup Optional RuleGroup to preselect for the new rule.
      */
     public function create(Request $request, ?RuleGroup $ruleGroup = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -154,8 +154,8 @@ final class CreateController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
-     * @param Bill $bill Bill.
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param Bill $bill Bill model used to prefill rule triggers and link-to-bill action.
      */
     public function createFromBill(Request $request, Bill $bill): Factory|\Illuminate\Contracts\View\View
     {
@@ -211,10 +211,10 @@ final class CreateController extends Controller
     /**
      * @throws FireflyException
      *
-     * @param Request $request Request.
-     * @param TransactionJournal $journal Journal.
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param TransactionJournal $journal TransactionJournal used to prefill rule triggers and actions.
      *
-     * @return Factory|\Illuminate\Contracts\View\View The Factory|\Illuminate\Contracts\View\View from journal.
+     * @return Factory|\Illuminate\Contracts\View\View Rendered rules.rule.create view prefilled from the given transaction journal.
      */
     public function createFromJournal(Request $request, TransactionJournal $journal): Factory|\Illuminate\Contracts\View\View
     {
@@ -267,11 +267,11 @@ final class CreateController extends Controller
     }
 
     /**
-     * Duplicate.
+     * Duplicate an existing rule within its rule group.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing the source rule ID to duplicate.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response ["OK"] confirming the rule was duplicated.
      */
     public function duplicate(Request $request): JsonResponse
     {
@@ -289,7 +289,7 @@ final class CreateController extends Controller
      *
      * @return RedirectResponse
      *
-     * @param RuleFormRequest $request Request.
+     * @param RuleFormRequest $request Validated rule creation request containing triggers, actions, and rule group.
      */
     public function store(RuleFormRequest $request)
     {

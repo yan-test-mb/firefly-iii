@@ -66,7 +66,7 @@ final class ProfileController extends Controller
     /**
      * ProfileController constructor.
      *
-     * @param ValidationFactory $validation Validation.
+     * @param ValidationFactory $validation Laravel validation factory used for profile actions.
      */
     public function __construct(
         protected ValidationFactory $validation
@@ -89,9 +89,9 @@ final class ProfileController extends Controller
     /**
      * Change your email address.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request.
      *
-     * @return Factory|RedirectResponse|View The resulting Factory|RedirectResponse|View.
+     * @return Factory|RedirectResponse|View Rendered profile.change-email view, or redirect to profile.index when email changes are disallowed.
      */
     public function changeEmail(Request $request): Factory|RedirectResponse|View
     {
@@ -114,7 +114,7 @@ final class ProfileController extends Controller
      *
      * @return Factory|RedirectResponse|View
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request.
      */
     public function changePassword(Request $request): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -136,9 +136,9 @@ final class ProfileController extends Controller
      *
      * @throws FireflyException
      *
-     * @param UserRepositoryInterface $repository Repository.
+     * @param UserRepositoryInterface $repository User repository used to look up and confirm the pending email change.
      *
-     * @return mixed The result of this call.
+     * @return RedirectResponse Redirect to the login page after confirming the email change token.
      */
     public function confirmEmailChange(UserRepositoryInterface $repository, #[SensitiveParameter] string $token): RedirectResponse
     {
@@ -181,9 +181,9 @@ final class ProfileController extends Controller
     /**
      * Delete your account view.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request.
      *
-     * @return RedirectResponse|View The resulting RedirectResponse|View.
+     * @return RedirectResponse|View Rendered profile.delete-account view, or redirect to profile.index if account deletion is disallowed.
      */
     public function deleteAccount(Request $request): RedirectResponse|View
     {
@@ -205,7 +205,7 @@ final class ProfileController extends Controller
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      *
-     * @return Factory|View The resulting Factory|View.
+     * @return Factory|View Rendered profile.index view showing user profile, tokens, and security options.
      */
     public function index(): Factory|View
     {
@@ -248,9 +248,9 @@ final class ProfileController extends Controller
     }
 
     /**
-     * Logout other sessions.
+     * Display the confirmation form to log out all other active sessions.
      *
-     * @return Factory|RedirectResponse|View The resulting Factory|RedirectResponse|View.
+     * @return Factory|RedirectResponse|View Rendered profile.logout-other-sessions view, or redirect to profile.index.
      */
     public function logoutOtherSessions(): Factory|RedirectResponse|View
     {
@@ -266,10 +266,10 @@ final class ProfileController extends Controller
     /**
      * Submit the change email form.
      *
-     * @param EmailFormRequest $request Request.
-     * @param UserRepositoryInterface $repository Repository.
+     * @param EmailFormRequest $request Validated email change request containing the new email address.
+     * @param UserRepositoryInterface $repository User repository used to initiate the email change.
      *
-     * @return Factory|Redirector|RedirectResponse The resulting Factory|Redirector|RedirectResponse.
+     * @return Factory|Redirector|RedirectResponse Redirect to index, profile.index, or back to the form with input on failure.
      */
     public function postChangeEmail(EmailFormRequest $request, UserRepositoryInterface $repository): Factory|Redirector|RedirectResponse
     {
@@ -315,10 +315,10 @@ final class ProfileController extends Controller
     /**
      * Submit change password form.
      *
-     * @param ProfileFormRequest $request Request.
-     * @param UserRepositoryInterface $repository Repository.
+     * @param ProfileFormRequest $request Validated password change request containing current and new passwords.
+     * @param UserRepositoryInterface $repository User repository used to update the user password.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to profile.index on success or back to profile.change-password on failure.
      */
     public function postChangePassword(ProfileFormRequest $request, UserRepositoryInterface $repository): RedirectResponse
     {
@@ -352,10 +352,10 @@ final class ProfileController extends Controller
     /**
      * Submit delete account.
      *
-     * @param UserRepositoryInterface $repository Repository.
-     * @param DeleteAccountFormRequest $request Request.
+     * @param UserRepositoryInterface $repository User repository used to permanently delete the user account.
+     * @param DeleteAccountFormRequest $request Validated account deletion request confirming the user password.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to index after deletion, or back to the form/profile on error.
      */
     public function postDeleteAccount(UserRepositoryInterface $repository, DeleteAccountFormRequest $request): RedirectResponse
     {
@@ -385,9 +385,9 @@ final class ProfileController extends Controller
     /**
      * @throws AuthenticationException
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing the current password to invalidate other sessions.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to profile.index with status feedback.
      */
     public function postLogoutOtherSessions(Request $request): RedirectResponse
     {
@@ -413,9 +413,9 @@ final class ProfileController extends Controller
      *
      * @throws Exception
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request triggering regeneration of the user access token.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to profile.index after regenerating the token.
      */
     public function regenerate(Request $request): RedirectResponse
     {
@@ -439,9 +439,9 @@ final class ProfileController extends Controller
      *
      * @throws FireflyException
      *
-     * @param UserRepositoryInterface $repository Repository.
+     * @param UserRepositoryInterface $repository User repository used to revert the email address change.
      *
-     * @return mixed The result of this call.
+     * @return RedirectResponse Redirect to the login page after reverting the email change.
      */
     public function undoEmailChange(UserRepositoryInterface $repository, #[SensitiveParameter] string $token, string $hash): RedirectResponse
     {

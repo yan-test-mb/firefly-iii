@@ -56,11 +56,11 @@ final class DeleteController extends Controller
     }
 
     /**
-     * Index.
+     * Display the confirmation page before deleting a webhook.
      *
-     * @param Webhook $webhook Webhook.
+     * @param Webhook $webhook Webhook model to confirm deletion for.
      *
-     * @return Factory|View The resulting Factory|View.
+     * @return Factory|View Rendered webhooks.delete view.
      */
     public function index(Webhook $webhook): Factory|View
     {

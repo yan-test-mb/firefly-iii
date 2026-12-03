@@ -41,7 +41,7 @@ final class BudgetIncomeRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for available budget amount and start/end dates.
      */
     public function rules(): array
     {
@@ -54,11 +54,11 @@ final class BudgetIncomeRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

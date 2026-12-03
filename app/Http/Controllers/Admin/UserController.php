@@ -70,11 +70,11 @@ final class UserController extends Controller
     }
 
     /**
-     * Delete.
+     * Show the confirmation view before deleting a user account.
      *
-     * @param User $user User.
+     * @param User $user User model selected for deletion.
      *
-     * @return Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse The resulting Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse.
+     * @return Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse Rendered settings.users.delete view, or redirect to settings.users if the user cannot be deleted.
      */
     public function delete(User $user): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -90,11 +90,11 @@ final class UserController extends Controller
     }
 
     /**
-     * Delete invite.
+     * Revoke and delete a pending user invitation.
      *
-     * @param InvitedUser $invitedUser Invited user.
+     * @param InvitedUser $invitedUser InvitedUser model to delete.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response containing {"success": true} when deleted, or {"success": false} on failure.
      */
     public function deleteInvite(InvitedUser $invitedUser): JsonResponse
     {
@@ -115,9 +115,9 @@ final class UserController extends Controller
     /**
      * Destroy a user.
      *
-     * @param User $user User.
+     * @param User $user User model to delete.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to the admin user list after deleting the user.
      */
     public function destroy(User $user): RedirectResponse
     {
@@ -137,7 +137,7 @@ final class UserController extends Controller
      *
      * @return Factory|View
      *
-     * @param User $user User.
+     * @param User $user User model to display the edit form for.
      */
     public function edit(User $user): Factory|\Illuminate\Contracts\View\View
     {
@@ -212,11 +212,11 @@ final class UserController extends Controller
     }
 
     /**
-     * Invite.
+     * Create and send a user registration invitation email.
      *
-     * @param InviteUserFormRequest $request Request.
+     * @param InviteUserFormRequest $request Validated invitation request containing the invitee email address.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the admin user list.
      */
     public function invite(InviteUserFormRequest $request): RedirectResponse
     {
@@ -235,7 +235,7 @@ final class UserController extends Controller
      *
      * @return Factory|View
      *
-     * @param User $user User.
+     * @param User $user User model whose details and audit info are displayed.
      */
     public function show(User $user): Factory|\Illuminate\Contracts\View\View
     {
@@ -260,8 +260,8 @@ final class UserController extends Controller
      *
      * @return RedirectResponse
      *
-     * @param UserFormRequest $request Request.
-     * @param User $user User.
+     * @param UserFormRequest $request Validated user update request containing email, password, blocked status, and role flags.
+     * @param User $user User model to update.
      */
     public function update(UserFormRequest $request, User $user)
     {

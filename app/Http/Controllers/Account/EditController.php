@@ -76,9 +76,9 @@ final class EditController extends Controller
      *
      * @return Factory|RedirectResponse|View
      *
-     * @param Request $request Request.
-     * @param Account $account Account.
-     * @param AccountRepositoryInterface $repository Repository.
+     * @param Request $request Incoming HTTP request used to store the previous URL for redirection.
+     * @param Account $account Account model to edit.
+     * @param AccountRepositoryInterface $repository Account repository used to load account metadata and related currencies.
      */
     public function edit(
         Request $request,
@@ -186,8 +186,8 @@ final class EditController extends Controller
      *
      * @return RedirectResponse
      *
-     * @param AccountFormRequest $request Request.
-     * @param Account $account Account.
+     * @param AccountFormRequest $request Validated account update request containing updated attributes.
+     * @param Account $account Account model to update.
      */
     public function update(AccountFormRequest $request, Account $account)
     {

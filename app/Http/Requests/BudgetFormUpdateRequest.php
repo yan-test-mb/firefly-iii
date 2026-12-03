@@ -46,7 +46,7 @@ final class BudgetFormUpdateRequest extends FormRequest
     /**
      * Returns the data required by the controller.
      *
-     * @return array The budget data.
+     * @return array Validated budget attributes (name, active flag, notes, and auto-budget type, currency, amount, and period).
      */
     public function getBudgetData(): array
     {
@@ -64,7 +64,7 @@ final class BudgetFormUpdateRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for updating a budget.
      */
     public function rules(): array
     {
@@ -91,9 +91,9 @@ final class BudgetFormUpdateRequest extends FormRequest
     /**
      * Configure the validator instance with special rules for after the basic validation rules.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance to attach post-validation auto-budget amount checks to.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

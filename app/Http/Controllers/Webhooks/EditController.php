@@ -55,11 +55,11 @@ final class EditController extends Controller
     }
 
     /**
-     * Index.
+     * Display the edit form for an existing webhook.
      *
-     * @param Webhook $webhook Webhook.
+     * @param Webhook $webhook Webhook model to edit.
      *
-     * @return Factory|View The resulting Factory|View.
+     * @return Factory|View Rendered webhooks.edit view.
      */
     public function index(Webhook $webhook): Factory|View
     {

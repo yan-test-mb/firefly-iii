@@ -69,8 +69,8 @@ final class EditController extends Controller
      *
      * @return Factory|View
      *
-     * @param Request $request Request.
-     * @param Budget $budget Budget.
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param Budget $budget Budget model to edit.
      */
     public function edit(Request $request, Budget $budget): Factory|\Illuminate\Contracts\View\View
     {
@@ -130,10 +130,10 @@ final class EditController extends Controller
     /**
      * Budget update routine.
      *
-     * @param BudgetFormUpdateRequest $request Request.
-     * @param Budget $budget Budget.
+     * @param BudgetFormUpdateRequest $request Validated budget update request containing updated name, notes, and auto-budget settings.
+     * @param Budget $budget Budget model to update.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the edit page or previous URL after updating the budget.
      */
     public function update(BudgetFormUpdateRequest $request, Budget $budget): RedirectResponse
     {

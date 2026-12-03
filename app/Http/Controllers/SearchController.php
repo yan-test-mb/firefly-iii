@@ -58,12 +58,12 @@ final class SearchController extends Controller
     }
 
     /**
-     * Index.
+     * Display the transaction search page for the submitted query.
      *
-     * @param Request $request Request.
-     * @param SearchInterface $searcher Searcher.
+     * @param Request $request Incoming HTTP request containing the search query parameter.
+     * @param SearchInterface $searcher Search service used to parse and validate the query.
      *
-     * @return Factory|View The resulting Factory|View.
+     * @return Factory|View Rendered search.index view.
      */
     public function index(Request $request, SearchInterface $searcher): Factory|View
     {
@@ -121,10 +121,10 @@ final class SearchController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
-     * @param SearchInterface $searcher Searcher.
+     * @param Request $request Incoming HTTP request containing the search query and page number.
+     * @param SearchInterface $searcher Search service used to query matching transaction groups.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response containing the matching result count and rendered search results HTML.
      */
     public function search(Request $request, SearchInterface $searcher): JsonResponse
     {

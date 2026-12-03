@@ -68,7 +68,7 @@ final class LinkController extends Controller
      *
      * @return Factory|View
      *
-     * @param TransactionJournalLink $link Link.
+     * @param TransactionJournalLink $link TransactionJournalLink model to confirm deletion for.
      */
     public function delete(TransactionJournalLink $link): Factory|\Illuminate\Contracts\View\View
     {
@@ -82,9 +82,9 @@ final class LinkController extends Controller
     /**
      * Actually destroy it.
      *
-     * @param TransactionJournalLink $link Link.
+     * @param TransactionJournalLink $link TransactionJournalLink model to delete.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the previous transaction URL after removing the link.
      */
     public function destroy(TransactionJournalLink $link): RedirectResponse
     {
@@ -99,7 +99,7 @@ final class LinkController extends Controller
     /**
      * @return Factory|View
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal TransactionJournal model to display the link-creation modal for.
      */
     public function modal(TransactionJournal $journal): Factory|\Illuminate\Contracts\View\View
     {
@@ -111,10 +111,10 @@ final class LinkController extends Controller
     /**
      * Store a new link.
      *
-     * @param JournalLinkRequest $request Request.
-     * @param TransactionJournal $journal Journal.
+     * @param JournalLinkRequest $request Validated journal link request specifying link type, direction, and opposing journal.
+     * @param TransactionJournal $journal Source TransactionJournal model being linked.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the transaction group detail page.
      */
     public function store(JournalLinkRequest $request, TransactionJournal $journal): RedirectResponse
     {
@@ -151,9 +151,9 @@ final class LinkController extends Controller
     /**
      * Switch link from A <> B to B <> A.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing the journal link ID whose inward/outward direction is swapped.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the safe previous URL after reversing the link direction.
      */
     public function switchLink(Request $request): RedirectResponse
     {

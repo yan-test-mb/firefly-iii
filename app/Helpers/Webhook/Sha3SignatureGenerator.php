@@ -43,9 +43,9 @@ final class Sha3SignatureGenerator implements SignatureGeneratorInterface
     /**
      * @throws FireflyException
      *
-     * @param WebhookMessage $message Message.
+     * @param WebhookMessage $message Webhook message whose JSON payload and webhook secret are signed.
      *
-     * @return string The resulting string.
+     * @return string Formatted signature header ("t=<timestamp>,v<version>=<hmac>") using HMAC-SHA3-256.
      */
     #[Override]
     public function generate(WebhookMessage $message): string
@@ -85,9 +85,9 @@ final class Sha3SignatureGenerator implements SignatureGeneratorInterface
     }
 
     /**
-     * Get version.
+     * Return the signature scheme version number used by this generator.
      *
-     * @return int The version.
+     * @return int Signature scheme version integer (e.g., 1 for "v1").
      */
     #[Override]
     public function getVersion(): int

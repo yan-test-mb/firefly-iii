@@ -42,7 +42,7 @@ final class InstallationId
      *
      * @return mixed
      *
-     * @param Closure $next Next.
+     * @param Closure $next Next middleware callback invoked after ensuring an installation ID exists.
      */
     public function handle($request, Closure $next)
     {

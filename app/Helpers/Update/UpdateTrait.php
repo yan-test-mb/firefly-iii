@@ -40,7 +40,7 @@ trait UpdateTrait
      * 'message' => 'A new version is available.
      * 'level' => 'info' / 'success' / 'error'
      *
-     * @return UpdateResponse The latest release.
+     * @return UpdateResponse Update check result comparing the current build and version against the configured update channel.
      */
     public function getLatestRelease(): UpdateResponse
     {

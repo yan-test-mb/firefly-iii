@@ -32,18 +32,18 @@ use FireflyIII\Models\WebhookMessage;
 interface SignatureGeneratorInterface
 {
     /**
-     * Generate.
+     * Generate a signed webhook header value for the given webhook message.
      *
-     * @param WebhookMessage $message Message.
+     * @param WebhookMessage $message Webhook message whose payload and webhook secret are signed.
      *
-     * @return string The resulting string.
+     * @return string Formatted signature header containing the timestamp, scheme version, and HMAC signature.
      */
     public function generate(WebhookMessage $message): string;
 
     /**
      * Return the version of this signature generator.
      *
-     * @return int The version.
+     * @return int Signature scheme version integer (e.g., 1 for "v1").
      */
     public function getVersion(): int;
 }

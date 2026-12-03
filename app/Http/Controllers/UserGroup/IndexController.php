@@ -34,7 +34,7 @@ use Illuminate\View\View;
 final class IndexController extends Controller
 {
     /**
-     * Create a new IndexController instance.
+     * Initialize the user group index controller and shared view title metadata.
      *
      */
     public function __construct()
@@ -54,7 +54,7 @@ final class IndexController extends Controller
      *
      * @return Factory|View
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request.
      */
     public function index(Request $request)
     {

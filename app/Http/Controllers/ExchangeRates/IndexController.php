@@ -52,9 +52,9 @@ final class IndexController extends Controller
     }
 
     /**
-     * Index.
+     * Display the currency exchange rates overview page.
      *
-     * @return View The resulting View.
+     * @return View Rendered exchange-rates.index view.
      */
     public function index(): View
     {
@@ -62,12 +62,12 @@ final class IndexController extends Controller
     }
 
     /**
-     * Rates.
+     * Display historical exchange rates between two currencies.
      *
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
+     * @param TransactionCurrency $from Base TransactionCurrency to convert from.
+     * @param TransactionCurrency $to Target TransactionCurrency to convert to.
      *
-     * @return View The resulting View.
+     * @return View Rendered exchange-rates.rates view for the currency pair.
      */
     public function rates(TransactionCurrency $from, TransactionCurrency $to): View
     {

@@ -38,9 +38,9 @@ final class NotificationRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Get all.
+     * Collect all notification toggle flags and channel credentials (Slack, Pushover, ntfy) from the request.
      *
-     * @return array The array all.
+     * @return array Associative array of owner notification boolean flags plus Slack, Pushover, and ntfy settings.
      */
     public function getAll(): array
     {
@@ -69,7 +69,7 @@ final class NotificationRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for notification channel URLs, credentials, and toggle flags.
      */
     public function rules(): array
     {

@@ -58,9 +58,9 @@ final class IndexController extends Controller
     }
 
     /**
-     * Index.
+     * Display the list of object groups.
      *
-     * @return Factory|View The resulting Factory|View.
+     * @return Factory|View Rendered object-groups.index view with the user's object groups.
      */
     public function index(): Factory|View
     {
@@ -75,8 +75,8 @@ final class IndexController extends Controller
     /**
      * @return JsonResponse
      *
-     * @param Request $request Request.
-     * @param ObjectGroup $objectGroup Object group.
+     * @param Request $request Incoming HTTP request containing the new numeric order value.
+     * @param ObjectGroup $objectGroup ObjectGroup model to reorder.
      */
     public function setOrder(Request $request, ObjectGroup $objectGroup)
     {

@@ -66,7 +66,7 @@ final class CreateController extends Controller
      *
      * @return Factory|View
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request used to store the return URL.
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -110,9 +110,9 @@ final class CreateController extends Controller
      *
      * @throws FireflyException
      *
-     * @param BudgetFormStoreRequest $request Request.
+     * @param BudgetFormStoreRequest $request Validated budget creation request containing name and optional auto-budget settings.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to the created budget, create form, or previous budgets URL.
      */
     public function store(BudgetFormStoreRequest $request): RedirectResponse
     {

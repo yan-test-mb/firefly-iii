@@ -43,7 +43,7 @@ final class CategoryFormRequest extends FormRequest
     /**
      * Get information for the controller.
      *
-     * @return array The category data.
+     * @return array Validated category attributes containing name, notes, and object_group_title.
      */
     public function getCategoryData(): array
     {
@@ -57,7 +57,7 @@ final class CategoryFormRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for creating or updating a category.
      */
     public function rules(): array
     {
@@ -79,11 +79,11 @@ final class CategoryFormRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

@@ -42,11 +42,11 @@ final class PopupReport implements PopupReportInterface
     /**
      * Collect the transactions for one account and one budget.
      *
-     * @param Budget $budget Budget.
-     * @param Account $account Account.
-     * @param array $attributes Attributes.
+     * @param Budget $budget Budget to filter transactions by.
+     * @param Account $account Account whose transactions are collected.
+     * @param array $attributes Report parameters containing 'startDate' and 'endDate' Carbon instances.
      *
-     * @return array The resulting array.
+     * @return array Extracted transaction journal arrays matching the account, budget, and date range.
      */
     #[Override]
     public function balanceForBudget(Budget $budget, Account $account, array $attributes): array
@@ -68,10 +68,10 @@ final class PopupReport implements PopupReportInterface
     /**
      * Collect the transactions for one account and no budget.
      *
-     * @param Account $account Account.
-     * @param array $attributes Attributes.
+     * @param Account $account Account whose unbudgeted withdrawal transactions are collected.
+     * @param array $attributes Report parameters containing 'startDate', 'endDate', and optional 'currencyId'.
      *
-     * @return array The resulting array.
+     * @return array Extracted withdrawal journal arrays without a budget for the account and date range.
      */
     #[Override]
     public function balanceForNoBudget(Account $account, array $attributes): array
@@ -106,10 +106,10 @@ final class PopupReport implements PopupReportInterface
     /**
      * Collect the transactions for a budget.
      *
-     * @param Budget $budget Budget.
-     * @param array $attributes Attributes.
+     * @param Budget $budget Budget to filter by; an unsaved or zero-ID budget selects unbudgeted withdrawals.
+     * @param array $attributes Report parameters containing 'accounts', 'startDate', 'endDate', and optional 'currencyId'.
      *
-     * @return array The resulting array.
+     * @return array Extracted transaction journal arrays for the budget (or unbudgeted withdrawals) in the date range.
      */
     #[Override]
     public function byBudget(Budget $budget, array $attributes): array
@@ -149,10 +149,10 @@ final class PopupReport implements PopupReportInterface
     /**
      * Collect journals by a category.
      *
-     * @param Category|null $category Category.
-     * @param array $attributes Attributes.
+     * @param Category|null $category Category to filter by, or null to collect transactions without a category.
+     * @param array $attributes Report parameters containing 'accounts', 'startDate', 'endDate', and optional 'currencyId'.
      *
-     * @return array The resulting array.
+     * @return array Extracted withdrawal, transfer, and deposit journal arrays for the category and date range.
      */
     #[Override]
     public function byCategory(?Category $category, array $attributes): array
@@ -196,10 +196,10 @@ final class PopupReport implements PopupReportInterface
     /**
      * Group transactions by expense.
      *
-     * @param Account $account Account.
-     * @param array $attributes Attributes.
+     * @param Account $account Destination (expense) account to filter transactions by.
+     * @param array $attributes Report parameters containing 'startDate', 'endDate', optional 'accounts' (source accounts), and optional 'currencyId'.
      *
-     * @return array The resulting array.
+     * @return array Extracted withdrawal and transfer journal arrays sent to the given destination account.
      */
     #[Override]
     public function byExpenses(Account $account, array $attributes): array
@@ -246,10 +246,10 @@ final class PopupReport implements PopupReportInterface
     /**
      * Collect transactions by income.
      *
-     * @param Account $account Account.
-     * @param array $attributes Attributes.
+     * @param Account $account Source (revenue) account to filter transactions by.
+     * @param array $attributes Report parameters containing 'accounts' (destination accounts), 'startDate', and 'endDate'.
      *
-     * @return array The resulting array.
+     * @return array Extracted deposit and transfer journal arrays received from the given source account.
      */
     #[Override]
     public function byIncome(Account $account, array $attributes): array

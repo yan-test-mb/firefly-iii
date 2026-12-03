@@ -51,7 +51,7 @@ final class AccountFormRequest extends FormRequest
     /**
      * Get all data.
      *
-     * @return array The account data.
+     * @return array Validated account attributes (name, type, currency, balances, IBAN/BIC, credit card, interest, notes, and role).
      */
     public function getAccountData(): array
     {
@@ -102,7 +102,7 @@ final class AccountFormRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for creating or updating an account.
      */
     public function rules(): array
     {
@@ -144,11 +144,11 @@ final class AccountFormRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

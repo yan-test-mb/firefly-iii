@@ -40,7 +40,7 @@ final class ConfigurationRequest extends FormRequest
     /**
      * Returns the data required by the controller.
      *
-     * @return array The configuration data.
+     * @return array Validated Firefly III system configuration flags (single-user mode, exchange rates, webhooks, URL protocols, etc.).
      */
     public function getConfigurationData(): array
     {
@@ -61,7 +61,7 @@ final class ConfigurationRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for system administration configuration settings.
      */
     public function rules(): array
     {
@@ -81,11 +81,11 @@ final class ConfigurationRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

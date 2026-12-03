@@ -37,7 +37,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 final class CreateController extends Controller
 {
     /**
-     * Create a new CreateController instance.
+     * Initialize the webhook creation controller and shared view title metadata.
      *
      */
     public function __construct()

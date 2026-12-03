@@ -76,10 +76,10 @@ final class ShowController extends Controller
     /**
      * Rescan bills for transactions.
      *
-     * @param Request $request Request.
-     * @param Bill $bill Bill.
+     * @param Request $request Incoming HTTP request.
+     * @param Bill $bill Bill model whose matching rules are re-run against existing transactions.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the bill detail page after rescanning transactions.
      */
     public function rescan(Request $request, Bill $bill): RedirectResponse
     {
@@ -121,8 +121,8 @@ final class ShowController extends Controller
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      *
-     * @param Request $request Request.
-     * @param Bill $bill Bill.
+     * @param Request $request Incoming HTTP request carrying pagination and date range parameters.
+     * @param Bill $bill Bill model whose matched transactions and schedule overview are displayed.
      */
     public function show(Request $request, Bill $bill): Factory|\Illuminate\Contracts\View\View
     {

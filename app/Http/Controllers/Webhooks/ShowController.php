@@ -55,11 +55,11 @@ final class ShowController extends Controller
     }
 
     /**
-     * Index.
+     * Display the details and delivery log of a webhook.
      *
-     * @param Webhook $webhook Webhook.
+     * @param Webhook $webhook Webhook model to display.
      *
-     * @return Factory|View The resulting Factory|View.
+     * @return Factory|View Rendered webhooks.show view.
      */
     public function index(Webhook $webhook): Factory|View
     {

@@ -59,9 +59,9 @@ final class DeleteController extends Controller
     /**
      * Delete a piggy bank.
      *
-     * @param ObjectGroup $objectGroup Object group.
+     * @param ObjectGroup $objectGroup ObjectGroup model to confirm deletion for.
      *
-     * @return Factory|View The resulting Factory|View.
+     * @return Factory|View Rendered object-groups.delete confirmation view listing associated piggy banks.
      */
     public function delete(ObjectGroup $objectGroup): Factory|View
     {
@@ -77,9 +77,9 @@ final class DeleteController extends Controller
     /**
      * Destroy the piggy bank.
      *
-     * @param ObjectGroup $objectGroup Object group.
+     * @param ObjectGroup $objectGroup ObjectGroup model to delete.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the previous object groups URL after deletion.
      */
     public function destroy(ObjectGroup $objectGroup): RedirectResponse
     {

@@ -62,9 +62,9 @@ final class HomeController extends Controller
      *
      * @throws Exception
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing the selected start/end date range or preset.
      *
-     * @return JsonResponse|RedirectResponse The resulting JsonResponse|RedirectResponse.
+     * @return JsonResponse|RedirectResponse JSON {"ok": "ok"} response for AJAX requests, or redirect back to the originating page.
      */
     public function dateRange(Request $request): JsonResponse|RedirectResponse
     {
@@ -130,9 +130,9 @@ final class HomeController extends Controller
      *
      * @throws FireflyException
      *
-     * @param AccountRepositoryInterface $repository Repository.
+     * @param AccountRepositoryInterface $repository Account repository used to check whether the user has any asset accounts.
      *
-     * @return mixed The resulting mixed.
+     * @return mixed Redirect to new-user.index when no accounts exist, otherwise the rendered dashboard view.
      */
     public function index(AccountRepositoryInterface $repository): mixed
     {

@@ -62,7 +62,7 @@ final class DeleteController extends Controller
      *
      * @return Factory|View
      *
-     * @param Rule $rule Rule.
+     * @param Rule $rule Rule model to confirm deletion for.
      */
     public function delete(Rule $rule): Factory|\Illuminate\Contracts\View\View
     {
@@ -77,9 +77,9 @@ final class DeleteController extends Controller
     /**
      * Actually destroy the given rule.
      *
-     * @param Rule $rule Rule.
+     * @param Rule $rule Rule model to delete.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the previous rules URL after deleting the rule.
      */
     public function destroy(Rule $rule): RedirectResponse
     {

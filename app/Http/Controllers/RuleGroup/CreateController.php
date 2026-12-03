@@ -81,7 +81,7 @@ final class CreateController extends Controller
      *
      * @return RedirectResponse
      *
-     * @param RuleGroupFormRequest $request Request.
+     * @param RuleGroupFormRequest $request Validated rule group creation request containing title, description, and active flag.
      */
     public function store(RuleGroupFormRequest $request)
     {

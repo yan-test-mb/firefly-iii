@@ -85,8 +85,8 @@ final class LinkController extends Controller
      *
      * @return Factory|RedirectResponse|View
      *
-     * @param Request $request Request.
-     * @param LinkType $linkType Link type.
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param LinkType $linkType Transaction journal link type model to confirm deletion for.
      */
     public function delete(Request $request, LinkType $linkType): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -119,10 +119,10 @@ final class LinkController extends Controller
     /**
      * Actually destroy the link.
      *
-     * @param Request $request Request.
-     * @param LinkType $linkType Link type.
+     * @param Request $request Incoming HTTP request optionally specifying a replacement link type ID to reassign links to.
+     * @param LinkType $linkType Transaction journal link type model to delete.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the previous link types index URL after deletion.
      */
     public function destroy(Request $request, LinkType $linkType): RedirectResponse
     {
@@ -142,8 +142,8 @@ final class LinkController extends Controller
      *
      * @return Factory|RedirectResponse|View
      *
-     * @param Request $request Request.
-     * @param LinkType $linkType Link type.
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param LinkType $linkType Transaction journal link type model to edit.
      */
     public function edit(Request $request, LinkType $linkType): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -190,7 +190,7 @@ final class LinkController extends Controller
      *
      * @return Factory|View
      *
-     * @param LinkType $linkType Link type.
+     * @param LinkType $linkType Transaction journal link type model whose linked journals are displayed.
      */
     public function show(LinkType $linkType): Factory|\Illuminate\Contracts\View\View
     {
@@ -213,7 +213,7 @@ final class LinkController extends Controller
      *
      * @return RedirectResponse
      *
-     * @param LinkTypeFormRequest $request Request.
+     * @param LinkTypeFormRequest $request Validated request containing name, inward, and outward labels for the new link type.
      */
     public function store(LinkTypeFormRequest $request)
     {
@@ -244,8 +244,8 @@ final class LinkController extends Controller
      *
      * @return RedirectResponse
      *
-     * @param LinkTypeFormRequest $request Request.
-     * @param LinkType $linkType Link type.
+     * @param LinkTypeFormRequest $request Validated request containing updated name, inward, and outward labels.
+     * @param LinkType $linkType Transaction journal link type model to update.
      */
     public function update(LinkTypeFormRequest $request, LinkType $linkType)
     {

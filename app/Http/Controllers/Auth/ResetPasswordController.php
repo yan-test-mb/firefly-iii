@@ -77,7 +77,7 @@ final class ResetPasswordController extends Controller
      *
      * @throws ValidationException
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing the password reset token, email, and new password.
      */
     public function reset(Request $request)
     {
@@ -117,7 +117,7 @@ final class ResetPasswordController extends Controller
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing the email query parameter.
      */
     public function showResetForm(Request $request, #[SensitiveParameter] $token = null)
     {

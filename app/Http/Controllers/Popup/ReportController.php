@@ -41,9 +41,9 @@ final class ReportController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing report popup query attributes (location, accounts, dates, budget, category).
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response containing the rendered popup report table HTML.
      */
     public function general(Request $request): JsonResponse
     {

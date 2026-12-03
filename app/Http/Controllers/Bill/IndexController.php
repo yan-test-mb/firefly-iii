@@ -69,7 +69,7 @@ final class IndexController extends Controller
     /**
      * Show all bills.
      *
-     * @return Application|Factory|\Illuminate\Contracts\Foundation\Application|View The resulting Application|Factory|\Illuminate\Contracts\Foundation\Application|View.
+     * @return Application|Factory|\Illuminate\Contracts\Foundation\Application|View Rendered bills.index view listing active and inactive bills with period status totals.
      */
     public function index(): Application|Factory|\Illuminate\Contracts\Foundation\Application|View
     {
@@ -152,10 +152,10 @@ final class IndexController extends Controller
     /**
      * Set the order of a bill.
      *
-     * @param Request $request Request.
-     * @param Bill $bill Bill.
+     * @param Request $request Incoming HTTP request containing the new order index and optional object group title.
+     * @param Bill $bill Bill model to reorder.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response {"data": "OK"} confirming the bill order was updated.
      */
     public function setOrder(Request $request, Bill $bill): JsonResponse
     {

@@ -37,9 +37,9 @@ use Illuminate\View\View;
 final class NotificationController extends Controller
 {
     /**
-     * Index.
+     * Display the administration notification settings page.
      *
-     * @return View The resulting View.
+     * @return View Rendered settings.notifications.index view with configured channels and toggles.
      */
     public function index(): View
     {
@@ -97,11 +97,11 @@ final class NotificationController extends Controller
     }
 
     /**
-     * Post index.
+     * Save administration notification channel credentials and toggle settings.
      *
-     * @param NotificationRequest $request Request.
+     * @param NotificationRequest $request Validated notification settings request.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the notification settings page.
      */
     public function postIndex(NotificationRequest $request): RedirectResponse
     {
@@ -129,11 +129,11 @@ final class NotificationController extends Controller
     }
 
     /**
-     * Test notification.
+     * Send a test notification to the requested channel and flash the result.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request specifying the notification channel to test.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the notification settings page with success or error feedback.
      */
     public function testNotification(Request $request): RedirectResponse
     {

@@ -75,8 +75,8 @@ final class EditController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
-     * @param Rule $rule Rule.
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param Rule $rule Rule model to edit.
      */
     public function edit(Request $request, Rule $rule): Factory|\Illuminate\Contracts\View\View
     {
@@ -158,8 +158,8 @@ final class EditController extends Controller
      *
      * @return RedirectResponse
      *
-     * @param RuleFormRequest $request Request.
-     * @param Rule $rule Rule.
+     * @param RuleFormRequest $request Validated rule update request containing updated triggers, actions, and flags.
+     * @param Rule $rule Rule model to update.
      */
     public function update(RuleFormRequest $request, Rule $rule)
     {

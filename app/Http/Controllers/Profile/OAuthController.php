@@ -45,10 +45,10 @@ final class OAuthController extends Controller
     protected bool $internalAuth;
 
     /**
-     * Create a new OAuthController instance.
+     * Initialize the OAuth controller with Passport client repository and validation factory.
      *
-     * @param ClientRepository $clients Clients.
-     * @param ValidationFactory $validation Validation.
+     * @param ClientRepository $clients Laravel Passport client repository.
+     * @param ValidationFactory $validation Laravel validation factory used to validate OAuth client inputs.
      */
     public function __construct(
         protected ClientRepository $clients,
@@ -68,12 +68,12 @@ final class OAuthController extends Controller
     }
 
     /**
-     * Destroy client.
+     * Revoke and delete an OAuth client belonging to the authenticated user.
      *
-     * @param Request $request Request.
-     * @param string $clientId Client ID.
+     * @param Request $request Incoming HTTP request with the authenticated user.
+     * @param string $clientId ID of the OAuth client to delete.
      *
-     * @return Response The resulting Response.
+     * @return Response HTTP 204 No Content response on success, or HTTP 404 when the client is not found.
      */
     public function destroyClient(Request $request, string $clientId): Response
     {
@@ -99,12 +99,12 @@ final class OAuthController extends Controller
     }
 
     /**
-     * Destroy personal access token.
+     * Revoke a personal access token belonging to the authenticated user.
      *
-     * @param Request $request Request.
-     * @param string $tokenId Token ID.
+     * @param Request $request Incoming HTTP request with the authenticated user.
+     * @param string $tokenId ID of the personal access token to revoke.
      *
-     * @return Response The resulting Response.
+     * @return Response HTTP 204 No Content response on success, or HTTP 404 when the token is not found.
      */
     public function destroyPersonalAccessToken(Request $request, string $tokenId): Response
     {
@@ -137,9 +137,9 @@ final class OAuthController extends Controller
     }
 
     /**
-     * List clients.
+     * List all active OAuth clients belonging to the authenticated user.
      *
-     * @return JsonResponse The clients.
+     * @return JsonResponse JSON array of the user's non-revoked OAuth clients.
      */
     public function listClients(): JsonResponse
     {
@@ -162,9 +162,9 @@ final class OAuthController extends Controller
     }
 
     /**
-     * List personal access tokens.
+     * List all active personal access tokens belonging to the authenticated user.
      *
-     * @return JsonResponse The personal access tokens.
+     * @return JsonResponse JSON array of the user's personal access tokens.
      */
     public function listPersonalAccessTokens(): JsonResponse
     {
@@ -184,12 +184,12 @@ final class OAuthController extends Controller
     }
 
     /**
-     * Regenerate client secret.
+     * Regenerate the secret of an OAuth client owned by the authenticated user.
      *
-     * @param Request $request Request.
-     * @param string $clientId Client ID.
+     * @param Request $request Incoming HTTP request with the authenticated user.
+     * @param string $clientId ID of the OAuth client whose secret is regenerated.
      *
-     * @return JsonResponse|Response The resulting JsonResponse|Response.
+     * @return JsonResponse|Response JSON representation of the updated client including its new plain secret, or HTTP 404 if not found.
      */
     public function regenerateClientSecret(Request $request, string $clientId): JsonResponse|Response
     {
@@ -206,11 +206,11 @@ final class OAuthController extends Controller
     }
 
     /**
-     * Store client.
+     * Create a new OAuth client for the authenticated user.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing client name, redirect URI, and confidential flag.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON representation of the created OAuth client including its plain secret.
      */
     public function storeClient(Request $request): JsonResponse
     {
@@ -235,11 +235,11 @@ final class OAuthController extends Controller
     }
 
     /**
-     * Store personal access token.
+     * Create a new personal access token for the authenticated user.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing the token name.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON representation of the newly created personal access token.
      */
     public function storePersonalAccessToken(Request $request): JsonResponse
     {
@@ -251,12 +251,12 @@ final class OAuthController extends Controller
     }
 
     /**
-     * Update client.
+     * Update the name and redirect URIs of an existing OAuth client.
      *
-     * @param Request $request Request.
-     * @param string $clientId Client ID.
+     * @param Request $request Incoming HTTP request containing updated name and comma-separated redirect URIs.
+     * @param string $clientId ID of the OAuth client to update.
      *
-     * @return Client|Response The resulting Client|Response.
+     * @return Client|Response Updated Passport Client model, or HTTP 404 Response when the client is not found.
      */
     public function updateClient(Request $request, string $clientId): Client|Response
     {

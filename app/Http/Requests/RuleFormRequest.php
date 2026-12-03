@@ -44,11 +44,11 @@ final class RuleFormRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Replace amount trigger.
+     * Normalize a "0" value on amount-based rule triggers to "0.00".
      *
-     * @param array $array Array.
+     * @param array $array Rule trigger array containing "type" and "value" keys.
      *
-     * @return array The resulting array.
+     * @return array Normalized rule trigger array with zero amount values formatted as "0.00".
      */
     public static function replaceAmountTrigger(array $array): array
     {
@@ -78,7 +78,7 @@ final class RuleFormRequest extends FormRequest
     /**
      * Get all data for controller.
      *
-     * @return array The rule data.
+     * @return array Validated rule payload (title, group ID, trigger moment, flags, triggers, and actions).
      */
     public function getRuleData(): array
     {
@@ -99,7 +99,7 @@ final class RuleFormRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for creating or updating an automation rule and its triggers/actions.
      */
     public function rules(): array
     {
@@ -138,11 +138,11 @@ final class RuleFormRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

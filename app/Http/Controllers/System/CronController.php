@@ -34,9 +34,9 @@ use Illuminate\Support\Facades\Log;
 final class CronController
 {
     /**
-     * Cron.
+     * Return an HTTP 500 notice that the legacy web cron endpoint moved to the API.
      *
-     * @return Response|ResponseFactory The resulting Response|ResponseFactory.
+     * @return Response|ResponseFactory HTTP 500 text response pointing callers to GET /api/v1/cron/[token].
      */
     public function cron(): Response|ResponseFactory
     {

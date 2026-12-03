@@ -38,7 +38,7 @@ final class PreferencesRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for user notification and preference settings.
      */
     public function rules(): array
     {

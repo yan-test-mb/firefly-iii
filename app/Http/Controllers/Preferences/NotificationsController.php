@@ -31,7 +31,7 @@ use Illuminate\View\View;
 final class NotificationsController extends Controller
 {
     /**
-     * Create a new NotificationsController instance.
+     * Initialize the user notification preferences controller and shared view titles.
      *
      */
     public function __construct()
@@ -48,9 +48,9 @@ final class NotificationsController extends Controller
     }
 
     /**
-     * Index.
+     * Display the user notification preferences page.
      *
-     * @return View The resulting View.
+     * @return View Rendered preferences.notifications.index view.
      */
     public function index(): View
     {

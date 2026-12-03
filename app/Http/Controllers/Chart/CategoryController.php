@@ -69,9 +69,9 @@ final class CategoryController extends Controller
      * Show an overview for a category for all time, per month/week/year.
      * TODO test method, for category refactor.
      *
-     * @param Category $category Category.
+     * @param Category $category Category model whose all-time income and expense history is charted.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON chart dataset of all-time income and expenses for the category.
      */
     public function all(Category $category): JsonResponse
     {
@@ -106,7 +106,7 @@ final class CategoryController extends Controller
      * Shows the category chart on the front page.
      * TODO test method for category refactor.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON bar chart dataset of spending per category for the current session period.
      */
     public function frontPage(): JsonResponse
     {
@@ -136,12 +136,12 @@ final class CategoryController extends Controller
      * Chart report.
      * TODO test method for category refactor.
      *
-     * @param Category $category Category.
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Category $category Category model to chart.
+     * @param Collection $accounts Collection of Account models restricting included transactions.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON chart dataset of category income and expenses across the report period.
      */
     public function reportPeriod(Category $category, Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {
@@ -166,11 +166,11 @@ final class CategoryController extends Controller
      * Chart for period for transactions without a category.
      * TODO test me.
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models restricting included transactions.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON chart dataset of uncategorized income and expenses across the report period.
      */
     public function reportPeriodNoCategory(Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {
@@ -196,10 +196,10 @@ final class CategoryController extends Controller
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      *
-     * @param Category $category Category.
-     * @param Carbon $date Date.
+     * @param Category $category Category model to chart.
+     * @param Carbon $date Reference Carbon date identifying the specific period to display.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON chart dataset of category income and expenses for the period containing the given date.
      */
     public function specificPeriod(Category $category, Carbon $date): JsonResponse
     {

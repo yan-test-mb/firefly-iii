@@ -70,7 +70,7 @@ final class ShowController extends Controller
     /**
      * @return JsonResponse
      *
-     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param TransactionGroup $transactionGroup TransactionGroup model whose expanded JSON structure is returned for debugging.
      */
     public function debugShow(TransactionGroup $transactionGroup)
     {
@@ -78,11 +78,11 @@ final class ShowController extends Controller
     }
 
     /**
-     * Redirect to group.
+     * Redirect from a transaction journal URL to its parent transaction group page.
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal TransactionJournal model whose parent group is shown.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to the transactions.show route for the journal's transaction group.
      */
     public function redirectToGroup(TransactionJournal $journal): RedirectResponse
     {
@@ -94,7 +94,7 @@ final class ShowController extends Controller
      *
      * @throws FireflyException
      *
-     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param TransactionGroup $transactionGroup TransactionGroup model whose splits, links, and attachments are displayed.
      */
     public function show(TransactionGroup $transactionGroup): Factory|\Illuminate\Contracts\View\View
     {

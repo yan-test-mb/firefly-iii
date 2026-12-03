@@ -84,8 +84,8 @@ final class EditController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
-     * @param Recurrence $recurrence Recurrence.
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param Recurrence $recurrence Recurrence model to edit.
      */
     public function edit(Request $request, Recurrence $recurrence): Factory|\Illuminate\Contracts\View\View
     {
@@ -186,8 +186,8 @@ final class EditController extends Controller
      *
      * @throws FireflyException
      *
-     * @param RecurrenceFormRequest $request Request.
-     * @param Recurrence $recurrence Recurrence.
+     * @param RecurrenceFormRequest $request Validated recurrence update request containing updated schedule and transaction fields.
+     * @param Recurrence $recurrence Recurrence model to update.
      */
     public function update(RecurrenceFormRequest $request, Recurrence $recurrence)
     {

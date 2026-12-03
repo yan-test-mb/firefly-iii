@@ -37,7 +37,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 final class IndexController extends Controller
 {
     /**
-     * Create a new IndexController instance.
+     * Initialize the webhooks index controller and shared view title metadata.
      *
      */
     public function __construct()

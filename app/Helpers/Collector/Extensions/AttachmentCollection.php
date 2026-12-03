@@ -36,11 +36,11 @@ use Illuminate\Support\Facades\Log;
 trait AttachmentCollection
 {
     /**
-     * Attachment name contains.
+     * Filter transactions to those with an attachment whose filename or title contains the given text (case-insensitive).
      *
-     * @param string $name Name.
+     * @param string $name Substring to search for in attachment filenames and titles.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNameContains(string $name): GroupCollectorInterface
     {
@@ -74,11 +74,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment name does not contain.
+     * Filter transactions to those with an attachment whose filename and title do not contain the given text (case-insensitive).
      *
-     * @param string $name Name.
+     * @param string $name Substring that must not appear in the attachment filename or title.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNameDoesNotContain(string $name): GroupCollectorInterface
     {
@@ -114,11 +114,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment name does not end.
+     * Filter transactions to those with an attachment whose filename and title do not end with the given text (case-insensitive).
      *
-     * @param string $name Name.
+     * @param string $name Suffix that the attachment filename and title must not end with.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNameDoesNotEnd(string $name): GroupCollectorInterface
     {
@@ -154,11 +154,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment name does not start.
+     * Filter transactions to those with an attachment whose filename and title do not start with the given text (case-insensitive).
      *
-     * @param string $name Name.
+     * @param string $name Prefix that the attachment filename and title must not start with.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNameDoesNotStart(string $name): GroupCollectorInterface
     {
@@ -194,11 +194,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment name ends.
+     * Filter transactions to those with an attachment whose filename or title ends with the given text (case-insensitive).
      *
-     * @param string $name Name.
+     * @param string $name Suffix to match against attachment filenames and titles.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNameEnds(string $name): GroupCollectorInterface
     {
@@ -226,11 +226,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment name is.
+     * Filter transactions to those with an attachment whose filename or title matches the given string exactly.
      *
-     * @param string $name Name.
+     * @param string $name Exact filename or title to match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNameIs(string $name): GroupCollectorInterface
     {
@@ -256,11 +256,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment name is not.
+     * Filter transactions to those with an attachment whose filename and title do not equal the given string.
      *
-     * @param string $name Name.
+     * @param string $name Exact filename or title to exclude.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNameIsNot(string $name): GroupCollectorInterface
     {
@@ -286,11 +286,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment name starts.
+     * Filter transactions to those with an attachment whose filename or title starts with the given text (case-insensitive).
      *
-     * @param string $name Name.
+     * @param string $name Prefix to match against attachment filenames and titles.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNameStarts(string $name): GroupCollectorInterface
     {
@@ -318,11 +318,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment notes are.
+     * Filter transactions to those with an attachment whose non-empty notes equal the given text.
      *
-     * @param string $value Value.
+     * @param string $value Exact attachment note text to match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNotesAre(string $value): GroupCollectorInterface
     {
@@ -350,11 +350,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment notes are not.
+     * Filter transactions to those with an attachment whose non-empty notes do not equal the given text.
      *
-     * @param string $value Value.
+     * @param string $value Exact attachment note text to exclude.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNotesAreNot(string $value): GroupCollectorInterface
     {
@@ -382,11 +382,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment notes contains.
+     * Filter transactions to those with an attachment whose non-empty notes contain the given text (case-insensitive).
      *
-     * @param string $value Value.
+     * @param string $value Substring to search for in attachment notes.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNotesContains(string $value): GroupCollectorInterface
     {
@@ -414,11 +414,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment notes do not contain.
+     * Filter transactions to those with an attachment whose non-empty notes do not contain the given text (case-insensitive).
      *
-     * @param string $value Value.
+     * @param string $value Substring that must not appear in attachment notes.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNotesDoNotContain(string $value): GroupCollectorInterface
     {
@@ -446,11 +446,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment notes do not end.
+     * Filter transactions to those with an attachment whose non-empty notes do not end with the given text (case-insensitive).
      *
-     * @param string $value Value.
+     * @param string $value Suffix that attachment notes must not end with.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNotesDoNotEnd(string $value): GroupCollectorInterface
     {
@@ -479,11 +479,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment notes do not start.
+     * Filter transactions to those with an attachment whose non-empty notes do not start with the given text (case-insensitive).
      *
-     * @param string $value Value.
+     * @param string $value Prefix that attachment notes must not start with.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNotesDoNotStart(string $value): GroupCollectorInterface
     {
@@ -511,11 +511,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment notes ends.
+     * Filter transactions to those with an attachment whose non-empty notes end with the given text (case-insensitive).
      *
-     * @param string $value Value.
+     * @param string $value Suffix to match at the end of attachment notes.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNotesEnds(string $value): GroupCollectorInterface
     {
@@ -543,11 +543,11 @@ trait AttachmentCollection
     }
 
     /**
-     * Attachment notes starts.
+     * Filter transactions to those with an attachment whose non-empty notes start with the given text (case-insensitive).
      *
-     * @param string $value Value.
+     * @param string $value Prefix to match at the start of attachment notes.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function attachmentNotesStarts(string $value): GroupCollectorInterface
     {
@@ -577,7 +577,7 @@ trait AttachmentCollection
     /**
      * Has attachments
      *
-     * @return GroupCollectorInterface True if "has attachments" applies, false otherwise.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function hasAttachments(): GroupCollectorInterface
     {
@@ -592,7 +592,7 @@ trait AttachmentCollection
     /**
      * Has attachments
      *
-     * @return GroupCollectorInterface True if "has no attachments" applies, false otherwise.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function hasNoAttachments(): GroupCollectorInterface
     {
@@ -612,9 +612,9 @@ trait AttachmentCollection
     }
 
     /**
-     * With attachment information.
+     * Join the attachments table and include attachment metadata fields in query results.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withAttachmentInformation(): GroupCollectorInterface
     {

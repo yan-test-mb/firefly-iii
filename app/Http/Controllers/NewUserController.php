@@ -84,10 +84,10 @@ final class NewUserController extends Controller
     /**
      * Store his new settings.
      *
-     * @param NewUserFormRequest $request Request.
-     * @param CurrencyRepositoryInterface $currencyRepository Currency repository.
+     * @param NewUserFormRequest $request Validated new-user setup request containing initial bank, savings, and credit card details.
+     * @param CurrencyRepositoryInterface $currencyRepository Currency repository used to resolve currencies for the initial accounts.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to the application index page after creating the initial accounts.
      */
     public function submit(NewUserFormRequest $request, CurrencyRepositoryInterface $currencyRepository): RedirectResponse
     {

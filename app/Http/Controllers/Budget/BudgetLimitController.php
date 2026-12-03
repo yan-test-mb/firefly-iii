@@ -82,9 +82,9 @@ final class BudgetLimitController extends Controller
     /**
      * @return Factory|View
      *
-     * @param Budget $budget Budget.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Budget $budget Budget model to create a new limit for.
+     * @param Carbon $start Inclusive start date of the budget limit period.
+     * @param Carbon $end Inclusive end date of the budget limit period.
      */
     public function create(Budget $budget, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -107,11 +107,11 @@ final class BudgetLimitController extends Controller
     }
 
     /**
-     * Delete.
+     * Delete a budget limit and redirect to the budgets overview.
      *
-     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param BudgetLimit $budgetLimit BudgetLimit model to delete.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to the budgets index page.
      */
     public function delete(BudgetLimit $budgetLimit): RedirectResponse
     {
@@ -124,7 +124,7 @@ final class BudgetLimitController extends Controller
     /**
      * @return Factory|View
      *
-     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param BudgetLimit $budgetLimit BudgetLimit model to edit.
      */
     public function edit(BudgetLimit $budgetLimit): Factory|\Illuminate\Contracts\View\View
     {
@@ -136,7 +136,7 @@ final class BudgetLimitController extends Controller
     /**
      * @return Factory|View
      *
-     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param BudgetLimit $budgetLimit BudgetLimit model whose details and notes are displayed.
      */
     public function show(BudgetLimit $budgetLimit): Factory|\Illuminate\Contracts\View\View
     {
@@ -150,9 +150,9 @@ final class BudgetLimitController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing budget ID, currency, amount, and date range.
      *
-     * @return JsonResponse|RedirectResponse The resulting JsonResponse|RedirectResponse.
+     * @return JsonResponse|RedirectResponse JSON response with the updated limit data for AJAX calls, or redirect to the budgets index.
      */
     public function store(Request $request): JsonResponse|RedirectResponse
     {
@@ -240,12 +240,12 @@ final class BudgetLimitController extends Controller
     }
 
     /**
-     * Update.
+     * Update an existing budget limit amount, dates, or notes.
      *
-     * @param Request $request Request.
-     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param Request $request Incoming HTTP request containing updated budget limit fields.
+     * @param BudgetLimit $budgetLimit BudgetLimit model to update.
      *
-     * @return JsonResponse|RedirectResponse The resulting JsonResponse|RedirectResponse.
+     * @return JsonResponse|RedirectResponse JSON response with updated budget totals for AJAX calls, or redirect to the budgets index.
      */
     public function update(Request $request, BudgetLimit $budgetLimit): JsonResponse|RedirectResponse
     {

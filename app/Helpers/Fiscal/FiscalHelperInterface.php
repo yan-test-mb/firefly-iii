@@ -36,7 +36,7 @@ interface FiscalHelperInterface
      *
      * @return Carbon date object
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date Reference date within the fiscal year.
      */
     public function endOfFiscalYear(Carbon $date): Carbon;
 
@@ -46,7 +46,7 @@ interface FiscalHelperInterface
      *
      * @return Carbon date object
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date Reference date within the fiscal year.
      */
     public function startOfFiscalYear(Carbon $date): Carbon;
 }

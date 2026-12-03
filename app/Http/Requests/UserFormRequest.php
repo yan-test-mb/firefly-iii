@@ -42,7 +42,7 @@ final class UserFormRequest extends FormRequest
     /**
      * Get data for controller.
      *
-     * @return array The user data.
+     * @return array Validated user administration attributes (email, blocked status/code, password, and is_owner flag).
      */
     public function getUserData(): array
     {
@@ -58,7 +58,7 @@ final class UserFormRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for creating or updating a user in admin settings.
      */
     public function rules(): array
     {
@@ -73,11 +73,11 @@ final class UserFormRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

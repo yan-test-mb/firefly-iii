@@ -61,14 +61,14 @@ final class TagReportController extends Controller
     }
 
     /**
-     * Budget expense.
+     * Generate a pie chart of tag report expenses grouped by budget.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of tagged expenses grouped by budget.
      */
     public function budgetExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
@@ -99,14 +99,14 @@ final class TagReportController extends Controller
     }
 
     /**
-     * Category expense.
+     * Generate a pie chart of tag report expenses grouped by category.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of tagged expenses grouped by category.
      */
     public function categoryExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
@@ -137,14 +137,14 @@ final class TagReportController extends Controller
     }
 
     /**
-     * Category income.
+     * Generate a pie chart of tag report income grouped by category.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of tagged income grouped by category.
      */
     public function categoryIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
@@ -175,14 +175,14 @@ final class TagReportController extends Controller
     }
 
     /**
-     * Destination expense.
+     * Generate a pie chart of tag report expenses grouped by destination account.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of tagged expenses grouped by destination account.
      */
     public function destinationExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
@@ -213,14 +213,14 @@ final class TagReportController extends Controller
     }
 
     /**
-     * Destination income.
+     * Generate a pie chart of tag report income grouped by destination asset account.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of tagged income grouped by destination account.
      */
     public function destinationIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
@@ -253,12 +253,12 @@ final class TagReportController extends Controller
     /**
      * Generate main tag overview chart.
      *
-     * @param Collection $accounts Accounts.
-     * @param Tag $tag Tag.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Tag $tag Tag model whose periodic income and expenses are charted.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON chart dataset of income and expenses for the tag over the report period.
      */
     public function mainChart(Collection $accounts, Tag $tag, Carbon $start, Carbon $end): JsonResponse
     {
@@ -317,14 +317,14 @@ final class TagReportController extends Controller
     }
 
     /**
-     * Source expense.
+     * Generate a pie chart of tag report expenses grouped by source asset account.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of tagged expenses grouped by source account.
      */
     public function sourceExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
@@ -355,14 +355,14 @@ final class TagReportController extends Controller
     }
 
     /**
-     * Source income.
+     * Generate a pie chart of tag report income grouped by source revenue account.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of tagged income grouped by source account.
      */
     public function sourceIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
@@ -393,14 +393,14 @@ final class TagReportController extends Controller
     }
 
     /**
-     * Tag expense.
+     * Generate a pie chart of tag report expenses grouped by tag.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of expenses grouped by tag.
      */
     public function tagExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
@@ -429,14 +429,14 @@ final class TagReportController extends Controller
     }
 
     /**
-     * Tag income.
+     * Generate a pie chart of tag report income grouped by tag.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of income grouped by tag.
      */
     public function tagIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {

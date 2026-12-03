@@ -42,8 +42,8 @@ final class AcceptHeaders
      * @throws BadHttpHeaderException
      * @throws PcreException
      *
-     * @param Request $request Request.
-     * @param callable $next Next.
+     * @param Request $request Incoming HTTP request whose Accept, Content-Type, and X-Trace-Id headers are validated.
+     * @param callable $next Next middleware callback in the HTTP pipeline.
      */
     public function handle(Request $request, callable $next): mixed
     {

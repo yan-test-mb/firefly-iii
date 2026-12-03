@@ -41,8 +41,8 @@ final class IsAdmin
      *
      * @return mixed
      *
-     * @param Request $request Request.
-     * @param Closure $next Next.
+     * @param Request $request Incoming HTTP request requiring an authenticated user with the "owner" role.
+     * @param Closure $next Next middleware callback invoked when the user is authorized as admin.
      */
     public function handle(Request $request, Closure $next, $guard = null)
     {

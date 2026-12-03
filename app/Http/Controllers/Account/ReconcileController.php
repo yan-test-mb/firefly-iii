@@ -78,9 +78,9 @@ final class ReconcileController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Account $account Account.
-     * @param Carbon|null $start Start.
-     * @param Carbon|null $end End.
+     * @param Account $account Asset account model to reconcile.
+     * @param Carbon|null $start Inclusive start date of the reconciliation period, or null to use the session range.
+     * @param Carbon|null $end Inclusive end date of the reconciliation period, or null to use the session range.
      *                                              */
     public function reconcile(
         Account $account,
@@ -173,12 +173,12 @@ final class ReconcileController extends Controller
      *
      * @throws DuplicateTransactionException
      *
-     * @param ReconciliationStoreRequest $request Request.
-     * @param Account $account Account.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param ReconciliationStoreRequest $request Validated reconciliation request containing balances and selected journal IDs.
+     * @param Account $account Asset account model being reconciled.
+     * @param Carbon $start Inclusive start date of the reconciled period.
+     * @param Carbon $end Inclusive end date of the reconciled period.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to the account detail page after creating the reconciliation transaction.
      */
     public function submit(ReconciliationStoreRequest $request, Account $account, Carbon $start, Carbon $end): RedirectResponse
     {

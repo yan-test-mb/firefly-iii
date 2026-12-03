@@ -66,7 +66,7 @@ final class CreateController extends Controller
      *
      * @return Factory|View
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request used to store the return URL.
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -86,7 +86,7 @@ final class CreateController extends Controller
      *
      * @throws FireflyException
      *
-     * @param CategoryFormRequest $request Request.
+     * @param CategoryFormRequest $request Validated category creation request containing name, notes, and optional object group.
      */
     public function store(CategoryFormRequest $request)
     {

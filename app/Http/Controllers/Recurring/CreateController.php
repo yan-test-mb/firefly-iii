@@ -78,7 +78,7 @@ final class CreateController extends Controller
      *
      * @return Factory|View
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request used to store the return URL and prefill defaults.
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -127,10 +127,10 @@ final class CreateController extends Controller
     /**
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      *
-     * @param Request $request Request.
-     * @param TransactionJournal $journal Journal.
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param TransactionJournal $journal Existing TransactionJournal whose attributes prefill the new recurrence form.
      *
-     * @return Factory|\Illuminate\Contracts\View\View The Factory|\Illuminate\Contracts\View\View from journal.
+     * @return Factory|\Illuminate\Contracts\View\View Rendered recurring.create view prefilled from the given transaction journal.
      */
     public function createFromJournal(Request $request, TransactionJournal $journal): Factory|\Illuminate\Contracts\View\View
     {
@@ -228,7 +228,7 @@ final class CreateController extends Controller
      *
      * @throws FireflyException
      *
-     * @param RecurrenceFormRequest $request Request.
+     * @param RecurrenceFormRequest $request Validated recurrence creation request containing schedule and transaction split definitions.
      */
     public function store(RecurrenceFormRequest $request)
     {

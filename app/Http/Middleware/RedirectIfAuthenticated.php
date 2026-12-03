@@ -40,7 +40,7 @@ final class RedirectIfAuthenticated
      *
      * @return mixed
      *
-     * @param Closure $next Next.
+     * @param Closure $next Next middleware callback invoked when the user is not authenticated.
      */
     public function handle($request, Closure $next, $guard = null)
     {

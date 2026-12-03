@@ -64,9 +64,9 @@ final class CreateController extends Controller
     /**
      * Create a new bill.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request used to store the previous URL for redirection.
      *
-     * @return Factory|View The resulting Factory|View.
+     * @return Factory|View Rendered bills.create view with available repeat periods.
      */
     public function create(Request $request): Factory|View
     {
@@ -91,9 +91,9 @@ final class CreateController extends Controller
     /**
      * Store a new bill.
      *
-     * @param BillStoreRequest $request Request.
+     * @param BillStoreRequest $request Validated bill creation request containing schedule and amount bounds.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to the new bill, create form on failure or create_another, or previous page.
      */
     public function store(BillStoreRequest $request): RedirectResponse
     {

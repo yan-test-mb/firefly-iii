@@ -65,9 +65,9 @@ final class RecurrenceController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing recurrence schedule parameters (type, moment, skip, first_date).
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON array of upcoming recurrence dates, or empty JSON when inputs are invalid.
      */
     public function events(Request $request): JsonResponse
     {
@@ -176,9 +176,9 @@ final class RecurrenceController extends Controller
     /**
      * Suggests repetition moments.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request containing a date string to derive recurrence repetition suggestions from.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON map of suggested repetition options for the submitted date, or empty JSON if invalid.
      */
     public function suggest(Request $request): JsonResponse
     {

@@ -64,9 +64,9 @@ final class DeleteController extends Controller
     /**
      * Shows the form that allows a user to delete a transaction journal.
      *
-     * @param TransactionGroup $group Group.
+     * @param TransactionGroup $group TransactionGroup model to confirm deletion for.
      *
-     * @return Factory|Redirector|RedirectResponse|View The resulting Factory|Redirector|RedirectResponse|View.
+     * @return Factory|Redirector|RedirectResponse|View Rendered transactions.delete view, or redirect when the group is an opening balance / reconciliation.
      */
     public function delete(TransactionGroup $group): Factory|Redirector|RedirectResponse|View
     {
@@ -99,9 +99,9 @@ final class DeleteController extends Controller
     /**
      * Actually destroys the journal.
      *
-     * @param TransactionGroup $group Group.
+     * @param TransactionGroup $group TransactionGroup model to delete.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the previous transactions URL after deleting the group.
      */
     public function destroy(TransactionGroup $group): RedirectResponse
     {

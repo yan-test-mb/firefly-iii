@@ -19,7 +19,7 @@ final class CatchBlockedUsers
      *
      * @throws AuthenticationException
      *
-     * @param Closure $next Next.
+     * @param Closure $next Next middleware callback invoked when the authenticated user is not blocked.
      */
     public function handle($request, Closure $next)
     {

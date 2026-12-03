@@ -44,11 +44,11 @@ use function Safe\json_encode;
 trait MetaCollection
 {
     /**
-     * Exclude bills.
+     * Exclude transactions linked to any of the given bills (unlinked transactions remain included).
      *
-     * @param Collection $bills Bills.
+     * @param Collection $bills Collection of Bill models whose IDs are excluded.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeBills(Collection $bills): GroupCollectorInterface
     {
@@ -64,9 +64,9 @@ trait MetaCollection
     /**
      * Exclude a specific budget.
      *
-     * @param Budget $budget Budget.
+     * @param Budget $budget Budget model to exclude from results (unbudgeted transactions remain included).
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeBudget(Budget $budget): GroupCollectorInterface
     {
@@ -81,11 +81,11 @@ trait MetaCollection
     }
 
     /**
-     * Exclude budgets.
+     * Exclude transactions linked to any of the given budgets (unbudgeted transactions remain included).
      *
-     * @param Collection $budgets Budgets.
+     * @param Collection $budgets Collection of Budget models whose IDs are excluded.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeBudgets(Collection $budgets): GroupCollectorInterface
     {
@@ -101,11 +101,11 @@ trait MetaCollection
     }
 
     /**
-     * Exclude categories.
+     * Exclude transactions linked to any of the given categories (uncategorized transactions remain included).
      *
-     * @param Collection $categories Categories.
+     * @param Collection $categories Collection of Category models whose IDs are excluded.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeCategories(Collection $categories): GroupCollectorInterface
     {
@@ -123,9 +123,9 @@ trait MetaCollection
     /**
      * Exclude a specific category.
      *
-     * @param Category $category Category.
+     * @param Category $category Category model to exclude from results (uncategorized transactions remain included).
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeCategory(Category $category): GroupCollectorInterface
     {
@@ -140,11 +140,11 @@ trait MetaCollection
     }
 
     /**
-     * Exclude external ID.
+     * Exclude transactions whose active external_id metadata equals the given value.
      *
-     * @param string $externalId External ID.
+     * @param string $externalId External ID string to exclude.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeExternalId(string $externalId): GroupCollectorInterface
     {
@@ -157,11 +157,11 @@ trait MetaCollection
     }
 
     /**
-     * Exclude external url.
+     * Exclude transactions whose external_url metadata equals the given URL.
      *
-     * @param string $url Url.
+     * @param string $url External URL string to exclude.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeExternalUrl(string $url): GroupCollectorInterface
     {
@@ -173,11 +173,11 @@ trait MetaCollection
     }
 
     /**
-     * Exclude internal reference.
+     * Exclude transactions whose internal_reference metadata contains the given substring.
      *
-     * @param string $internalReference Internal reference.
+     * @param string $internalReference Internal reference substring to exclude.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeInternalReference(string $internalReference): GroupCollectorInterface
     {
@@ -192,11 +192,11 @@ trait MetaCollection
     }
 
     /**
-     * Exclude recurrence ID.
+     * Exclude transactions whose recurrence_id metadata equals the given recurring transaction ID.
      *
-     * @param string $recurringId Recurring ID.
+     * @param string $recurringId Recurring transaction ID string to exclude.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function excludeRecurrenceId(string $recurringId): GroupCollectorInterface
     {
@@ -208,11 +208,11 @@ trait MetaCollection
     }
 
     /**
-     * External ID contains.
+     * Filter transactions to those whose external_id metadata contains the given substring.
      *
-     * @param string $externalId External ID.
+     * @param string $externalId Substring to match within the external_id metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalIdContains(string $externalId): GroupCollectorInterface
     {
@@ -227,11 +227,11 @@ trait MetaCollection
     }
 
     /**
-     * External ID does not contain.
+     * Filter transactions to those whose external_id metadata does not contain the given substring.
      *
-     * @param string $externalId External ID.
+     * @param string $externalId Substring that must not appear in the external_id metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalIdDoesNotContain(string $externalId): GroupCollectorInterface
     {
@@ -246,11 +246,11 @@ trait MetaCollection
     }
 
     /**
-     * External ID does not end.
+     * Filter transactions to those whose external_id metadata does not end with the given suffix.
      *
-     * @param string $externalId External ID.
+     * @param string $externalId Suffix that the external_id metadata value must not end with.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalIdDoesNotEnd(string $externalId): GroupCollectorInterface
     {
@@ -265,11 +265,11 @@ trait MetaCollection
     }
 
     /**
-     * External ID does not start.
+     * Filter transactions by external_id metadata prefix match.
      *
-     * @param string $externalId External ID.
+     * @param string $externalId Prefix string matched against the external_id metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalIdDoesNotStart(string $externalId): GroupCollectorInterface
     {
@@ -284,11 +284,11 @@ trait MetaCollection
     }
 
     /**
-     * External ID ends.
+     * Filter transactions to those whose external_id metadata ends with the given suffix.
      *
-     * @param string $externalId External ID.
+     * @param string $externalId Suffix to match at the end of the external_id metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalIdEnds(string $externalId): GroupCollectorInterface
     {
@@ -303,11 +303,11 @@ trait MetaCollection
     }
 
     /**
-     * External ID starts.
+     * Filter transactions to those whose external_id metadata starts with the given prefix.
      *
-     * @param string $externalId External ID.
+     * @param string $externalId Prefix to match at the start of the external_id metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalIdStarts(string $externalId): GroupCollectorInterface
     {
@@ -322,11 +322,11 @@ trait MetaCollection
     }
 
     /**
-     * External url contains.
+     * Filter transactions to those whose external_url metadata contains the given substring.
      *
-     * @param string $url Url.
+     * @param string $url Substring to match within the external_url metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalUrlContains(string $url): GroupCollectorInterface
     {
@@ -340,11 +340,11 @@ trait MetaCollection
     }
 
     /**
-     * External url does not contain.
+     * Filter transactions to those whose external_url metadata does not contain the given substring.
      *
-     * @param string $url Url.
+     * @param string $url Substring that must not appear in the external_url metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalUrlDoesNotContain(string $url): GroupCollectorInterface
     {
@@ -358,11 +358,11 @@ trait MetaCollection
     }
 
     /**
-     * External url does not end.
+     * Filter transactions to those whose external_url metadata does not end with the given suffix.
      *
-     * @param string $url Url.
+     * @param string $url Suffix that the external_url metadata value must not end with.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalUrlDoesNotEnd(string $url): GroupCollectorInterface
     {
@@ -376,11 +376,11 @@ trait MetaCollection
     }
 
     /**
-     * External url does not start.
+     * Filter transactions to those whose external_url metadata does not start with the given prefix.
      *
-     * @param string $url Url.
+     * @param string $url Prefix that the external_url metadata value must not start with.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalUrlDoesNotStart(string $url): GroupCollectorInterface
     {
@@ -396,11 +396,11 @@ trait MetaCollection
     }
 
     /**
-     * External url ends.
+     * Filter transactions to those whose external_url metadata ends with the given suffix.
      *
-     * @param string $url Url.
+     * @param string $url Suffix to match at the end of the external_url metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalUrlEnds(string $url): GroupCollectorInterface
     {
@@ -414,11 +414,11 @@ trait MetaCollection
     }
 
     /**
-     * External url starts.
+     * Filter transactions to those whose external_url metadata starts with the given prefix.
      *
-     * @param string $url Url.
+     * @param string $url Prefix to match at the start of the external_url metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function externalUrlStarts(string $url): GroupCollectorInterface
     {
@@ -436,7 +436,7 @@ trait MetaCollection
     /**
      * Where has no tags.
      *
-     * @return GroupCollectorInterface True if "has any tag" applies, false otherwise.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function hasAnyTag(): GroupCollectorInterface
     {
@@ -447,11 +447,11 @@ trait MetaCollection
     }
 
     /**
-     * Internal reference contains.
+     * Filter transactions to those whose active internal_reference metadata contains the given substring.
      *
-     * @param string $internalReference Internal reference.
+     * @param string $internalReference Substring to match within the internal_reference metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function internalReferenceContains(string $internalReference): GroupCollectorInterface
     {
@@ -469,11 +469,11 @@ trait MetaCollection
     }
 
     /**
-     * Internal reference does not contain.
+     * Filter transactions to those whose active internal_reference metadata does not contain the given substring.
      *
-     * @param string $internalReference Internal reference.
+     * @param string $internalReference Substring that must not appear in the internal_reference metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function internalReferenceDoesNotContain(string $internalReference): GroupCollectorInterface
     {
@@ -489,11 +489,11 @@ trait MetaCollection
     }
 
     /**
-     * Internal reference does not end.
+     * Filter transactions to those whose active internal_reference metadata does not end with the given suffix.
      *
-     * @param string $internalReference Internal reference.
+     * @param string $internalReference Suffix that the internal_reference metadata value must not end with.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function internalReferenceDoesNotEnd(string $internalReference): GroupCollectorInterface
     {
@@ -509,11 +509,11 @@ trait MetaCollection
     }
 
     /**
-     * Internal reference does not start.
+     * Filter transactions by active internal_reference metadata prefix match.
      *
-     * @param string $internalReference Internal reference.
+     * @param string $internalReference Prefix string matched against the internal_reference metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function internalReferenceDoesNotStart(string $internalReference): GroupCollectorInterface
     {
@@ -529,11 +529,11 @@ trait MetaCollection
     }
 
     /**
-     * Internal reference ends.
+     * Filter transactions to those whose active internal_reference metadata ends with the given suffix.
      *
-     * @param string $internalReference Internal reference.
+     * @param string $internalReference Suffix to match at the end of the internal_reference metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function internalReferenceEnds(string $internalReference): GroupCollectorInterface
     {
@@ -549,11 +549,11 @@ trait MetaCollection
     }
 
     /**
-     * Internal reference starts.
+     * Filter transactions to those whose active internal_reference metadata starts with the given prefix.
      *
-     * @param string $internalReference Internal reference.
+     * @param string $internalReference Prefix to match at the start of the internal_reference metadata value.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function internalReferenceStarts(string $internalReference): GroupCollectorInterface
     {
@@ -569,11 +569,11 @@ trait MetaCollection
     }
 
     /**
-     * Notes contain.
+     * Filter transactions to those whose notes contain the given substring.
      *
-     * @param string $value Value.
+     * @param string $value Substring to search for in transaction notes.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function notesContain(string $value): GroupCollectorInterface
     {
@@ -584,11 +584,11 @@ trait MetaCollection
     }
 
     /**
-     * Notes do not contain.
+     * Filter transactions to those without notes or whose notes do not contain the given substring.
      *
-     * @param string $value Value.
+     * @param string $value Substring that must not appear in transaction notes.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function notesDoNotContain(string $value): GroupCollectorInterface
     {
@@ -602,11 +602,11 @@ trait MetaCollection
     }
 
     /**
-     * Notes dont end with.
+     * Filter transactions to those without notes or whose notes do not end with the given suffix.
      *
-     * @param string $value Value.
+     * @param string $value Suffix that transaction notes must not end with.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function notesDontEndWith(string $value): GroupCollectorInterface
     {
@@ -620,11 +620,11 @@ trait MetaCollection
     }
 
     /**
-     * Notes dont start with.
+     * Filter transactions to those without notes or whose notes do not start with the given prefix.
      *
-     * @param string $value Value.
+     * @param string $value Prefix that transaction notes must not start with.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function notesDontStartWith(string $value): GroupCollectorInterface
     {
@@ -638,11 +638,11 @@ trait MetaCollection
     }
 
     /**
-     * Notes end with.
+     * Filter transactions to those whose notes end with the given suffix.
      *
-     * @param string $value Value.
+     * @param string $value Suffix to match at the end of transaction notes.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function notesEndWith(string $value): GroupCollectorInterface
     {
@@ -653,11 +653,11 @@ trait MetaCollection
     }
 
     /**
-     * Notes exactly.
+     * Filter transactions to those whose notes match the given text exactly.
      *
-     * @param string $value Value.
+     * @param string $value Exact note text to match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function notesExactly(string $value): GroupCollectorInterface
     {
@@ -668,11 +668,11 @@ trait MetaCollection
     }
 
     /**
-     * Notes exactly not.
+     * Filter transactions to those without notes or whose notes do not equal the given text.
      *
-     * @param string $value Value.
+     * @param string $value Exact note text to exclude.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function notesExactlyNot(string $value): GroupCollectorInterface
     {
@@ -686,11 +686,11 @@ trait MetaCollection
     }
 
     /**
-     * Notes start with.
+     * Filter transactions to those whose notes start with the given prefix.
      *
-     * @param string $value Value.
+     * @param string $value Prefix to match at the start of transaction notes.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function notesStartWith(string $value): GroupCollectorInterface
     {
@@ -703,9 +703,9 @@ trait MetaCollection
     /**
      * Limit results to a SPECIFIC set of tags.
      *
-     * @param Collection $tags Tags.
+     * @param Collection $tags Collection of Tag models that every matched journal must possess (case-insensitive).
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setAllTags(Collection $tags): GroupCollectorInterface
     {
@@ -764,9 +764,9 @@ trait MetaCollection
     /**
      * Limit the search to a specific bill.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Bill model whose ID transactions must be linked to.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setBill(Bill $bill): GroupCollectorInterface
     {
@@ -779,9 +779,9 @@ trait MetaCollection
     /**
      * Limit the search to a specific set of bills.
      *
-     * @param Collection $bills Bills.
+     * @param Collection $bills Collection of Bill models whose IDs transactions must match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setBills(Collection $bills): GroupCollectorInterface
     {
@@ -794,9 +794,9 @@ trait MetaCollection
     /**
      * Limit the search to a specific budget.
      *
-     * @param Budget $budget Budget.
+     * @param Budget $budget Budget model whose ID transactions must be linked to.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setBudget(Budget $budget): GroupCollectorInterface
     {
@@ -809,9 +809,9 @@ trait MetaCollection
     /**
      * Limit the search to a specific set of budgets.
      *
-     * @param Collection $budgets Budgets.
+     * @param Collection $budgets Collection of Budget models whose IDs transactions must match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setBudgets(Collection $budgets): GroupCollectorInterface
     {
@@ -826,9 +826,9 @@ trait MetaCollection
     /**
      * Limit the search to a specific bunch of categories.
      *
-     * @param Collection $categories Categories.
+     * @param Collection $categories Collection of Category models whose IDs transactions must match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setCategories(Collection $categories): GroupCollectorInterface
     {
@@ -843,9 +843,9 @@ trait MetaCollection
     /**
      * Limit the search to a specific category.
      *
-     * @param Category $category Category.
+     * @param Category $category Category model whose ID transactions must be linked to.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setCategory(Category $category): GroupCollectorInterface
     {
@@ -856,11 +856,11 @@ trait MetaCollection
     }
 
     /**
-     * Set external ID.
+     * Filter transactions to those with an active external_id metadata entry equal to the given value.
      *
-     * @param string $externalId External ID.
+     * @param string $externalId Exact external ID string to match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setExternalId(string $externalId): GroupCollectorInterface
     {
@@ -873,11 +873,11 @@ trait MetaCollection
     }
 
     /**
-     * Set external url.
+     * Filter transactions to those with an active external_url metadata entry equal to the given URL.
      *
-     * @param string $url Url.
+     * @param string $url Exact external URL string to match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setExternalUrl(string $url): GroupCollectorInterface
     {
@@ -890,11 +890,11 @@ trait MetaCollection
     }
 
     /**
-     * Set internal reference.
+     * Filter transactions to those with an active internal_reference metadata entry equal to the given value.
      *
-     * @param string $internalReference Internal reference.
+     * @param string $internalReference Exact internal reference string to match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setInternalReference(string $internalReference): GroupCollectorInterface
     {
@@ -910,11 +910,11 @@ trait MetaCollection
     }
 
     /**
-     * Set recurrence ID.
+     * Filter transactions to those with an active recurrence_id metadata entry equal to the given ID.
      *
-     * @param string $recurringId Recurring ID.
+     * @param string $recurringId Recurring transaction ID string to match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setRecurrenceId(string $recurringId): GroupCollectorInterface
     {
@@ -927,11 +927,11 @@ trait MetaCollection
     }
 
     /**
-     * Set sepa ct.
+     * Filter transactions to those with an active sepa_ct_id metadata entry equal to the given value.
      *
-     * @param string $sepaCT Sepa ct.
+     * @param string $sepaCT SEPA Credit Transfer identifier string to match.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setSepaCT(string $sepaCT): GroupCollectorInterface
     {
@@ -946,9 +946,9 @@ trait MetaCollection
     /**
      * Limit results to a specific tag.
      *
-     * @param Tag $tag Tag.
+     * @param Tag $tag Tag model that matched transactions must carry.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setTag(Tag $tag): GroupCollectorInterface
     {
@@ -961,9 +961,9 @@ trait MetaCollection
     /**
      * Limit results to any of the tags in the list.
      *
-     * @param Collection $tags Tags.
+     * @param Collection $tags Collection of Tag models where at least one tag name must match (case-insensitive).
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setTags(Collection $tags): GroupCollectorInterface
     {
@@ -1002,9 +1002,9 @@ trait MetaCollection
     /**
      * Without tags
      *
-     * @param Collection $tags Tags.
+     * @param Collection $tags Collection of Tag models whose tag names must not appear on matched transactions.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function setWithoutSpecificTags(Collection $tags): GroupCollectorInterface
     {
@@ -1035,9 +1035,9 @@ trait MetaCollection
     }
 
     /**
-     * With any notes.
+     * Limit results to transactions that have non-null notes attached.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withAnyNotes(): GroupCollectorInterface
     {
@@ -1050,7 +1050,7 @@ trait MetaCollection
     /**
      * Limit results to transactions without a bill.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withBill(): GroupCollectorInterface
     {
@@ -1063,7 +1063,7 @@ trait MetaCollection
     /**
      * Will include bill name + ID, if any.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withBillInformation(): GroupCollectorInterface
     {
@@ -1082,7 +1082,7 @@ trait MetaCollection
     /**
      * Limit results to a transactions without a budget..
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withBudget(): GroupCollectorInterface
     {
@@ -1095,7 +1095,7 @@ trait MetaCollection
     /**
      * Will include budget ID + name, if any.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withBudgetInformation(): GroupCollectorInterface
     {
@@ -1116,7 +1116,7 @@ trait MetaCollection
     /**
      * Limit results to a transactions without a category.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withCategory(): GroupCollectorInterface
     {
@@ -1129,7 +1129,7 @@ trait MetaCollection
     /**
      * Will include category ID + name, if any.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withCategoryInformation(): GroupCollectorInterface
     {
@@ -1148,9 +1148,9 @@ trait MetaCollection
     }
 
     /**
-     * With external ID.
+     * Limit results to transactions that have a non-null active external_id metadata entry.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withExternalId(): GroupCollectorInterface
     {
@@ -1163,9 +1163,9 @@ trait MetaCollection
     }
 
     /**
-     * With external url.
+     * Limit results to transactions that have a non-null active external_url metadata entry.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withExternalUrl(): GroupCollectorInterface
     {
@@ -1178,9 +1178,9 @@ trait MetaCollection
     }
 
     /**
-     * With notes.
+     * Join the notes table and include transaction journal notes text in query results.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withNotes(): GroupCollectorInterface
     {
@@ -1202,7 +1202,7 @@ trait MetaCollection
     /**
      * Limit results to a transactions without a bill.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withoutBill(): GroupCollectorInterface
     {
@@ -1214,7 +1214,7 @@ trait MetaCollection
     /**
      * Limit results to a transactions without a budget..
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withoutBudget(): GroupCollectorInterface
     {
@@ -1227,7 +1227,7 @@ trait MetaCollection
     /**
      * Limit results to a transactions without a category.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withoutCategory(): GroupCollectorInterface
     {
@@ -1240,9 +1240,9 @@ trait MetaCollection
     }
 
     /**
-     * Without external ID.
+     * Limit results to transactions without a non-null active external_id metadata entry.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withoutExternalId(): GroupCollectorInterface
     {
@@ -1266,9 +1266,9 @@ trait MetaCollection
     }
 
     /**
-     * Without external url.
+     * Limit results to transactions without a non-null active external_url metadata entry.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withoutExternalUrl(): GroupCollectorInterface
     {
@@ -1292,9 +1292,9 @@ trait MetaCollection
     }
 
     /**
-     * Without notes.
+     * Limit results to transactions that have no notes or empty notes text.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withoutNotes(): GroupCollectorInterface
     {
@@ -1310,7 +1310,7 @@ trait MetaCollection
     /**
      * Where has no tags.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withoutTags(): GroupCollectorInterface
     {
@@ -1321,9 +1321,9 @@ trait MetaCollection
     }
 
     /**
-     * With tag information.
+     * Join the tags tables and include tag ID, name, date, and description fields in query results.
      *
-     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function withTagInformation(): GroupCollectorInterface
     {

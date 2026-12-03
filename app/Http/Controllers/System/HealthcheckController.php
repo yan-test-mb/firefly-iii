@@ -35,7 +35,7 @@ final class HealthcheckController extends Controller
     /**
      * Sends 'OK' info when app is alive
      *
-     * @return Response The resulting Response.
+     * @return Response HTTP 200 plain-text "OK" response indicating the application is healthy.
      */
     public function check(): Response
     {

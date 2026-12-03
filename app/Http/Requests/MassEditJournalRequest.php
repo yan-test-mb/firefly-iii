@@ -40,7 +40,7 @@ final class MassEditJournalRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for mass-editing journal descriptions, accounts, and journal IDs.
      */
     public function rules(): array
     {
@@ -57,11 +57,11 @@ final class MassEditJournalRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

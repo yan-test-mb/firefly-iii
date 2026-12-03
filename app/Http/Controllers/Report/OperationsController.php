@@ -62,9 +62,9 @@ final class OperationsController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models included in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function expenses(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -101,11 +101,11 @@ final class OperationsController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models included in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return string The resulting string.
+     * @return string Rendered HTML partial listing income grouped by revenue account.
      */
     public function income(Collection $accounts, Carbon $start, Carbon $end): string
     {
@@ -144,9 +144,9 @@ final class OperationsController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models included in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function operations(Collection $accounts, Carbon $start, Carbon $end)
     {

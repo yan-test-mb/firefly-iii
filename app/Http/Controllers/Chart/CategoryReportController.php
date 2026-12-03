@@ -65,14 +65,14 @@ final class CategoryReportController extends Controller
     }
 
     /**
-     * Budget expense.
+     * Generate a pie chart of category report expenses grouped by budget.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of expenses grouped by budget.
      */
     public function budgetExpense(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
@@ -103,14 +103,14 @@ final class CategoryReportController extends Controller
     }
 
     /**
-     * Category expense.
+     * Generate a pie chart of category report expenses grouped by category.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of expenses grouped by category.
      */
     public function categoryExpense(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
@@ -140,14 +140,14 @@ final class CategoryReportController extends Controller
     }
 
     /**
-     * Category income.
+     * Generate a pie chart of category report income grouped by category.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of income grouped by category.
      */
     public function categoryIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
@@ -177,14 +177,14 @@ final class CategoryReportController extends Controller
     }
 
     /**
-     * Destination expense.
+     * Generate a pie chart of category report expenses grouped by destination account.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of expenses grouped by destination account.
      */
     public function destinationExpense(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
@@ -215,14 +215,14 @@ final class CategoryReportController extends Controller
     }
 
     /**
-     * Destination income.
+     * Generate a pie chart of category report income grouped by destination asset account.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of income grouped by destination account.
      */
     public function destinationIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
@@ -253,14 +253,14 @@ final class CategoryReportController extends Controller
     }
 
     /**
-     * Main chart.
+     * Generate the main income-and-expense chart for a single category in the report.
      *
-     * @param Collection $accounts Accounts.
-     * @param Category $category Category.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Category $category Category model to chart.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON chart dataset of income and expenses for the category over the report period.
      */
     public function mainChart(Collection $accounts, Category $category, Carbon $start, Carbon $end): JsonResponse
     {
@@ -326,14 +326,14 @@ final class CategoryReportController extends Controller
     }
 
     /**
-     * Source expense.
+     * Generate a pie chart of category report expenses grouped by source asset account.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of expenses grouped by source account.
      */
     public function sourceExpense(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
@@ -364,14 +364,14 @@ final class CategoryReportController extends Controller
     }
 
     /**
-     * Source income.
+     * Generate a pie chart of category report income grouped by source revenue account.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of income grouped by source account.
      */
     public function sourceIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {

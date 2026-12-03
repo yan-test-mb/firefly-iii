@@ -67,10 +67,10 @@ final class CategoryController extends Controller
     /**
      * @return Factory|View
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function accountPerCategory(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -156,10 +156,10 @@ final class CategoryController extends Controller
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function accounts(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -258,10 +258,10 @@ final class CategoryController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function avgExpenses(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -314,10 +314,10 @@ final class CategoryController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function avgIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -370,10 +370,10 @@ final class CategoryController extends Controller
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function categories(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -482,9 +482,9 @@ final class CategoryController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function expenses(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -560,11 +560,11 @@ final class CategoryController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return string The resulting string.
+     * @return string Rendered HTML table of category income totals per sub-period.
      */
     public function income(Collection $accounts, Carbon $start, Carbon $end): string
     {
@@ -638,11 +638,11 @@ final class CategoryController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return string The resulting string.
+     * @return string Rendered HTML table of category income and expense operations.
      */
     public function operations(Collection $accounts, Carbon $start, Carbon $end): string
     {
@@ -683,10 +683,10 @@ final class CategoryController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function topExpenses(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -738,10 +738,10 @@ final class CategoryController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $categories Categories.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function topIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {

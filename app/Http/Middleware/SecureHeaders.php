@@ -42,8 +42,8 @@ final class SecureHeaders
      *
      * @throws Exception
      *
-     * @param Request $request Request.
-     * @param Closure $next Next.
+     * @param Request $request Incoming HTTP request used to determine CSP rules and attach security headers to its response.
+     * @param Closure $next Next middleware callback returning the HTTP response to decorate with security headers.
      */
     public function handle(Request $request, Closure $next)
     {

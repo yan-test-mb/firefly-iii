@@ -45,8 +45,8 @@ final class IsAdminApi
      *
      * @throws AuthorizationException
      *
-     * @param Request $request Request.
-     * @param Closure $next Next.
+     * @param Request $request Incoming API request requiring an authenticated user with the "owner" role.
+     * @param Closure $next Next middleware callback invoked when the user is authorized as admin.
      */
     public function handle(Request $request, Closure $next, $guard = null)
     {

@@ -58,7 +58,7 @@ final class CreateAutoBudgetLimits implements ShouldQueue
     /**
      * Create a new job instance.
      *
-     * @param Carbon|null $date Date.
+     * @param Carbon|null $date Reference date (normalized to start of day) for evaluating auto-budget periods, or null if set later.
      */
     public function __construct(?Carbon $date)
     {
@@ -76,7 +76,7 @@ final class CreateAutoBudgetLimits implements ShouldQueue
      *
      * @throws FireflyException
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function handle(): void
     {
@@ -92,11 +92,11 @@ final class CreateAutoBudgetLimits implements ShouldQueue
     }
 
     /**
-     * Set date.
+     * Set the reference date for creating auto-budget limits, normalized to start of day.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date Date used to determine which auto-budget periods need limits.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function setDate(Carbon $date): void
     {
@@ -106,11 +106,11 @@ final class CreateAutoBudgetLimits implements ShouldQueue
     }
 
     /**
-     * Set user.
+     * Set the user whose auto-budgets will be processed by this job.
      *
-     * @param User $user User.
+     * @param User $user User owning the budgets to check.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function setUser(User $user): void
     {

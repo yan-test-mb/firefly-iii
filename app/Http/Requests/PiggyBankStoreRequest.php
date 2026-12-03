@@ -47,7 +47,7 @@ final class PiggyBankStoreRequest extends FormRequest
     /**
      * Returns the data required by the controller.
      *
-     * @return array The piggy bank data.
+     * @return array Validated piggy bank attributes (name, dates, target amount, currency, notes, object group, and linked accounts).
      */
     public function getPiggyBankData(): array
     {
@@ -74,7 +74,7 @@ final class PiggyBankStoreRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for creating a piggy bank.
      */
     public function rules(): array
     {
@@ -92,11 +92,11 @@ final class PiggyBankStoreRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Attach post-validation checks ensuring piggy bank dates and linked account currencies are consistent.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance to attach custom piggy bank validation callbacks to.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

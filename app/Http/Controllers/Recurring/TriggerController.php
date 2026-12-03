@@ -61,12 +61,12 @@ final class TriggerController extends Controller
     }
 
     /**
-     * Trigger.
+     * Manually trigger a recurring transaction for the submitted date.
      *
-     * @param Recurrence $recurrence Recurrence.
-     * @param TriggerRecurrenceRequest $request Request.
+     * @param Recurrence $recurrence Recurrence model to execute.
+     * @param TriggerRecurrenceRequest $request Validated request containing the target Carbon trigger date.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the recurrence detail page.
      */
     public function trigger(Recurrence $recurrence, TriggerRecurrenceRequest $request): RedirectResponse
     {

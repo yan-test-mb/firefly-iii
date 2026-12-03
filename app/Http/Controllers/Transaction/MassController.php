@@ -73,9 +73,9 @@ final class MassController extends Controller
     /**
      * Mass delete transactions.
      *
-     * @param array $journals Journals.
+     * @param array $journals Array of TransactionJournal models selected for mass deletion.
      *
-     * @return IlluminateView The resulting IlluminateView.
+     * @return IlluminateView Rendered transactions.mass.delete confirmation view.
      */
     public function delete(array $journals): IlluminateView
     {
@@ -88,11 +88,11 @@ final class MassController extends Controller
     }
 
     /**
-     * Destroy.
+     * Delete all confirmed transaction journals from the mass-delete form.
      *
-     * @param MassDeleteJournalRequest $request Request.
+     * @param MassDeleteJournalRequest $request Validated mass-delete request containing confirmed journal IDs.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the previous transactions URL after deleting the journals.
      */
     public function destroy(MassDeleteJournalRequest $request): RedirectResponse
     {
@@ -138,9 +138,9 @@ final class MassController extends Controller
     /**
      * Mass edit of journals.
      *
-     * @param array $journals Journals.
+     * @param array $journals Array of TransactionJournal models selected for mass editing.
      *
-     * @return IlluminateView The resulting IlluminateView.
+     * @return IlluminateView Rendered transactions.mass.edit form view.
      */
     public function edit(array $journals): IlluminateView
     {
@@ -183,9 +183,9 @@ final class MassController extends Controller
      *
      * @throws FireflyException
      *
-     * @param MassEditJournalRequest $request Request.
+     * @param MassEditJournalRequest $request Validated mass-edit request containing updated descriptions, dates, and accounts per journal.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the previous transactions URL after updating the journals.
      */
     public function update(MassEditJournalRequest $request): RedirectResponse
     {

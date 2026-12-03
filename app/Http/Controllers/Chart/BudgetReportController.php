@@ -69,12 +69,12 @@ final class BudgetReportController extends Controller
     /**
      * Chart that groups the expenses by budget.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $budgets Budgets.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $budgets Collection of Budget models included in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of expenses broken down by budget.
      */
     public function budgetExpense(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): JsonResponse
     {
@@ -105,12 +105,12 @@ final class BudgetReportController extends Controller
     /**
      * Chart that groups the expenses by budget.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $budgets Budgets.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $budgets Collection of Budget models included in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of budgeted expenses broken down by category.
      */
     public function categoryExpense(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): JsonResponse
     {
@@ -142,12 +142,12 @@ final class BudgetReportController extends Controller
     /**
      * Chart that groups expenses by the account.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $budgets Budgets.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $budgets Collection of Budget models included in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of budgeted expenses broken down by destination expense account.
      */
     public function destinationAccountExpense(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): JsonResponse
     {
@@ -179,12 +179,12 @@ final class BudgetReportController extends Controller
     /**
      * Main overview of a budget in the budget report.
      *
-     * @param Collection $accounts Accounts.
-     * @param Budget $budget Budget.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Budget $budget Budget model whose periodic spending and limits are charted.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON bar/line chart dataset comparing budget spending against limits over the period.
      */
     public function mainChart(Collection $accounts, Budget $budget, Carbon $start, Carbon $end): JsonResponse
     {
@@ -223,12 +223,12 @@ final class BudgetReportController extends Controller
     /**
      * Chart that groups expenses by the account.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $budgets Budgets.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $budgets Collection of Budget models included in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of budgeted expenses broken down by source asset account.
      */
     public function sourceAccountExpense(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): JsonResponse
     {

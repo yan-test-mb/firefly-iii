@@ -42,7 +42,7 @@ final class AttachmentFormRequest extends FormRequest
     /**
      * Returns the data required by the controller.
      *
-     * @return array The attachment data.
+     * @return array Sanitized attachment attributes containing title and notes.
      */
     public function getAttachmentData(): array
     {
@@ -52,7 +52,7 @@ final class AttachmentFormRequest extends FormRequest
     /**
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Laravel validation rules for attachment title and notes.
      */
     public function rules(): array
     {
@@ -61,11 +61,11 @@ final class AttachmentFormRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Log validation errors to the audit channel when request validation fails.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Laravel validator instance checked for validation failures.
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function withValidator(Validator $validator): void
     {

@@ -67,7 +67,7 @@ final class ShowController extends Controller
      *
      * @throws FireflyException
      *
-     * @param PiggyBank $piggyBank Piggy bank.
+     * @param PiggyBank $piggyBank PiggyBank model whose details and event history are displayed.
      */
     public function show(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {

@@ -76,13 +76,13 @@ final class IndexController extends Controller
     }
 
     /**
-     * Move rule.
+     * Move a rule into a target rule group and update its position.
      *
-     * @param Request $request Request.
-     * @param Rule $rule Rule.
-     * @param RuleGroup $ruleGroup Rule group.
+     * @param Request $request Incoming HTTP request containing the new order index.
+     * @param Rule $rule Rule model to move.
+     * @param RuleGroup $ruleGroup Destination RuleGroup model.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty JSON response confirming the rule was moved.
      */
     public function moveRule(Request $request, Rule $rule, RuleGroup $ruleGroup): JsonResponse
     {
@@ -93,11 +93,11 @@ final class IndexController extends Controller
     }
 
     /**
-     * Search.
+     * Redirect to the search page prefilled with a query matching the rule triggers.
      *
-     * @param Rule $rule Rule.
+     * @param Rule $rule Rule model whose triggers are converted into a search query.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to the transaction search route with the generated query string.
      */
     public function search(Rule $rule): RedirectResponse
     {

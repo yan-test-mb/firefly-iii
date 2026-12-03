@@ -50,7 +50,7 @@ final class BoxController extends Controller
     /**
      * Deprecated method, no longer in use.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty JSON response (legacy dashboard available-budget box endpoint).
      */
     #[Deprecated]
     public function available(): JsonResponse
@@ -61,9 +61,9 @@ final class BoxController extends Controller
     /**
      * Current total balance.
      *
-     * @param CurrencyRepositoryInterface $repository Repository.
+     * @param CurrencyRepositoryInterface $repository Currency repository used to format totals per currency.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response with earned, spent, and net balance totals per currency for the session period.
      */
     public function balance(CurrencyRepositoryInterface $repository): JsonResponse
     {
@@ -145,7 +145,7 @@ final class BoxController extends Controller
     /**
      * Total user net worth.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response containing net worth totals per currency at the end of the session period.
      */
     public function netWorth(): JsonResponse
     {

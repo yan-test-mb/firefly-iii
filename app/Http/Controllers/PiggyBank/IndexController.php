@@ -95,10 +95,10 @@ final class IndexController extends Controller
     /**
      * Set the order of a piggy bank.
      *
-     * @param Request $request Request.
-     * @param PiggyBank $piggyBank Piggy bank.
+     * @param Request $request Incoming HTTP request containing the new order value and optional object group title.
+     * @param PiggyBank $piggyBank PiggyBank model to reorder.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON response {"data": "OK"} confirming the piggy bank order was updated.
      */
     public function setOrder(Request $request, PiggyBank $piggyBank): JsonResponse
     {

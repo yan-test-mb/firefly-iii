@@ -61,10 +61,10 @@ final class TagController extends Controller
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function accountPerTag(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -144,10 +144,10 @@ final class TagController extends Controller
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function accounts(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -246,10 +246,10 @@ final class TagController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function avgExpenses(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {
@@ -302,10 +302,10 @@ final class TagController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function avgIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {
@@ -358,10 +358,10 @@ final class TagController extends Controller
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function tags(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -471,10 +471,10 @@ final class TagController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function topExpenses(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {
@@ -526,10 +526,10 @@ final class TagController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $tags Tags.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function topIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {

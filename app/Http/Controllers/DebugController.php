@@ -79,9 +79,9 @@ final class DebugController extends Controller
     }
 
     /**
-     * Api test.
+     * Render the internal API testing page.
      *
-     * @return View The resulting View.
+     * @return View Rendered test.api-test view.
      */
     public function apiTest(): View
     {
@@ -93,7 +93,7 @@ final class DebugController extends Controller
      *
      * @throws FireflyException
      *
-     * @return void Nothing is returned.
+     * @return void
      */
     public function displayError(): void
     {
@@ -114,9 +114,9 @@ final class DebugController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request triggering a cache and session flush.
      *
-     * @return View The resulting View.
+     * @return View Rendered flush view confirming caches were cleared.
      */
     public function flush(Request $request): View
     {
@@ -184,11 +184,11 @@ final class DebugController extends Controller
     }
 
     /**
-     * Routes.
+     * Dump all registered application routes to stdout and terminate.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request.
      *
-     * @return never This method never returns.
+     * @return never Never returns; terminates execution after printing routes.
      */
     public function routes(Request $request): never
     {
@@ -290,9 +290,9 @@ final class DebugController extends Controller
     /**
      * Flash all types of messages.
      *
-     * @param Request $request Request.
+     * @param Request $request Incoming HTTP request triggering sample session flash messages.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to the home page with test flash notifications attached.
      */
     public function testFlash(Request $request): RedirectResponse
     {

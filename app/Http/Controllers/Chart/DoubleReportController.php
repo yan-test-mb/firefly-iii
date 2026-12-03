@@ -65,14 +65,14 @@ final class DoubleReportController extends Controller
     }
 
     /**
-     * Budget expense.
+     * Generate a pie chart of double-account report expenses grouped by budget.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $others Others.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $others Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of expenses grouped by budget.
      */
     public function budgetExpense(Collection $accounts, Collection $others, Carbon $start, Carbon $end): JsonResponse
     {
@@ -102,14 +102,14 @@ final class DoubleReportController extends Controller
     }
 
     /**
-     * Category expense.
+     * Generate a pie chart of double-account report expenses grouped by category.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $others Others.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $others Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of expenses grouped by category.
      */
     public function categoryExpense(Collection $accounts, Collection $others, Carbon $start, Carbon $end): JsonResponse
     {
@@ -139,14 +139,14 @@ final class DoubleReportController extends Controller
     }
 
     /**
-     * Category income.
+     * Generate a pie chart of double-account report income grouped by category.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $others Others.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $others Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of income grouped by category.
      */
     public function categoryIncome(Collection $accounts, Collection $others, Carbon $start, Carbon $end): JsonResponse
     {
@@ -176,14 +176,14 @@ final class DoubleReportController extends Controller
     }
 
     /**
-     * Main chart.
+     * Generate the main income-and-expense chart for an account pair in the double report.
      *
-     * @param Collection $accounts Accounts.
-     * @param Account $account Account.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Account $account Counterparty Account model being charted.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON chart dataset of income and expenses with the counterparty account over the period.
      */
     public function mainChart(Collection $accounts, Account $account, Carbon $start, Carbon $end): JsonResponse
     {
@@ -246,14 +246,14 @@ final class DoubleReportController extends Controller
     }
 
     /**
-     * Tag expense.
+     * Generate a pie chart of double-account report expenses grouped by tag.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $others Others.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $others Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of expenses grouped by tag.
      */
     public function tagExpense(Collection $accounts, Collection $others, Carbon $start, Carbon $end): JsonResponse
     {
@@ -309,14 +309,14 @@ final class DoubleReportController extends Controller
     }
 
     /**
-     * Tag income.
+     * Generate a pie chart of double-account report income grouped by tag.
      *
-     * @param Collection $accounts Accounts.
-     * @param Collection $others Others.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $others Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON pie chart dataset of income grouped by tag.
      */
     public function tagIncome(Collection $accounts, Collection $others, Carbon $start, Carbon $end): JsonResponse
     {

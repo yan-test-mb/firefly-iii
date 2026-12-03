@@ -71,8 +71,8 @@ final class CreateController extends Controller
      *
      * @return Factory|View
      *
-     * @param Request $request Request.
-     * @param string $objectType Object type.
+     * @param Request $request Incoming HTTP request used to determine the return URL and prefilled defaults.
+     * @param string $objectType Short account type slug (e.g., "asset", "expense", "revenue", "liabilities").
      */
     public function create(Request $request, string $objectType): Factory|\Illuminate\Contracts\View\View
     {
@@ -126,11 +126,11 @@ final class CreateController extends Controller
     }
 
     /**
-     * Store.
+     * Validate and create a new account from the submitted form data.
      *
-     * @param AccountFormRequest $request Request.
+     * @param AccountFormRequest $request Validated account creation request containing account attributes.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect to the created account, create form (if create_another is set), or previous page.
      */
     public function store(AccountFormRequest $request): RedirectResponse
     {

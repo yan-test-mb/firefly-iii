@@ -63,7 +63,7 @@ final class DeleteController extends Controller
      *
      * @return Factory|View
      *
-     * @param Recurrence $recurrence Recurrence.
+     * @param Recurrence $recurrence Recurrence model to confirm deletion for.
      */
     public function delete(Recurrence $recurrence): Factory|\Illuminate\Contracts\View\View
     {
@@ -79,11 +79,11 @@ final class DeleteController extends Controller
     /**
      * Destroy the recurring transaction.
      *
-     * @param RecurringRepositoryInterface $repository Repository.
-     * @param Request $request Request.
-     * @param Recurrence $recurrence Recurrence.
+     * @param RecurringRepositoryInterface $repository Recurring transaction repository used to delete the recurrence.
+     * @param Request $request Incoming HTTP request used to resolve the return URL.
+     * @param Recurrence $recurrence Recurrence model to delete.
      *
-     * @return RedirectResponse The resulting RedirectResponse.
+     * @return RedirectResponse Redirect back to the previous recurrences URL after deletion.
      */
     public function destroy(RecurringRepositoryInterface $repository, Request $request, Recurrence $recurrence): RedirectResponse
     {
