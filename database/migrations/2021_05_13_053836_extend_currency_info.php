@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2021_05_13_053836_extend_currency_info.php
  * Copyright (c) 2021 james@firefly-iii.org

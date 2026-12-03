@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Cass
 name: "Code - Dependency review"
 on: [pull_request]
 

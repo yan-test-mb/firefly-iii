@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2022_09_18_123911_create_notifications_table.php
  * Copyright (c) 2022 james@firefly-iii.org

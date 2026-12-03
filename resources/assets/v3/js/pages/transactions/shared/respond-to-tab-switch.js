@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * respond-to-tab-switch.js
  * Copyright (c) 2026 james@firefly-iii.org

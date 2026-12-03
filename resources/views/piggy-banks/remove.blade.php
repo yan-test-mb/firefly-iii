@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="modal-dialog">
     <div class="modal-content">
         <form class="inline" id="remove" action="{{ route('piggy-banks.remove', $piggyBank->id) }}" method="POST">

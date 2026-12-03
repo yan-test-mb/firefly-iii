@@ -1,6 +1,7 @@
 #!/usr/bin/env php
 <?php
 
+// Copyright (c) 2026 Cass
 define('LARAVEL_START', microtime(true));
 
 /*

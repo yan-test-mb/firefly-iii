@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @component('mail::message')
 {{ trans('email.used_backup_code_intro', ['email' => $user->email]) }}
 

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Cass
 name: "Issues - Mark and close stale issues"
 on:
   schedule:

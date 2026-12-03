@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 // date ranges
 var ranges = {};
 @foreach($dateRangeConfig['ranges'] as $title => $range)

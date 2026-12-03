@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="row mb-2" id="{{ $name }}_holder">
     <div class="input-group">
         <label for="{{ $options['id'] }}" class="col-sm-3 col-form-label has-validation">{{ $label }}</label>

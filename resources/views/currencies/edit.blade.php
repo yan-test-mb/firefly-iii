@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
 @section('content')
     <form method="post" action="{{ route('currencies.update',$currency->id) }}" class="form-horizontal"

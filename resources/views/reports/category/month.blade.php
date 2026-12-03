@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
 @section('breadcrumbs')
     {{ Breadcrumbs::render(Route::getCurrentRoute()->getName(), $accountIds, $categoryIds, $start, $end) }}

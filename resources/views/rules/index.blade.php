@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
     @section('content')
     @if(1 === count($ruleGroups) && 0 === $ruleGroups[0]->count())

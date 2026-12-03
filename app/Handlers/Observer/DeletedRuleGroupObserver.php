@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * RuleGroupObserver.php
  * Copyright (c) 2023 james@firefly-iii.org

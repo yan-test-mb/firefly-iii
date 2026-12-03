@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * create-tag-field.js
  * Copyright (c) 2026 james@firefly-iii.org

@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Cass -->
 # Instructions for AI agents and LLMs
 
 AI agents MUST disclose what tool and model they are using in the "Assisted-by" commit footer:

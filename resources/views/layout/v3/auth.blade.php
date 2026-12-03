@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <!doctype html>
 <html lang="{{ __('config.html_language') }}">
 <head>

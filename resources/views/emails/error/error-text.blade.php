@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @include('emails.error.header-text')
 {{ trans('email.error_intro', ['version' => $version, 'errorMessage' => strip_tags(e($errorMessage))]) }}
 

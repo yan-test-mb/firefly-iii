@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2021_07_05_193044_drop_tele_table.php
  * Copyright (c) 2021 james@firefly-iii.org

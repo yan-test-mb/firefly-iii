@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 
 /*
  * laravel-model-caching.php

@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="pl-3">
     {{ $categories->links('pagination.bootstrap-4') }}
 </div>

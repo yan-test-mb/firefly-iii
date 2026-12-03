@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 UNUSED, I THINK?
 {{--
 <table class="table table-hover sortable">

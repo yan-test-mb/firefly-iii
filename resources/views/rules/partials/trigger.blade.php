@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <tr data-count="{{ $count }}" class="rule-trigger-holder">
     <td class="forty-px">
         <a href="#" class="btn btn-danger btn-sm remove-trigger"><span class="bi bi-trash"></span></a>

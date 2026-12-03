@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <li class="nav-item dropdown">
     <a class="nav-link" data-bs-toggle="dropdown" href="#">
         <em class="bi bi-person"></em>

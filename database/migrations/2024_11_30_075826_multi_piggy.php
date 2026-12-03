@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2024_11_30_075826_multi_piggy.php
  * Copyright (c) 2025 james@firefly-iii.org.

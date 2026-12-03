@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * render-map.js
  * Copyright (c) 2026 james@firefly-iii.org

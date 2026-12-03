@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <ul
     class="nav sidebar-menu flex-column"
     data-lte-toggle="treeview"

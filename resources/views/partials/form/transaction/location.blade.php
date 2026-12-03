@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <template x-if="true === formBehaviour.customFields.location">
     <div class="row mb-2">
         <label :for="'map_' + index" class="col-sm-1 col-form-label d-none d-sm-block">

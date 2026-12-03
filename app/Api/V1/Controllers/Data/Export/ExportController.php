@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * ExportController.php
  * Copyright (c) 2021 james@firefly-iii.org

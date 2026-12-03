@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="row mb-2" id="{{ $name }}_holder">
     <div class="col-sm-9 offset-sm-3">
         <div class="form-check has-validation">

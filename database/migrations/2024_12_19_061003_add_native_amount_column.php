@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2024_12_19_061003_add_native_amount_column.php
  * Copyright (c) 2025 james@firefly-iii.org.

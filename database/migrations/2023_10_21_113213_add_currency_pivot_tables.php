@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2023_10_21_113213_add_currency_pivot_tables.php
  * Copyright (c) 2023 james@firefly-iii.org

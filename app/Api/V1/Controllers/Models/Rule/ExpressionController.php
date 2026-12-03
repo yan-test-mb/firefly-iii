@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * ExpressionController.php
  * Copyright (c) 2024 Michael Thomas

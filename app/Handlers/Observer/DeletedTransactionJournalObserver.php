@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * TransactionJournalObserver.php
  * Copyright (c) 2023 james@firefly-iii.org

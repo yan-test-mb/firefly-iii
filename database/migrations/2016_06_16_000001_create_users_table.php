@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * 2016_06_16_000001_create_users_table.php
  * Copyright (c) 2019 james@firefly-iii.org.

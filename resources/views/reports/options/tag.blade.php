@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="form-group">
     <label for="inputTags" class="col-sm-3 control-label">{{ __('firefly.select_tag') }}</label>
     <div class="col-sm-9">

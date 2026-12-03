@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * TransactionIdentifier.php
  * Copyright (c) 2020 james@firefly-iii.org

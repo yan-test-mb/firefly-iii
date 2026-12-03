@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 {{-- deposit --}}
 @if('Deposit' === $type)
     {{-- amount of deposit --}}

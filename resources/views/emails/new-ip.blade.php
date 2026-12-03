@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @component('mail::message')
 {{ trans('email.new_ip_body') }}
 

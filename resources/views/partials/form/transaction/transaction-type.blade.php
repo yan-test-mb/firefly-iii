@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <template x-if="'unknown' !== groupProperties.transactionType">
     <div class="row mb-0">
         <label class="col-sm-1 col-form-label d-none d-sm-block">

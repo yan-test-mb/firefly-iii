@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * TrustHosts.php
  * Copyright (c) 2024 james@firefly-iii.org.

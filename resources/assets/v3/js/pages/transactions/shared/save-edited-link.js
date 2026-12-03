@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * save-edited-link.js
  * Copyright (c) 2026 james@firefly-iii.org

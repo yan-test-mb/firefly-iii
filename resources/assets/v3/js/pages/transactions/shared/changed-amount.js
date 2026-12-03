@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * changed-amount.js
  * Copyright (c) 2026 james@firefly-iii.org

@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
 @section('content')
     <form method="post" action="{{ route('settings.links.update', $linkType->id) }}" class="form-horizontal"

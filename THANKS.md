@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Cass -->
 # Thank you! :tada: :heart: :tada:
 
 Over time, many people have contributed to Firefly III. Their efforts are not always visible, but always remembered and appreciated.

@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="row mb-2">
     <!-- text label for currency -->
     <label :for="'amount_' + index"

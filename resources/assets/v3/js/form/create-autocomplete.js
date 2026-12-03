@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * create-autocomplete.js
  * Copyright (c) 2026 james@firefly-iii.org

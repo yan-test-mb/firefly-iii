@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * 2018_01_01_000004_create_oauth_clients_table.php
  * Copyright (c) 2019 james@firefly-iii.org.

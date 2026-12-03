@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 
 <template x-if="true === formBehaviour.customFields.notes">
     <div class="row mb-2">

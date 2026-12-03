@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * WebhookEnrichment.php
  * Copyright (c) 2025 james@firefly-iii.org

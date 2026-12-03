@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @component('mail::message')
 @if(1 === $count)
 {{ trans('email.subscriptions_overdue_warning_intro_single') }}

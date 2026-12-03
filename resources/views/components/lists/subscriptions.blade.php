@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @foreach($bills as $objectGroupOrder => $objectGroup)
     @if(count($objectGroup['bills']) > 0)
     <div class="row">

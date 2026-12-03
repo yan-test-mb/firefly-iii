@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
 @section('content')
     <form method="post" action="{{ route('object-groups.update',$objectGroup->id) }}" class="form-horizontal"

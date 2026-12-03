@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="m-2">
     {{ $accounts->links('pagination.bootstrap-4') }}
 </div>

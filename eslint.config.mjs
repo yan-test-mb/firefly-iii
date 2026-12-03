@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 import js from "@eslint/js";
 import globals from "globals";
 import { defineConfig } from "eslint/config";

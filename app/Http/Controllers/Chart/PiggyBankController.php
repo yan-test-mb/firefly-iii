@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * PiggyBankController.php
  * Copyright (c) 2019 james@firefly-iii.org

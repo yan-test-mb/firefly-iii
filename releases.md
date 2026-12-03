@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Cass -->
 # Versioning and Release
 
 This document describes the versioning and release process of Firefly III. This document is a living document, contents will be updated according to each release.

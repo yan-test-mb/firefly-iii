@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div :class="{'tab-pane fade pt-2':true, 'show active': index ===0 }" :id="'split-'+index+'-pane'" role="tabpanel"
      :aria-labelledby="'split-'+index+'-tab'" tabindex="0" x-init="addedSplit()">
     <template x-if="entries[0].reconciled">

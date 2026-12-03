@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Cass -->
 # It's not you, it's me
 
 Sometimes bugs reported to Firefly III are configuration and system problems on the user's side.

@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
 @section('content')
     <form method="POST" action="{{ route('tags.destroy',$tag->id) }}" accept-charset="UTF-8" class="form-horizontal" id="destroy">

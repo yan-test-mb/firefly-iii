@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Cass -->
 # Contributing guidelines
 
 This repository is part of "Firefly III", by being either a main repository for code, a supporting repository with guidelines and documentation, or a repository with tools and secondary code.

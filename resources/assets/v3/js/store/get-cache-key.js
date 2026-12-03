@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 import { format } from "date-fns";
 export default function (string, params) {
     const lastActivity = window.store.get("lastActivity");

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * focus-first-input.js
  * Copyright (c) 2026 james@firefly-iii.org

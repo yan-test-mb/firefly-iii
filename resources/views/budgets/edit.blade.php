@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
 @section('content')
     <form method="post" action="{{ route('budgets.update',$budget->id) }}" class="form-horizontal" accept-charset="UTF-8"

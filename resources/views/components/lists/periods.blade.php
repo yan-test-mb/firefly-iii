@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @foreach($periods as $period)
 <div class="card mb-2">
     <div class="card-header">

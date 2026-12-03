@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @component('mail::message')
 {{ trans('email.unknown_user_body', ['address' => $address, 'ip' => $ip]) }}
 

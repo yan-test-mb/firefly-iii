@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * filter-foreign-currencies.js
  * Copyright (c) 2026 james@firefly-iii.org

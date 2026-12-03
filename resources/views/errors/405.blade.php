@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.blank')
 @section('status_code','405')
 @section('status','Method Not Allowed')

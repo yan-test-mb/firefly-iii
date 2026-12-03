@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 namespace FireflyIII\Console\Commands\Upgrade;
 
 use Illuminate\Console\Command;

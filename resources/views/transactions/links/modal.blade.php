@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <form action="{{ route('transactions.link.store', [$journal->id]) }}" method="post" class="form-horizontal">
     <input type="hidden" name="_token" value="{{ csrf_token() }}">
     <input type="hidden" name="opposing" value="">

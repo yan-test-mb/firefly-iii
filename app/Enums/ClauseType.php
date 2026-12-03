@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * ClauseType.php
  * Copyright (c) 2021 james@firefly-iii.org

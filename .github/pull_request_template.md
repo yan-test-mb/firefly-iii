@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Cass -->
 <!--
 
 🙌 Thanks for contributing a pull request. Before you continue:

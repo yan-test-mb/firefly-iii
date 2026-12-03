@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <!-- begin create menu -->
 <li class="nav-item dropdown">
     <a class="nav-link" id="create-menu" data-bs-toggle="dropdown" href="#" aria-expanded="false">

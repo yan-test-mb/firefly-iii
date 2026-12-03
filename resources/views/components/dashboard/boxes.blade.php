@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="row mb-2" x-data="boxes" id="box_out_holder">
     <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6 mb-2 mb-sm-3">
         <div class="small-box text-start overflow-hidden h-100 d-flex flex-column justify-content-between text-bg-indigo" style="min-height: auto;">

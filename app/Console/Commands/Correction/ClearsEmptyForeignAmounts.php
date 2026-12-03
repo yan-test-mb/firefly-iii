@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * ClearsEmptyForeignAmounts.php
  * Copyright (c) 2026 james@firefly-iii.org

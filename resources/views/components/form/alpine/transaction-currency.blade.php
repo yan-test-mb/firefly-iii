@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="mb-2">
     <div class="row">
         <label for="form_transaction_currency_id" class="col-sm-3 col-form-label has-validation">{{ __('form.transaction_currency_id') }}</label>

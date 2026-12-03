@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * clear-location.js
  * Copyright (c) 2026 james@firefly-iii.org

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 import { api } from "../../../boot/axios";
 
 export default class Post {

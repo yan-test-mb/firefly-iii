@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <p class="search_count">
     @if(true === $hasPages)
         {{ trans('firefly.search_found_more_transactions', ['count' => $groups->count(), 'time' => $searchTime]) }}

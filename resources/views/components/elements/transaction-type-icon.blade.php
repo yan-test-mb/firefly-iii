@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <!-- TODO icon helper -->
 @if('Withdrawal' === $type)
     <span class="bi bi-arrow-left" title="{{ trans('firefly.Withdrawal') }}"></span>

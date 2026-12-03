@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * Periodicity.php
  * Copyright (c) 2023 Antonio Spinelli <https://github.com/tonicospinelli>
