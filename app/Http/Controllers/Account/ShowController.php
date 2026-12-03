@@ -81,6 +81,11 @@ final class ShowController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Account $account Account.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
      */
     public function show(
         Request $request,
@@ -187,6 +192,9 @@ final class ShowController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Account $account Account.
      */
     public function showAll(Request $request, Account $account): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {

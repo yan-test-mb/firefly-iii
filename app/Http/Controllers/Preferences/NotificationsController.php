@@ -30,6 +30,10 @@ use Illuminate\View\View;
 
 final class NotificationsController extends Controller
 {
+    /**
+     * Create a new NotificationsController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -43,6 +47,11 @@ final class NotificationsController extends Controller
         });
     }
 
+    /**
+     * Index.
+     *
+     * @return View The resulting View.
+     */
     public function index(): View
     {
         return view('preferences.notifications.index');

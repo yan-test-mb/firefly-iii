@@ -48,6 +48,8 @@ final class TwoFactorController extends Controller
 {
     /**
      * What to do if 2FA lost?
+     *
+     * @return Factory|View The resulting Factory|View.
      */
     public function lostTwoFactor(): Factory|View
     {
@@ -62,6 +64,10 @@ final class TwoFactorController extends Controller
     /**
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function submitMFA(Request $request): RedirectResponse
     {

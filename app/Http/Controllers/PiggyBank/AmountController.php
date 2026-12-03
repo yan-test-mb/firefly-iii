@@ -65,6 +65,8 @@ final class AmountController extends Controller
      * Add money to piggy bank.
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
      */
     public function add(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
@@ -105,6 +107,8 @@ final class AmountController extends Controller
      * Add money to piggy bank (for mobile devices).
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
      */
     public function addMobile(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
@@ -132,6 +136,11 @@ final class AmountController extends Controller
 
     /**
      * Add money to piggy bank.
+     *
+     * @param Request $request Request.
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function postAdd(Request $request, PiggyBank $piggyBank): RedirectResponse
     {
@@ -191,6 +200,11 @@ final class AmountController extends Controller
 
     /**
      * Remove money from piggy bank.
+     *
+     * @param Request $request Request.
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function postRemove(Request $request, PiggyBank $piggyBank): RedirectResponse
     {
@@ -242,6 +256,8 @@ final class AmountController extends Controller
      * Remove money from piggy bank form.
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
      */
     public function remove(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
@@ -257,6 +273,8 @@ final class AmountController extends Controller
      * Remove money from piggy bank (for mobile devices).
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
      */
     public function removeMobile(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {

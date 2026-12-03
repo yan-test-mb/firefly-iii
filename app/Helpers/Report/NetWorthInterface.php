@@ -42,10 +42,29 @@ interface NetWorthInterface
      * of that amount in the primary currency.
      *
      * Includes extra array with the total(!) net worth in the primary currency.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $date Date.
+     *
+     * @return array The resulting array.
      */
     public function byAccounts(Collection $accounts, Carbon $date): array;
 
+    /**
+     * Set user.
+     *
+     * @param Authenticatable|User|null $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(Authenticatable|User|null $user): void;
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void;
 }

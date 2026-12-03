@@ -80,6 +80,8 @@ final class CreateController extends Controller
      * Store the rule group.
      *
      * @return RedirectResponse
+     *
+     * @param RuleGroupFormRequest $request Request.
      */
     public function store(RuleGroupFormRequest $request)
     {

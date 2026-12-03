@@ -43,6 +43,13 @@ final class RuleFormRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Replace amount trigger.
+     *
+     * @param array $array Array.
+     *
+     * @return array The resulting array.
+     */
     public static function replaceAmountTrigger(array $array): array
     {
         // do some sneaky search and replace.
@@ -70,6 +77,8 @@ final class RuleFormRequest extends FormRequest
 
     /**
      * Get all data for controller.
+     *
+     * @return array The rule data.
      */
     public function getRuleData(): array
     {
@@ -89,6 +98,8 @@ final class RuleFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -126,6 +137,13 @@ final class RuleFormRequest extends FormRequest
         return $rules;
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

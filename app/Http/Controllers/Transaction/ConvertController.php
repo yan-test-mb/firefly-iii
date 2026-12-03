@@ -87,6 +87,9 @@ final class ConvertController extends Controller
      * @return Factory|RedirectResponse|View
      *
      * @throws Exception
+     *
+     * @param TransactionType $destinationType Destination type.
+     * @param TransactionGroup $group Group.
      */
     public function index(TransactionType $destinationType, TransactionGroup $group): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -142,6 +145,10 @@ final class ConvertController extends Controller
      * Do the conversion.
      *
      * @return RedirectResponse
+     *
+     * @param Request $request Request.
+     * @param TransactionType $destinationType Destination type.
+     * @param TransactionGroup $group Group.
      */
     public function postIndex(Request $request, TransactionType $destinationType, TransactionGroup $group)
     {

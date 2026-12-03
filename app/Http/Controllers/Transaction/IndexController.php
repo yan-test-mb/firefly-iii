@@ -74,6 +74,11 @@ final class IndexController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param string $objectType Object type.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
      */
     public function index(Request $request, string $objectType, ?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -148,6 +153,9 @@ final class IndexController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param string $objectType Object type.
      */
     public function indexAll(Request $request, string $objectType): Factory|\Illuminate\Contracts\View\View
     {

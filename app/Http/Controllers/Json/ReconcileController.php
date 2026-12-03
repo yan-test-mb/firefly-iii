@@ -69,6 +69,13 @@ final class ReconcileController extends Controller
      * Overview of reconciliation.
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param Account|null $account Account.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function overview(Request $request, ?Account $account = null, ?Carbon $start = null, ?Carbon $end = null): JsonResponse
     {
@@ -170,6 +177,11 @@ final class ReconcileController extends Controller
      * @return JsonResponse
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param Account $account Account.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
      */
     public function transactions(Request $request, Account $account, ?Carbon $start = null, ?Carbon $end = null)
     {

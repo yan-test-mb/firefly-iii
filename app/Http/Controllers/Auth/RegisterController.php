@@ -72,6 +72,13 @@ final class RegisterController extends Controller
         }
     }
 
+    /**
+     * Register.
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function register(Request $request): RedirectResponse
     {
         $allowRegistration = $this->allowedToRegister();
@@ -110,6 +117,9 @@ final class RegisterController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param string $code Code.
      */
     public function showInviteForm(Request $request, string $code): Factory|\Illuminate\Contracts\View\View
     {
@@ -144,6 +154,8 @@ final class RegisterController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request|null $request Request.
      */
     public function showRegistrationForm(?Request $request = null): Factory|\Illuminate\Contracts\View\View
     {

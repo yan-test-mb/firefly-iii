@@ -63,6 +63,9 @@ final class EditController extends Controller
      * Edit a rule group.
      *
      * @return Factory|View
+     *
+     * @param Request $request Request.
+     * @param RuleGroup $ruleGroup Rule group.
      */
     public function edit(Request $request, RuleGroup $ruleGroup): Factory|\Illuminate\Contracts\View\View
     {
@@ -82,6 +85,10 @@ final class EditController extends Controller
 
     /**
      * Move a rule group in either direction.
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function moveGroup(Request $request): JsonResponse
     {
@@ -113,6 +120,9 @@ final class EditController extends Controller
      * Update the rule group.
      *
      * @return RedirectResponse
+     *
+     * @param RuleGroupFormRequest $request Request.
+     * @param RuleGroup $ruleGroup Rule group.
      */
     public function update(RuleGroupFormRequest $request, RuleGroup $ruleGroup)
     {

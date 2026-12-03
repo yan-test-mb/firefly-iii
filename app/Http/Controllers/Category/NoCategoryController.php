@@ -75,6 +75,10 @@ final class NoCategoryController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
      */
     public function show(Request $request, ?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -127,6 +131,8 @@ final class NoCategoryController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
      */
     public function showAll(Request $request): Factory|\Illuminate\Contracts\View\View
     {

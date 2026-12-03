@@ -83,6 +83,11 @@ final class NewUserController extends Controller
 
     /**
      * Store his new settings.
+     *
+     * @param NewUserFormRequest $request Request.
+     * @param CurrencyRepositoryInterface $currencyRepository Currency repository.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function submit(NewUserFormRequest $request, CurrencyRepositoryInterface $currencyRepository): RedirectResponse
     {

@@ -45,6 +45,8 @@ final class TagFormRequest extends FormRequest
 
     /**
      * Get all data for controller.
+     *
+     * @return array The tag data.
      */
     public function collectTagData(): array
     {
@@ -59,6 +61,8 @@ final class TagFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -82,6 +86,13 @@ final class TagFormRequest extends FormRequest
         return Location::requestRules($rules);
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

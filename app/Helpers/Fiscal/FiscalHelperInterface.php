@@ -35,6 +35,8 @@ interface FiscalHelperInterface
      * and calculates the last day of the fiscal year.
      *
      * @return Carbon date object
+     *
+     * @param Carbon $date Date.
      */
     public function endOfFiscalYear(Carbon $date): Carbon;
 
@@ -43,6 +45,8 @@ interface FiscalHelperInterface
      * and calculates the first day of the fiscal year.
      *
      * @return Carbon date object
+     *
+     * @param Carbon $date Date.
      */
     public function startOfFiscalYear(Carbon $date): Carbon;
 }

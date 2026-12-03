@@ -42,6 +42,10 @@ final class BillController extends Controller
      * @return mixed|string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function overview(Collection $accounts, Carbon $start, Carbon $end)
     { // chart properties for cache:

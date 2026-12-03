@@ -74,6 +74,8 @@ final class TagController extends Controller
      * Create a new tag.
      *
      * @return Factory|View
+     *
+     * @param Request $request Request.
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -104,6 +106,8 @@ final class TagController extends Controller
      * Delete a tag.
      *
      * @return Factory|View
+     *
+     * @param Tag $tag Tag.
      */
     public function delete(Tag $tag): Factory|\Illuminate\Contracts\View\View
     {
@@ -117,6 +121,10 @@ final class TagController extends Controller
 
     /**
      * Destroy a tag.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(Tag $tag): RedirectResponse
     {
@@ -133,6 +141,8 @@ final class TagController extends Controller
      * Edit a tag.
      *
      * @return Factory|View
+     *
+     * @param Tag $tag Tag.
      */
     public function edit(Tag $tag): Factory|\Illuminate\Contracts\View\View
     {
@@ -166,6 +176,8 @@ final class TagController extends Controller
      * Edit a tag.
      *
      * @return Factory|View
+     *
+     * @param TagRepositoryInterface $repository Repository.
      */
     public function index(TagRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
     {
@@ -194,6 +206,13 @@ final class TagController extends Controller
         return view('tags.index', ['tags' => $tags, 'count' => $count]);
     }
 
+    /**
+     * Mass destroy.
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function massDestroy(Request $request): RedirectResponse
     {
         $tags  = $request->input('tags');
@@ -224,6 +243,11 @@ final class TagController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Tag $tag Tag.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
      */
     public function show(Request $request, Tag $tag, ?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -292,6 +316,9 @@ final class TagController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Tag $tag Tag.
      */
     public function showAll(Request $request, Tag $tag): Factory|\Illuminate\Contracts\View\View
     {
@@ -347,6 +374,10 @@ final class TagController extends Controller
 
     /**
      * Store a tag.
+     *
+     * @param TagFormRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function store(TagFormRequest $request): RedirectResponse
     {
@@ -388,6 +419,11 @@ final class TagController extends Controller
 
     /**
      * Update a tag.
+     *
+     * @param TagFormRequest $request Request.
+     * @param Tag $tag Tag.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function update(TagFormRequest $request, Tag $tag): RedirectResponse
     {

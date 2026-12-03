@@ -83,6 +83,8 @@ final class AccountController extends Controller
      * 2025-08-06 validated for multi (primary) currency
      *
      * This chart is (multi) currency aware.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function expenseAccounts(): JsonResponse
     {
@@ -206,6 +208,12 @@ final class AccountController extends Controller
 
     /**
      * Expenses per budget, as shown on account overview.
+     *
+     * @param Account $account Account.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function expenseBudget(Account $account, Carbon $start, Carbon $end): JsonResponse
     {
@@ -283,6 +291,11 @@ final class AccountController extends Controller
 
     /**
      * Expenses per budget for all time, as shown on account overview.
+     *
+     * @param AccountRepositoryInterface $repository Repository.
+     * @param Account $account Account.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function expenseBudgetAll(AccountRepositoryInterface $repository, Account $account): JsonResponse
     {
@@ -294,6 +307,12 @@ final class AccountController extends Controller
 
     /**
      * Expenses per category for one single account.
+     *
+     * @param Account $account Account.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function expenseCategory(Account $account, Carbon $start, Carbon $end): JsonResponse
     {
@@ -366,6 +385,11 @@ final class AccountController extends Controller
 
     /**
      * Expenses grouped by category for account.
+     *
+     * @param AccountRepositoryInterface $repository Repository.
+     * @param Account $account Account.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function expenseCategoryAll(AccountRepositoryInterface $repository, Account $account): JsonResponse
     {
@@ -379,6 +403,10 @@ final class AccountController extends Controller
      * Shows the balances for all the user's frontpage accounts.
      *
      * @throws FireflyException
+     *
+     * @param AccountRepositoryInterface $repository Repository.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      *                                              */
     public function frontpage(AccountRepositoryInterface $repository): JsonResponse
     {
@@ -403,6 +431,12 @@ final class AccountController extends Controller
 
     /**
      * Shows all income per account for each category.
+     *
+     * @param Account $account Account.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function incomeCategory(Account $account, Carbon $start, Carbon $end): JsonResponse
     {
@@ -476,6 +510,11 @@ final class AccountController extends Controller
 
     /**
      * Shows the income grouped by category for an account, in all time.
+     *
+     * @param AccountRepositoryInterface $repository Repository.
+     * @param Account $account Account.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function incomeCategoryAll(AccountRepositoryInterface $repository, Account $account): JsonResponse
     {
@@ -490,6 +529,12 @@ final class AccountController extends Controller
      *
      * @throws FireflyException
      * @throws JsonException
+     *
+     * @param Account $account Account.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function period(Account $account, Carbon $start, Carbon $end): JsonResponse
     {
@@ -633,6 +678,12 @@ final class AccountController extends Controller
      * TODO this chart is not multi currency aware.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function report(Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {
@@ -643,6 +694,8 @@ final class AccountController extends Controller
      * Shows the balances for all the user's revenue accounts.
      *
      * This chart is multi-currency aware.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function revenueAccounts(): JsonResponse
     {

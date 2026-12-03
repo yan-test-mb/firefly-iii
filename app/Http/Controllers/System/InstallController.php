@@ -70,6 +70,11 @@ final class InstallController extends Controller
         'firefly-iii:verify-security-alerts' => [],
     ];
 
+    /**
+     * Index.
+     *
+     * @return Factory|RedirectResponse|View The resulting Factory|RedirectResponse|View.
+     */
     public function index(): Factory|RedirectResponse|View
     {
         Log::debug('Now in installer index.');
@@ -83,6 +88,13 @@ final class InstallController extends Controller
         return response()->redirectToRoute('home');
     }
 
+    /**
+     * Run command.
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function runCommand(Request $request): JsonResponse
     {
         // return response()->json([], 403);

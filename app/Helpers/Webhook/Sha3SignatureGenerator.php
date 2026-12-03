@@ -42,6 +42,10 @@ final class Sha3SignatureGenerator implements SignatureGeneratorInterface
 
     /**
      * @throws FireflyException
+     *
+     * @param WebhookMessage $message Message.
+     *
+     * @return string The resulting string.
      */
     #[Override]
     public function generate(WebhookMessage $message): string
@@ -80,6 +84,11 @@ final class Sha3SignatureGenerator implements SignatureGeneratorInterface
         return sprintf('t=%s,v%d=%s', $timestamp, $this->getVersion(), $signature);
     }
 
+    /**
+     * Get version.
+     *
+     * @return int The version.
+     */
     #[Override]
     public function getVersion(): int
     {

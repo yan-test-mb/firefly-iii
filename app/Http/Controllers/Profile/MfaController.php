@@ -81,6 +81,13 @@ final class MfaController extends Controller
         $this->middleware(IsDemoUser::class)->except(['index']);
     }
 
+    /**
+     * Backup codes.
+     *
+     * @param Request $request Request.
+     *
+     * @return Factory|RedirectResponse|View The resulting Factory|RedirectResponse|View.
+     */
     public function backupCodes(Request $request): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
@@ -98,6 +105,13 @@ final class MfaController extends Controller
         return view('profile.mfa.backup-codes-intro');
     }
 
+    /**
+     * Backup codes post.
+     *
+     * @param ExistingTokenFormRequest $request Request.
+     *
+     * @return RedirectResponse|View The resulting RedirectResponse|View.
+     */
     public function backupCodesPost(ExistingTokenFormRequest $request): RedirectResponse|View
     {
         if (!$this->internalAuth) {
@@ -127,6 +141,13 @@ final class MfaController extends Controller
         return view('profile.mfa.backup-codes-post')->with(['codes' => $codes]);
     }
 
+    /**
+     * Disable mfa.
+     *
+     * @param Request $request Request.
+     *
+     * @return Factory|RedirectResponse|View The resulting Factory|RedirectResponse|View.
+     */
     public function disableMFA(Request $request): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
@@ -148,6 +169,10 @@ final class MfaController extends Controller
 
     /**
      * Delete 2FA routine.
+     *
+     * @param ExistingTokenFormRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function disableMFAPost(ExistingTokenFormRequest $request): RedirectResponse
     {
@@ -184,6 +209,10 @@ final class MfaController extends Controller
 
     /**
      * Enable 2FA screen.
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse|View The resulting RedirectResponse|View.
      */
     public function enableMFA(Request $request): RedirectResponse|View
     {
@@ -219,6 +248,10 @@ final class MfaController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param TokenFormRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function enableMFAPost(TokenFormRequest $request): RedirectResponse
     {
@@ -273,6 +306,11 @@ final class MfaController extends Controller
         return redirect(route('profile.mfa.backup-codes'));
     }
 
+    /**
+     * Index.
+     *
+     * @return Factory|RedirectResponse|View The resulting Factory|RedirectResponse|View.
+     */
     public function index(): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {

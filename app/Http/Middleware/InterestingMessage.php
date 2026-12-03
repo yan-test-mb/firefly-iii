@@ -47,6 +47,9 @@ final class InterestingMessage
      * Flashes the user an interesting message if the URL parameters warrant it.
      *
      * @return mixed
+     *
+     * @param Request $request Request.
+     * @param Closure $next Next.
      */
     public function handle(Request $request, Closure $next)
     {

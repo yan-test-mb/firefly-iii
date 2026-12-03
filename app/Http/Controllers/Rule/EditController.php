@@ -74,6 +74,9 @@ final class EditController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param Rule $rule Rule.
      */
     public function edit(Request $request, Rule $rule): Factory|\Illuminate\Contracts\View\View
     {
@@ -154,6 +157,9 @@ final class EditController extends Controller
      * Update the rule.
      *
      * @return RedirectResponse
+     *
+     * @param RuleFormRequest $request Request.
+     * @param Rule $rule Rule.
      */
     public function update(RuleFormRequest $request, Rule $rule)
     {

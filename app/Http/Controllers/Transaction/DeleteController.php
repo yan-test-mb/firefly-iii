@@ -63,6 +63,10 @@ final class DeleteController extends Controller
 
     /**
      * Shows the form that allows a user to delete a transaction journal.
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return Factory|Redirector|RedirectResponse|View The resulting Factory|Redirector|RedirectResponse|View.
      */
     public function delete(TransactionGroup $group): Factory|Redirector|RedirectResponse|View
     {
@@ -94,6 +98,10 @@ final class DeleteController extends Controller
 
     /**
      * Actually destroys the journal.
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(TransactionGroup $group): RedirectResponse
     {

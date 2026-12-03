@@ -41,6 +41,9 @@ final class SecureHeaders
      * @return mixed
      *
      * @throws Exception
+     *
+     * @param Request $request Request.
+     * @param Closure $next Next.
      */
     public function handle(Request $request, Closure $next)
     {

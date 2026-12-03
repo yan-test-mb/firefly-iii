@@ -58,6 +58,10 @@ final class DeleteController extends Controller
 
     /**
      * Delete a piggy bank.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return Factory|View The resulting Factory|View.
      */
     public function delete(ObjectGroup $objectGroup): Factory|View
     {
@@ -72,6 +76,10 @@ final class DeleteController extends Controller
 
     /**
      * Destroy the piggy bank.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(ObjectGroup $objectGroup): RedirectResponse
     {

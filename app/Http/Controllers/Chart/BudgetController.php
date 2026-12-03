@@ -80,6 +80,10 @@ final class BudgetController extends Controller
 
     /**
      * Shows overview of a single budget.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function budget(Budget $budget): JsonResponse
     {
@@ -145,6 +149,11 @@ final class BudgetController extends Controller
      * Shows the amount left in a specific budget limit.
      *
      * @throws FireflyException
+     *
+     * @param Budget $budget Budget.
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function budgetLimit(Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {
@@ -204,6 +213,11 @@ final class BudgetController extends Controller
 
     /**
      * Shows how much is spent per asset account.
+     *
+     * @param Budget $budget Budget.
+     * @param BudgetLimit|null $budgetLimit Budget limit.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function expenseAsset(Budget $budget, ?BudgetLimit $budgetLimit = null): JsonResponse
     {
@@ -281,6 +295,11 @@ final class BudgetController extends Controller
 
     /**
      * Shows how much is spent per category.
+     *
+     * @param Budget $budget Budget.
+     * @param BudgetLimit|null $budgetLimit Budget limit.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function expenseCategory(Budget $budget, ?BudgetLimit $budgetLimit = null): JsonResponse
     {
@@ -364,6 +383,11 @@ final class BudgetController extends Controller
 
     /**
      * Shows how much is spent per expense account.
+     *
+     * @param Budget $budget Budget.
+     * @param BudgetLimit|null $budgetLimit Budget limit.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function expenseExpense(Budget $budget, ?BudgetLimit $budgetLimit = null): JsonResponse
     {
@@ -452,6 +476,8 @@ final class BudgetController extends Controller
 
     /**
      * Shows a budget list with spent/left/overspent.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function frontpage(): JsonResponse
     {
@@ -487,6 +513,14 @@ final class BudgetController extends Controller
      * Suppress warning because this method will be replaced by API calls.
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Budget $budget Budget.
+     * @param TransactionCurrency $currency Currency.
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function period(Budget $budget, TransactionCurrency $currency, Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {
@@ -555,6 +589,13 @@ final class BudgetController extends Controller
 
     /**
      * Shows a chart for transactions without a budget.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function periodNoBudget(TransactionCurrency $currency, Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {

@@ -39,6 +39,8 @@ trait UpdateTrait
      * Returns an array with info on the next release, if any.
      * 'message' => 'A new version is available.
      * 'level' => 'info' / 'success' / 'error'
+     *
+     * @return UpdateResponse The latest release.
      */
     public function getLatestRelease(): UpdateResponse
     {

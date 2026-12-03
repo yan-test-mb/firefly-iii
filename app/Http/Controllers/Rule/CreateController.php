@@ -75,6 +75,9 @@ final class CreateController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param RuleGroup|null $ruleGroup Rule group.
      */
     public function create(Request $request, ?RuleGroup $ruleGroup = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -150,6 +153,9 @@ final class CreateController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param Bill $bill Bill.
      */
     public function createFromBill(Request $request, Bill $bill): Factory|\Illuminate\Contracts\View\View
     {
@@ -204,6 +210,11 @@ final class CreateController extends Controller
 
     /**
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return Factory|\Illuminate\Contracts\View\View The Factory|\Illuminate\Contracts\View\View from journal.
      */
     public function createFromJournal(Request $request, TransactionJournal $journal): Factory|\Illuminate\Contracts\View\View
     {
@@ -255,6 +266,13 @@ final class CreateController extends Controller
         ]);
     }
 
+    /**
+     * Duplicate.
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function duplicate(Request $request): JsonResponse
     {
         $ruleId = (int) $request->input('id');
@@ -270,6 +288,8 @@ final class CreateController extends Controller
      * Store the new rule.
      *
      * @return RedirectResponse
+     *
+     * @param RuleFormRequest $request Request.
      */
     public function store(RuleFormRequest $request)
     {

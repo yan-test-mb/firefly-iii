@@ -35,6 +35,13 @@ use Illuminate\Support\Facades\Log;
  */
 trait AttachmentCollection
 {
+    /**
+     * Attachment name contains.
+     *
+     * @param string $name Name.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNameContains(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -66,6 +73,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment name does not contain.
+     *
+     * @param string $name Name.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNameDoesNotContain(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -99,6 +113,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment name does not end.
+     *
+     * @param string $name Name.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNameDoesNotEnd(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -132,6 +153,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment name does not start.
+     *
+     * @param string $name Name.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNameDoesNotStart(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -165,6 +193,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment name ends.
+     *
+     * @param string $name Name.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNameEnds(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -190,6 +225,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment name is.
+     *
+     * @param string $name Name.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNameIs(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -213,6 +255,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment name is not.
+     *
+     * @param string $name Name.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNameIsNot(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -236,6 +285,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment name starts.
+     *
+     * @param string $name Name.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNameStarts(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -261,6 +317,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment notes are.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNotesAre(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -286,6 +349,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment notes are not.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNotesAreNot(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -311,6 +381,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment notes contains.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNotesContains(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -336,6 +413,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment notes do not contain.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNotesDoNotContain(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -361,6 +445,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment notes do not end.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNotesDoNotEnd(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -387,6 +478,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment notes do not start.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNotesDoNotStart(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -412,6 +510,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment notes ends.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNotesEnds(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -437,6 +542,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Attachment notes starts.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function attachmentNotesStarts(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -464,6 +576,8 @@ trait AttachmentCollection
 
     /**
      * Has attachments
+     *
+     * @return GroupCollectorInterface True if "has attachments" applies, false otherwise.
      */
     public function hasAttachments(): GroupCollectorInterface
     {
@@ -477,6 +591,8 @@ trait AttachmentCollection
 
     /**
      * Has attachments
+     *
+     * @return GroupCollectorInterface True if "has no attachments" applies, false otherwise.
      */
     public function hasNoAttachments(): GroupCollectorInterface
     {
@@ -495,6 +611,11 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * With attachment information.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function withAttachmentInformation(): GroupCollectorInterface
     {
         $this->fields[] = 'attachments.id as attachment_id';

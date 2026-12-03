@@ -68,6 +68,9 @@ final class EditController extends Controller
      * Budget edit form.
      *
      * @return Factory|View
+     *
+     * @param Request $request Request.
+     * @param Budget $budget Budget.
      */
     public function edit(Request $request, Budget $budget): Factory|\Illuminate\Contracts\View\View
     {
@@ -126,6 +129,11 @@ final class EditController extends Controller
 
     /**
      * Budget update routine.
+     *
+     * @param BudgetFormUpdateRequest $request Request.
+     * @param Budget $budget Budget.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function update(BudgetFormUpdateRequest $request, Budget $budget): RedirectResponse
     {

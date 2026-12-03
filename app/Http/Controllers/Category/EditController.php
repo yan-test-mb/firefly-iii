@@ -65,6 +65,9 @@ final class EditController extends Controller
      * Edit a category.
      *
      * @return Factory|View
+     *
+     * @param Request $request Request.
+     * @param Category $category Category.
      */
     public function edit(Request $request, Category $category): Factory|\Illuminate\Contracts\View\View
     {
@@ -87,6 +90,11 @@ final class EditController extends Controller
 
     /**
      * Update category.
+     *
+     * @param CategoryFormRequest $request Request.
+     * @param Category $category Category.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function update(CategoryFormRequest $request, Category $category): RedirectResponse
     {

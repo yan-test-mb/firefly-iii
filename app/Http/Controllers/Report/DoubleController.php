@@ -66,6 +66,11 @@ final class DoubleController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $doubles Doubles.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function avgExpenses(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {
@@ -117,6 +122,11 @@ final class DoubleController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $doubles Doubles.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function avgIncome(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {
@@ -168,6 +178,11 @@ final class DoubleController extends Controller
      * @return Factory|View
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $double Double.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function operations(Collection $accounts, Collection $double, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -282,6 +297,11 @@ final class DoubleController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $double Double.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function operationsPerAsset(Collection $accounts, Collection $double, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -379,6 +399,11 @@ final class DoubleController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $doubles Doubles.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function topExpenses(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {
@@ -429,6 +454,11 @@ final class DoubleController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $doubles Doubles.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function topIncome(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {

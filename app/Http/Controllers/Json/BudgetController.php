@@ -66,6 +66,15 @@ final class BudgetController extends Controller
         });
     }
 
+    /**
+     * Get budget information.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The budget information.
+     */
     public function getBudgetInformation(TransactionCurrency $currency, Carbon $start, Carbon $end): JsonResponse
     {
         $budgeted        = $this->blRepository->budgeted($start, $end, $currency);

@@ -61,6 +61,10 @@ final class OperationsController extends Controller
      * @return mixed|string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function expenses(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -96,6 +100,12 @@ final class OperationsController extends Controller
      * View of income.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The resulting string.
      */
     public function income(Collection $accounts, Carbon $start, Carbon $end): string
     {
@@ -133,6 +143,10 @@ final class OperationsController extends Controller
      * @return mixed|string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function operations(Collection $accounts, Carbon $start, Carbon $end)
     {

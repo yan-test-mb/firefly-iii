@@ -41,6 +41,12 @@ final class AccountController extends Controller
      * Show partial overview for account balances.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The resulting string.
      */
     public function general(Collection $accounts, Carbon $start, Carbon $end): string
     {

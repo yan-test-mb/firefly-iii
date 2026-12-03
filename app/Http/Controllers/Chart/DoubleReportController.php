@@ -64,6 +64,16 @@ final class DoubleReportController extends Controller
         });
     }
 
+    /**
+     * Budget expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $others Others.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function budgetExpense(Collection $accounts, Collection $others, Carbon $start, Carbon $end): JsonResponse
     {
         $result   = [];
@@ -91,6 +101,16 @@ final class DoubleReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Category expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $others Others.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function categoryExpense(Collection $accounts, Collection $others, Carbon $start, Carbon $end): JsonResponse
     {
         $result   = [];
@@ -118,6 +138,16 @@ final class DoubleReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Category income.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $others Others.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function categoryIncome(Collection $accounts, Collection $others, Carbon $start, Carbon $end): JsonResponse
     {
         $result   = [];
@@ -145,6 +175,16 @@ final class DoubleReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Main chart.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Account $account Account.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function mainChart(Collection $accounts, Account $account, Carbon $start, Carbon $end): JsonResponse
     {
         $chartData = [];
@@ -205,6 +245,16 @@ final class DoubleReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Tag expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $others Others.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function tagExpense(Collection $accounts, Collection $others, Carbon $start, Carbon $end): JsonResponse
     {
         $result           = [];
@@ -258,6 +308,16 @@ final class DoubleReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Tag income.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $others Others.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function tagIncome(Collection $accounts, Collection $others, Carbon $start, Carbon $end): JsonResponse
     {
         $result           = [];

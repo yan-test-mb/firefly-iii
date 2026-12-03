@@ -100,6 +100,10 @@ final class ConfigurationController extends Controller
 
     /**
      * Store new configuration values.
+     *
+     * @param ConfigurationRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function postIndex(ConfigurationRequest $request): RedirectResponse
     {

@@ -70,6 +70,9 @@ final class CreateController extends Controller
      * Create a new account.
      *
      * @return Factory|View
+     *
+     * @param Request $request Request.
+     * @param string $objectType Object type.
      */
     public function create(Request $request, string $objectType): Factory|\Illuminate\Contracts\View\View
     {
@@ -122,6 +125,13 @@ final class CreateController extends Controller
         ]);
     }
 
+    /**
+     * Store.
+     *
+     * @param AccountFormRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function store(AccountFormRequest $request): RedirectResponse
     {
         $data      = $request->getAccountData();

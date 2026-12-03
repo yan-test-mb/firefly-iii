@@ -64,6 +64,10 @@ final class RecurrenceController extends Controller
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function events(Request $request): JsonResponse
     {
@@ -171,6 +175,10 @@ final class RecurrenceController extends Controller
 
     /**
      * Suggests repetition moments.
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function suggest(Request $request): JsonResponse
     {

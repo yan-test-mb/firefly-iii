@@ -42,6 +42,8 @@ final class JournalLinkRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array The link info.
      */
     public function getLinkInfo(): array
     {
@@ -58,6 +60,8 @@ final class JournalLinkRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -76,6 +80,13 @@ final class JournalLinkRequest extends FormRequest
         return ['link_type' => sprintf('required|in:%s', $string), 'opposing' => 'belongsToUser:transaction_journals'];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

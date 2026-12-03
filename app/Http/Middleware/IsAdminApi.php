@@ -44,6 +44,9 @@ final class IsAdminApi
      * @return mixed
      *
      * @throws AuthorizationException
+     *
+     * @param Request $request Request.
+     * @param Closure $next Next.
      */
     public function handle(Request $request, Closure $next, $guard = null)
     {

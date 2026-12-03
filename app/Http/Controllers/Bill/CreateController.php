@@ -63,6 +63,10 @@ final class CreateController extends Controller
 
     /**
      * Create a new bill.
+     *
+     * @param Request $request Request.
+     *
+     * @return Factory|View The resulting Factory|View.
      */
     public function create(Request $request): Factory|View
     {
@@ -86,6 +90,10 @@ final class CreateController extends Controller
 
     /**
      * Store a new bill.
+     *
+     * @param BillStoreRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function store(BillStoreRequest $request): RedirectResponse
     {

@@ -51,6 +51,10 @@ final class BillController extends Controller
 
     /**
      * Shows all bills and whether or not they've been paid this month (pie chart).
+     *
+     * @param BillRepositoryInterface $repository Repository.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function frontpage(BillRepositoryInterface $repository): JsonResponse
     {
@@ -96,6 +100,10 @@ final class BillController extends Controller
      * Shows overview for a single bill.
      *
      * @throws FireflyException
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function single(Bill $bill): JsonResponse
     {

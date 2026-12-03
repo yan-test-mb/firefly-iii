@@ -68,6 +68,8 @@ final class IndexController extends Controller
 
     /**
      * Show all bills.
+     *
+     * @return Application|Factory|\Illuminate\Contracts\Foundation\Application|View The resulting Application|Factory|\Illuminate\Contracts\Foundation\Application|View.
      */
     public function index(): Application|Factory|\Illuminate\Contracts\Foundation\Application|View
     {
@@ -149,6 +151,11 @@ final class IndexController extends Controller
 
     /**
      * Set the order of a bill.
+     *
+     * @param Request $request Request.
+     * @param Bill $bill Bill.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function setOrder(Request $request, Bill $bill): JsonResponse
     {

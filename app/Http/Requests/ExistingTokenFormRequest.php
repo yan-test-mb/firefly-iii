@@ -39,6 +39,8 @@ final class ExistingTokenFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -46,6 +48,13 @@ final class ExistingTokenFormRequest extends FormRequest
         return ['password' => ['required', 'currentPassword'], 'code' => ['required', 'existingMfaCode']];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

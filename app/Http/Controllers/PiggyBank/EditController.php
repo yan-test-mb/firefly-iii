@@ -66,6 +66,8 @@ final class EditController extends Controller
      * Edit a piggy bank.
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
      */
     public function edit(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
@@ -108,6 +110,13 @@ final class EditController extends Controller
         ]);
     }
 
+    /**
+     * Reset history.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function resetHistory(PiggyBank $piggyBank): RedirectResponse
     {
         $this->piggyRepos->resetHistory($piggyBank);
@@ -118,6 +127,11 @@ final class EditController extends Controller
 
     /**
      * Update a piggy bank.
+     *
+     * @param PiggyBankUpdateRequest $request Request.
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function update(PiggyBankUpdateRequest $request, PiggyBank $piggyBank): RedirectResponse
     {

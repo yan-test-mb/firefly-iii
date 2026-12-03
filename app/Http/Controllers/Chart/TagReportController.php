@@ -60,6 +60,16 @@ final class TagReportController extends Controller
         });
     }
 
+    /**
+     * Budget expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function budgetExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -88,6 +98,16 @@ final class TagReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Category expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function categoryExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -116,6 +136,16 @@ final class TagReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Category income.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function categoryIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -144,6 +174,16 @@ final class TagReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Destination expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function destinationExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -172,6 +212,16 @@ final class TagReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Destination income.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function destinationIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -202,6 +252,13 @@ final class TagReportController extends Controller
 
     /**
      * Generate main tag overview chart.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Tag $tag Tag.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function mainChart(Collection $accounts, Tag $tag, Carbon $start, Carbon $end): JsonResponse
     {
@@ -259,6 +316,16 @@ final class TagReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Source expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function sourceExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -287,6 +354,16 @@ final class TagReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Source income.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function sourceIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -315,6 +392,16 @@ final class TagReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Tag expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function tagExpense(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -341,6 +428,16 @@ final class TagReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Tag income.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function tagIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];

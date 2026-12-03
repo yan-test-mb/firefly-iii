@@ -59,6 +59,10 @@ final class EditController extends Controller
 
     /**
      * Edit an object group.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return Factory|View The resulting Factory|View.
      */
     public function edit(ObjectGroup $objectGroup): Factory|View
     {
@@ -75,6 +79,11 @@ final class EditController extends Controller
 
     /**
      * Update a piggy bank.
+     *
+     * @param ObjectGroupFormRequest $request Request.
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function update(ObjectGroupFormRequest $request, ObjectGroup $objectGroup): RedirectResponse
     {

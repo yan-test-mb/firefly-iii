@@ -64,6 +64,11 @@ final class EditController extends Controller
 
     /**
      * Edit a bill.
+     *
+     * @param Request $request Request.
+     * @param Bill $bill Bill.
+     *
+     * @return Factory|View The resulting Factory|View.
      */
     public function edit(Request $request, Bill $bill): Factory|View
     {
@@ -107,6 +112,11 @@ final class EditController extends Controller
 
     /**
      * Update a bill.
+     *
+     * @param BillUpdateRequest $request Request.
+     * @param Bill $bill Bill.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function update(BillUpdateRequest $request, Bill $bill): RedirectResponse
     {

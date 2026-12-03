@@ -92,6 +92,10 @@ final class UpdateController extends Controller
 
     /**
      * Post new settings.
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function post(Request $request): RedirectResponse
     {
@@ -109,6 +113,8 @@ final class UpdateController extends Controller
 
     /**
      * Does a manual update check.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function updateCheck(): RedirectResponse
     {

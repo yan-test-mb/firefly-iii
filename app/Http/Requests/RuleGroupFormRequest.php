@@ -43,6 +43,8 @@ final class RuleGroupFormRequest extends FormRequest
 
     /**
      * Get all data for controller.
+     *
+     * @return array The rule group data.
      */
     public function getRuleGroupData(): array
     {
@@ -56,6 +58,8 @@ final class RuleGroupFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -71,6 +75,13 @@ final class RuleGroupFormRequest extends FormRequest
         return ['title' => $titleRule, 'description' => ['min:1', 'max:32768', 'nullable'], 'active' => [new IsBoolean()]];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

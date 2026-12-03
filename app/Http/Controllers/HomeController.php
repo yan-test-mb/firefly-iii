@@ -61,6 +61,10 @@ final class HomeController extends Controller
      * Change index date range.
      *
      * @throws Exception
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse|RedirectResponse The resulting JsonResponse|RedirectResponse.
      */
     public function dateRange(Request $request): JsonResponse|RedirectResponse
     {
@@ -125,6 +129,10 @@ final class HomeController extends Controller
      * Show index.
      *
      * @throws FireflyException
+     *
+     * @param AccountRepositoryInterface $repository Repository.
+     *
+     * @return mixed The resulting mixed.
      */
     public function index(AccountRepositoryInterface $repository): mixed
     {

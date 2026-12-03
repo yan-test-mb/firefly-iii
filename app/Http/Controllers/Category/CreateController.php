@@ -65,6 +65,8 @@ final class CreateController extends Controller
      * Create category.
      *
      * @return Factory|View
+     *
+     * @param Request $request Request.
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -83,6 +85,8 @@ final class CreateController extends Controller
      * @return RedirectResponse
      *
      * @throws FireflyException
+     *
+     * @param CategoryFormRequest $request Request.
      */
     public function store(CategoryFormRequest $request)
     {

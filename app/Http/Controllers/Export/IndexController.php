@@ -64,6 +64,8 @@ final class IndexController extends Controller
 
     /**
      * @throws FireflyException
+     *
+     * @return LaravelResponse|RedirectResponse The resulting LaravelResponse|RedirectResponse.
      */
     public function export(): LaravelResponse|RedirectResponse
     {

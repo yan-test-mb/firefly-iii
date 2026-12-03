@@ -37,6 +37,11 @@ final class NotificationRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get all.
+     *
+     * @return array The array all.
+     */
     public function getAll(): array
     {
         $return                        = [];
@@ -63,6 +68,8 @@ final class NotificationRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

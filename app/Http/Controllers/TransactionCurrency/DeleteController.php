@@ -68,6 +68,9 @@ final class DeleteController extends Controller
      * @return Factory|RedirectResponse|View
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param TransactionCurrency $currency Currency.
      */
     public function delete(Request $request, TransactionCurrency $currency): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -101,6 +104,11 @@ final class DeleteController extends Controller
      * Destroys a currency.
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(Request $request, TransactionCurrency $currency): RedirectResponse
     {

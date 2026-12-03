@@ -66,6 +66,8 @@ final class ShowController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
      */
     public function show(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {

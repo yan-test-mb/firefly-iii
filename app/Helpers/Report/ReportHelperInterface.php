@@ -36,11 +36,21 @@ interface ReportHelperInterface
      * the users bills and their payments.
      *
      * Excludes bills which have not had a payment on the mentioned accounts.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The bill report.
      */
     public function getBillReport(Collection $accounts, Carbon $start, Carbon $end): array;
 
     /**
      * Generate a list of months.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return array The array of months.
      */
     public function listOfMonths(Carbon $date): array;
 }

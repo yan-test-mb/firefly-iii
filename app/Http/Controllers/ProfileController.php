@@ -65,6 +65,8 @@ final class ProfileController extends Controller
 
     /**
      * ProfileController constructor.
+     *
+     * @param ValidationFactory $validation Validation.
      */
     public function __construct(
         protected ValidationFactory $validation
@@ -86,6 +88,10 @@ final class ProfileController extends Controller
 
     /**
      * Change your email address.
+     *
+     * @param Request $request Request.
+     *
+     * @return Factory|RedirectResponse|View The resulting Factory|RedirectResponse|View.
      */
     public function changeEmail(Request $request): Factory|RedirectResponse|View
     {
@@ -107,6 +113,8 @@ final class ProfileController extends Controller
      * Change your password.
      *
      * @return Factory|RedirectResponse|View
+     *
+     * @param Request $request Request.
      */
     public function changePassword(Request $request): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -127,6 +135,10 @@ final class ProfileController extends Controller
      * Screen to confirm email change.
      *
      * @throws FireflyException
+     *
+     * @param UserRepositoryInterface $repository Repository.
+     *
+     * @return mixed The result of this call.
      */
     public function confirmEmailChange(UserRepositoryInterface $repository, #[SensitiveParameter] string $token): RedirectResponse
     {
@@ -168,6 +180,10 @@ final class ProfileController extends Controller
 
     /**
      * Delete your account view.
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse|View The resulting RedirectResponse|View.
      */
     public function deleteAccount(Request $request): RedirectResponse|View
     {
@@ -188,6 +204,8 @@ final class ProfileController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @return Factory|View The resulting Factory|View.
      */
     public function index(): Factory|View
     {
@@ -229,6 +247,11 @@ final class ProfileController extends Controller
         ]);
     }
 
+    /**
+     * Logout other sessions.
+     *
+     * @return Factory|RedirectResponse|View The resulting Factory|RedirectResponse|View.
+     */
     public function logoutOtherSessions(): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
@@ -242,6 +265,11 @@ final class ProfileController extends Controller
 
     /**
      * Submit the change email form.
+     *
+     * @param EmailFormRequest $request Request.
+     * @param UserRepositoryInterface $repository Repository.
+     *
+     * @return Factory|Redirector|RedirectResponse The resulting Factory|Redirector|RedirectResponse.
      */
     public function postChangeEmail(EmailFormRequest $request, UserRepositoryInterface $repository): Factory|Redirector|RedirectResponse
     {
@@ -286,6 +314,11 @@ final class ProfileController extends Controller
 
     /**
      * Submit change password form.
+     *
+     * @param ProfileFormRequest $request Request.
+     * @param UserRepositoryInterface $repository Repository.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function postChangePassword(ProfileFormRequest $request, UserRepositoryInterface $repository): RedirectResponse
     {
@@ -318,6 +351,11 @@ final class ProfileController extends Controller
 
     /**
      * Submit delete account.
+     *
+     * @param UserRepositoryInterface $repository Repository.
+     * @param DeleteAccountFormRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function postDeleteAccount(UserRepositoryInterface $repository, DeleteAccountFormRequest $request): RedirectResponse
     {
@@ -346,6 +384,10 @@ final class ProfileController extends Controller
 
     /**
      * @throws AuthenticationException
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function postLogoutOtherSessions(Request $request): RedirectResponse
     {
@@ -370,6 +412,10 @@ final class ProfileController extends Controller
      * Regenerate access token.
      *
      * @throws Exception
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function regenerate(Request $request): RedirectResponse
     {
@@ -392,6 +438,10 @@ final class ProfileController extends Controller
      * Undo change of user email address.
      *
      * @throws FireflyException
+     *
+     * @param UserRepositoryInterface $repository Repository.
+     *
+     * @return mixed The result of this call.
      */
     public function undoEmailChange(UserRepositoryInterface $repository, #[SensitiveParameter] string $token, string $hash): RedirectResponse
     {

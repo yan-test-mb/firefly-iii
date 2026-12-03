@@ -37,6 +37,15 @@ use Override;
  */
 trait AccountCollection
 {
+    /**
+     * Account balance is.
+     *
+     * @param string $direction Direction.
+     * @param string $operator Operator.
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function accountBalanceIs(string $direction, string $operator, string $value): GroupCollectorInterface
     {
@@ -127,6 +136,10 @@ trait AccountCollection
 
     /**
      * These accounts must not be included.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function excludeAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -143,6 +156,10 @@ trait AccountCollection
 
     /**
      * These accounts must not be destination accounts.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function excludeDestinationAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -158,6 +175,10 @@ trait AccountCollection
 
     /**
      * These accounts must not be source accounts.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function excludeSourceAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -173,6 +194,10 @@ trait AccountCollection
 
     /**
      * Define which accounts can be part of the source and destination transactions.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -191,6 +216,10 @@ trait AccountCollection
 
     /**
      * Both source AND destination must be in this list of accounts.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setBothAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -208,6 +237,10 @@ trait AccountCollection
 
     /**
      * Define which accounts can be part of the source and destination transactions.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setDestinationAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -223,6 +256,10 @@ trait AccountCollection
 
     /**
      * Define which accounts can NOT be part of the source and destination transactions.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setNotAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -241,6 +278,10 @@ trait AccountCollection
 
     /**
      * Define which accounts can be part of the source and destination transactions.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setSourceAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -256,6 +297,10 @@ trait AccountCollection
 
     /**
      * Either account can be set, but NOT both. This effectively excludes internal transfers.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setXorAccounts(Collection $accounts): GroupCollectorInterface
     {
@@ -283,6 +328,8 @@ trait AccountCollection
 
     /**
      * Will include the source and destination account names and types.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withAccountInformation(): GroupCollectorInterface
     {

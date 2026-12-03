@@ -66,6 +66,8 @@ final class CreateController extends Controller
      * Create a piggy bank.
      *
      * @return Factory|View
+     *
+     * @param Request $request Request.
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -92,6 +94,8 @@ final class CreateController extends Controller
      * @return RedirectResponse
      *
      * @throws FireflyException
+     *
+     * @param PiggyBankStoreRequest $request Request.
      */
     public function store(PiggyBankStoreRequest $request)
     {

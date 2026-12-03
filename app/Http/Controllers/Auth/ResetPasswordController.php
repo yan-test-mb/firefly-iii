@@ -76,6 +76,8 @@ final class ResetPasswordController extends Controller
      * @return Factory|JsonResponse|RedirectResponse|View
      *
      * @throws ValidationException
+     *
+     * @param Request $request Request.
      */
     public function reset(Request $request)
     {
@@ -114,6 +116,8 @@ final class ResetPasswordController extends Controller
      * @throws FireflyException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
      */
     public function showResetForm(Request $request, #[SensitiveParameter] $token = null)
     {

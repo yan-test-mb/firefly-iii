@@ -65,6 +65,8 @@ final class CreateController extends Controller
      * Form to create a budget.
      *
      * @return Factory|View
+     *
+     * @param Request $request Request.
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -107,6 +109,10 @@ final class CreateController extends Controller
      * Stores a budget.
      *
      * @throws FireflyException
+     *
+     * @param BudgetFormStoreRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function store(BudgetFormStoreRequest $request): RedirectResponse
     {

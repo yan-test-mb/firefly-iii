@@ -160,6 +160,13 @@ final class GroupCollector implements GroupCollectorInterface
         ];
     }
 
+    /**
+     * Description does not end.
+     *
+     * @param array $array Array.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function descriptionDoesNotEnd(array $array): GroupCollectorInterface
     {
@@ -182,6 +189,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Description does not start.
+     *
+     * @param array $array Array.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function descriptionDoesNotStart(array $array): GroupCollectorInterface
     {
@@ -204,6 +218,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Description ends.
+     *
+     * @param array $array Array.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function descriptionEnds(array $array): GroupCollectorInterface
     {
@@ -225,6 +246,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Description is.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function descriptionIs(string $value): GroupCollectorInterface
     {
@@ -236,6 +264,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Description is not.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function descriptionIsNot(string $value): GroupCollectorInterface
     {
@@ -250,6 +285,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Description starts.
+     *
+     * @param array $array Array.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function descriptionStarts(array $array): GroupCollectorInterface
     {
@@ -271,6 +313,11 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Dump query.
+     *
+     * @return void Nothing is returned.
+     */
     public function dumpQuery(): void
     {
         $query  = $this->query->select($this->fields)->toSql();
@@ -294,6 +341,11 @@ final class GroupCollector implements GroupCollectorInterface
         //        echo '</pre>';
     }
 
+    /**
+     * Dump query in logs.
+     *
+     * @return void Nothing is returned.
+     */
     public function dumpQueryInLogs(): void
     {
         Log::debug($this->query->select($this->fields)->toSql());
@@ -302,6 +354,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit results to NOT a specific currency, either foreign or normal one.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function excludeCurrency(TransactionCurrency $currency): GroupCollectorInterface
@@ -317,6 +373,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Exclude foreign currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function excludeForeignCurrency(TransactionCurrency $currency): GroupCollectorInterface
     {
@@ -330,6 +393,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the result to NOT a set of specific transaction groups.
+     *
+     * @param array $groupIds Group ids.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function excludeIds(array $groupIds): GroupCollectorInterface
@@ -341,6 +408,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the result to NOT a set of specific journals.
+     *
+     * @param array $journalIds Journal ids.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function excludeJournalIds(array $journalIds): GroupCollectorInterface
@@ -357,6 +428,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Search for words in descriptions.
+     *
+     * @param array $array Array.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function excludeSearchWords(array $array): GroupCollectorInterface
@@ -386,6 +461,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Exclude types.
+     *
+     * @param array $types Types.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function excludeTypes(array $types): GroupCollectorInterface
     {
@@ -394,6 +476,11 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Exists.
+     *
+     * @return GroupCollectorInterface True if "exists" applies, false otherwise.
+     */
     #[Override]
     public function exists(): GroupCollectorInterface
     {
@@ -407,6 +494,11 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Find nothing.
+     *
+     * @return GroupCollectorInterface The nothing.
+     */
     #[Override]
     public function findNothing(): GroupCollectorInterface
     {
@@ -416,6 +508,11 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Get expand group search.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function getExpandGroupSearch(): bool
     {
@@ -424,6 +521,8 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Return the transaction journals without group information. Is useful in some instances.
+     *
+     * @return array The extracted journals.
      */
     #[Override]
     public function getExtractedJournals(): array
@@ -446,6 +545,8 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Return the groups.
+     *
+     * @return Collection The groups.
      */
     #[Override]
     public function getGroups(): Collection
@@ -492,6 +593,8 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Same as getGroups but everything is in a paginator.
+     *
+     * @return LengthAwarePaginator The paginated groups.
      */
     #[Override]
     public function getPaginatedGroups(): LengthAwarePaginator
@@ -506,6 +609,11 @@ final class GroupCollector implements GroupCollectorInterface
         return new LengthAwarePaginator($set, $this->total, $limit, $this->page);
     }
 
+    /**
+     * Is not reconciled.
+     *
+     * @return GroupCollectorInterface True if "is not reconciled" applies, false otherwise.
+     */
     #[Override]
     public function isNotReconciled(): GroupCollectorInterface
     {
@@ -514,6 +622,11 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Is reconciled.
+     *
+     * @return GroupCollectorInterface True if "is reconciled" applies, false otherwise.
+     */
     #[Override]
     public function isReconciled(): GroupCollectorInterface
     {
@@ -524,6 +637,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit results to a specific currency, either foreign or normal one.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setCurrency(TransactionCurrency $currency): GroupCollectorInterface
@@ -536,6 +653,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Set expand group search.
+     *
+     * @param bool $expandGroupSearch Expand group search.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function setExpandGroupSearch(bool $expandGroupSearch): GroupCollectorInterface
     {
@@ -544,6 +668,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Set foreign currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function setForeignCurrency(TransactionCurrency $currency): GroupCollectorInterface
     {
@@ -554,6 +685,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the result to a set of specific transaction groups.
+     *
+     * @param array $groupIds Group ids.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setIds(array $groupIds): GroupCollectorInterface
@@ -565,6 +700,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the result to a set of specific journals.
+     *
+     * @param array $journalIds Journal ids.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setJournalIds(array $journalIds): GroupCollectorInterface
@@ -582,6 +721,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the number of returned entries.
+     *
+     * @param int $limit Limit.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setLimit(int $limit): GroupCollectorInterface
@@ -594,6 +737,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit results to a specific currency, only normal one.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setNormalCurrency(TransactionCurrency $currency): GroupCollectorInterface
@@ -605,6 +752,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Set the page to get.
+     *
+     * @param int $page Page.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setPage(int $page): GroupCollectorInterface
@@ -618,6 +769,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Search for words in descriptions.
+     *
+     * @param array $array Array.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setSearchWords(array $array): GroupCollectorInterface
@@ -646,6 +801,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Set sorting.
+     *
+     * @param array $instructions Instructions.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     #[Override]
     public function setSorting(array $instructions): GroupCollectorInterface
     {
@@ -656,6 +818,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the search to one specific transaction group.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setTransactionGroup(TransactionGroup $transactionGroup): GroupCollectorInterface
@@ -667,6 +833,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the included transaction types.
+     *
+     * @param array $types Types.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setTypes(array $types): GroupCollectorInterface
@@ -678,6 +848,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Set the user object and start the query.
+     *
+     * @param User $user User.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setUser(User $user): GroupCollectorInterface
@@ -692,6 +866,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Set the user object and start the query.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): GroupCollectorInterface
@@ -704,6 +882,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Sort collection.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function sortCollection(Collection $collection): Collection
     {
@@ -739,6 +924,8 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Automatically include all stuff required to make API calls work.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     #[Override]
     public function withAPIInformation(): GroupCollectorInterface

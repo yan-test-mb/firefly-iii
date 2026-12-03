@@ -39,6 +39,8 @@ final class ConfigurationRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array The configuration data.
      */
     public function getConfigurationData(): array
     {
@@ -58,6 +60,8 @@ final class ConfigurationRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -76,6 +80,13 @@ final class ConfigurationRequest extends FormRequest
         ];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

@@ -66,6 +66,11 @@ final class SelectController extends Controller
 
     /**
      * Execute the given rule on a set of existing transactions.
+     *
+     * @param SelectTransactionsRequest $request Request.
+     * @param Rule $rule Rule.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function execute(SelectTransactionsRequest $request, Rule $rule): RedirectResponse
     {
@@ -102,6 +107,10 @@ final class SelectController extends Controller
 
     /**
      * View to select transactions by a rule.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return Factory|RedirectResponse|View The resulting Factory|RedirectResponse|View.
      */
     public function selectTransactions(Rule $rule): Factory|RedirectResponse|View
     {
@@ -121,6 +130,10 @@ final class SelectController extends Controller
      * using the URL parameters (GET), and are usually put there using a Javascript thing.
      *
      * @throws FireflyException
+     *
+     * @param TestRuleFormRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function testTriggers(TestRuleFormRequest $request): JsonResponse
     {
@@ -193,6 +206,10 @@ final class SelectController extends Controller
      * the rule itself.
      *
      * @throws FireflyException
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function testTriggersByRule(Rule $rule): JsonResponse
     {

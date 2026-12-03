@@ -81,6 +81,10 @@ final class BudgetLimitController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param Budget $budget Budget.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function create(Budget $budget, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -102,6 +106,13 @@ final class BudgetLimitController extends Controller
         return view('budgets.budget-limits.create', ['start' => $start, 'end' => $end, 'currencies' => $currencies, 'budget' => $budget]);
     }
 
+    /**
+     * Delete.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function delete(BudgetLimit $budgetLimit): RedirectResponse
     {
         $this->blRepository->destroyBudgetLimit($budgetLimit);
@@ -112,6 +123,8 @@ final class BudgetLimitController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
      */
     public function edit(BudgetLimit $budgetLimit): Factory|\Illuminate\Contracts\View\View
     {
@@ -122,6 +135,8 @@ final class BudgetLimitController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
      */
     public function show(BudgetLimit $budgetLimit): Factory|\Illuminate\Contracts\View\View
     {
@@ -134,6 +149,10 @@ final class BudgetLimitController extends Controller
      * TODO why redirect AND json response?
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse|RedirectResponse The resulting JsonResponse|RedirectResponse.
      */
     public function store(Request $request): JsonResponse|RedirectResponse
     {
@@ -220,6 +239,14 @@ final class BudgetLimitController extends Controller
         return redirect(route('budgets.index'));
     }
 
+    /**
+     * Update.
+     *
+     * @param Request $request Request.
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return JsonResponse|RedirectResponse The resulting JsonResponse|RedirectResponse.
+     */
     public function update(Request $request, BudgetLimit $budgetLimit): JsonResponse|RedirectResponse
     {
         $amount                          = (string) $request->input('amount');

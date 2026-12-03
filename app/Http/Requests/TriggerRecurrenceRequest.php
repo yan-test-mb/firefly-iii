@@ -42,6 +42,8 @@ final class TriggerRecurrenceRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array The array all.
      */
     public function getAll(): array
     {
@@ -50,12 +52,21 @@ final class TriggerRecurrenceRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
         return ['date' => ['required', 'date']];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

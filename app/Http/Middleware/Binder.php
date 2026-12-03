@@ -52,6 +52,8 @@ final class Binder
      * @param Request $request
      *
      * @return mixed
+     *
+     * @param Closure $next Next.
      */
     public function handle($request, Closure $next)
     {

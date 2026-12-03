@@ -72,6 +72,10 @@ final class MassController extends Controller
 
     /**
      * Mass delete transactions.
+     *
+     * @param array $journals Journals.
+     *
+     * @return IlluminateView The resulting IlluminateView.
      */
     public function delete(array $journals): IlluminateView
     {
@@ -83,6 +87,13 @@ final class MassController extends Controller
         return view('transactions.mass.delete', ['journals' => $journals, 'subTitle' => $subTitle]);
     }
 
+    /**
+     * Destroy.
+     *
+     * @param MassDeleteJournalRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function destroy(MassDeleteJournalRequest $request): RedirectResponse
     {
         Log::debug(sprintf('Now in %s', __METHOD__));
@@ -126,6 +137,10 @@ final class MassController extends Controller
 
     /**
      * Mass edit of journals.
+     *
+     * @param array $journals Journals.
+     *
+     * @return IlluminateView The resulting IlluminateView.
      */
     public function edit(array $journals): IlluminateView
     {
@@ -167,6 +182,10 @@ final class MassController extends Controller
      * Mass update of journals.
      *
      * @throws FireflyException
+     *
+     * @param MassEditJournalRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function update(MassEditJournalRequest $request): RedirectResponse
     {

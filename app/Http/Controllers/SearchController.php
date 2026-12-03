@@ -57,6 +57,14 @@ final class SearchController extends Controller
         });
     }
 
+    /**
+     * Index.
+     *
+     * @param Request $request Request.
+     * @param SearchInterface $searcher Searcher.
+     *
+     * @return Factory|View The resulting Factory|View.
+     */
     public function index(Request $request, SearchInterface $searcher): Factory|View
     {
         // search params:
@@ -112,6 +120,11 @@ final class SearchController extends Controller
      * JSON request that does the work.
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param SearchInterface $searcher Searcher.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function search(Request $request, SearchInterface $searcher): JsonResponse
     {

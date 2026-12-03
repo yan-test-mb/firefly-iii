@@ -77,6 +77,10 @@ final class ReportController extends Controller
      * @return Factory|string|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function auditReport(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -104,6 +108,11 @@ final class ReportController extends Controller
      * @return Factory|string|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $budgets Budgets.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function budgetReport(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end)
     {
@@ -132,6 +141,11 @@ final class ReportController extends Controller
      * @return Factory|string|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function categoryReport(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -160,6 +174,10 @@ final class ReportController extends Controller
      * @return Factory|string|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function defaultReport(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -186,6 +204,13 @@ final class ReportController extends Controller
      * Show account report.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $expense Expense.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The resulting string.
      */
     public function doubleReport(Collection $accounts, Collection $expense, Carbon $start, Carbon $end): string
     {
@@ -216,6 +241,8 @@ final class ReportController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param AccountRepositoryInterface $repository Repository.
      */
     public function index(AccountRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
     {
@@ -269,6 +296,8 @@ final class ReportController extends Controller
      * @return JsonResponse
      *
      * @throws FireflyException
+     *
+     * @param string $reportType Report type.
      */
     public function options(string $reportType)
     {
@@ -287,6 +316,10 @@ final class ReportController extends Controller
      * Process the submit of report.
      *
      * @throws FireflyException
+     *
+     * @param ReportFormRequest $request Request.
+     *
+     * @return RedirectResponse|View The resulting RedirectResponse|View.
      */
     public function postIndex(ReportFormRequest $request): RedirectResponse|View
     {
@@ -353,6 +386,11 @@ final class ReportController extends Controller
      * @return Factory|string|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function tagReport(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {

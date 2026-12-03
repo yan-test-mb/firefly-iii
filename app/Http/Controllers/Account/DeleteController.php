@@ -64,6 +64,8 @@ final class DeleteController extends Controller
      * Delete account screen.
      *
      * @return Factory|RedirectResponse|View
+     *
+     * @param Account $account Account.
      */
     public function delete(Account $account): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -85,6 +87,11 @@ final class DeleteController extends Controller
 
     /**
      * Delete the account.
+     *
+     * @param Request $request Request.
+     * @param Account $account Account.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(Request $request, Account $account): RedirectResponse
     {

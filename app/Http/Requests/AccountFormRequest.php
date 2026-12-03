@@ -50,6 +50,8 @@ final class AccountFormRequest extends FormRequest
 
     /**
      * Get all data.
+     *
+     * @return array The account data.
      */
     public function getAccountData(): array
     {
@@ -99,6 +101,8 @@ final class AccountFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -139,6 +143,13 @@ final class AccountFormRequest extends FormRequest
         return $rules;
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

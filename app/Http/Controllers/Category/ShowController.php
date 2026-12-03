@@ -74,6 +74,11 @@ final class ShowController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Category $category Category.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
      */
     public function show(Request $request, Category $category, ?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -130,6 +135,9 @@ final class ShowController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Category $category Category.
      */
     public function showAll(Request $request, Category $category): Factory|\Illuminate\Contracts\View\View
     {

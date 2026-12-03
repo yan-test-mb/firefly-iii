@@ -84,6 +84,9 @@ final class LinkController extends Controller
      * Delete a link form.
      *
      * @return Factory|RedirectResponse|View
+     *
+     * @param Request $request Request.
+     * @param LinkType $linkType Link type.
      */
     public function delete(Request $request, LinkType $linkType): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -115,6 +118,11 @@ final class LinkController extends Controller
 
     /**
      * Actually destroy the link.
+     *
+     * @param Request $request Request.
+     * @param LinkType $linkType Link type.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(Request $request, LinkType $linkType): RedirectResponse
     {
@@ -133,6 +141,9 @@ final class LinkController extends Controller
      * Edit a link form.
      *
      * @return Factory|RedirectResponse|View
+     *
+     * @param Request $request Request.
+     * @param LinkType $linkType Link type.
      */
     public function edit(Request $request, LinkType $linkType): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -178,6 +189,8 @@ final class LinkController extends Controller
      * Show a single link.
      *
      * @return Factory|View
+     *
+     * @param LinkType $linkType Link type.
      */
     public function show(LinkType $linkType): Factory|\Illuminate\Contracts\View\View
     {
@@ -199,6 +212,8 @@ final class LinkController extends Controller
      * Store the new link.
      *
      * @return RedirectResponse
+     *
+     * @param LinkTypeFormRequest $request Request.
      */
     public function store(LinkTypeFormRequest $request)
     {
@@ -228,6 +243,9 @@ final class LinkController extends Controller
      * Update an existing link.
      *
      * @return RedirectResponse
+     *
+     * @param LinkTypeFormRequest $request Request.
+     * @param LinkType $linkType Link type.
      */
     public function update(LinkTypeFormRequest $request, LinkType $linkType)
     {

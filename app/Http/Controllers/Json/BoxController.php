@@ -49,6 +49,8 @@ final class BoxController extends Controller
 
     /**
      * Deprecated method, no longer in use.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     #[Deprecated]
     public function available(): JsonResponse
@@ -58,6 +60,10 @@ final class BoxController extends Controller
 
     /**
      * Current total balance.
+     *
+     * @param CurrencyRepositoryInterface $repository Repository.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function balance(CurrencyRepositoryInterface $repository): JsonResponse
     {
@@ -138,6 +144,8 @@ final class BoxController extends Controller
 
     /**
      * Total user net worth.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function netWorth(): JsonResponse
     {

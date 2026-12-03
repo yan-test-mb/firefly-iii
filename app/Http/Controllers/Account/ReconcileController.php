@@ -77,6 +77,10 @@ final class ReconcileController extends Controller
      * @return Factory|RedirectResponse|View
      *
      * @throws FireflyException
+     *
+     * @param Account $account Account.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
      *                                              */
     public function reconcile(
         Account $account,
@@ -168,6 +172,13 @@ final class ReconcileController extends Controller
      * Submit a new reconciliation.
      *
      * @throws DuplicateTransactionException
+     *
+     * @param ReconciliationStoreRequest $request Request.
+     * @param Account $account Account.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function submit(ReconciliationStoreRequest $request, Account $account, Carbon $start, Carbon $end): RedirectResponse
     {

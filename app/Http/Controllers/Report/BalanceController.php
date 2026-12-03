@@ -63,6 +63,10 @@ final class BalanceController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function general(Collection $accounts, Carbon $start, Carbon $end)
     {

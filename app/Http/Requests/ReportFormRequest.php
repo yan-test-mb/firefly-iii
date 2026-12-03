@@ -50,6 +50,8 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Validate list of accounts.
+     *
+     * @return Collection The account list.
      */
     public function getAccountList(): Collection
     {
@@ -72,6 +74,8 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Validate list of budgets.
+     *
+     * @return Collection The budget list.
      */
     public function getBudgetList(): Collection
     {
@@ -93,6 +97,8 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Validate list of categories.
+     *
+     * @return Collection The category list.
      */
     public function getCategoryList(): Collection
     {
@@ -114,6 +120,8 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Validate list of accounts which exist twice in system.
+     *
+     * @return Collection The double list.
      */
     public function getDoubleList(): Collection
     {
@@ -138,6 +146,8 @@ final class ReportFormRequest extends FormRequest
      *
      * @throws FireflyException
      * @throws PcreException
+     *
+     * @return Carbon The end date.
      */
     public function getEndDate(): Carbon
     {
@@ -169,6 +179,8 @@ final class ReportFormRequest extends FormRequest
      *
      * @throws FireflyException
      * @throws PcreException
+     *
+     * @return Carbon The start date.
      */
     public function getStartDate(): Carbon
     {
@@ -197,6 +209,8 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Validate list of tags.
+     *
+     * @return Collection The tag list.
      */
     public function getTagList(): Collection
     {
@@ -231,12 +245,21 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
         return ['report_type' => 'in:audit,default,category,budget,tag,double'];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

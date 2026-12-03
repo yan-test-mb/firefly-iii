@@ -79,6 +79,10 @@ final class ShowController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
      */
     public function noBudget(Request $request, ?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -124,6 +128,8 @@ final class ShowController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
      */
     public function noBudgetAll(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -159,6 +165,9 @@ final class ShowController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Budget $budget Budget.
      */
     public function show(Request $request, Budget $budget): Factory|\Illuminate\Contracts\View\View
     {
@@ -208,6 +217,10 @@ final class ShowController extends Controller
      * @throws FireflyException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Budget $budget Budget.
+     * @param BudgetLimit $budgetLimit Budget limit.
      */
     public function showByBudgetLimit(Request $request, Budget $budget, BudgetLimit $budgetLimit): Factory|\Illuminate\Contracts\View\View
     {

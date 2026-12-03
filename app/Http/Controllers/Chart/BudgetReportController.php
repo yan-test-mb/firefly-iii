@@ -68,6 +68,13 @@ final class BudgetReportController extends Controller
 
     /**
      * Chart that groups the expenses by budget.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $budgets Budgets.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function budgetExpense(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): JsonResponse
     {
@@ -97,6 +104,13 @@ final class BudgetReportController extends Controller
 
     /**
      * Chart that groups the expenses by budget.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $budgets Budgets.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function categoryExpense(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): JsonResponse
     {
@@ -127,6 +141,13 @@ final class BudgetReportController extends Controller
 
     /**
      * Chart that groups expenses by the account.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $budgets Budgets.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destinationAccountExpense(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): JsonResponse
     {
@@ -157,6 +178,13 @@ final class BudgetReportController extends Controller
 
     /**
      * Main overview of a budget in the budget report.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Budget $budget Budget.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function mainChart(Collection $accounts, Budget $budget, Carbon $start, Carbon $end): JsonResponse
     {
@@ -194,6 +222,13 @@ final class BudgetReportController extends Controller
 
     /**
      * Chart that groups expenses by the account.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $budgets Budgets.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function sourceAccountExpense(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): JsonResponse
     {

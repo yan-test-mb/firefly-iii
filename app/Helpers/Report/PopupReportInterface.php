@@ -34,31 +34,62 @@ interface PopupReportInterface
 {
     /**
      * Get balances for budget.
+     *
+     * @param Budget $budget Budget.
+     * @param Account $account Account.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     public function balanceForBudget(Budget $budget, Account $account, array $attributes): array;
 
     /**
      * Get balances for transactions without a budget.
+     *
+     * @param Account $account Account.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     public function balanceForNoBudget(Account $account, array $attributes): array;
 
     /**
      * Group by budget.
+     *
+     * @param Budget $budget Budget.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     public function byBudget(Budget $budget, array $attributes): array;
 
     /**
      * Group by category.
+     *
+     * @param Category|null $category Category.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     public function byCategory(?Category $category, array $attributes): array;
 
     /**
      * Do something with expense. Sorry, I am not very inspirational here.
+     *
+     * @param Account $account Account.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     public function byExpenses(Account $account, array $attributes): array;
 
     /**
      * Do something with income. Sorry, I am not very inspirational here.
+     *
+     * @param Account $account Account.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     public function byIncome(Account $account, array $attributes): array;
 }

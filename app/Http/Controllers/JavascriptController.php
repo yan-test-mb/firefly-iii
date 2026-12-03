@@ -48,6 +48,10 @@ final class JavascriptController extends Controller
 
     /**
      * Show info about accounts.
+     *
+     * @param AccountRepositoryInterface $repository Repository.
+     *
+     * @return Response The resulting Response.
      */
     public function accounts(AccountRepositoryInterface $repository): Response
     {
@@ -75,6 +79,10 @@ final class JavascriptController extends Controller
 
     /**
      * Get info about currencies.
+     *
+     * @param CurrencyRepositoryInterface $repository Repository.
+     *
+     * @return Response The resulting Response.
      */
     public function currencies(CurrencyRepositoryInterface $repository): Response
     {
@@ -97,6 +105,11 @@ final class JavascriptController extends Controller
      * @throws FireflyException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param AccountRepositoryInterface $repository Repository.
+     *
+     * @return Response The resulting Response.
      */
     public function variables(Request $request, AccountRepositoryInterface $repository): Response
     {
@@ -130,6 +143,8 @@ final class JavascriptController extends Controller
 
     /**
      * Bit of a hack but OK.
+     *
+     * @return Response The resulting Response.
      */
     public function variablesV2(): Response
     {

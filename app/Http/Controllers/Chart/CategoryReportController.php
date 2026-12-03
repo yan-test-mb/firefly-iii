@@ -64,6 +64,16 @@ final class CategoryReportController extends Controller
         });
     }
 
+    /**
+     * Budget expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function budgetExpense(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -92,6 +102,16 @@ final class CategoryReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Category expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function categoryExpense(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -119,6 +139,16 @@ final class CategoryReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Category income.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function categoryIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -146,6 +176,16 @@ final class CategoryReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Destination expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function destinationExpense(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -174,6 +214,16 @@ final class CategoryReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Destination income.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function destinationIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -202,6 +252,16 @@ final class CategoryReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Main chart.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Category $category Category.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function mainChart(Collection $accounts, Category $category, Carbon $start, Carbon $end): JsonResponse
     {
         $chartData = [];
@@ -265,6 +325,16 @@ final class CategoryReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Source expense.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function sourceExpense(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];
@@ -293,6 +363,16 @@ final class CategoryReportController extends Controller
         return response()->json($data);
     }
 
+    /**
+     * Source income.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function sourceIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): JsonResponse
     {
         $result = [];

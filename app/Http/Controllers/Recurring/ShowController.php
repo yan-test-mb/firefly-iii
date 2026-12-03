@@ -74,6 +74,8 @@ final class ShowController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param Recurrence $recurrence Recurrence.
      */
     public function show(Recurrence $recurrence): Factory|\Illuminate\Contracts\View\View
     {

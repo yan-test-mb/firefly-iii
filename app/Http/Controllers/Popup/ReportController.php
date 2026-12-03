@@ -40,6 +40,10 @@ final class ReportController extends Controller
      * Generate popup view.
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function general(Request $request): JsonResponse
     {

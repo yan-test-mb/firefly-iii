@@ -76,6 +76,8 @@ final class PreferencesController extends Controller
      *
      * @throws FireflyException
      * @throws FilesystemException
+     *
+     * @param AccountRepositoryInterface $repository Repository.
      */
     public function index(AccountRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
     {
@@ -235,6 +237,10 @@ final class PreferencesController extends Controller
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      * @SuppressWarnings("PHPMD.NPathComplexity")
+     *
+     * @param PreferencesRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function postIndex(PreferencesRequest $request): RedirectResponse
     {
@@ -374,6 +380,13 @@ final class PreferencesController extends Controller
         return redirect(route('preferences.index'));
     }
 
+    /**
+     * Test notification.
+     *
+     * @param Request $request Request.
+     *
+     * @return mixed The resulting mixed.
+     */
     public function testNotification(Request $request): mixed
     {
         $all     = $request->only(['channel']);

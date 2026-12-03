@@ -57,6 +57,11 @@ final class IndexController extends Controller
         });
     }
 
+    /**
+     * Index.
+     *
+     * @return Factory|View The resulting Factory|View.
+     */
     public function index(): Factory|View
     {
         $this->repository->deleteEmpty();
@@ -69,6 +74,9 @@ final class IndexController extends Controller
 
     /**
      * @return JsonResponse
+     *
+     * @param Request $request Request.
+     * @param ObjectGroup $objectGroup Object group.
      */
     public function setOrder(Request $request, ObjectGroup $objectGroup)
     {

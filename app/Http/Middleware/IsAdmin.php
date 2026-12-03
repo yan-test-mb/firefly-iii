@@ -40,6 +40,9 @@ final class IsAdmin
      * @param null|string $guard
      *
      * @return mixed
+     *
+     * @param Request $request Request.
+     * @param Closure $next Next.
      */
     public function handle(Request $request, Closure $next, $guard = null)
     {

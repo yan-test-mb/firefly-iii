@@ -18,6 +18,8 @@ final class CatchBlockedUsers
      * @return mixed
      *
      * @throws AuthenticationException
+     *
+     * @param Closure $next Next.
      */
     public function handle($request, Closure $next)
     {

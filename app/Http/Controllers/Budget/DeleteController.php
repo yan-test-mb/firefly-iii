@@ -61,6 +61,8 @@ final class DeleteController extends Controller
      * Deletes a budget.
      *
      * @return Factory|View
+     *
+     * @param Budget $budget Budget.
      */
     public function delete(Budget $budget): Factory|\Illuminate\Contracts\View\View
     {
@@ -74,6 +76,11 @@ final class DeleteController extends Controller
 
     /**
      * Destroys a budget.
+     *
+     * @param Request $request Request.
+     * @param Budget $budget Budget.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(Request $request, Budget $budget): RedirectResponse
     {

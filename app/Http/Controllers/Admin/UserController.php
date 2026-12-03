@@ -69,6 +69,13 @@ final class UserController extends Controller
         $this->externalIdentity = 'web' !== config('firefly.authentication_guard');
     }
 
+    /**
+     * Delete.
+     *
+     * @param User $user User.
+     *
+     * @return Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse The resulting Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse.
+     */
     public function delete(User $user): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
         if ($this->externalIdentity) {
@@ -82,6 +89,13 @@ final class UserController extends Controller
         return view('settings.users.delete', ['user' => $user, 'subTitle' => $subTitle]);
     }
 
+    /**
+     * Delete invite.
+     *
+     * @param InvitedUser $invitedUser Invited user.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function deleteInvite(InvitedUser $invitedUser): JsonResponse
     {
         Log::debug('Will now delete invitation');
@@ -100,6 +114,10 @@ final class UserController extends Controller
 
     /**
      * Destroy a user.
+     *
+     * @param User $user User.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(User $user): RedirectResponse
     {
@@ -118,6 +136,8 @@ final class UserController extends Controller
      * Edit user form.
      *
      * @return Factory|View
+     *
+     * @param User $user User.
      */
     public function edit(User $user): Factory|\Illuminate\Contracts\View\View
     {
@@ -191,6 +211,13 @@ final class UserController extends Controller
         ]);
     }
 
+    /**
+     * Invite.
+     *
+     * @param InviteUserFormRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function invite(InviteUserFormRequest $request): RedirectResponse
     {
         $address = (string) $request->input('invited_user');
@@ -207,6 +234,8 @@ final class UserController extends Controller
      * Show single user.
      *
      * @return Factory|View
+     *
+     * @param User $user User.
      */
     public function show(User $user): Factory|\Illuminate\Contracts\View\View
     {
@@ -230,6 +259,9 @@ final class UserController extends Controller
      * Update single user.
      *
      * @return RedirectResponse
+     *
+     * @param UserFormRequest $request Request.
+     * @param User $user User.
      */
     public function update(UserFormRequest $request, User $user)
     {

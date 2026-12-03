@@ -39,6 +39,8 @@ final class Authenticate
 {
     /**
      * Create a new middleware instance.
+     *
+     * @param Auth $auth Auth.
      */
     public function __construct(
         /**
@@ -57,6 +59,8 @@ final class Authenticate
      *
      * @throws FireflyException
      * @throws AuthenticationException
+     *
+     * @param Closure $next Next.
      */
     public function handle($request, Closure $next, ...$guards)
     {

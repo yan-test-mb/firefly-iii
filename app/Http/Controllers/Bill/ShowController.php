@@ -75,6 +75,11 @@ final class ShowController extends Controller
 
     /**
      * Rescan bills for transactions.
+     *
+     * @param Request $request Request.
+     * @param Bill $bill Bill.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function rescan(Request $request, Bill $bill): RedirectResponse
     {
@@ -115,6 +120,9 @@ final class ShowController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
+     * @param Bill $bill Bill.
      */
     public function show(Request $request, Bill $bill): Factory|\Illuminate\Contracts\View\View
     {

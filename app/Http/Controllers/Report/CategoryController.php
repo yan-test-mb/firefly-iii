@@ -66,6 +66,11 @@ final class CategoryController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function accountPerCategory(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -150,6 +155,11 @@ final class CategoryController extends Controller
      * @return Factory|View
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function accounts(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -247,6 +257,11 @@ final class CategoryController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function avgExpenses(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -298,6 +313,11 @@ final class CategoryController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function avgIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -349,6 +369,11 @@ final class CategoryController extends Controller
      * @return Factory|View
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function categories(Collection $accounts, Collection $categories, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -456,6 +481,10 @@ final class CategoryController extends Controller
      * @return mixed|string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function expenses(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -530,6 +559,12 @@ final class CategoryController extends Controller
      * Show overview of income in category.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The resulting string.
      */
     public function income(Collection $accounts, Carbon $start, Carbon $end): string
     {
@@ -602,6 +637,12 @@ final class CategoryController extends Controller
      * Show overview of category transactions on the default report.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The resulting string.
      */
     public function operations(Collection $accounts, Carbon $start, Carbon $end): string
     {
@@ -641,6 +682,11 @@ final class CategoryController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function topExpenses(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -691,6 +737,11 @@ final class CategoryController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $categories Categories.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function topIncome(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {

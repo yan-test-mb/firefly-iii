@@ -36,6 +36,10 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class CreateController extends Controller
 {
+    /**
+     * Create a new CreateController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();

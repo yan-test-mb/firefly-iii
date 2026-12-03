@@ -83,6 +83,9 @@ final class EditController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param Recurrence $recurrence Recurrence.
      */
     public function edit(Request $request, Recurrence $recurrence): Factory|\Illuminate\Contracts\View\View
     {
@@ -182,6 +185,9 @@ final class EditController extends Controller
      * @return RedirectResponse
      *
      * @throws FireflyException
+     *
+     * @param RecurrenceFormRequest $request Request.
+     * @param Recurrence $recurrence Recurrence.
      */
     public function update(RecurrenceFormRequest $request, Recurrence $recurrence)
     {

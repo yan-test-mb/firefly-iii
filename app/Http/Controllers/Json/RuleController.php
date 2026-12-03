@@ -40,6 +40,10 @@ final class RuleController extends Controller
      * Render HTML form for rule action.
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function action(Request $request): JsonResponse
     {
@@ -73,6 +77,10 @@ final class RuleController extends Controller
      * Render HTML for rule trigger.
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function trigger(Request $request): JsonResponse
     {

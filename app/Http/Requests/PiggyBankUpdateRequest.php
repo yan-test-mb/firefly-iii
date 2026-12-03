@@ -47,6 +47,8 @@ final class PiggyBankUpdateRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array The piggy bank data.
      */
     public function getPiggyBankData(): array
     {
@@ -72,6 +74,8 @@ final class PiggyBankUpdateRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -92,6 +96,13 @@ final class PiggyBankUpdateRequest extends FormRequest
         ];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     { // need to have more than one account.
         // accounts need to have the same currency or be multi-currency(?).

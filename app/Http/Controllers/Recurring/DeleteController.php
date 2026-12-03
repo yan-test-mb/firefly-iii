@@ -62,6 +62,8 @@ final class DeleteController extends Controller
      * Delete a recurring transaction form.
      *
      * @return Factory|View
+     *
+     * @param Recurrence $recurrence Recurrence.
      */
     public function delete(Recurrence $recurrence): Factory|\Illuminate\Contracts\View\View
     {
@@ -76,6 +78,12 @@ final class DeleteController extends Controller
 
     /**
      * Destroy the recurring transaction.
+     *
+     * @param RecurringRepositoryInterface $repository Repository.
+     * @param Request $request Request.
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(RecurringRepositoryInterface $repository, Request $request, Recurrence $recurrence): RedirectResponse
     {

@@ -60,6 +60,11 @@ final class TagController extends Controller
      * @return Factory|View
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function accountPerTag(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -138,6 +143,11 @@ final class TagController extends Controller
      * @return Factory|View
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function accounts(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -235,6 +245,11 @@ final class TagController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function avgExpenses(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {
@@ -286,6 +301,11 @@ final class TagController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function avgIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {
@@ -337,6 +357,11 @@ final class TagController extends Controller
      * @return Factory|View
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function tags(Collection $accounts, Collection $tags, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -445,6 +470,11 @@ final class TagController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function topExpenses(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {
@@ -495,6 +525,11 @@ final class TagController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $tags Tags.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function topIncome(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {

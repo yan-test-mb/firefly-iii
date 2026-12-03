@@ -42,6 +42,8 @@ final class CurrencyFormRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array The currency data.
      */
     public function getCurrencyData(): array
     {
@@ -56,6 +58,8 @@ final class CurrencyFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -84,6 +88,13 @@ final class CurrencyFormRequest extends FormRequest
         return $rules;
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

@@ -62,6 +62,8 @@ final class AttachmentController extends Controller
      * Form to delete an attachment.
      *
      * @return Factory|View
+     *
+     * @param Attachment $attachment Attachment.
      */
     public function delete(Attachment $attachment): Factory|\Illuminate\Contracts\View\View
     {
@@ -75,6 +77,11 @@ final class AttachmentController extends Controller
 
     /**
      * Destroy attachment.
+     *
+     * @param Request $request Request.
+     * @param Attachment $attachment Attachment.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(Request $request, Attachment $attachment): RedirectResponse
     {
@@ -94,6 +101,8 @@ final class AttachmentController extends Controller
      * @return LaravelResponse|View
      *
      * @throws FireflyException
+     *
+     * @param Attachment $attachment Attachment.
      */
     public function download(Attachment $attachment)
     {
@@ -126,6 +135,9 @@ final class AttachmentController extends Controller
      * Edit an attachment.
      *
      * @return Factory|View
+     *
+     * @param Request $request Request.
+     * @param Attachment $attachment Attachment.
      */
     public function edit(Request $request, Attachment $attachment): Factory|\Illuminate\Contracts\View\View
     {
@@ -162,6 +174,11 @@ final class AttachmentController extends Controller
 
     /**
      * Update attachment.
+     *
+     * @param AttachmentFormRequest $request Request.
+     * @param Attachment $attachment Attachment.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function update(AttachmentFormRequest $request, Attachment $attachment): RedirectResponse
     {
@@ -186,6 +203,10 @@ final class AttachmentController extends Controller
      * View attachment in browser.
      *
      * @throws FireflyException
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return LaravelResponse|View The resulting LaravelResponse|View.
      */
     public function view(Attachment $attachment): LaravelResponse|View
     {

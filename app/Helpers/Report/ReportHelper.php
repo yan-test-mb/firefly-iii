@@ -42,6 +42,12 @@ final class ReportHelper implements ReportHelperInterface
      * the users bills and their payments.
      *
      * Excludes bills which have not had a payment on the mentioned accounts.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The bill report.
      */
     #[Override]
     public function getBillReport(Collection $accounts, Carbon $start, Carbon $end): array
@@ -91,6 +97,10 @@ final class ReportHelper implements ReportHelperInterface
 
     /**
      * Generate a list of months for the report.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return array The array of months.
      */
     #[Override]
     public function listOfMonths(Carbon $date): array

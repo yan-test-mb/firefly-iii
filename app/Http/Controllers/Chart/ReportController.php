@@ -65,6 +65,12 @@ final class ReportController extends Controller
     /**
      * This chart, by default, is shown on the multi-year and year report pages,
      * which means that giving it a 2 week "period" should be enough granularity.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function netWorth(Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {
@@ -139,6 +145,12 @@ final class ReportController extends Controller
      * Shows income and expense, debit/credit: operations.
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function operations(Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {

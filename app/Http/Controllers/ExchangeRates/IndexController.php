@@ -51,11 +51,24 @@ final class IndexController extends Controller
         }
     }
 
+    /**
+     * Index.
+     *
+     * @return View The resulting View.
+     */
     public function index(): View
     {
         return view('exchange-rates.index');
     }
 
+    /**
+     * Rates.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     *
+     * @return View The resulting View.
+     */
     public function rates(TransactionCurrency $from, TransactionCurrency $to): View
     {
         return view('exchange-rates.rates', ['from' => $from, 'to' => $to]);

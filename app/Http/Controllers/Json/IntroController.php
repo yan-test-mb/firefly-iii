@@ -38,6 +38,11 @@ final class IntroController extends Controller
 
     /**
      * Returns the introduction wizard for a page.
+     *
+     * @param string $route Route.
+     * @param string|null $specificPage Specific page.
+     *
+     * @return JsonResponse The intro steps.
      */
     public function getIntroSteps(string $route, ?string $specificPage = null): JsonResponse
     {
@@ -68,6 +73,10 @@ final class IntroController extends Controller
 
     /**
      * Returns true if there is a general outro step.
+     *
+     * @param string $route Route.
+     *
+     * @return bool True if "has outro step" applies, false otherwise.
      */
     public function hasOutroStep(string $route): bool
     {
@@ -89,6 +98,11 @@ final class IntroController extends Controller
 
     /**
      * Enable the boxes for a specific page again.
+     *
+     * @param string $route Route.
+     * @param string|null $specialPage Special page.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function postEnable(string $route, ?string $specialPage = null): JsonResponse
     {
@@ -107,6 +121,11 @@ final class IntroController extends Controller
 
     /**
      * Set that you saw them.
+     *
+     * @param string $route Route.
+     * @param string|null $specialPage Special page.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function postFinished(string $route, ?string $specialPage = null): JsonResponse
     {

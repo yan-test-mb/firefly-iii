@@ -42,6 +42,8 @@ final class ObjectGroupFormRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array The object group data.
      */
     public function getObjectGroupData(): array
     {
@@ -50,6 +52,8 @@ final class ObjectGroupFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -64,6 +68,13 @@ final class ObjectGroupFormRequest extends FormRequest
         return ['title' => $titleRule];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

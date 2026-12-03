@@ -68,6 +68,11 @@ final class ExecutionController extends Controller
      * Execute the given rulegroup on a set of existing transactions.
      *
      * @throws Exception
+     *
+     * @param SelectTransactionsRequest $request Request.
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function execute(SelectTransactionsRequest $request, RuleGroup $ruleGroup): RedirectResponse
     {
@@ -111,6 +116,8 @@ final class ExecutionController extends Controller
      * Select transactions to apply the group on.
      *
      * @return Factory|View
+     *
+     * @param RuleGroup $ruleGroup Rule group.
      */
     public function selectTransactions(RuleGroup $ruleGroup): Factory|\Illuminate\Contracts\View\View
     {

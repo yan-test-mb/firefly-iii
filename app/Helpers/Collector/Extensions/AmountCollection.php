@@ -35,6 +35,10 @@ trait AmountCollection
 {
     /**
      * Get transactions with a specific amount.
+     *
+     * @param string $amount Amount.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function amountIs(string $amount): GroupCollectorInterface
     {
@@ -45,6 +49,13 @@ trait AmountCollection
         return $this;
     }
 
+    /**
+     * Amount is not.
+     *
+     * @param string $amount Amount.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function amountIsNot(string $amount): GroupCollectorInterface
     {
         $this->query->where(static function (EloquentBuilder $q) use ($amount): void {
@@ -56,6 +67,10 @@ trait AmountCollection
 
     /**
      * Get transactions where the amount is less than.
+     *
+     * @param string $amount Amount.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function amountLess(string $amount): GroupCollectorInterface
     {
@@ -68,6 +83,10 @@ trait AmountCollection
 
     /**
      * Get transactions where the amount is more than.
+     *
+     * @param string $amount Amount.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function amountMore(string $amount): GroupCollectorInterface
     {
@@ -80,6 +99,10 @@ trait AmountCollection
 
     /**
      * Get transactions with a specific foreign amount.
+     *
+     * @param string $amount Amount.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function foreignAmountIs(string $amount): GroupCollectorInterface
     {
@@ -93,6 +116,10 @@ trait AmountCollection
 
     /**
      * Get transactions with a specific foreign amount.
+     *
+     * @param string $amount Amount.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function foreignAmountIsNot(string $amount): GroupCollectorInterface
     {
@@ -106,6 +133,10 @@ trait AmountCollection
 
     /**
      * Get transactions where the amount is less than.
+     *
+     * @param string $amount Amount.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function foreignAmountLess(string $amount): GroupCollectorInterface
     {
@@ -119,6 +150,10 @@ trait AmountCollection
 
     /**
      * Get transactions where the amount is more than.
+     *
+     * @param string $amount Amount.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function foreignAmountMore(string $amount): GroupCollectorInterface
     {
@@ -130,6 +165,11 @@ trait AmountCollection
         return $this;
     }
 
+    /**
+     * Has foreign currency ID.
+     *
+     * @return GroupCollectorInterface True if "has foreign currency ID" applies, false otherwise.
+     */
     public function hasForeignCurrencyId(): GroupCollectorInterface
     {
         $this->query->where(static function (EloquentBuilder $q): void {
@@ -139,6 +179,11 @@ trait AmountCollection
         return $this;
     }
 
+    /**
+     * Has no foreign currency ID.
+     *
+     * @return GroupCollectorInterface True if "has no foreign currency ID" applies, false otherwise.
+     */
     public function hasNoForeignCurrencyId(): GroupCollectorInterface
     {
         $this->query->where(static function (EloquentBuilder $q): void {

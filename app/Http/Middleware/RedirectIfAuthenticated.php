@@ -39,6 +39,8 @@ final class RedirectIfAuthenticated
      * @param null|string $guard
      *
      * @return mixed
+     *
+     * @param Closure $next Next.
      */
     public function handle($request, Closure $next, $guard = null)
     {

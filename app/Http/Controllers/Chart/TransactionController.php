@@ -54,6 +54,9 @@ final class TransactionController extends Controller
 
     /**
      * @return JsonResponse
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function budgets(Carbon $start, Carbon $end)
     {
@@ -96,6 +99,10 @@ final class TransactionController extends Controller
 
     /**
      * @return JsonResponse
+     *
+     * @param string $objectType Object type.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function categories(string $objectType, Carbon $start, Carbon $end)
     {
@@ -148,6 +155,10 @@ final class TransactionController extends Controller
 
     /**
      * @return JsonResponse
+     *
+     * @param string $objectType Object type.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function destinationAccounts(string $objectType, Carbon $start, Carbon $end)
     {
@@ -200,6 +211,10 @@ final class TransactionController extends Controller
 
     /**
      * @return JsonResponse
+     *
+     * @param string $objectType Object type.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function sourceAccounts(string $objectType, Carbon $start, Carbon $end)
     {

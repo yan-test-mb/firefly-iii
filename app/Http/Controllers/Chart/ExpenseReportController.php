@@ -69,6 +69,13 @@ final class ExpenseReportController extends Controller
      * TODO this chart is not multi currency aware.
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param Collection $accounts Accounts.
+     * @param Collection $expense Expense.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function mainChart(Collection $accounts, Collection $expense, Carbon $start, Carbon $end): JsonResponse
     {

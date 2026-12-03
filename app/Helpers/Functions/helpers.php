@@ -49,6 +49,13 @@ use function Safe\preg_match;
 use function Safe\preg_replace_callback;
 
 if (!function_exists('escape_for_js')) {
+    /**
+     * Escape for js.
+     *
+     * @param string $string String.
+     *
+     * @return string The resulting string.
+     */
     function escape_for_js(string $string): string
     {
         // escape all non-alphanumeric characters
@@ -104,6 +111,9 @@ if (!function_exists('escape_for_js')) {
 if (!function_exists('env_default_when_empty')) {
     /**
      * @return null|mixed
+     *
+     * @param mixed $value Value.
+     * @param bool|int|string|null $default Default.
      */
     function env_default_when_empty(mixed $value, bool|int|string|null $default = null): mixed
     {
@@ -119,6 +129,13 @@ if (!function_exists('env_default_when_empty')) {
 }
 
 if (!function_exists('steam_negative')) {
+    /**
+     * Steam negative.
+     *
+     * @param string $amount Amount.
+     *
+     * @return string The resulting string.
+     */
     function steam_negative(string $amount): string
     {
         return Steam::negative($amount);
@@ -126,6 +143,13 @@ if (!function_exists('steam_negative')) {
 }
 
 if (!function_exists('steam_positive')) {
+    /**
+     * Steam positive.
+     *
+     * @param string $amount Amount.
+     *
+     * @return string The resulting string.
+     */
     function steam_positive(string $amount): string
     {
         return Steam::positive($amount);
@@ -133,6 +157,15 @@ if (!function_exists('steam_positive')) {
 }
 
 if (!function_exists('sign_amount')) {
+    /**
+     * Sign amount.
+     *
+     * @param string $amount Amount.
+     * @param string $transactionType Transaction type.
+     * @param string $sourceType Source type.
+     *
+     * @return string The resulting string.
+     */
     function sign_amount(string $amount, string $transactionType, string $sourceType): string
     {
         // withdrawals stay negative
@@ -154,6 +187,13 @@ if (!function_exists('sign_amount')) {
     }
 }
 if (!function_exists('normal_journal_object_amount')) {
+    /**
+     * Normal journal object amount.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return string The resulting string.
+     */
     function normal_journal_object_amount(TransactionJournal $journal): string
     {
         $type       = $journal->transactionType->type;
@@ -180,6 +220,13 @@ if (!function_exists('normal_journal_object_amount')) {
 }
 
 if (!function_exists('journal_object_has_foreign')) {
+    /**
+     * Journal object has foreign.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return bool True on success, false otherwise.
+     */
     function journal_object_has_foreign(TransactionJournal $journal): bool
     {
         /** @var Transaction $first */
@@ -190,6 +237,13 @@ if (!function_exists('journal_object_has_foreign')) {
 }
 
 if (!function_exists('foreign_journal_object_amount')) {
+    /**
+     * Foreign journal object amount.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return string The resulting string.
+     */
     function foreign_journal_object_amount(TransactionJournal $journal): string
     {
         $type       = $journal->transactionType->type;
@@ -216,6 +270,13 @@ if (!function_exists('foreign_journal_object_amount')) {
 }
 
 if (!function_exists('journal_object_amount')) {
+    /**
+     * Journal object amount.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return string The resulting string.
+     */
     function journal_object_amount(TransactionJournal $journal): string
     {
         $result = normal_journal_object_amount($journal);
@@ -231,6 +292,14 @@ if (!function_exists('journal_object_amount')) {
 }
 
 if (!function_exists('journal_link_translation')) {
+    /**
+     * Journal link translation.
+     *
+     * @param string $direction Direction.
+     * @param string $original Original.
+     *
+     * @return string The resulting string.
+     */
     function journal_link_translation(string $direction, string $original): string
     {
         $key         = sprintf('firefly.%s_%s', $original, $direction);
@@ -244,6 +313,11 @@ if (!function_exists('journal_link_translation')) {
 }
 
 if (!function_exists('all_journal_triggers')) {
+    /**
+     * All journal triggers.
+     *
+     * @return array The resulting array.
+     */
     function all_journal_triggers(): array
     {
         return [
@@ -255,6 +329,11 @@ if (!function_exists('all_journal_triggers')) {
 }
 
 if (!function_exists('all_rule_actions')) {
+    /**
+     * All rule actions.
+     *
+     * @return array The resulting array.
+     */
     function all_rule_actions(): array
     {
         // array of valid values for actions
@@ -271,6 +350,11 @@ if (!function_exists('all_rule_actions')) {
 }
 
 if (!function_exists('all_journal_triggers')) {
+    /**
+     * All journal triggers.
+     *
+     * @return array The resulting array.
+     */
     function all_journal_triggers(): array
     {
         return [
@@ -282,6 +366,13 @@ if (!function_exists('all_journal_triggers')) {
 }
 
 if (!function_exists('mime_icon')) {
+    /**
+     * Mime icon.
+     *
+     * @param string $file File.
+     *
+     * @return string The resulting string.
+     */
     function mime_icon(string $file): string
     {
         return match ($file) {
@@ -339,6 +430,13 @@ if (!function_exists('mime_icon')) {
 }
 
 if (!function_exists('parse_markdown')) {
+    /**
+     * Parse markdown.
+     *
+     * @param string $string String.
+     *
+     * @return string The markdown.
+     */
     function parse_markdown(string $string): string
     {
         $converter = new GithubFlavoredMarkdownConverter(['allow_unsafe_links' => false, 'max_nesting_level' => 5, 'html_input' => 'escape']);
@@ -348,6 +446,13 @@ if (!function_exists('parse_markdown')) {
 }
 
 if (!function_exists('get_root_search_operator')) {
+    /**
+     * Get root search operator.
+     *
+     * @param string $operator Operator.
+     *
+     * @return string The root search operator.
+     */
     function get_root_search_operator(string $operator): string
     {
         $result = OperatorQuerySearch::getRootOperator($operator);
@@ -357,6 +462,14 @@ if (!function_exists('get_root_search_operator')) {
 }
 
 if (!function_exists('get_app_configuration')) {
+    /**
+     * Get app configuration.
+     *
+     * @param string $name Name.
+     * @param mixed $default Default.
+     *
+     * @return mixed The app configuration.
+     */
     function get_app_configuration(string $name, mixed $default = null): mixed
     {
         try {
@@ -368,6 +481,16 @@ if (!function_exists('get_app_configuration')) {
 }
 
 if (!function_exists('format_amount_by_symbol')) {
+    /**
+     * Format amount by symbol.
+     *
+     * @param string|null $amount Amount.
+     * @param string|null $symbol Symbol.
+     * @param int|null $decimalPlaces Decimal places.
+     * @param bool|null $coloured Coloured.
+     *
+     * @return string The amount by symbol.
+     */
     function format_amount_by_symbol(?string $amount, ?string $symbol = null, ?int $decimalPlaces = null, ?bool $coloured = null): string
     {
         $amount = null === $amount ? '0' : $amount;
@@ -377,6 +500,14 @@ if (!function_exists('format_amount_by_symbol')) {
 }
 
 if (!function_exists('account_get_meta_field')) {
+    /**
+     * Account get meta field.
+     *
+     * @param Account $account Account.
+     * @param string $field Field.
+     *
+     * @return string The resulting string.
+     */
     function account_get_meta_field(Account $account, string $field): string
     {
         /** @var AccountRepositoryInterface $repository */
@@ -390,6 +521,14 @@ if (!function_exists('account_get_meta_field')) {
     }
 }
 if (!function_exists('menu_sub_item_active')) {
+    /**
+     * Menu sub item active.
+     *
+     * @param string $route Route.
+     * @param string $objectType Object type.
+     *
+     * @return string The resulting string.
+     */
     function menu_sub_item_active(string $route, string $objectType): string
     {
         $name = Route::getCurrentRoute()->getName() ?? '';
@@ -403,6 +542,13 @@ if (!function_exists('menu_sub_item_active')) {
 }
 
 if (!function_exists('menu_item_active')) {
+    /**
+     * Menu item active.
+     *
+     * @param string $route Route.
+     *
+     * @return string The resulting string.
+     */
     function menu_item_active(string $route): string
     {
         $name = Route::getCurrentRoute()->getName() ?? '';
@@ -415,6 +561,13 @@ if (!function_exists('menu_item_active')) {
 }
 
 if (!function_exists('menu_item_active_partial')) {
+    /**
+     * Menu item active partial.
+     *
+     * @param string $route Route.
+     *
+     * @return string The resulting string.
+     */
     function menu_item_active_partial(string $route): string
     {
         $name = Route::getCurrentRoute()->getName() ?? '';
@@ -428,6 +581,13 @@ if (!function_exists('menu_item_active_partial')) {
 }
 
 if (!function_exists('menu_open_partial')) {
+    /**
+     * Menu open partial.
+     *
+     * @param string $route Route.
+     *
+     * @return string The resulting string.
+     */
     function menu_open_partial(string $route): string
     {
         $name = Route::getCurrentRoute()->getName() ?? '';
@@ -441,6 +601,13 @@ if (!function_exists('menu_open_partial')) {
 }
 
 if (!function_exists('carbonize')) {
+    /**
+     * Carbonize.
+     *
+     * @param string $date Date.
+     *
+     * @return Carbon The resulting Carbon.
+     */
     function carbonize(string $date): Carbon
     {
         return new Carbon($date, config('app.timezone'));
@@ -448,6 +615,13 @@ if (!function_exists('carbonize')) {
 }
 
 if (!function_exists('account_balance')) {
+    /**
+     * Account balance.
+     *
+     * @param Account $account Account.
+     *
+     * @return string The resulting string.
+     */
     function account_balance(Account $account): string
     {
         /** @var Carbon $date */
@@ -499,6 +673,14 @@ if (!function_exists('account_balance')) {
 }
 
 if (!function_exists('string_is_equal')) {
+    /**
+     * String is equal.
+     *
+     * @param string $left Left.
+     * @param string $right Right.
+     *
+     * @return bool True on success, false otherwise.
+     */
     function string_is_equal(string $left, string $right): bool
     {
         return $left === $right;
@@ -506,6 +688,15 @@ if (!function_exists('string_is_equal')) {
 }
 
 if (!function_exists('format_amount_by_code')) {
+    /**
+     * Format amount by code.
+     *
+     * @param string $amount Amount.
+     * @param string $code Code.
+     * @param bool|null $coloured Coloured.
+     *
+     * @return string The amount by code.
+     */
     function format_amount_by_code(string $amount, string $code, ?bool $coloured = null): string
     {
         $coloured ??= true;
@@ -523,6 +714,15 @@ if (!function_exists('format_amount_by_code')) {
 }
 
 if (!function_exists('format_amount_by_currency')) {
+    /**
+     * Format amount by currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param string $amount Amount.
+     * @param bool|null $coloured Coloured.
+     *
+     * @return string The amount by currency.
+     */
     function format_amount_by_currency(TransactionCurrency $currency, string $amount, ?bool $coloured = null): string
     {
         $coloured ??= true;
@@ -532,6 +732,13 @@ if (!function_exists('format_amount_by_currency')) {
 }
 
 if (!function_exists('print_nice_filesize')) {
+    /**
+     * Print nice filesize.
+     *
+     * @param int $size Size.
+     *
+     * @return string The resulting string.
+     */
     function print_nice_filesize(int $size): string
     {
         // less than one GB, more than one MB
@@ -549,6 +756,14 @@ if (!function_exists('print_nice_filesize')) {
 }
 
 if (!function_exists('journal_has_meta')) {
+    /**
+     * Journal has meta.
+     *
+     * @param int $journalId Journal ID.
+     * @param string $metaField Meta field.
+     *
+     * @return bool True on success, false otherwise.
+     */
     function journal_has_meta(int $journalId, string $metaField): bool
     {
         $count = DB::table('journal_meta')->where('name', $metaField)->where('transaction_journal_id', $journalId)->whereNull('deleted_at')->count();
@@ -557,6 +772,14 @@ if (!function_exists('journal_has_meta')) {
     }
 }
 if (!function_exists('journal_get_meta_field')) {
+    /**
+     * Journal get meta field.
+     *
+     * @param int $journalId Journal ID.
+     * @param string $metaField Meta field.
+     *
+     * @return mixed The resulting mixed.
+     */
     function journal_get_meta_field(int $journalId, string $metaField): mixed
     {
         /** @var null|TransactionJournalMeta $entry */
@@ -569,6 +792,14 @@ if (!function_exists('journal_get_meta_field')) {
     }
 }
 if (!function_exists('journal_get_meta_date')) {
+    /**
+     * Journal get meta date.
+     *
+     * @param int $journalId Journal ID.
+     * @param string $metaField Meta field.
+     *
+     * @return Carbon|CarbonInterface The resulting Carbon|CarbonInterface.
+     */
     function journal_get_meta_date(int $journalId, string $metaField): Carbon|CarbonInterface
     {
         /** @var null|TransactionJournalMeta $entry */
@@ -582,6 +813,15 @@ if (!function_exists('journal_get_meta_date')) {
 }
 
 if (!function_exists('format_amount_by_account')) {
+    /**
+     * Format amount by account.
+     *
+     * @param Account $account Account.
+     * @param string $amount Amount.
+     * @param bool|null $coloured Coloured.
+     *
+     * @return string The amount by account.
+     */
     function format_amount_by_account(Account $account, string $amount, ?bool $coloured = null): string
     {
         $coloured ??= true;
@@ -595,6 +835,13 @@ if (!function_exists('format_amount_by_account')) {
 }
 
 if (!function_exists('blade_escape_js')) {
+    /**
+     * Blade escape js.
+     *
+     * @param string $string String.
+     *
+     * @return string The resulting string.
+     */
     function blade_escape_js(string $string): string
     {
         // escape all non-alphanumeric characters

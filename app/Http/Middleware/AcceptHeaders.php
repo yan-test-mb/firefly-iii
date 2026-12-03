@@ -41,6 +41,9 @@ final class AcceptHeaders
      *
      * @throws BadHttpHeaderException
      * @throws PcreException
+     *
+     * @param Request $request Request.
+     * @param callable $next Next.
      */
     public function handle(Request $request, callable $next): mixed
     {

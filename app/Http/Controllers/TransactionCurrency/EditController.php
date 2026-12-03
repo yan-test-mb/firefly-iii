@@ -65,6 +65,9 @@ final class EditController extends Controller
      * Edit a currency.
      *
      * @return Factory|RedirectResponse|View
+     *
+     * @param Request $request Request.
+     * @param TransactionCurrency $currency Currency.
      */
     public function edit(Request $request, TransactionCurrency $currency): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -105,6 +108,11 @@ final class EditController extends Controller
      * Updates a currency.
      *
      * @throws FireflyException
+     *
+     * @param CurrencyFormRequest $request Request.
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function update(CurrencyFormRequest $request, TransactionCurrency $currency): RedirectResponse
     {

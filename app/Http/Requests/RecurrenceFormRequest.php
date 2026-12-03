@@ -54,6 +54,8 @@ final class RecurrenceFormRequest extends FormRequest
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @return array The array all.
      */
     public function getAll(): array
     {
@@ -151,6 +153,8 @@ final class RecurrenceFormRequest extends FormRequest
 
     /**
      * The rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -239,6 +243,10 @@ final class RecurrenceFormRequest extends FormRequest
      * Validates the given account information. Switches on given transaction type.
      *
      * @throws FireflyException
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function validateAccountInformation(Validator $validator): void
     {
@@ -302,6 +310,10 @@ final class RecurrenceFormRequest extends FormRequest
 
     /**
      * Configure the validator instance with special rules for after the basic validation rules.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function withValidator(Validator $validator): void
     {

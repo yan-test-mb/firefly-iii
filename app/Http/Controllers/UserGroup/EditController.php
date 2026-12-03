@@ -34,6 +34,10 @@ use Illuminate\Support\Facades\Log;
 
 final class EditController extends Controller
 {
+    /**
+     * Create a new EditController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -48,6 +52,8 @@ final class EditController extends Controller
 
     /**
      * @return Application|Factory|\Illuminate\Contracts\Foundation\Application|View
+     *
+     * @param UserGroup $userGroup User group.
      */
     public function edit(UserGroup $userGroup)
     {

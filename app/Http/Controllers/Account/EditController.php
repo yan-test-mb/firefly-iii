@@ -75,6 +75,10 @@ final class EditController extends Controller
      * @SuppressWarnings("PHPMD.NPathComplexity")
      *
      * @return Factory|RedirectResponse|View
+     *
+     * @param Request $request Request.
+     * @param Account $account Account.
+     * @param AccountRepositoryInterface $repository Repository.
      */
     public function edit(
         Request $request,
@@ -181,6 +185,9 @@ final class EditController extends Controller
      * Update the account.
      *
      * @return RedirectResponse
+     *
+     * @param AccountFormRequest $request Request.
+     * @param Account $account Account.
      */
     public function update(AccountFormRequest $request, Account $account)
     {

@@ -73,6 +73,8 @@ final class EditController extends Controller
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      * @throws UrlException
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
      */
     public function edit(TransactionGroup $transactionGroup): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -141,6 +143,13 @@ final class EditController extends Controller
         ]);
     }
 
+    /**
+     * Unreconcile.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function unreconcile(TransactionJournal $journal): JsonResponse
     {
         $this->repository->unreconcileById($journal->id);

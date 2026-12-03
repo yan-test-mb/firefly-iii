@@ -33,6 +33,10 @@ use Illuminate\Contracts\View\View;
  */
 final class IndexController extends Controller
 {
+    /**
+     * Create a new IndexController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -45,6 +49,11 @@ final class IndexController extends Controller
         });
     }
 
+    /**
+     * Index.
+     *
+     * @return Factory|View The resulting Factory|View.
+     */
     public function index(): Factory|View
     {
         return view('categories.index');

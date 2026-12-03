@@ -70,6 +70,8 @@ final class BulkController extends Controller
      * TODO user wont be able to tell if the journal is part of a split.
      *
      * @return Factory|View
+     *
+     * @param array $journals Journals.
      */
     public function edit(array $journals): Factory|\Illuminate\Contracts\View\View
     {
@@ -89,6 +91,10 @@ final class BulkController extends Controller
 
     /**
      * Update all journals.
+     *
+     * @param BulkEditJournalRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function update(BulkEditJournalRequest $request): RedirectResponse
     {

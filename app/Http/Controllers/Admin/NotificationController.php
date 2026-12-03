@@ -36,6 +36,11 @@ use Illuminate\View\View;
 
 final class NotificationController extends Controller
 {
+    /**
+     * Index.
+     *
+     * @return View The resulting View.
+     */
     public function index(): View
     {
         Log::channel('audit')->info('User visits notifications index.');
@@ -91,6 +96,13 @@ final class NotificationController extends Controller
         ]);
     }
 
+    /**
+     * Post index.
+     *
+     * @param NotificationRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function postIndex(NotificationRequest $request): RedirectResponse
     {
         $all       = $request->getAll();
@@ -116,6 +128,13 @@ final class NotificationController extends Controller
         return redirect(route('settings.notification.index'));
     }
 
+    /**
+     * Test notification.
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function testNotification(Request $request): RedirectResponse
     {
         if (true === auth()->user()->hasRole('demo')) {

@@ -55,6 +55,8 @@ final class IndexController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param string $objectType Object type.
      */
     public function inactive(string $objectType): Factory|\Illuminate\Contracts\View\View
     {
@@ -75,6 +77,8 @@ final class IndexController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param string $objectType Object type.
      */
     public function index(string $objectType): Factory|\Illuminate\Contracts\View\View
     {

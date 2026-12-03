@@ -63,6 +63,13 @@ final class CreateController extends Controller
         });
     }
 
+    /**
+     * Clone group.
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function cloneGroup(Request $request): JsonResponse
     {
         $groupId = (int) $request->input('id');
@@ -97,6 +104,10 @@ final class CreateController extends Controller
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      * @throws UrlException
+     *
+     * @param string|null $objectType Object type.
+     *
+     * @return Factory|View The resulting Factory|View.
      */
     public function create(?string $objectType): Factory|View
     {

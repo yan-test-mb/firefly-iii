@@ -55,6 +55,13 @@ final class DeleteController extends Controller
         });
     }
 
+    /**
+     * Index.
+     *
+     * @param Webhook $webhook Webhook.
+     *
+     * @return Factory|View The resulting Factory|View.
+     */
     public function index(Webhook $webhook): Factory|View
     {
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {

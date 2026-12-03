@@ -61,6 +61,8 @@ final class DeleteController extends Controller
      * Delete a category.
      *
      * @return Factory|View
+     *
+     * @param Category $category Category.
      */
     public function delete(Category $category): Factory|\Illuminate\Contracts\View\View
     {
@@ -74,6 +76,11 @@ final class DeleteController extends Controller
 
     /**
      * Destroy a category.
+     *
+     * @param Request $request Request.
+     * @param Category $category Category.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(Request $request, Category $category): RedirectResponse
     {

@@ -75,6 +75,15 @@ final class IndexController extends Controller
         return view('rules.index', ['ruleGroups' => $ruleGroups]);
     }
 
+    /**
+     * Move rule.
+     *
+     * @param Request $request Request.
+     * @param Rule $rule Rule.
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function moveRule(Request $request, Rule $rule, RuleGroup $ruleGroup): JsonResponse
     {
         $order = (int) $request->input('order');
@@ -83,6 +92,13 @@ final class IndexController extends Controller
         return response()->json();
     }
 
+    /**
+     * Search.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function search(Rule $rule): RedirectResponse
     {
         $route = route('search.index');

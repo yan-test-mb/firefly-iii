@@ -41,6 +41,8 @@ final class AttachmentFormRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array The attachment data.
      */
     public function getAttachmentData(): array
     {
@@ -49,6 +51,8 @@ final class AttachmentFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -56,6 +60,13 @@ final class AttachmentFormRequest extends FormRequest
         return ['title' => ['min:1', 'max:255', 'nullable'], 'notes' => ['min:1', 'max:32768', 'nullable']];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

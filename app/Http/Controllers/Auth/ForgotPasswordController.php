@@ -66,6 +66,9 @@ final class ForgotPasswordController extends Controller
      * @return Factory|RedirectResponse|View
      *
      * @throws FireflyException
+     *
+     * @param Request $request Request.
+     * @param UserRepositoryInterface $repository Repository.
      */
     public function sendResetLinkEmail(Request $request, UserRepositoryInterface $repository)
     {

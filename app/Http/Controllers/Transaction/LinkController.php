@@ -67,6 +67,8 @@ final class LinkController extends Controller
      * Delete a link.
      *
      * @return Factory|View
+     *
+     * @param TransactionJournalLink $link Link.
      */
     public function delete(TransactionJournalLink $link): Factory|\Illuminate\Contracts\View\View
     {
@@ -79,6 +81,10 @@ final class LinkController extends Controller
 
     /**
      * Actually destroy it.
+     *
+     * @param TransactionJournalLink $link Link.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(TransactionJournalLink $link): RedirectResponse
     {
@@ -92,6 +98,8 @@ final class LinkController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param TransactionJournal $journal Journal.
      */
     public function modal(TransactionJournal $journal): Factory|\Illuminate\Contracts\View\View
     {
@@ -102,6 +110,11 @@ final class LinkController extends Controller
 
     /**
      * Store a new link.
+     *
+     * @param JournalLinkRequest $request Request.
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function store(JournalLinkRequest $request, TransactionJournal $journal): RedirectResponse
     {
@@ -137,6 +150,10 @@ final class LinkController extends Controller
 
     /**
      * Switch link from A <> B to B <> A.
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function switchLink(Request $request): RedirectResponse
     {

@@ -33,6 +33,11 @@ use Illuminate\Support\Facades\Log;
  */
 final class CronController
 {
+    /**
+     * Cron.
+     *
+     * @return Response|ResponseFactory The resulting Response|ResponseFactory.
+     */
     public function cron(): Response|ResponseFactory
     {
         Log::error('The cron endpoint has moved to GET /api/v1/cron/[token]');

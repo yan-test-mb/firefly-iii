@@ -76,6 +76,8 @@ final class IndexController extends Controller
      * @throws FireflyException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Request.
      */
     public function index(Request $request): Factory|\Illuminate\Contracts\View\View
     {

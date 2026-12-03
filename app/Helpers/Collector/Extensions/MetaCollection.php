@@ -43,6 +43,13 @@ use function Safe\json_encode;
  */
 trait MetaCollection
 {
+    /**
+     * Exclude bills.
+     *
+     * @param Collection $bills Bills.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function excludeBills(Collection $bills): GroupCollectorInterface
     {
         $this->withBillInformation();
@@ -56,6 +63,10 @@ trait MetaCollection
 
     /**
      * Exclude a specific budget.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function excludeBudget(Budget $budget): GroupCollectorInterface
     {
@@ -69,6 +80,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Exclude budgets.
+     *
+     * @param Collection $budgets Budgets.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function excludeBudgets(Collection $budgets): GroupCollectorInterface
     {
         if ($budgets->count() > 0) {
@@ -82,6 +100,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Exclude categories.
+     *
+     * @param Collection $categories Categories.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function excludeCategories(Collection $categories): GroupCollectorInterface
     {
         if ($categories->count() > 0) {
@@ -97,6 +122,10 @@ trait MetaCollection
 
     /**
      * Exclude a specific category.
+     *
+     * @param Category $category Category.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function excludeCategory(Category $category): GroupCollectorInterface
     {
@@ -110,6 +139,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Exclude external ID.
+     *
+     * @param string $externalId External ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function excludeExternalId(string $externalId): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -120,6 +156,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Exclude external url.
+     *
+     * @param string $url Url.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function excludeExternalUrl(string $url): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -129,6 +172,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Exclude internal reference.
+     *
+     * @param string $internalReference Internal reference.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function excludeInternalReference(string $internalReference): GroupCollectorInterface
     {
         $internalReference = json_encode($internalReference);
@@ -141,6 +191,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Exclude recurrence ID.
+     *
+     * @param string $recurringId Recurring ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function excludeRecurrenceId(string $recurringId): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -150,6 +207,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External ID contains.
+     *
+     * @param string $externalId External ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalIdContains(string $externalId): GroupCollectorInterface
     {
         $externalId = json_encode($externalId);
@@ -162,6 +226,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External ID does not contain.
+     *
+     * @param string $externalId External ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalIdDoesNotContain(string $externalId): GroupCollectorInterface
     {
         $externalId = json_encode($externalId);
@@ -174,6 +245,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External ID does not end.
+     *
+     * @param string $externalId External ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalIdDoesNotEnd(string $externalId): GroupCollectorInterface
     {
         $externalId = json_encode($externalId);
@@ -186,6 +264,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External ID does not start.
+     *
+     * @param string $externalId External ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalIdDoesNotStart(string $externalId): GroupCollectorInterface
     {
         $externalId = json_encode($externalId);
@@ -198,6 +283,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External ID ends.
+     *
+     * @param string $externalId External ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalIdEnds(string $externalId): GroupCollectorInterface
     {
         $externalId = json_encode($externalId);
@@ -210,6 +302,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External ID starts.
+     *
+     * @param string $externalId External ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalIdStarts(string $externalId): GroupCollectorInterface
     {
         $externalId = json_encode($externalId);
@@ -222,6 +321,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External url contains.
+     *
+     * @param string $url Url.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalUrlContains(string $url): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -233,6 +339,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External url does not contain.
+     *
+     * @param string $url Url.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalUrlDoesNotContain(string $url): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -244,6 +357,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External url does not end.
+     *
+     * @param string $url Url.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalUrlDoesNotEnd(string $url): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -255,6 +375,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External url does not start.
+     *
+     * @param string $url Url.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalUrlDoesNotStart(string $url): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -268,6 +395,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External url ends.
+     *
+     * @param string $url Url.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalUrlEnds(string $url): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -279,6 +413,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * External url starts.
+     *
+     * @param string $url Url.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function externalUrlStarts(string $url): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -294,6 +435,8 @@ trait MetaCollection
 
     /**
      * Where has no tags.
+     *
+     * @return GroupCollectorInterface True if "has any tag" applies, false otherwise.
      */
     public function hasAnyTag(): GroupCollectorInterface
     {
@@ -303,6 +446,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Internal reference contains.
+     *
+     * @param string $internalReference Internal reference.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function internalReferenceContains(string $internalReference): GroupCollectorInterface
     {
         $internalReference = json_encode($internalReference);
@@ -318,6 +468,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Internal reference does not contain.
+     *
+     * @param string $internalReference Internal reference.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function internalReferenceDoesNotContain(string $internalReference): GroupCollectorInterface
     {
         $internalReference = json_encode($internalReference);
@@ -331,6 +488,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Internal reference does not end.
+     *
+     * @param string $internalReference Internal reference.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function internalReferenceDoesNotEnd(string $internalReference): GroupCollectorInterface
     {
         $internalReference = json_encode($internalReference);
@@ -344,6 +508,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Internal reference does not start.
+     *
+     * @param string $internalReference Internal reference.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function internalReferenceDoesNotStart(string $internalReference): GroupCollectorInterface
     {
         $internalReference = json_encode($internalReference);
@@ -357,6 +528,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Internal reference ends.
+     *
+     * @param string $internalReference Internal reference.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function internalReferenceEnds(string $internalReference): GroupCollectorInterface
     {
         $internalReference = json_encode($internalReference);
@@ -370,6 +548,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Internal reference starts.
+     *
+     * @param string $internalReference Internal reference.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function internalReferenceStarts(string $internalReference): GroupCollectorInterface
     {
         $internalReference = json_encode($internalReference);
@@ -383,6 +568,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Notes contain.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function notesContain(string $value): GroupCollectorInterface
     {
         $this->withNotes();
@@ -391,6 +583,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Notes do not contain.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function notesDoNotContain(string $value): GroupCollectorInterface
     {
         $this->withNotes();
@@ -402,6 +601,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Notes dont end with.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function notesDontEndWith(string $value): GroupCollectorInterface
     {
         $this->withNotes();
@@ -413,6 +619,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Notes dont start with.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function notesDontStartWith(string $value): GroupCollectorInterface
     {
         $this->withNotes();
@@ -424,6 +637,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Notes end with.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function notesEndWith(string $value): GroupCollectorInterface
     {
         $this->withNotes();
@@ -432,6 +652,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Notes exactly.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function notesExactly(string $value): GroupCollectorInterface
     {
         $this->withNotes();
@@ -440,6 +667,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Notes exactly not.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function notesExactlyNot(string $value): GroupCollectorInterface
     {
         $this->withNotes();
@@ -451,6 +685,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Notes start with.
+     *
+     * @param string $value Value.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function notesStartWith(string $value): GroupCollectorInterface
     {
         $this->withNotes();
@@ -461,6 +702,10 @@ trait MetaCollection
 
     /**
      * Limit results to a SPECIFIC set of tags.
+     *
+     * @param Collection $tags Tags.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setAllTags(Collection $tags): GroupCollectorInterface
     {
@@ -518,6 +763,10 @@ trait MetaCollection
 
     /**
      * Limit the search to a specific bill.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setBill(Bill $bill): GroupCollectorInterface
     {
@@ -529,6 +778,10 @@ trait MetaCollection
 
     /**
      * Limit the search to a specific set of bills.
+     *
+     * @param Collection $bills Bills.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setBills(Collection $bills): GroupCollectorInterface
     {
@@ -540,6 +793,10 @@ trait MetaCollection
 
     /**
      * Limit the search to a specific budget.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setBudget(Budget $budget): GroupCollectorInterface
     {
@@ -551,6 +808,10 @@ trait MetaCollection
 
     /**
      * Limit the search to a specific set of budgets.
+     *
+     * @param Collection $budgets Budgets.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setBudgets(Collection $budgets): GroupCollectorInterface
     {
@@ -564,6 +825,10 @@ trait MetaCollection
 
     /**
      * Limit the search to a specific bunch of categories.
+     *
+     * @param Collection $categories Categories.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setCategories(Collection $categories): GroupCollectorInterface
     {
@@ -577,6 +842,10 @@ trait MetaCollection
 
     /**
      * Limit the search to a specific category.
+     *
+     * @param Category $category Category.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setCategory(Category $category): GroupCollectorInterface
     {
@@ -586,6 +855,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Set external ID.
+     *
+     * @param string $externalId External ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function setExternalId(string $externalId): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -596,6 +872,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Set external url.
+     *
+     * @param string $url Url.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function setExternalUrl(string $url): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -606,6 +889,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Set internal reference.
+     *
+     * @param string $internalReference Internal reference.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function setInternalReference(string $internalReference): GroupCollectorInterface
     {
         $internalReference = json_encode($internalReference);
@@ -619,6 +909,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Set recurrence ID.
+     *
+     * @param string $recurringId Recurring ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function setRecurrenceId(string $recurringId): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -629,6 +926,13 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Set sepa ct.
+     *
+     * @param string $sepaCT Sepa ct.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function setSepaCT(string $sepaCT): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -641,6 +945,10 @@ trait MetaCollection
 
     /**
      * Limit results to a specific tag.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setTag(Tag $tag): GroupCollectorInterface
     {
@@ -652,6 +960,10 @@ trait MetaCollection
 
     /**
      * Limit results to any of the tags in the list.
+     *
+     * @param Collection $tags Tags.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setTags(Collection $tags): GroupCollectorInterface
     {
@@ -689,6 +1001,10 @@ trait MetaCollection
 
     /**
      * Without tags
+     *
+     * @param Collection $tags Tags.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function setWithoutSpecificTags(Collection $tags): GroupCollectorInterface
     {
@@ -718,6 +1034,11 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * With any notes.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function withAnyNotes(): GroupCollectorInterface
     {
         $this->withNotes();
@@ -728,6 +1049,8 @@ trait MetaCollection
 
     /**
      * Limit results to transactions without a bill.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withBill(): GroupCollectorInterface
     {
@@ -739,6 +1062,8 @@ trait MetaCollection
 
     /**
      * Will include bill name + ID, if any.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withBillInformation(): GroupCollectorInterface
     {
@@ -756,6 +1081,8 @@ trait MetaCollection
 
     /**
      * Limit results to a transactions without a budget..
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withBudget(): GroupCollectorInterface
     {
@@ -767,6 +1094,8 @@ trait MetaCollection
 
     /**
      * Will include budget ID + name, if any.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withBudgetInformation(): GroupCollectorInterface
     {
@@ -786,6 +1115,8 @@ trait MetaCollection
 
     /**
      * Limit results to a transactions without a category.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withCategory(): GroupCollectorInterface
     {
@@ -797,6 +1128,8 @@ trait MetaCollection
 
     /**
      * Will include category ID + name, if any.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withCategoryInformation(): GroupCollectorInterface
     {
@@ -814,6 +1147,11 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * With external ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function withExternalId(): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -824,6 +1162,11 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * With external url.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function withExternalUrl(): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -834,6 +1177,11 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * With notes.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function withNotes(): GroupCollectorInterface
     {
         if (false === $this->hasNotesInformation) {
@@ -853,6 +1201,8 @@ trait MetaCollection
 
     /**
      * Limit results to a transactions without a bill.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withoutBill(): GroupCollectorInterface
     {
@@ -863,6 +1213,8 @@ trait MetaCollection
 
     /**
      * Limit results to a transactions without a budget..
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withoutBudget(): GroupCollectorInterface
     {
@@ -874,6 +1226,8 @@ trait MetaCollection
 
     /**
      * Limit results to a transactions without a category.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withoutCategory(): GroupCollectorInterface
     {
@@ -885,6 +1239,11 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Without external ID.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function withoutExternalId(): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -906,6 +1265,11 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Without external url.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function withoutExternalUrl(): GroupCollectorInterface
     {
         $this->joinMetaDataTables();
@@ -927,6 +1291,11 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * Without notes.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function withoutNotes(): GroupCollectorInterface
     {
         $this->withNotes();
@@ -940,6 +1309,8 @@ trait MetaCollection
 
     /**
      * Where has no tags.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
      */
     public function withoutTags(): GroupCollectorInterface
     {
@@ -949,6 +1320,11 @@ trait MetaCollection
         return $this;
     }
 
+    /**
+     * With tag information.
+     *
+     * @return GroupCollectorInterface The resulting GroupCollectorInterface.
+     */
     public function withTagInformation(): GroupCollectorInterface
     {
         $this->fields[] = 'tags.id as tag_id';

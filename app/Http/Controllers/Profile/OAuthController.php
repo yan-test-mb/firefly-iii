@@ -44,6 +44,12 @@ final class OAuthController extends Controller
 {
     protected bool $internalAuth;
 
+    /**
+     * Create a new OAuthController instance.
+     *
+     * @param ClientRepository $clients Clients.
+     * @param ValidationFactory $validation Validation.
+     */
     public function __construct(
         protected ClientRepository $clients,
         protected ValidationFactory $validation
@@ -61,6 +67,14 @@ final class OAuthController extends Controller
         Log::debug(sprintf('ProfileController::__construct(). Authentication guard is "%s"', $authGuard));
     }
 
+    /**
+     * Destroy client.
+     *
+     * @param Request $request Request.
+     * @param string $clientId Client ID.
+     *
+     * @return Response The resulting Response.
+     */
     public function destroyClient(Request $request, string $clientId): Response
     {
         /** @var null|Client $client */
@@ -84,6 +98,14 @@ final class OAuthController extends Controller
         return new Response('', Response::HTTP_NO_CONTENT);
     }
 
+    /**
+     * Destroy personal access token.
+     *
+     * @param Request $request Request.
+     * @param string $tokenId Token ID.
+     *
+     * @return Response The resulting Response.
+     */
     public function destroyPersonalAccessToken(Request $request, string $tokenId): Response
     {
         $token = auth()->user()->tokens()->where('revoked', false)->find($tokenId);
@@ -114,6 +136,11 @@ final class OAuthController extends Controller
         return view('profile.oauth.index', compact('link'));
     }
 
+    /**
+     * List clients.
+     *
+     * @return JsonResponse The clients.
+     */
     public function listClients(): JsonResponse
     {
         if (!auth()->check()) {
@@ -134,6 +161,11 @@ final class OAuthController extends Controller
         return response()->json($array);
     }
 
+    /**
+     * List personal access tokens.
+     *
+     * @return JsonResponse The personal access tokens.
+     */
     public function listPersonalAccessTokens(): JsonResponse
     {
         // Retrieving all the OAuth app clients that belong to the user...
@@ -151,6 +183,14 @@ final class OAuthController extends Controller
         return response()->json($tokens);
     }
 
+    /**
+     * Regenerate client secret.
+     *
+     * @param Request $request Request.
+     * @param string $clientId Client ID.
+     *
+     * @return JsonResponse|Response The resulting JsonResponse|Response.
+     */
     public function regenerateClientSecret(Request $request, string $clientId): JsonResponse|Response
     {
         $client             = auth()->user()->oauthApps()->where('revoked', false)->find($clientId);
@@ -165,6 +205,13 @@ final class OAuthController extends Controller
         return response()->json($arr);
     }
 
+    /**
+     * Store client.
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function storeClient(Request $request): JsonResponse
     {
         $validProtocols     = AppConfiguration::get('valid_url_protocols', config('firefly.valid_url_protocols'))->data;
@@ -187,6 +234,13 @@ final class OAuthController extends Controller
         return response()->json($arr);
     }
 
+    /**
+     * Store personal access token.
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function storePersonalAccessToken(Request $request): JsonResponse
     {
         $this->validation->make($request->only(['name']), [
@@ -196,6 +250,14 @@ final class OAuthController extends Controller
         return response()->json($request->user()->createToken($request->name));
     }
 
+    /**
+     * Update client.
+     *
+     * @param Request $request Request.
+     * @param string $clientId Client ID.
+     *
+     * @return Client|Response The resulting Client|Response.
+     */
     public function updateClient(Request $request, string $clientId): Client|Response
     {
         $client         = auth()->user()->oauthApps()->where('revoked', false)->find($clientId);

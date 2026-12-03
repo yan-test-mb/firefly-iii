@@ -61,6 +61,11 @@ final class PiggyBankController extends Controller
      * Shows the piggy bank history.
      *
      * TODO this chart is not multi currency aware.
+     *
+     * @param PiggyBankRepositoryInterface $repository Repository.
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function history(PiggyBankRepositoryInterface $repository, PiggyBank $piggyBank): JsonResponse
     {

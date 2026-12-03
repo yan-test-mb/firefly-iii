@@ -84,6 +84,10 @@ final class LoginController extends Controller
      * Handle a login request to the application.
      *
      * @throws ValidationException
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse|RedirectResponse The resulting JsonResponse|RedirectResponse.
      */
     public function login(Request $request): JsonResponse|RedirectResponse
     {
@@ -157,6 +161,10 @@ final class LoginController extends Controller
 
     /**
      * Log the user out of the application.
+     *
+     * @param Request $request Request.
+     *
+     * @return RedirectResponse|Response The resulting RedirectResponse|Response.
      */
     public function logout(Request $request): RedirectResponse|Response
     {
@@ -186,6 +194,10 @@ final class LoginController extends Controller
 
     /**
      * Show the application's login form.
+     *
+     * @param Request $request Request.
+     *
+     * @return Factory|Redirector|RedirectResponse|View The resulting Factory|Redirector|RedirectResponse|View.
      */
     public function showLoginForm(Request $request): Factory|Redirector|RedirectResponse|View
     {
@@ -243,6 +255,8 @@ final class LoginController extends Controller
 
     /**
      * Get the login username to be used by the controller.
+     *
+     * @return string The resulting string.
      */
     public function username(): string
     {

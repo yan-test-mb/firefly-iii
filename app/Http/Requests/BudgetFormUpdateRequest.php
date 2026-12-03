@@ -45,6 +45,8 @@ final class BudgetFormUpdateRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array The budget data.
      */
     public function getBudgetData(): array
     {
@@ -61,6 +63,8 @@ final class BudgetFormUpdateRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -86,6 +90,10 @@ final class BudgetFormUpdateRequest extends FormRequest
 
     /**
      * Configure the validator instance with special rules for after the basic validation rules.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function withValidator(Validator $validator): void
     {

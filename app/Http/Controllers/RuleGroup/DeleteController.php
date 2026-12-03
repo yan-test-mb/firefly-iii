@@ -62,6 +62,8 @@ final class DeleteController extends Controller
      * Delete a rule group.
      *
      * @return Factory|View
+     *
+     * @param RuleGroup $ruleGroup Rule group.
      */
     public function delete(RuleGroup $ruleGroup): Factory|\Illuminate\Contracts\View\View
     {
@@ -75,6 +77,11 @@ final class DeleteController extends Controller
 
     /**
      * Actually destroy the rule group.
+     *
+     * @param Request $request Request.
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
      */
     public function destroy(Request $request, RuleGroup $ruleGroup): RedirectResponse
     {

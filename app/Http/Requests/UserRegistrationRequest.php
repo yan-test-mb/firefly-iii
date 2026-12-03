@@ -39,6 +39,8 @@ final class UserRegistrationRequest extends FormRequest
 
     /**
      * Verify the request.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function authorize(): bool
     {
@@ -48,6 +50,8 @@ final class UserRegistrationRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -55,6 +59,13 @@ final class UserRegistrationRequest extends FormRequest
         return ['email' => ['email', 'required'], 'password' => ['confirmed', 'secure_password']];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

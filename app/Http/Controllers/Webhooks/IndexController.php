@@ -36,6 +36,10 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class IndexController extends Controller
 {
+    /**
+     * Create a new IndexController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();

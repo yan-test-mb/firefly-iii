@@ -31,10 +31,19 @@ use FireflyIII\Models\WebhookMessage;
  */
 interface SignatureGeneratorInterface
 {
+    /**
+     * Generate.
+     *
+     * @param WebhookMessage $message Message.
+     *
+     * @return string The resulting string.
+     */
     public function generate(WebhookMessage $message): string;
 
     /**
      * Return the version of this signature generator.
+     *
+     * @return int The version.
      */
     public function getVersion(): int;
 }

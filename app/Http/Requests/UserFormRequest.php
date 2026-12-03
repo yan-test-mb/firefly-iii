@@ -41,6 +41,8 @@ final class UserFormRequest extends FormRequest
 
     /**
      * Get data for controller.
+     *
+     * @return array The user data.
      */
     public function getUserData(): array
     {
@@ -55,6 +57,8 @@ final class UserFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -68,6 +72,13 @@ final class UserFormRequest extends FormRequest
         ];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

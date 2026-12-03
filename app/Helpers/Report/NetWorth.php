@@ -55,6 +55,11 @@ final class NetWorth implements NetWorthInterface
      * The set of accounts has to be fed to it.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $date Date.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function byAccounts(Collection $accounts, Carbon $date): array
@@ -114,6 +119,13 @@ final class NetWorth implements NetWorthInterface
         return $netWorth;
     }
 
+    /**
+     * Set user.
+     *
+     * @param Authenticatable|User|null $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(Authenticatable|User|null $user): void
     {
@@ -123,6 +135,13 @@ final class NetWorth implements NetWorthInterface
         $this->setUserGroup($user->userGroup);
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {

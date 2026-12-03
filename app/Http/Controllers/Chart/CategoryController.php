@@ -68,6 +68,10 @@ final class CategoryController extends Controller
     /**
      * Show an overview for a category for all time, per month/week/year.
      * TODO test method, for category refactor.
+     *
+     * @param Category $category Category.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function all(Category $category): JsonResponse
     {
@@ -101,6 +105,8 @@ final class CategoryController extends Controller
     /**
      * Shows the category chart on the front page.
      * TODO test method for category refactor.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function frontPage(): JsonResponse
     {
@@ -129,6 +135,13 @@ final class CategoryController extends Controller
     /**
      * Chart report.
      * TODO test method for category refactor.
+     *
+     * @param Category $category Category.
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function reportPeriod(Category $category, Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {
@@ -152,6 +165,12 @@ final class CategoryController extends Controller
     /**
      * Chart for period for transactions without a category.
      * TODO test me.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function reportPeriodNoCategory(Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {
@@ -176,6 +195,11 @@ final class CategoryController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Category $category Category.
+     * @param Carbon $date Date.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function specificPeriod(Category $category, Carbon $date): JsonResponse
     {

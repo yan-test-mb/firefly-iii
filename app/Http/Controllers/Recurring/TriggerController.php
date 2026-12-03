@@ -60,6 +60,14 @@ final class TriggerController extends Controller
         });
     }
 
+    /**
+     * Trigger.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     * @param TriggerRecurrenceRequest $request Request.
+     *
+     * @return RedirectResponse The resulting RedirectResponse.
+     */
     public function trigger(Recurrence $recurrence, TriggerRecurrenceRequest $request): RedirectResponse
     {
         $all                        = $request->getAll();

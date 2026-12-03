@@ -34,6 +34,8 @@ final class HealthcheckController extends Controller
 {
     /**
      * Sends 'OK' info when app is alive
+     *
+     * @return Response The resulting Response.
      */
     public function check(): Response
     {

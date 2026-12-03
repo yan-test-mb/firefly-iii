@@ -41,6 +41,12 @@ final class PopupReport implements PopupReportInterface
 {
     /**
      * Collect the transactions for one account and one budget.
+     *
+     * @param Budget $budget Budget.
+     * @param Account $account Account.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function balanceForBudget(Budget $budget, Account $account, array $attributes): array
@@ -61,6 +67,11 @@ final class PopupReport implements PopupReportInterface
 
     /**
      * Collect the transactions for one account and no budget.
+     *
+     * @param Account $account Account.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function balanceForNoBudget(Account $account, array $attributes): array
@@ -94,6 +105,11 @@ final class PopupReport implements PopupReportInterface
 
     /**
      * Collect the transactions for a budget.
+     *
+     * @param Budget $budget Budget.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function byBudget(Budget $budget, array $attributes): array
@@ -132,6 +148,11 @@ final class PopupReport implements PopupReportInterface
 
     /**
      * Collect journals by a category.
+     *
+     * @param Category|null $category Category.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function byCategory(?Category $category, array $attributes): array
@@ -174,6 +195,11 @@ final class PopupReport implements PopupReportInterface
 
     /**
      * Group transactions by expense.
+     *
+     * @param Account $account Account.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function byExpenses(Account $account, array $attributes): array
@@ -219,6 +245,11 @@ final class PopupReport implements PopupReportInterface
 
     /**
      * Collect transactions by income.
+     *
+     * @param Account $account Account.
+     * @param array $attributes Attributes.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function byIncome(Account $account, array $attributes): array

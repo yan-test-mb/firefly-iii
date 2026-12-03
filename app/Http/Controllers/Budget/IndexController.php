@@ -91,6 +91,9 @@ final class IndexController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
      *                                              */
     public function index(?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -151,6 +154,14 @@ final class IndexController extends Controller
         ]);
     }
 
+    /**
+     * Reorder.
+     *
+     * @param Request $request Request.
+     * @param BudgetRepositoryInterface $repository Repository.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function reorder(Request $request, BudgetRepositoryInterface $repository): JsonResponse
     {
         $this->abRepository->cleanup();
