@@ -126,15 +126,15 @@ final class PrimaryAmountRecalculationService
             ->join('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
             ->where('transaction_journals.user_group_id', $userGroup->id)
             ->where('transaction_journals.date', '>=', $this->date)
-            ->where(static function (DatabaseBuilder $q1) use ($currency): void {
-                $q1->where(static function (DatabaseBuilder $q2) use ($currency): void {
-                    $q2->whereNot('transactions.transaction_currency_id', $currency->id)->whereNull('transactions.foreign_currency_id');
-                })->orWhere(static function (DatabaseBuilder $q3) use ($currency): void {
-                    $q3->whereNot('transactions.transaction_currency_id', $currency->id)->whereNot('transactions.foreign_currency_id', $currency->id);
+            ->where(static function (DatabaseBuilder $firstNestedQuery) use ($currency): void {
+                $firstNestedQuery->where(static function (DatabaseBuilder $secondNestedQuery) use ($currency): void {
+                    $secondNestedQuery->whereNot('transactions.transaction_currency_id', $currency->id)->whereNull('transactions.foreign_currency_id');
+                })->orWhere(static function (DatabaseBuilder $thirdNestedQuery) use ($currency): void {
+                    $thirdNestedQuery->whereNot('transactions.transaction_currency_id', $currency->id)->whereNot('transactions.foreign_currency_id', $currency->id);
                 });
             })
-            //            ->where(static function (DatabaseBuilder $q) use ($currency): void {
-            //                $q->whereNot('transactions.transaction_currency_id', $currency->id)
+            //            ->where(static function (DatabaseBuilder $query) use ($currency): void {
+            //                $query->whereNot('transactions.transaction_currency_id', $currency->id)
             //                    ->whereNot('transactions.foreign_currency_id', $currency->id)
             //                ;
             //            })
@@ -162,11 +162,11 @@ final class PrimaryAmountRecalculationService
             ->join('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
             ->where('transaction_journals.user_group_id', $userGroup->id)
             ->where('transaction_journals.date', '>=', $this->date)
-            ->where(static function (DatabaseBuilder $q1) use ($currency): void {
-                $q1->where(static function (DatabaseBuilder $q2) use ($currency): void {
-                    $q2->whereNot('transactions.transaction_currency_id', $currency->id)->whereNull('transactions.foreign_currency_id');
-                })->orWhere(static function (DatabaseBuilder $q3) use ($currency): void {
-                    $q3->whereNot('transactions.transaction_currency_id', $currency->id)->whereNot('transactions.foreign_currency_id', $currency->id);
+            ->where(static function (DatabaseBuilder $firstNestedQuery) use ($currency): void {
+                $firstNestedQuery->where(static function (DatabaseBuilder $secondNestedQuery) use ($currency): void {
+                    $secondNestedQuery->whereNot('transactions.transaction_currency_id', $currency->id)->whereNull('transactions.foreign_currency_id');
+                })->orWhere(static function (DatabaseBuilder $thirdNestedQuery) use ($currency): void {
+                    $thirdNestedQuery->whereNot('transactions.transaction_currency_id', $currency->id)->whereNot('transactions.foreign_currency_id', $currency->id);
                 });
             })
             // must be in the limit currency.
@@ -192,15 +192,15 @@ final class PrimaryAmountRecalculationService
     {
         return $userGroup
             ->accounts()
-            ->where(static function (EloquentBuilder $q): void {
-                $q->whereNotNull('virtual_balance');
+            ->where(static function (EloquentBuilder $query): void {
+                $query->whereNotNull('virtual_balance');
 
                 // this needs a different piece of code for postgres.
                 if ('pgsql' === config('database.default')) {
-                    $q->orWhere(DB::raw('CAST(virtual_balance AS TEXT)'), '!=', '');
+                    $query->orWhere(DB::raw('CAST(virtual_balance AS TEXT)'), '!=', '');
                 }
                 if ('pgsql' !== config('database.default')) {
-                    $q->orWhere('virtual_balance', '!=', '');
+                    $query->orWhere('virtual_balance', '!=', '');
                 }
             })
             ->get()
@@ -296,9 +296,9 @@ final class PrimaryAmountRecalculationService
     {
         $set = $budget
             ->budgetlimits()
-            ->where(function (EloquentBuilder $q): void {
-                $q->where('budget_limits.start_date', '>=', $this->date);
-                $q->orWhere('budget_limits.end_date', '<=', $this->date);
+            ->where(function (EloquentBuilder $query): void {
+                $query->where('budget_limits.start_date', '>=', $this->date);
+                $query->orWhere('budget_limits.end_date', '<=', $this->date);
             })
             ->where('transaction_currency_id', '!=', $currency->id)
             ->get()
@@ -460,8 +460,8 @@ final class PrimaryAmountRecalculationService
             ->join('transaction_journals', 'transaction_journals.id', '=', 'transactions.transaction_journal_id')
             ->where('transaction_journals.user_group_id', $userGroup->id)
             ->where('transaction_journals.date', '>=', $this->date)
-            ->where(static function (Builder $q): void {
-                $q->whereNotNull('native_amount')->orWhereNotNull('native_foreign_amount');
+            ->where(static function (Builder $query): void {
+                $query->whereNotNull('native_amount')->orWhereNotNull('native_foreign_amount');
             })
             ->update(['native_amount' => null, 'native_foreign_amount' => null])
         ;

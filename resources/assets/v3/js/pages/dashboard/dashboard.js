@@ -156,9 +156,9 @@ let index = function () {
         },
         downloadPiggyBanks(page) {
             new Get().list({ page: page }).then((response) => {
-                for (let i = 0; i < response.data.data.length; i++) {
-                    if (Object.hasOwn(response.data.data, i)) {
-                        let current = response.data.data[i];
+                for (let position = 0; position < response.data.data.length; position++) {
+                    if (Object.hasOwn(response.data.data, position)) {
+                        let current = response.data.data[position];
 
                         let currentAmount =
                             null === current.attributes.current_amount ? "0" : current.attributes.current_amount;
@@ -208,7 +208,7 @@ let index = function () {
                     return;
                 }
                 // sort groups.
-                this.piggyBanks = Object.values(this.piggyBanks).sort((a, b) => a.order - b.order);
+                this.piggyBanks = Object.values(this.piggyBanks).sort((left, right) => left.order - right.order);
                 this.loadingPiggyBanks = false;
                 // console.log("Loaded piggy banks: ", this.piggyBanks);
             });

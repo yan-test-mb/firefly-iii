@@ -39,9 +39,9 @@ $(document).ready(function () {
                 .then((response) => response.json())
                 .then((data) => {
                     var result = [];
-                    for(var i in data) {
-                        if(data.hasOwnProperty(i)) {
-                            result.push(data[i].name);
+                    for(var index in data) {
+                        if(data.hasOwnProperty(index)) {
+                            result.push(data[index].name);
                         }
                     }
                     // Process data if needed

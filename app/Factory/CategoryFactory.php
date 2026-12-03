@@ -77,11 +77,11 @@ final class CategoryFactory
                     'name'          => $categoryName,
                     'color'         => $color,
                 ]);
-            } catch (QueryException $e) {
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
+            } catch (QueryException $exception) {
+                Log::error($exception->getMessage());
+                Log::error($exception->getTraceAsString());
 
-                throw new FireflyException('400003: Could not store new category.', 0, $e);
+                throw new FireflyException('400003: Could not store new category.', 0, $exception);
             }
         }
 

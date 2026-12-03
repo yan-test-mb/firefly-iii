@@ -22,8 +22,8 @@ import { switchTransactionType } from "./switch-transaction-type.js";
 
 function createButtonSwitcher() {
     let list = document.getElementsByClassName("switch-button");
-    for (let i = 0; i < list.length; i++) {
-        list[i].addEventListener("click", (event) => {
+    for (let index = 0; index < list.length; index++) {
+        list[index].addEventListener("click", (event) => {
             let transactionType = event.currentTarget.dataset.value;
             // console.log("Clicked value is " + transactionType);
             switchTransactionType(transactionType);

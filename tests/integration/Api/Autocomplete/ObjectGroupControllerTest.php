@@ -109,10 +109,10 @@ final class ObjectGroupControllerTest extends TestCase
 
     private function createTestObjectGroups(int $count, User $user): void
     {
-        for ($i = 1; $i <= $count; ++$i) {
+        for ($index = 1; $index <= $count; ++$index) {
             $objectGroup = ObjectGroup::create([
-                'title'         => 'Object Group '.$i,
-                'order'         => $i,
+                'title'         => 'Object Group '.$index,
+                'order'         => $index,
                 'user_group_id' => $user->user_group_id,
                 'user_id'       => $user->id,
             ]);

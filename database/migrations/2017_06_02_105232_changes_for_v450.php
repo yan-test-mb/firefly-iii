@@ -43,8 +43,8 @@ return new class extends Migration {
                 Schema::table('transactions', static function (Blueprint $table): void {
                     $table->dropColumn('foreign_amount');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -56,8 +56,8 @@ return new class extends Migration {
                     $table->dropForeign('transactions_foreign_currency_id_foreign');
                 }
             });
-        } catch (QueryException $e) {
-            app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        } catch (QueryException $exception) {
+            app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
             app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
         }
         if (Schema::hasColumn('transactions', 'foreign_currency_id')) {
@@ -65,8 +65,8 @@ return new class extends Migration {
                 Schema::table('transactions', static function (Blueprint $table): void {
                     $table->dropColumn('foreign_currency_id');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -85,8 +85,8 @@ return new class extends Migration {
                 Schema::table('transactions', static function (Blueprint $table): void {
                     $table->decimal('foreign_amount', 32, 12)->nullable()->after('amount');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -98,8 +98,8 @@ return new class extends Migration {
                     $table->integer('foreign_currency_id', false, true)->default(null)->after('foreign_amount')->nullable();
                     $table->foreign('foreign_currency_id')->references('id')->on('transaction_currencies')->onDelete('set null');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }

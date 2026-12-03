@@ -173,9 +173,9 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         $return   = [];
         $journals = $group->transactionJournals->pluck('id')->toArray();
         $set      = TransactionJournalLink::query()
-            ->where(static function (Builder $q) use ($journals): void {
-                $q->whereIn('source_id', $journals);
-                $q->orWhereIn('destination_id', $journals);
+            ->where(static function (Builder $subQuery) use ($journals): void {
+                $subQuery->whereIn('source_id', $journals);
+                $subQuery->orWhereIn('destination_id', $journals);
             })
             ->with(['source', 'notes', 'destination', 'source.transactions'])
             ->leftJoin('link_types', 'link_types.id', '=', 'journal_links.link_type_id')
@@ -371,16 +371,16 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
         try {
             $transactionGroup = $factory->create($data);
-        } catch (DuplicateTransactionException $e) {
+        } catch (DuplicateTransactionException $exception) {
             Log::warning('Group repository caught group factory with a duplicate exception!');
 
-            throw new DuplicateTransactionException($e->getMessage(), 0, $e);
-        } catch (FireflyException $e) {
+            throw new DuplicateTransactionException($exception->getMessage(), 0, $exception);
+        } catch (FireflyException $exception) {
             Log::warning('Group repository caught group factory with an exception!');
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         Preferences::mark();

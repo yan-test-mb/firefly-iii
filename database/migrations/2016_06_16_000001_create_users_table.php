@@ -62,8 +62,8 @@ return new class extends Migration {
                     $table->tinyInteger('blocked', false, true)->default('0');
                     $table->string('blocked_code', 25)->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'users', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'users', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }

@@ -33,8 +33,8 @@ export default () => ({
         //     console.log('I heard that! (dashboard/dates)');
         // }
     },
-    updateDatesNoSubmit(e) {
-        let split = e.currentTarget._props.value.split("/");
+    updateDatesNoSubmit(event) {
+        let split = event.currentTarget._props.value.split("/");
         // console.log("Start is now " + split[0]);
         // console.log("End is now   " + split[1]);
         document.getElementById("customStart").value = split[0];
@@ -68,9 +68,9 @@ export default () => ({
             document.getElementById("date-dropdown").style.display = "none";
             return;
         }
-        document.getElementById("customDateRangeCalendar").addEventListener("change", (e) => {
+        document.getElementById("customDateRangeCalendar").addEventListener("change", (event) => {
             // console.log("Responding to change event in customDateRangeCalendar");
-            this.updateDatesNoSubmit(e);
+            this.updateDatesNoSubmit(event);
         });
         // console.log('From store: start=', window.store.get("start"));
         // console.log('From store: end=', window.store.get("end"));
@@ -108,8 +108,8 @@ export default () => ({
         let todayRange = this.getTodayRange();
         let last7 = this.lastDays(7);
         let last30 = this.lastDays(30);
-        let mtd = this.mtd();
-        let ytd = this.ytd();
+        let monthToDate = this.mtd();
+        let yearToDate = this.ytd();
 
         // set the title:
         let locale = window.store.get("locale");
@@ -161,13 +161,13 @@ export default () => ({
 
         // MTD
         element = document.getElementsByClassName("daterange-mtd")[0];
-        element.setAttribute("data-start", formatDate(mtd.start, this.preferredFormat, "en-US"));
-        element.setAttribute("data-end", formatDate(mtd.end, this.preferredFormat, "en-US"));
+        element.setAttribute("data-start", formatDate(monthToDate.start, this.preferredFormat, "en-US"));
+        element.setAttribute("data-end", formatDate(monthToDate.end, this.preferredFormat, "en-US"));
 
         // YTD
         element = document.getElementsByClassName("daterange-ytd")[0];
-        element.setAttribute("data-start", formatDate(ytd.start, this.preferredFormat, "en-US"));
-        element.setAttribute("data-end", formatDate(ytd.end, this.preferredFormat, "en-US"));
+        element.setAttribute("data-start", formatDate(yearToDate.start, this.preferredFormat, "en-US"));
+        element.setAttribute("data-end", formatDate(yearToDate.end, this.preferredFormat, "en-US"));
     },
 
     getNextRange() {
@@ -202,9 +202,9 @@ export default () => ({
         return { start: start, end: end };
     },
 
-    changeDateRange(e) {
-        e.preventDefault();
-        let target = e.currentTarget;
+    changeDateRange(event) {
+        event.preventDefault();
+        let target = event.currentTarget;
         // console.log("changeDateRange: start is", target.getAttribute("data-start"));
         // console.log("changeDateRange: end is", target.getAttribute("data-end"));
         let start = new Date(Date.parse(target.getAttribute("data-start")));

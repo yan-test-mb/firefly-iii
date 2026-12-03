@@ -71,13 +71,13 @@ final class RollbacksSingleMigration extends Command
         $this->friendlyLine('');
         $this->friendlyLine('If this doesn\'t work, run the command a few times to remove more rows and try "php artisan migrate" again.');
         $this->friendlyLine('');
-        $res   = true;
+        $result   = true;
         if (!$this->option('force')) {
             $this->friendlyWarning('Use this command at your own risk.');
-            $res = $this->confirm('Are you sure you want to continue?');
+            $result = $this->confirm('Are you sure you want to continue?');
         }
 
-        if ($res) {
+        if ($result) {
             DB::table('migrations')
                 ->where('id', (int) $entry->id)
                 ->delete()
@@ -87,7 +87,7 @@ final class RollbacksSingleMigration extends Command
             $this->friendlyLine('Try running "php artisan migrate" now.');
             $this->friendlyLine('');
         }
-        if (!$res) {
+        if (!$result) {
             $this->friendlyError('User cancelled, will not delete anything.');
         }
 

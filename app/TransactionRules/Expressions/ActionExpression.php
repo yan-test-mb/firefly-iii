@@ -156,8 +156,8 @@ final class ActionExpression
             $this->lint();
 
             return null;
-        } catch (SyntaxError $e) {
-            return $e;
+        } catch (SyntaxError $exception) {
+            return $exception;
         }
     }
 }

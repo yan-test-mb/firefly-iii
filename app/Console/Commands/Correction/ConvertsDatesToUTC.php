@@ -76,9 +76,9 @@ final class ConvertsDatesToUTC extends Command
 
         try {
             $items = $model::where($timezoneField, $timeZone)->get();
-        } catch (QueryException $e) {
+        } catch (QueryException $exception) {
             $this->friendlyError(sprintf('Cannot find timezone information to field "%s" of model "%s". Field does not exist.', $field, $shortModel));
-            Log::error($e->getMessage());
+            Log::error($exception->getMessage());
         }
         if (0 === $items->count()) {
             $this->friendlyPositive(sprintf('All timezone information is UTC in field "%s" of model "%s".', $field, $shortModel));

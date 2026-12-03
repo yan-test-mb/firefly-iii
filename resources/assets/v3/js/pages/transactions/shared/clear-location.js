@@ -18,8 +18,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function clearLocation(e) {
-    let index = parseInt(e.currentTarget.dataset.index);
+export function clearLocation(event) {
+    let index = parseInt(event.currentTarget.dataset.index);
     this.entries[index].hasLocation = false;
     this.entries[index].latitude = null;
     this.entries[index].longitude = null;

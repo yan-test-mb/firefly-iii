@@ -53,8 +53,8 @@ return new class extends Migration {
                     $table->unsignedInteger('created_at');
                     $table->index(['queue', 'reserved', 'reserved_at']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "jobs": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "jobs": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -70,8 +70,8 @@ return new class extends Migration {
                     }
                     $table->dropColumn('budget_limit_id');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -86,8 +86,8 @@ return new class extends Migration {
                 Schema::table('budget_limits', static function (Blueprint $table): void {
                     $table->dropColumn('period');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -96,8 +96,8 @@ return new class extends Migration {
                 Schema::table('budget_limits', static function (Blueprint $table): void {
                     $table->dropColumn('generated');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -131,8 +131,8 @@ return new class extends Migration {
                     $table->unsignedInteger('available_at');
                     $table->unsignedInteger('created_at');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "jobs": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "jobs": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -153,8 +153,8 @@ return new class extends Migration {
                     $table->longText('exception');
                     $table->timestamp('failed_at')->useCurrent();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "failed_jobs": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "failed_jobs": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -170,8 +170,8 @@ return new class extends Migration {
                         $table->foreign('budget_limit_id', 'budget_id_foreign')->references('id')->on('budget_limits')->onDelete('set null');
                     }
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -188,8 +188,8 @@ return new class extends Migration {
                     $table->boolean('generated')->default(false);
                 }
             });
-        } catch (QueryException $e) {
-            app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        } catch (QueryException $exception) {
+            app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
             app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
         }
 
@@ -210,8 +210,8 @@ return new class extends Migration {
                     $table->string('url', 1024);
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "webhooks": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "webhooks": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -234,8 +234,8 @@ return new class extends Migration {
 
                     $table->foreign('webhook_id')->references('id')->on('webhooks')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "webhook_messages": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "webhook_messages": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -256,8 +256,8 @@ return new class extends Migration {
 
                     $table->foreign('webhook_message_id')->references('id')->on('webhook_messages')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "webhook_attempts": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "webhook_attempts": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );

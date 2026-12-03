@@ -151,12 +151,12 @@ final class ReconcileController extends Controller
                 'reconSum'      => $reconSum,
                 'selectedIds'   => $selectedIds,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('View error: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $view = sprintf('Could not render accounts.reconcile.overview: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('View error: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $view = sprintf('Could not render accounts.reconcile.overview: %s', $exception->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FireflyException($view, 0, $exception);
         }
 
         $return          = ['post_url' => $route, 'html' => $view];
@@ -246,12 +246,12 @@ final class ReconcileController extends Controller
                 'selectionStart' => $selectionStart,
                 'selectionEnd'   => $selectionEnd,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $html = sprintf('Could not render accounts.reconcile.transactions: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $html = sprintf('Could not render accounts.reconcile.transactions: %s', $exception->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return response()->json(['html' => $html, 'startBalance' => $startBalance, 'endBalance' => $endBalance]);

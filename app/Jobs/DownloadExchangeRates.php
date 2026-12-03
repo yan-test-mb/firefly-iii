@@ -117,19 +117,19 @@ final class DownloadExchangeRates implements ShouldQueue
         $url        = sprintf('%s/%s.json', $base, $currency->code);
 
         try {
-            $res = $client->get($url);
-        } catch (ConnectException|RequestException $e) {
-            Log::warning(sprintf('Trying to grab "%s" resulted in error "%s".', $url, $e->getMessage()));
+            $result = $client->get($url);
+        } catch (ConnectException|RequestException $exception) {
+            Log::warning(sprintf('Trying to grab "%s" resulted in error "%s".', $url, $exception->getMessage()));
 
             return;
         }
-        $statusCode = $res->getStatusCode();
+        $statusCode = $result->getStatusCode();
         if (200 !== $statusCode) {
             Log::warning(sprintf('Trying to grab "%s" resulted in status code %d.', $url, $statusCode));
 
             return;
         }
-        $body       = (string) $res->getBody();
+        $body       = (string) $result->getBody();
         $json       = json_decode($body, true);
         if (false === $json || null === $json) {
             Log::warning(sprintf('Trying to grab "%s" resulted in bad JSON.', $url));
@@ -176,8 +176,8 @@ final class DownloadExchangeRates implements ShouldQueue
 
                 try {
                     $this->repository->setExchangeRate($from, $to, $date, $rate);
-                } catch (FireflyException $e) {
-                    Log::warning(sprintf('Could not set exchange rate, but ignore this: %s', $e->getMessage()));
+                } catch (FireflyException $exception) {
+                    Log::warning(sprintf('Could not set exchange rate, but ignore this: %s', $exception->getMessage()));
                 }
             }
         }

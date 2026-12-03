@@ -87,9 +87,9 @@ final class OAuthKeys
             try {
                 $privateKey = trim((string) AppConfiguration::get(self::PRIVATE_KEY)?->data);
                 $publicKey  = trim((string) AppConfiguration::get(self::PUBLIC_KEY)?->data);
-            } catch (ContainerExceptionInterface|FireflyException|NotFoundExceptionInterface $e) {
-                Log::error(sprintf('Could not validate keysInDatabase(): %s', $e->getMessage()));
-                Log::error($e->getTraceAsString());
+            } catch (ContainerExceptionInterface|FireflyException|NotFoundExceptionInterface $exception) {
+                Log::error(sprintf('Could not validate keysInDatabase(): %s', $exception->getMessage()));
+                Log::error($exception->getTraceAsString());
             }
         }
         if ('' === $privateKey) {
@@ -132,9 +132,9 @@ final class OAuthKeys
         try {
             $privateContent = trim(SafeDecrypter::decryptString($privateKey));
             $publicContent  = trim(SafeDecrypter::decryptString($publicKey));
-        } catch (DecryptException $e) {
+        } catch (DecryptException $exception) {
             Log::error('Could not decrypt pub/private keypair.');
-            Log::error($e->getMessage());
+            Log::error($exception->getMessage());
 
             // delete config vars from DB:
             AppConfiguration::delete(self::PRIVATE_KEY);

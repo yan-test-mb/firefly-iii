@@ -91,8 +91,8 @@ return new class extends Migration {
                     // unique combi:
                     $table->unique(['webhook_id', 'webhook_trigger_id']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'webhook_webhook_trigger', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'webhook_webhook_trigger', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -110,8 +110,8 @@ return new class extends Migration {
                     // unique combi:
                     $table->unique(['webhook_id', 'webhook_response_id']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'webhook_webhook_response', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'webhook_webhook_response', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -129,8 +129,8 @@ return new class extends Migration {
                     // unique combi:
                     $table->unique(['webhook_id', 'webhook_delivery_id']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'webhook_webhook_delivery', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'webhook_webhook_delivery', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }

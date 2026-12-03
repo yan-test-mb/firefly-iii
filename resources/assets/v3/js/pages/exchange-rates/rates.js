@@ -68,8 +68,8 @@ let rates = function () {
             this.rates = [];
             this.downloadRates(this.page);
         },
-        submitRate: function (e) {
-            if (e) e.preventDefault();
+        submitRate: function (event) {
+            if (event) event.preventDefault();
             this.posting = true;
             new Post()
                 .post({
@@ -222,10 +222,10 @@ let rates = function () {
             this.loading = true;
             // console.log("Now downloading rates.", page);
             new GetRate().get(this.from_code, this.to_code, { page: page }).then((response) => {
-                for (let i in response.data.data) {
-                    if (Object.hasOwn(response.data.data, i)) {
+                for (let index in response.data.data) {
+                    if (Object.hasOwn(response.data.data, index)) {
                         // console.log("Downloaded entry #" + i);
-                        let current = response.data.data[i];
+                        let current = response.data.data[index];
                         let date = new Date(current.attributes.date);
                         let from_code = current.attributes.from_currency_code.toUpperCase();
                         let to_code = current.attributes.to_currency_code.toUpperCase();

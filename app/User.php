@@ -360,22 +360,22 @@ final class User extends Authenticatable implements OAuthenticatable
     public function routeNotificationForSlack(Notification $notification): string
     {
         // this check does not validate if the user is owner, Should be done by notification itself.
-        $res  = AppConfiguration::getEncrypted('slack_webhook_url', '')->data;
-        if (is_array($res)) {
-            $res = '';
+        $result  = AppConfiguration::getEncrypted('slack_webhook_url', '')->data;
+        if (is_array($result)) {
+            $result = '';
         }
-        $res  = (string) $res;
+        $result  = (string) $result;
 
         if (property_exists($notification, 'type') && 'owner' === $notification->type) {
-            return $res;
+            return $result;
         }
 
         // not the best way to do this, but alas.
         if ($notification instanceof UserRegistration) {
-            return $res;
+            return $result;
         }
         if ($notification instanceof VersionCheckResult) {
-            return $res;
+            return $result;
         }
         $pref = Preferences::getEncryptedForUser($this, 'slack_webhook_url', '')->data;
         if (is_array($pref)) {

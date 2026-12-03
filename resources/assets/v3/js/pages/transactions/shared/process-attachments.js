@@ -106,7 +106,7 @@ export function processAttachments(groupId, transactions) {
     for (const key in toBeUploaded) {
         if (Object.hasOwn(toBeUploaded, key) && /^0$|^[1-9]\d*$/.test(key) && key <= 4294967294) {
             // create file reader thing that will read all of these uploads
-            (function (f, key) {
+            (function (file, key) {
                 let fileReader = new FileReader();
                 fileReader.onloadend = function (evt) {
                     if (evt.target.readyState === FileReader.DONE) {
@@ -121,7 +121,7 @@ export function processAttachments(groupId, transactions) {
                         }
                     }
                 };
-                fileReader.readAsArrayBuffer(f.file);
+                fileReader.readAsArrayBuffer(file.file);
             })(toBeUploaded[key], key);
         }
     }

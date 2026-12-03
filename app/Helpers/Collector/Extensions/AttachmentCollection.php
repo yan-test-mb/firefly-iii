@@ -483,9 +483,9 @@ trait AttachmentCollection
         Log::debug('Add filter on no attachments.');
         $this->joinAttachmentTables();
 
-        $this->query->where(static function (EloquentBuilder $q1): void {
-            $q1->whereNull('attachments.attachable_id')->orWhere(static function (EloquentBuilder $q2): void {
-                $q2->whereNotNull('attachments.attachable_id')->whereNotNull('attachments.deleted_at');
+        $this->query->where(static function (EloquentBuilder $firstNestedQuery): void {
+            $firstNestedQuery->whereNull('attachments.attachable_id')->orWhere(static function (EloquentBuilder $secondNestedQuery): void {
+                $secondNestedQuery->whereNotNull('attachments.attachable_id')->whereNotNull('attachments.deleted_at');
 
                 // id is not null
                 // deleted at is not null.
@@ -516,11 +516,11 @@ trait AttachmentCollection
             // join some extra tables:
             $this->hasJoinedAttTables = true;
             $this->query->leftJoin('attachments', 'attachments.attachable_id', '=', 'transaction_journals.id')
-                ->where(static function (EloquentBuilder $q1): void {
-                    $q1->where('attachments.attachable_type', TransactionJournal::class);
-                    // $q1->where('attachments.uploaded', true);
-                    // $q1->whereNull('attachments.deleted_at');
-                    $q1->orWhereNull('attachments.attachable_type');
+                ->where(static function (EloquentBuilder $firstNestedQuery): void {
+                    $firstNestedQuery->where('attachments.attachable_type', TransactionJournal::class);
+                    // $firstNestedQuery->where('attachments.uploaded', true);
+                    // $firstNestedQuery->whereNull('attachments.deleted_at');
+                    $firstNestedQuery->orWhereNull('attachments.attachable_type');
                 })
             ;
         }

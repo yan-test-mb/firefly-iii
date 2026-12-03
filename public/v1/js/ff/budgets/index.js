@@ -44,8 +44,8 @@ $(function () {
     /*
      When the input changes, update the percentages for the budgeted bar:
      */
-    $('.selectPeriod').change(function (e) {
-        var selected = $(e.currentTarget);
+    $('.selectPeriod').change(function (event) {
+        var selected = $(event.currentTarget);
         if (selected.find(":selected").val() !== "x") {
             var newUrl = budgetIndexUrl.replace("START", selected.find(":selected").data('start')).replace('END', selected.find(":selected").data('end'));
             window.location.assign(newUrl);
@@ -81,9 +81,9 @@ $(function () {
     }
 });
 
-function updateBudgetedAmount(e) {
+function updateBudgetedAmount(event) {
     console.log('updateBudgetedAmount');
-    var input = $(e.currentTarget);
+    var input = $(event.currentTarget);
     var budgetId = parseInt(input.data('id'));
     var budgetLimitId = parseInt(input.data('limit'));
     var currencyId = parseInt(input.data('currency'));
@@ -178,7 +178,7 @@ function updateTotalBudgetedAmount(currencyId) {
     });
 }
 
-var fixHelper = function (e, tr) {
+var fixHelper = function (event, tr) {
     "use strict";
     var $originals = tr.children();
     var $helper = tr.clone();
@@ -196,8 +196,8 @@ function sortStop(event, ui) {
     //var current = $(ui.item);
     var list = $('.sortable-table tbody tr');
     var submit = [];
-    $.each(list, function (i, v) {
-        var row = $(v);
+    $.each(list, function (index, element) {
+        var row = $(element);
         var id = parseInt(row.data('id'));
         if (id > 0) {
             submit.push(id);
@@ -210,8 +210,8 @@ function sortStop(event, ui) {
     $.post('budgets/reorder', arr);
 }
 
-function createBudgetLimit(e) {
-    var button = $(e.currentTarget);
+function createBudgetLimit(event) {
+    var button = $(event.currentTarget);
     var budgetId = button.data('id');
     $('#defaultModal').empty().load(createBudgetLimitUrl.replace('REPLACEME', budgetId.toString()), function () {
         $('#defaultModal').modal('show');
@@ -219,8 +219,8 @@ function createBudgetLimit(e) {
     return false;
 }
 
-function editBudgetLimit(e) {
-    var button = $(e.currentTarget);
+function editBudgetLimit(event) {
+    var button = $(event.currentTarget);
     var budgetLimitId = button.data('id');
     $('#defaultModal').empty().load(editBudgetLimitUrl.replace('REPLACEME', budgetLimitId.toString()), function () {
         $('#defaultModal').modal('show');
@@ -228,8 +228,8 @@ function editBudgetLimit(e) {
     return false;
 }
 
-function showBudgetLimit(e) {
-    var button = $(e.currentTarget);
+function showBudgetLimit(event) {
+    var button = $(event.currentTarget);
     var budgetLimitId = button.data('id');
     $('#defaultModal').empty().load(showBudgetLimitUrl.replace('REPLACEME', budgetLimitId.toString()), function () {
         $('#defaultModal').modal('show');
@@ -237,9 +237,9 @@ function showBudgetLimit(e) {
     return false;
 }
 
-function deleteBudgetLimit(e) {
-    e.preventDefault();
-    var button = $(e.currentTarget);
+function deleteBudgetLimit(event) {
+    event.preventDefault();
+    var button = $(event.currentTarget);
     var budgetLimitId = button.data('budget-limit-id');
     var url = deleteBudgetLimitUrl.replace('REPLACEME', budgetLimitId.toString());
     $.post(url, {_token: token}).then(function () {
@@ -248,35 +248,35 @@ function deleteBudgetLimit(e) {
     return false;
 }
 
-function createAltAvailableBudget(e) {
+function createAltAvailableBudget(event) {
     $('#defaultModal').empty().load(createAltAvailableBudgetUrl, function () {
         $('#defaultModal').modal('show');
     });
     return false;
 }
 
-function updateAvailableBudget(e) {
-    var button = $(e.currentTarget);
-    var abId = parseInt(button.data('id'));
-    if (0 === abId) {
+function updateAvailableBudget(event) {
+    var button = $(event.currentTarget);
+    var availableBudgetId = parseInt(button.data('id'));
+    if (0 === availableBudgetId) {
         $('#defaultModal').empty().load(createAvailableBudgetUrl, function () {
             $('#defaultModal').modal('show');
         });
     }
-    if (abId > 0) {
+    if (availableBudgetId > 0) {
         // edit URL.
-        $('#defaultModal').empty().load(editAvailableBudgetUrl.replace('REPLACEME', abId), function () {
+        $('#defaultModal').empty().load(editAvailableBudgetUrl.replace('REPLACEME', availableBudgetId), function () {
             $('#defaultModal').modal('show');
         });
     }
     return false;
 }
-function deleteAvailableBudget(e) {
+function deleteAvailableBudget(event) {
     //
-    e.preventDefault();
-    var button = $(e.currentTarget);
-    var abId = button.data('id');
-    $.post(deleteABUrl, {_token: token, id: abId}).then(function () {
+    event.preventDefault();
+    var button = $(event.currentTarget);
+    var availableBudgetId = button.data('id');
+    $.post(deleteABUrl, {_token: token, id: availableBudgetId}).then(function () {
         // lame but it works.
         location.reload();
     });
@@ -285,8 +285,8 @@ function deleteAvailableBudget(e) {
 
 function drawBudgetedBars() {
     "use strict";
-    $.each($('.budgeted_bar'), function (i, v) {
-        var bar = $(v);
+    $.each($('.budgeted_bar'), function (index, element) {
+        var bar = $(element);
         var budgeted = parseFloat(bar.data('budgeted'));
         var available = parseFloat(bar.data('available'));
         var budgetedTooMuch = budgeted > available;
@@ -311,8 +311,8 @@ function drawBudgetedBars() {
 
 function drawSpentBars() {
     "use strict";
-    $.each($('.spent_bar'), function (i, v) {
-        var bar = $(v);
+    $.each($('.spent_bar'), function (index, element) {
+        var bar = $(element);
         var spent = parseFloat(bar.data('spent')) * -1;
         var budgeted = parseFloat(bar.data('budgeted'));
         var overspent = spent > budgeted;

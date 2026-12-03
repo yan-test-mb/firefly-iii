@@ -94,8 +94,8 @@ final class CorrectsTransactionTypes extends Command
         try {
             $source      = $this->getSourceAccount($journal);
             $destination = $this->getDestinationAccount($journal);
-        } catch (FireflyException $e) {
-            $this->friendlyError($e->getMessage());
+        } catch (FireflyException $exception) {
+            $this->friendlyError($exception->getMessage());
 
             return false;
         }

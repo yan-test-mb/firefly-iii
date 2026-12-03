@@ -43,8 +43,8 @@ return new class extends Migration {
                 Schema::table('oauth_clients', static function (Blueprint $table): void {
                     $table->dropColumn('provider');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -54,8 +54,8 @@ return new class extends Migration {
                 Schema::table('accounts', static function (Blueprint $table): void {
                     $table->dropColumn('order');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -65,8 +65,8 @@ return new class extends Migration {
                 Schema::table('bills', static function (Blueprint $table): void {
                     $table->dropColumn('end_date');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -75,8 +75,8 @@ return new class extends Migration {
                 Schema::table('bills', static function (Blueprint $table): void {
                     $table->dropColumn('extension_date');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -94,8 +94,8 @@ return new class extends Migration {
                 Schema::table('accounts', static function (Blueprint $table): void {
                     $table->integer('order', false, true)->default(0);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -105,8 +105,8 @@ return new class extends Migration {
                 Schema::table('oauth_clients', static function (Blueprint $table): void {
                     $table->string('provider')->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -117,8 +117,8 @@ return new class extends Migration {
                     $table->date('end_date')->nullable()->after('date');
                     $table->date('extension_date')->nullable()->after('end_date');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -128,8 +128,8 @@ return new class extends Migration {
             Schema::table('oauth_clients', static function (Blueprint $table): void {
                 $table->string('secret', 100)->nullable()->change();
             });
-        } catch (QueryException $e) {
-            app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        } catch (QueryException $exception) {
+            app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
             app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
         }
     }

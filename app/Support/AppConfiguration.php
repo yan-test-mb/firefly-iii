@@ -63,8 +63,8 @@ final class AppConfiguration
         try {
             /** @var null|Configuration $config */
             $config = Configuration::query()->where('name', $name)->first(['id', 'name', 'data']);
-        } catch (Exception|FireflyException|QueryException $e) {
-            throw new FireflyException(sprintf('Could not poll the database: %s', $e->getMessage()), 0, $e);
+        } catch (Exception|FireflyException|QueryException $exception) {
+            throw new FireflyException(sprintf('Could not poll the database: %s', $exception->getMessage()), 0, $exception);
         }
 
         if (null !== $config) {
@@ -85,8 +85,8 @@ final class AppConfiguration
         try {
             /** @var Collection $collection */
             $collection = Configuration::query()->whereLike('name', sprintf('%s%%', $name))->get(['id', 'name', 'data']);
-        } catch (Exception|FireflyException|QueryException $e) {
-            throw new FireflyException(sprintf('Could not poll the database: %s', $e->getMessage()), 0, $e);
+        } catch (Exception|FireflyException|QueryException $exception) {
+            throw new FireflyException(sprintf('Could not poll the database: %s', $exception->getMessage()), 0, $exception);
         }
 
         return $collection;
@@ -106,8 +106,8 @@ final class AppConfiguration
 
         try {
             $result->data = SafeDecrypter::decryptString($result->data);
-        } catch (DecryptException $e) {
-            Log::error(sprintf('Could not decrypt configuration value "%s": %s', $name, $e->getMessage()));
+        } catch (DecryptException $exception) {
+            Log::error(sprintf('Could not decrypt configuration value "%s": %s', $name, $exception->getMessage()));
 
             return $result;
         }
@@ -149,8 +149,8 @@ final class AppConfiguration
     {
         try {
             $config = Configuration::whereName($name)->whereNull('deleted_at')->first();
-        } catch (QueryException $e) {
-            Log::error($e->getMessage());
+        } catch (QueryException $exception) {
+            Log::error($exception->getMessage());
             $item       = new Configuration();
             $item->name = $name;
             $item->data = $value;
@@ -178,8 +178,8 @@ final class AppConfiguration
     {
         try {
             $encrypted = encrypt($value);
-        } catch (EncryptException $e) {
-            Log::error(sprintf('Could not encrypt configuration value "%s": %s', $name, $e->getMessage()));
+        } catch (EncryptException $exception) {
+            Log::error(sprintf('Could not encrypt configuration value "%s": %s', $name, $exception->getMessage()));
 
             throw new FireflyException(sprintf('Could not encrypt configuration value "%s". Cowardly refuse to continue.', $name));
         }

@@ -73,8 +73,8 @@ final class CreatesDatabase extends Command
         // when it fails, display error
         try {
             $pdo = new PDO($dsn, (string) config('database.connections.mysql.username'), (string) config('database.connections.mysql.password'), $options);
-        } catch (PDOException $e) {
-            $this->friendlyError(sprintf('Error when connecting to DB: %s', $e->getMessage()));
+        } catch (PDOException $exception) {
+            $this->friendlyError(sprintf('Error when connecting to DB: %s', $exception->getMessage()));
 
             return 1;
         }

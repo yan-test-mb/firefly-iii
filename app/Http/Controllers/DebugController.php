@@ -183,13 +183,13 @@ final class DebugController extends Controller
 
         if ('true' === $request->input('api')) {
             $collection = [];
-            $i          = 0;
+            $index          = 0;
 
             echo 'PATHS="';
 
             /** @var \Illuminate\Routing\Route $route */
             foreach ($routes as $route) {
-                ++$i;
+                ++$index;
                 // skip API and other routes.
                 if (!str_starts_with($route->uri(), 'api/v1')) {
                     continue;
@@ -204,10 +204,10 @@ final class DebugController extends Controller
                 }
 
                 echo substr($route->uri(), 3);
-                if (0 === ($i % 5)) {
+                if (0 === ($index % 5)) {
                     echo '"<br>PATHS="${PATHS},';
                 }
-                if (0 !== ($i % 5)) {
+                if (0 !== ($index % 5)) {
                     echo ',';
                 }
             }
@@ -353,18 +353,18 @@ final class DebugController extends Controller
                 $return['build'] = trim(file_get_contents('/var/www/counter-main.txt'));
                 Log::debug(sprintf('build is now "%s"', $return['build']));
             }
-        } catch (Exception $e) {
+        } catch (Exception $exception) {
             Log::debug('Could not check build counter, but thats ok.');
-            Log::warning($e->getMessage());
+            Log::warning($exception->getMessage());
         }
 
         try {
             if (file_exists('/var/www/build-date-main.txt')) {
                 $return['build_date'] = trim(file_get_contents('/var/www/build-date-main.txt'));
             }
-        } catch (Exception $e) {
+        } catch (Exception $exception) {
             Log::debug('Could not check build date, but thats ok.');
-            Log::warning($e->getMessage());
+            Log::warning($exception->getMessage());
         }
 
         return $return;

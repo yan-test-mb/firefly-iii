@@ -18,13 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import L from "leaflet";
+import leaflet from "leaflet";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerRetinaIcon from "leaflet/dist/images/marker-icon-2x.png";
 import shadow from "leaflet/dist/images/marker-shadow.png";
 export function onMapClick(event) {
-    L.Marker.prototype.setIcon(
-        L.icon({
+    leaflet.Marker.prototype.setIcon(
+        leaflet.icon({
             iconUrl: markerIcon,
             iconRetinaIcon: markerRetinaIcon,
             shadowUrl: shadow,
@@ -43,6 +43,6 @@ export function onMapClick(event) {
     if (Object.hasOwn(this.markers, index)) {
         this.maps[index].removeLayer(this.markers[index]);
     }
-    this.markers[index] = L.marker(event.latlng);
+    this.markers[index] = leaflet.marker(event.latlng);
     this.markers[index].addTo(this.maps[index]);
 }

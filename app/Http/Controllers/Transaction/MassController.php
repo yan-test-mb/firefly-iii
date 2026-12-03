@@ -184,8 +184,8 @@ final class MassController extends Controller
             try {
                 $this->updateJournal($integer, $request);
                 ++$count;
-            } catch (FireflyException $e) {
-                Log::debug(sprintf('Could not update journal #%d: %s', $integer, $e->getMessage()));
+            } catch (FireflyException $exception) {
+                Log::debug(sprintf('Could not update journal #%d: %s', $integer, $exception->getMessage()));
             }
         }
 
@@ -208,9 +208,9 @@ final class MassController extends Controller
 
         try {
             $carbon = Carbon::parse($value[$journalId]);
-        } catch (InvalidArgumentException $e) {
+        } catch (InvalidArgumentException $exception) {
             Log::warning(sprintf('Could not parse "%s" but dont mind', $value[$journalId]));
-            Log::warning($e->getMessage());
+            Log::warning($exception->getMessage());
 
             return null;
         }

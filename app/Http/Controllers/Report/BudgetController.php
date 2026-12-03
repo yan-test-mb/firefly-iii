@@ -173,12 +173,12 @@ final class BudgetController extends Controller
 
         try {
             $result = view('reports.budget.partials.avg-expenses', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -236,11 +236,11 @@ final class BudgetController extends Controller
             foreach ($data['currencies'] as $currencyId => $dataX) {
                 $sum                                                     = $dataX['sum'];
                 $total                                                   = $sums[$currencyId]['sum'] ?? '0';
-                $pct                                                     = '0';
+                $percentage                                                     = '0';
                 if (0 !== bccomp($sum, '0') && 0 !== bccomp($total, '9')) {
-                    $pct = round((float) bcmul(bcdiv($sum, $total), '100')); // intentional float
+                    $percentage = round((float) bcmul(bcdiv($sum, $total), '100')); // intentional float
                 }
-                $report[$budgetId]['currencies'][$currencyId]['sum_pct'] = $pct;
+                $report[$budgetId]['currencies'][$currencyId]['sum_pct'] = $percentage;
             }
         }
 
@@ -334,12 +334,12 @@ final class BudgetController extends Controller
 
         try {
             $result = view('reports.partials.budget-period', ['report' => $report, 'periods' => $periods])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         $cache->store($result);
@@ -387,11 +387,11 @@ final class BudgetController extends Controller
 
         try {
             $result = view('reports.budget.partials.top-expenses', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;

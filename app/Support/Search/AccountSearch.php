@@ -69,17 +69,17 @@ final class AccountSearch implements GenericSearchInterface
         switch ($this->field) {
             default:
             case self::SEARCH_ALL:
-                $searchQuery->where(static function (Builder $q1) use ($like, $originalQuery): void {
-                    $q1->where(static function (Builder $q2) use ($like): void {
-                        $q2->whereLike('accounts.id', $like);
-                        $q2->orWhereLike('accounts.name', $like);
-                        $q2->orWhereLike('accounts.iban', $like);
+                $searchQuery->where(static function (Builder $firstNestedQuery) use ($like, $originalQuery): void {
+                    $firstNestedQuery->where(static function (Builder $secondNestedQuery) use ($like): void {
+                        $secondNestedQuery->whereLike('accounts.id', $like);
+                        $secondNestedQuery->orWhereLike('accounts.name', $like);
+                        $secondNestedQuery->orWhereLike('accounts.iban', $like);
                     });
                     // meta data:
-                    $q1->orWhere(static function (Builder $q3) use ($originalQuery): void {
+                    $firstNestedQuery->orWhere(static function (Builder $thirdNestedQuery) use ($originalQuery): void {
                         $json = json_encode($originalQuery, JSON_THROW_ON_ERROR);
-                        $q3->where('account_meta.name', '=', 'account_number');
-                        $q3->whereLike('account_meta.data', $json);
+                        $thirdNestedQuery->where('account_meta.name', '=', 'account_number');
+                        $thirdNestedQuery->whereLike('account_meta.data', $json);
                     });
                 });
 
@@ -102,10 +102,10 @@ final class AccountSearch implements GenericSearchInterface
 
             case self::SEARCH_NUMBER:
                 // meta data:
-                $searchQuery->where(static function (Builder $q) use ($originalQuery): void {
+                $searchQuery->where(static function (Builder $subQuery) use ($originalQuery): void {
                     $json = json_encode($originalQuery, JSON_THROW_ON_ERROR);
-                    $q->where('account_meta.name', 'account_number');
-                    $q->where('account_meta.data', $json);
+                    $subQuery->where('account_meta.name', 'account_number');
+                    $subQuery->where('account_meta.data', $json);
                 });
 
                 break;

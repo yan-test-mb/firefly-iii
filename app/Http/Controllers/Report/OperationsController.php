@@ -79,12 +79,12 @@ final class OperationsController extends Controller
 
         try {
             $result = view('reports.partials.income-expenses', ['report' => $report, 'type' => $type, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.income-expense: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.income-expense: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         $cache->store($result);
@@ -114,12 +114,12 @@ final class OperationsController extends Controller
 
         try {
             $result = view('reports.partials.income-expenses', ['report' => $report, 'type' => $type, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.income-expenses: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.income-expenses: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         $cache->store($result);
@@ -169,12 +169,12 @@ final class OperationsController extends Controller
 
         try {
             $result = view('reports.partials.operations', ['sums' => $sums])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.operations: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.operations: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
         $cache->store($result);
 

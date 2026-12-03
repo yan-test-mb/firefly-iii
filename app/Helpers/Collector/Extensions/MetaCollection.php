@@ -46,9 +46,9 @@ trait MetaCollection
     public function excludeBills(Collection $bills): GroupCollectorInterface
     {
         $this->withBillInformation();
-        $this->query->where(static function (EloquentBuilder $q1) use ($bills): void {
-            $q1->whereNotIn('transaction_journals.bill_id', $bills->pluck('id')->toArray());
-            $q1->orWhereNull('transaction_journals.bill_id');
+        $this->query->where(static function (EloquentBuilder $firstNestedQuery) use ($bills): void {
+            $firstNestedQuery->whereNotIn('transaction_journals.bill_id', $bills->pluck('id')->toArray());
+            $firstNestedQuery->orWhereNull('transaction_journals.bill_id');
         });
 
         return $this;
@@ -61,9 +61,9 @@ trait MetaCollection
     {
         $this->withBudgetInformation();
 
-        $this->query->where(static function (EloquentBuilder $q2) use ($budget): void {
-            $q2->where('budgets.id', '!=', $budget->id);
-            $q2->orWhereNull('budgets.id');
+        $this->query->where(static function (EloquentBuilder $secondNestedQuery) use ($budget): void {
+            $secondNestedQuery->where('budgets.id', '!=', $budget->id);
+            $secondNestedQuery->orWhereNull('budgets.id');
         });
 
         return $this;
@@ -73,9 +73,9 @@ trait MetaCollection
     {
         if ($budgets->count() > 0) {
             $this->withBudgetInformation();
-            $this->query->where(static function (EloquentBuilder $q1) use ($budgets): void {
-                $q1->whereNotIn('budgets.id', $budgets->pluck('id')->toArray());
-                $q1->orWhereNull('budgets.id');
+            $this->query->where(static function (EloquentBuilder $firstNestedQuery) use ($budgets): void {
+                $firstNestedQuery->whereNotIn('budgets.id', $budgets->pluck('id')->toArray());
+                $firstNestedQuery->orWhereNull('budgets.id');
             });
         }
 
@@ -86,9 +86,9 @@ trait MetaCollection
     {
         if ($categories->count() > 0) {
             $this->withCategoryInformation();
-            $this->query->where(static function (EloquentBuilder $q1) use ($categories): void {
-                $q1->whereNotIn('categories.id', $categories->pluck('id')->toArray());
-                $q1->orWhereNull('categories.id');
+            $this->query->where(static function (EloquentBuilder $firstNestedQuery) use ($categories): void {
+                $firstNestedQuery->whereNotIn('categories.id', $categories->pluck('id')->toArray());
+                $firstNestedQuery->orWhereNull('categories.id');
             });
         }
 
@@ -102,9 +102,9 @@ trait MetaCollection
     {
         $this->withCategoryInformation();
 
-        $this->query->where(static function (EloquentBuilder $q2) use ($category): void {
-            $q2->where('categories.id', '!=', $category->id);
-            $q2->orWhereNull('categories.id');
+        $this->query->where(static function (EloquentBuilder $secondNestedQuery) use ($category): void {
+            $secondNestedQuery->where('categories.id', '!=', $category->id);
+            $secondNestedQuery->orWhereNull('categories.id');
         });
 
         return $this;
@@ -394,9 +394,9 @@ trait MetaCollection
     public function notesDoNotContain(string $value): GroupCollectorInterface
     {
         $this->withNotes();
-        $this->query->where(static function (EloquentBuilder $q) use ($value): void {
-            $q->whereNull('notes.text');
-            $q->orWhereNotLike('notes.text', sprintf('%%%s%%', $value));
+        $this->query->where(static function (EloquentBuilder $query) use ($value): void {
+            $query->whereNull('notes.text');
+            $query->orWhereNotLike('notes.text', sprintf('%%%s%%', $value));
         });
 
         return $this;
@@ -405,9 +405,9 @@ trait MetaCollection
     public function notesDontEndWith(string $value): GroupCollectorInterface
     {
         $this->withNotes();
-        $this->query->where(static function (EloquentBuilder $q) use ($value): void {
-            $q->whereNull('notes.text');
-            $q->orWhereNotLike('notes.text', sprintf('%%%s', $value));
+        $this->query->where(static function (EloquentBuilder $query) use ($value): void {
+            $query->whereNull('notes.text');
+            $query->orWhereNotLike('notes.text', sprintf('%%%s', $value));
         });
 
         return $this;
@@ -416,9 +416,9 @@ trait MetaCollection
     public function notesDontStartWith(string $value): GroupCollectorInterface
     {
         $this->withNotes();
-        $this->query->where(static function (EloquentBuilder $q) use ($value): void {
-            $q->whereNull('notes.text');
-            $q->orWhereNotLike('notes.text', sprintf('%s%%', $value));
+        $this->query->where(static function (EloquentBuilder $query) use ($value): void {
+            $query->whereNull('notes.text');
+            $query->orWhereNotLike('notes.text', sprintf('%s%%', $value));
         });
 
         return $this;
@@ -443,9 +443,9 @@ trait MetaCollection
     public function notesExactlyNot(string $value): GroupCollectorInterface
     {
         $this->withNotes();
-        $this->query->where(static function (EloquentBuilder $q) use ($value): void {
-            $q->whereNull('notes.text');
-            $q->orWhere('notes.text', '!=', $value);
+        $this->query->where(static function (EloquentBuilder $query) use ($value): void {
+            $query->whereNull('notes.text');
+            $query->orWhere('notes.text', '!=', $value);
         });
 
         return $this;
@@ -889,17 +889,17 @@ trait MetaCollection
     {
         $this->joinMetaDataTables();
         // TODO not sure if this will work properly.
-        $this->query->where(static function (EloquentBuilder $q1): void {
-            $q1->where(static function (EloquentBuilder $q2): void {
-                $q2->where('journal_meta.name', '=', 'external_id');
-                $q2->whereNull('journal_meta.data');
-                $q2->whereNull('journal_meta.deleted_at');
-            })->orWhere(static function (EloquentBuilder $q3): void {
-                $q3->where('journal_meta.name', '!=', 'external_id');
-                $q3->whereNull('journal_meta.deleted_at');
-            })->orWhere(static function (EloquentBuilder $q4): void {
-                $q4->whereNull('journal_meta.name');
-                $q4->whereNull('journal_meta.deleted_at');
+        $this->query->where(static function (EloquentBuilder $firstNestedQuery): void {
+            $firstNestedQuery->where(static function (EloquentBuilder $secondNestedQuery): void {
+                $secondNestedQuery->where('journal_meta.name', '=', 'external_id');
+                $secondNestedQuery->whereNull('journal_meta.data');
+                $secondNestedQuery->whereNull('journal_meta.deleted_at');
+            })->orWhere(static function (EloquentBuilder $thirdNestedQuery): void {
+                $thirdNestedQuery->where('journal_meta.name', '!=', 'external_id');
+                $thirdNestedQuery->whereNull('journal_meta.deleted_at');
+            })->orWhere(static function (EloquentBuilder $fourthNestedQuery): void {
+                $fourthNestedQuery->whereNull('journal_meta.name');
+                $fourthNestedQuery->whereNull('journal_meta.deleted_at');
             });
         });
 
@@ -910,17 +910,17 @@ trait MetaCollection
     {
         $this->joinMetaDataTables();
         // TODO not sure if this will work properly.
-        $this->query->where(static function (EloquentBuilder $q1): void {
-            $q1->where(static function (EloquentBuilder $q2): void {
-                $q2->where('journal_meta.name', '=', 'external_url');
-                $q2->whereNull('journal_meta.data');
-                $q2->whereNull('journal_meta.deleted_at');
-            })->orWhere(static function (EloquentBuilder $q3): void {
-                $q3->where('journal_meta.name', '!=', 'external_url');
-                $q3->whereNull('journal_meta.deleted_at');
-            })->orWhere(static function (EloquentBuilder $q4): void {
-                $q4->whereNull('journal_meta.name');
-                $q4->whereNull('journal_meta.deleted_at');
+        $this->query->where(static function (EloquentBuilder $firstNestedQuery): void {
+            $firstNestedQuery->where(static function (EloquentBuilder $secondNestedQuery): void {
+                $secondNestedQuery->where('journal_meta.name', '=', 'external_url');
+                $secondNestedQuery->whereNull('journal_meta.data');
+                $secondNestedQuery->whereNull('journal_meta.deleted_at');
+            })->orWhere(static function (EloquentBuilder $thirdNestedQuery): void {
+                $thirdNestedQuery->where('journal_meta.name', '!=', 'external_url');
+                $thirdNestedQuery->whereNull('journal_meta.deleted_at');
+            })->orWhere(static function (EloquentBuilder $fourthNestedQuery): void {
+                $fourthNestedQuery->whereNull('journal_meta.name');
+                $fourthNestedQuery->whereNull('journal_meta.deleted_at');
             });
         });
 
@@ -930,9 +930,9 @@ trait MetaCollection
     public function withoutNotes(): GroupCollectorInterface
     {
         $this->withNotes();
-        $this->query->where(static function (EloquentBuilder $q): void {
-            $q->whereNull('notes.text');
-            $q->orWhere('notes.text', '');
+        $this->query->where(static function (EloquentBuilder $query): void {
+            $query->whereNull('notes.text');
+            $query->orWhere('notes.text', '');
         });
 
         return $this;

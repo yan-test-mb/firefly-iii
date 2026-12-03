@@ -70,9 +70,9 @@ final class UserRepository implements UserRepositoryInterface
 
         try {
             $user->roles()->attach($roleObject);
-        } catch (QueryException $e) {
+        } catch (QueryException $exception) {
             // don't care
-            Log::error(sprintf('Query exception when giving user a role: %s', $e->getMessage()));
+            Log::error(sprintf('Query exception when giving user a role: %s', $exception->getMessage()));
         }
 
         return true;

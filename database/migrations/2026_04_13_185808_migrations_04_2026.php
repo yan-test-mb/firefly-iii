@@ -56,8 +56,8 @@ return new class extends Migration {
                     $table->boolean('revoked');
                     $table->dateTime('expires_at')->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "oauth_auth_codes": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "oauth_auth_codes": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -76,8 +76,8 @@ return new class extends Migration {
                     $table->timestamps();
                     $table->dateTime('expires_at')->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "oauth_access_tokens": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "oauth_access_tokens": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -91,8 +91,8 @@ return new class extends Migration {
                     $table->boolean('revoked');
                     $table->dateTime('expires_at')->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "oauth_refresh_tokens": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "oauth_refresh_tokens": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -112,8 +112,8 @@ return new class extends Migration {
                     $table->boolean('revoked');
                     $table->timestamps();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "oauth_clients": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "oauth_clients": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -133,8 +133,8 @@ return new class extends Migration {
                     $table->dateTime('last_polled_at')->nullable();
                     $table->dateTime('expires_at')->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "oauth_device_codes": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "oauth_device_codes": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );

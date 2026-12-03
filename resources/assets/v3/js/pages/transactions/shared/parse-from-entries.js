@@ -25,12 +25,12 @@ import formatDate from "../../../util/format-date.js";
  */
 export function parseFromEntries(entries, originals, transactionType) {
     let returnArray = [];
-    for (let i in entries) {
-        if (Object.hasOwn(entries, i)) {
-            const entry = entries[i];
+    for (let index in entries) {
+        if (Object.hasOwn(entries, index)) {
+            const entry = entries[index];
             let compare = false;
             let original = {};
-            if (originals !== null && Object.hasOwn(originals, i)) {
+            if (originals !== null && Object.hasOwn(originals, index)) {
                 compare = true;
                 // let original = originals[i];
             }
@@ -63,7 +63,7 @@ export function parseFromEntries(entries, originals, transactionType) {
             // dates
             current.date = formatDate(new Date(entry.date), "yyyy-MM-dd'T'HH:mm:ssxxx");
             // console.log('Full date thing', current.date);
-            if (i > 0 && !!returnArray[0]) {
+            if (index > 0 && !!returnArray[0]) {
                 // console.log("Overrule date for entry ", i, " with ", returnArray[0].date);
                 current.date = returnArray[0].date;
             }
@@ -136,7 +136,7 @@ export function parseFromEntries(entries, originals, transactionType) {
             if (typeof entry.destination_account.id !== "undefined" && "" !== entry.destination_account.id.toString()) {
                 current.destination_id = entry.destination_account.id;
             }
-            if (i > 0) {
+            if (index > 0) {
                 if ("withdrawal" === transactionType) {
                     // overrule source
                     current.source_id = returnArray[0].source_id;

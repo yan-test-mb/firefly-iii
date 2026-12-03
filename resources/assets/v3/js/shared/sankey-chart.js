@@ -158,17 +158,17 @@ export default class {
             {
                 label: "Firefly III dashboard sankey chart",
                 data: [],
-                colorFrom: (c) => this.getColor(c.dataset.data[c.dataIndex] ? c.dataset.data[c.dataIndex].from : ""),
-                colorTo: (c) => this.getColor(c.dataset.data[c.dataIndex] ? c.dataset.data[c.dataIndex].to : ""),
+                colorFrom: (context) => this.getColor(context.dataset.data[context.dataIndex] ? context.dataset.data[context.dataIndex].from : ""),
+                colorTo: (context) => this.getColor(context.dataset.data[context.dataIndex] ? context.dataset.data[context.dataIndex].to : ""),
                 colorMode: "gradient", // or 'from' or 'to'
                 labels: this.processedData.labels,
                 size: "min", // or 'min' if flow overlap is preferred
             };
 
         // console.log("Add data to chart.");
-        for (let i in this.processedData.amounts) {
-            if (Object.hasOwn(this.processedData.amounts, i)) {
-                let amount = this.processedData.amounts[i];
+        for (let index in this.processedData.amounts) {
+            if (Object.hasOwn(this.processedData.amounts, index)) {
+                let amount = this.processedData.amounts[index];
                 // console.log(amount);
                 dataSet.data.push({
                     from: amount.from,
@@ -190,9 +190,9 @@ export default class {
             labels: {},
             counts: {},
         };
-        for (let i in this.transactions) {
-            if (Object.hasOwn(this.transactions, i)) {
-                let group = this.transactions[i];
+        for (let index in this.transactions) {
+            if (Object.hasOwn(this.transactions, index)) {
+                let group = this.transactions[index];
                 this.parseTransactionGroup(group);
             }
         }
@@ -203,24 +203,24 @@ export default class {
         // hier doen we even sorteren.
         let unordered = Object.values(this.processedData.amounts);
         //console.log("Sorting now");
-        unordered.sort(function (a, b) {
+        unordered.sort(function (left, right) {
             // console.log("Sort", a.amount);
-            return a.amount < b.amount ? 1 : -1;
+            return left.amount < right.amount ? 1 : -1;
         });
         // also do sums here.
         let newAmounts = {};
         let sums = {};
         let counts = {};
-        for (let i = 0; i < unordered.length; i++) {
-            let current = unordered[i];
+        for (let index = 0; index < unordered.length; index++) {
+            let current = unordered[index];
             sums[current.type] = Object.hasOwn(sums, current.type)
                 ? sums[current.type] + current.amount
                 : current.amount;
         }
         // now loop again and decide if we want to add them to the chart.
         // const percentage = 0.25; // 1 = 100%
-        for (let i = 0; i < unordered.length; i++) {
-            let current = unordered[i];
+        for (let index = 0; index < unordered.length; index++) {
+            let current = unordered[index];
             counts[current.type] = Object.hasOwn(counts, current.type) ? counts[current.type] + 1 : 1;
             if (counts[current.type] > 20) {
                 // console.log("Ignore entry because count is over 20.", current);
@@ -243,10 +243,10 @@ export default class {
 
     parseTransactionGroup(group) {
         // console.log('Will now process group #', group.id);
-        for (let ii in group.attributes.transactions) {
-            if (Object.hasOwn(group.attributes.transactions, ii)) {
+        for (let transactionIndex in group.attributes.transactions) {
+            if (Object.hasOwn(group.attributes.transactions, transactionIndex)) {
                 // properties of the transaction, used in the generation of the chart:
-                let transaction = group.attributes.transactions[ii];
+                let transaction = group.attributes.transactions[transactionIndex];
                 this.parseTransaction(transaction);
             }
         }

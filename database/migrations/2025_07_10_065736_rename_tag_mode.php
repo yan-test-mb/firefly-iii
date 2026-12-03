@@ -39,8 +39,8 @@ return new class extends Migration {
                     $table->renameColumn('tag_mode', 'tagMode');
                 }
             });
-        } catch (RuntimeException $e) {
-            Log::error(sprintf('Could not rename column: %s', $e->getMessage()));
+        } catch (RuntimeException $exception) {
+            Log::error(sprintf('Could not rename column: %s', $exception->getMessage()));
         }
     }
 
@@ -62,8 +62,8 @@ return new class extends Migration {
                     $table->renameColumn('tagmode', 'tag_mode');
                 }
             });
-        } catch (RuntimeException $e) {
-            Log::error(sprintf('Could not rename column: %s', $e->getMessage()));
+        } catch (RuntimeException $exception) {
+            Log::error(sprintf('Could not rename column: %s', $exception->getMessage()));
         }
     }
 };

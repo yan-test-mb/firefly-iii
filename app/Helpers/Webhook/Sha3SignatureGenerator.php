@@ -54,13 +54,13 @@ final class Sha3SignatureGenerator implements SignatureGeneratorInterface
 
         try {
             $json = json_encode($message->message, JSON_THROW_ON_ERROR);
-        } catch (JsonException $e) {
+        } catch (JsonException $exception) {
             Log::error('Could not generate hash.');
             Log::error(sprintf('JSON value: %s', $json));
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException('Could not generate JSON for SHA3 hash.', 0, $e);
+            throw new FireflyException('Could not generate JSON for SHA3 hash.', 0, $exception);
         }
 
         // signature v1 is generated using the following structure:

@@ -60,8 +60,8 @@ return new class extends Migration {
 
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "transaction_groups": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "transaction_groups": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -81,8 +81,8 @@ return new class extends Migration {
                     // unique combi:
                     $table->unique(['transaction_group_id', 'transaction_journal_id'], 'unique_in_group');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "group_journals": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "group_journals": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );

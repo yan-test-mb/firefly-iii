@@ -43,8 +43,8 @@ return new class extends Migration {
                 Schema::table('bills', static function (Blueprint $table): void {
                     $table->dropColumn('order');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -62,8 +62,8 @@ return new class extends Migration {
                 Schema::table('bills', static function (Blueprint $table): void {
                     $table->integer('order', false, true)->default(0);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }

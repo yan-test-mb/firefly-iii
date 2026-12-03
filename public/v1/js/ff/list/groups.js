@@ -105,8 +105,8 @@ function goToMassDelete() {
 function getCheckboxes() {
     "use strict";
     var list = [];
-    $.each($('.mass-select'), function (i, v) {
-        var checkbox = $(v);
+    $.each($('.mass-select'), function (index, element) {
+        var checkbox = $(element);
         if (checkbox.prop('checked')) {
             // add to list.
             list.push(checkbox.val());
@@ -146,9 +146,9 @@ function updateActionButtons() {
     }
 }
 
-function cloneTransaction(e) {
-    e.preventDefault();
-    var button = $(e.currentTarget);
+function cloneTransaction(event) {
+    event.preventDefault();
+    var button = $(event.currentTarget);
     var groupId = parseInt(button.data('id'));
     $.post(cloneGroupUrl, {
         id: groupId,
@@ -162,9 +162,9 @@ function cloneTransaction(e) {
     return false;
 }
 
-function cloneTransactionAndEdit(e) {
-    e.preventDefault();
-    var button = $(e.currentTarget);
+function cloneTransactionAndEdit(event) {
+    event.preventDefault();
+    var button = $(event.currentTarget);
     var groupId = parseInt(button.data('id'));
 
     $.post(cloneAndEditUrl, {

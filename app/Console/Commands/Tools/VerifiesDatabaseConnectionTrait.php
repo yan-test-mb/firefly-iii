@@ -49,12 +49,12 @@ trait VerifiesDatabaseConnectionTrait
             try {
                 DB::select($query);
                 $connected = true;
-            } catch (QueryException $e) {
-                Log::error(sprintf('Loop #%d: connection failed: %s', $loop, $e->getMessage()));
+            } catch (QueryException $exception) {
+                Log::error(sprintf('Loop #%d: connection failed: %s', $loop, $exception->getMessage()));
                 $this->friendlyWarning(sprintf('Database connection attempt #%d failed. Sleep for 10 seconds...', $loop + 1));
                 sleep(10);
-            } catch (Exception $e) {
-                Log::error(sprintf('Loop #%d: not connected yet because of a %s: %s', $loop, get_class($e), $e->getMessage()));
+            } catch (Exception $exception) {
+                Log::error(sprintf('Loop #%d: not connected yet because of a %s: %s', $loop, get_class($exception), $exception->getMessage()));
                 $this->friendlyWarning(sprintf('Database connection attempt #%d failed. Sleep for 10 seconds...', $loop + 1));
                 sleep(10);
             }

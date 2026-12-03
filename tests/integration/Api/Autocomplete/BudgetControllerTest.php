@@ -107,10 +107,10 @@ final class BudgetControllerTest extends TestCase
 
     private function createTestBudgets(int $count, User $user): void
     {
-        for ($i = 1; $i <= $count; ++$i) {
+        for ($index = 1; $index <= $count; ++$index) {
             $budget = Budget::create([
                 'user_id'       => $user->id,
-                'name'          => 'Budget '.$i,
+                'name'          => 'Budget '.$index,
                 'user_group_id' => $user->user_group_id,
                 'active'        => 1,
             ]);

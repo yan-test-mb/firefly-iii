@@ -95,7 +95,7 @@ return new class extends Migration {
                     $table->dropForeign('piggy_banks_account_id_foreign');
                 }
             });
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException $exception) {
             Log::error('Could not drop foreign key "piggy_banks_account_id_foreign". Probably not an issue.');
         }
         try {
@@ -103,8 +103,8 @@ return new class extends Migration {
                 // 2. make column nullable.
                 $table->unsignedInteger('account_id')->nullable()->change();
             });
-        } catch (QueryException $e) {
-            app('log')->error($e->getMessage());
+        } catch (QueryException $exception) {
+            app('log')->error($exception->getMessage());
         }
         Schema::table('piggy_banks', static function (Blueprint $table): void {
             // 3. add currency

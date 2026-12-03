@@ -109,8 +109,8 @@ final class CorrectsGroupInformation extends Command
     {
         try {
             $result = $className::where('user_id', $user->id)->where('user_group_id', null)->update(['user_group_id' => $group->id]);
-        } catch (QueryException $e) {
-            $this->friendlyError(sprintf('Could not update group information for "%s" because of error "%s"', $className, $e->getMessage()));
+        } catch (QueryException $exception) {
+            $this->friendlyError(sprintf('Could not update group information for "%s" because of error "%s"', $className, $exception->getMessage()));
 
             return;
         }

@@ -42,8 +42,8 @@ return new class extends Migration {
                     $table->dropColumn('user_group_id');
                 }
             });
-        } catch (QueryException $e) {
-            app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        } catch (QueryException $exception) {
+            app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
             app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
         }
     }
@@ -62,8 +62,8 @@ return new class extends Migration {
                     $table->foreign('user_group_id', 'cer_to_ugi')->references('id')->on('user_groups')->onDelete('set null')->onUpdate('cascade');
                 }
             });
-        } catch (QueryException $e) {
-            app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        } catch (QueryException $exception) {
+            app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
             app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
         }
     }

@@ -227,8 +227,8 @@ final class CreateController extends Controller
 
         try {
             $recurrence = $this->repository->store($data);
-        } catch (FireflyException $e) {
-            session()->flash('error', $e->getMessage());
+        } catch (FireflyException $exception) {
+            session()->flash('error', $exception->getMessage());
 
             return redirect(route('recurring.create'))->withInput();
         }

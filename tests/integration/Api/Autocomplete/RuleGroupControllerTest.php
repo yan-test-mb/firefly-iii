@@ -107,12 +107,12 @@ final class RuleGroupControllerTest extends TestCase
 
     private function createTestRuleGroups(int $count, User $user): void
     {
-        for ($i = 1; $i <= $count; ++$i) {
+        for ($index = 1; $index <= $count; ++$index) {
             $ruleGroup = RuleGroup::create([
                 'user_id'         => $user->id,
                 'user_group_id'   => $user->user_group_id,
-                'title'           => 'RuleGroup '.$i,
-                'description'     => 'RuleGroup '.$i,
+                'title'           => 'RuleGroup '.$index,
+                'description'     => 'RuleGroup '.$index,
                 'order'           => 1,
                 'active'          => 1,
                 'stop_processing' => 0,

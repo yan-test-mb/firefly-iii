@@ -60,11 +60,11 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
     {
         // orderBy('date', 'DESC')->toRawSql();
         return $this->userGroup->currencyExchangeRates()
-            ->where(static function (Builder $q1) use ($from, $to): void {
-                $q1->where(static function (Builder $q) use ($from, $to): void {
-                    $q->where('from_currency_id', $from->id)->where('to_currency_id', $to->id);
-                })->orWhere(static function (Builder $q) use ($from, $to): void {
-                    $q->where('from_currency_id', $to->id)->where('to_currency_id', $from->id);
+            ->where(static function (Builder $firstNestedQuery) use ($from, $to): void {
+                $firstNestedQuery->where(static function (Builder $query) use ($from, $to): void {
+                    $query->where('from_currency_id', $from->id)->where('to_currency_id', $to->id);
+                })->orWhere(static function (Builder $query) use ($from, $to): void {
+                    $query->where('from_currency_id', $to->id)->where('to_currency_id', $from->id);
                 });
             })
             ->orderBy('date', 'DESC')

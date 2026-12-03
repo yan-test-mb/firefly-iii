@@ -43,8 +43,8 @@ final class PreferenceTransformer extends AbstractTransformer
 
         try {
             $preference->data = SafeDecrypter::decryptString($preference->data);
-        } catch (DecryptException $e) {
-            if ('The MAC is invalid.' === $e->getMessage()) {
+        } catch (DecryptException $exception) {
+            if ('The MAC is invalid.' === $exception->getMessage()) {
                 Log::debug('Set data to NULL');
                 $preference->data = null;
             }

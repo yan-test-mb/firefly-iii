@@ -588,11 +588,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
                 'order'         => $order + 1,
                 'active'        => array_key_exists('active', $data) ? $data['active'] : true,
             ]);
-        } catch (QueryException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (QueryException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException('400002: Could not store budget.', 0, $e);
+            throw new FireflyException('400002: Could not store budget.', 0, $exception);
         }
 
         // set notes

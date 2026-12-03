@@ -67,8 +67,8 @@ return new class extends Migration {
                         Schema::table($table, static function (Blueprint $table) use ($column, $newColumn): void {
                             $table->string($newColumn, 50)->nullable()->after($column);
                         });
-                    } catch (QueryException $e) {
-                        app('log')->error(sprintf('Could not add column "%s" to table "%s" query: %s', $newColumn, $table, $e->getMessage()));
+                    } catch (QueryException $exception) {
+                        app('log')->error(sprintf('Could not add column "%s" to table "%s" query: %s', $newColumn, $table, $exception->getMessage()));
                         app('log')->error(
                             'If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.'
                         );

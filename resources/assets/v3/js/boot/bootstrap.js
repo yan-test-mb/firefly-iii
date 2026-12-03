@@ -122,24 +122,24 @@ function loadTour() {
             site.post(window.routeForFinishedTour);
         });
 
-        for (let i = 0; i < hints.length; i++) {
-            if (Object.hasOwn(hints, i)) {
-                let hint = hints[i];
+        for (let index = 0; index < hints.length; index++) {
+            if (Object.hasOwn(hints, index)) {
+                let hint = hints[index];
 
                 let buttons = [];
-                if (i > 0) {
+                if (index > 0) {
                     buttons.push({
                         text: i18next.t("firefly.intro_prev_label"),
                         action: tour.back,
                     });
                 }
-                if (i < hints.length - 1) {
+                if (index < hints.length - 1) {
                     buttons.push({
                         text: i18next.t("firefly.intro_next_label"),
                         action: tour.next,
                     });
                 }
-                if (i === hints.length - 1) {
+                if (index === hints.length - 1) {
                     // console.log("Add complete");
                     buttons.push({
                         text: i18next.t("firefly.intro_done_label"),

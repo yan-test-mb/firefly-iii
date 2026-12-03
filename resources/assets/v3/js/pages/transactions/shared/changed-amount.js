@@ -18,10 +18,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function changedAmount(e) {
-    if (null !== e) {
-        let index = parseInt(e.target.dataset.index);
-        let value = e.target.value;
+export function changedAmount(event) {
+    if (null !== event) {
+        let index = parseInt(event.target.dataset.index);
+        let value = event.target.value;
         if ("-" === value.charAt(0)) {
             value = value.substring(1);
         }
@@ -34,11 +34,11 @@ export function changedAmount(e) {
     }
 
     this.groupProperties.totalAmount = 0;
-    for (let i in this.entries) {
-        if (Object.hasOwn(this.entries, i)) {
-            if ("" !== this.entries[i].amount) {
+    for (let index in this.entries) {
+        if (Object.hasOwn(this.entries, index)) {
+            if ("" !== this.entries[index].amount) {
                 this.groupProperties.totalAmount =
-                    this.groupProperties.totalAmount + parseFloat(this.entries[i].amount);
+                    this.groupProperties.totalAmount + parseFloat(this.entries[index].amount);
             }
             // console.log("totalAmount is now", this.groupProperties.totalAmount);
         }

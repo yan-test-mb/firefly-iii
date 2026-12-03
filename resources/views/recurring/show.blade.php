@@ -38,8 +38,8 @@
                 @endif
 
                 <ul>
-                    @foreach($array['repetitions'] as $rep)
-                        <li>{{ $rep['description'] }}</li>
+                    @foreach($array['repetitions'] as $repetition)
+                        <li>{{ $repetition['description'] }}</li>
                     @endforeach
                 </ul>
                 <h4>{{ __('firefly.attachments') }}</h4>
@@ -70,29 +70,29 @@
                                             {{ trans('firefly.repeat_until_in_past', ['date' => $array['repeat_until']->isoFormat($monthAndDayFormat)]) }}
                                         </span>
                 @endif
-                @foreach($array['repetitions'] as $rep)
+                @foreach($array['repetitions'] as $repetition)
                     <p>
-                        <strong>{{ $rep['description'] }}
-                            @if($rep['skip'] == 1)
+                        <strong>{{ $repetition['description'] }}
+                            @if($repetition['skip'] == 1)
                                 ({{ strtolower(trans('firefly.recurring_skips_one')) }})
                             @endif
-                            @if($rep['skip'] > 1)
-                                ({{ strtolower(trans('firefly.recurring_skips_more', ['count' => $rep['skip']])) }})
+                            @if($repetition['skip'] > 1)
+                                ({{ strtolower(trans('firefly.recurring_skips_more', ['count' => $repetition['skip']])) }})
                             @endif
                         </strong>
                     </p>
                     <table class="table table-sm" aria-label="Table">
                         <tbody>
-                        @foreach($rep['occurrences'] as $occ)
+                        @foreach($repetition['occurrences'] as $occurrence)
                             <tr>
-                                <th scope="row">{{ $occ['date']->isoFormat(trans('config.month_and_date_day_js')) }}</th>
+                                <th scope="row">{{ $occurrence['date']->isoFormat(trans('config.month_and_date_day_js')) }}</th>
                                 <td>
-                                    @if(!$occ['fired'])
+                                    @if(!$occurrence['fired'])
                                         <form action="{{ route('recurring.trigger', [$recurrence['id']]) }}" method="post"
                                               class="inline">
                                             <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                             <input type="hidden" name="date"
-                                                   value="{{ $occ['date']->isoFormat('YYYY-MM-DD') }}">
+                                                   value="{{ $occurrence['date']->isoFormat('YYYY-MM-DD') }}">
                                             <input type="submit" name="submit" value="{{ __('firefly.create_right_now') }}"
                                                    class="btn btn-sm btn-outline-secondary">
                                         </form>

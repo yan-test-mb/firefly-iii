@@ -111,8 +111,8 @@ final class RepairsPostgresSequences extends Command
 
             try {
                 $highestId = DB::table($tableToCheck)->select(DB::raw('MAX(id)'))->first();
-            } catch (QueryException $e) {
-                Log::warning(sprintf('Could not select max, but will ignore this: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                Log::warning(sprintf('Could not select max, but will ignore this: %s', $exception->getMessage()));
 
                 continue;
             }
@@ -122,8 +122,8 @@ final class RepairsPostgresSequences extends Command
                     ->select(DB::raw(sprintf('nextval(\'%s_id_seq\')', $tableToCheck)))
                     ->first()
                 ;
-            } catch (QueryException $e) {
-                Log::warning(sprintf('Could not get nextval, but will ignore this: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                Log::warning(sprintf('Could not get nextval, but will ignore this: %s', $exception->getMessage()));
                 $nextId = null;
             }
             if (null === $nextId) {

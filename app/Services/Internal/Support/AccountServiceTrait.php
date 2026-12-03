@@ -277,11 +277,11 @@ trait AccountServiceTrait
 
         try {
             $group = $factory->create($submission);
-        } catch (DuplicateTransactionException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (DuplicateTransactionException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         return $group;
@@ -372,11 +372,11 @@ trait AccountServiceTrait
 
         try {
             $group = $factory->create($submission);
-        } catch (DuplicateTransactionException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (DuplicateTransactionException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         return $group;
@@ -464,11 +464,11 @@ trait AccountServiceTrait
 
         try {
             $group = $factory->create($submission);
-        } catch (DuplicateTransactionException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (DuplicateTransactionException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
         Preferences::mark();
         $objects                = TransactionGroupEventObjects::collectFromTransactionGroup($group);

@@ -55,8 +55,8 @@ final class SafeDecrypter
 
         try {
             $value = unserialize($plain, ['allowed_classes' => false]);
-        } catch (ErrorException $e) {
-            throw new DecryptException('The decrypted payload could not be unserialized.', 0, $e);
+        } catch (ErrorException $exception) {
+            throw new DecryptException('The decrypted payload could not be unserialized.', 0, $exception);
         }
         if (false === $value || is_object($value)) {
             throw new DecryptException('The decrypted payload is not a serialized scalar or array.');

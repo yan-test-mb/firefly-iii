@@ -42,9 +42,9 @@ export function loadCurrencies() {
             symbol: "",
             decimal_places: 2,
         });
-        for (let i in response.data.data) {
-            if (Object.hasOwn(response.data.data, i)) {
-                let current = response.data.data[i];
+        for (let index in response.data.data) {
+            if (Object.hasOwn(response.data.data, index)) {
+                let current = response.data.data[index];
                 if (current.attributes.enabled) {
                     let obj = {
                         id: current.id,

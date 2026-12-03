@@ -38,9 +38,9 @@ let index = function () {
 
         downloadAdministrations: function (page) {
             new Get().list({ page: page }).then((response) => {
-                for (let i in response.data.data) {
-                    if (Object.hasOwn(response.data.data, i)) {
-                        let current = response.data.data[i];
+                for (let position in response.data.data) {
+                    if (Object.hasOwn(response.data.data, position)) {
+                        let current = response.data.data[position];
                         let administration = {
                             id: current.id,
                             title: current.attributes.title,

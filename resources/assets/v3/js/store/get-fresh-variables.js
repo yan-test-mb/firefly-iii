@@ -44,9 +44,9 @@ export function getFreshVariables(preferences) {
 
 export function parseResponses(response) {
     let result = {};
-    for (let i in response.data.data) {
-        if (Object.hasOwn(response.data.data, i)) {
-            let current = response.data.data[i];
+    for (let index in response.data.data) {
+        if (Object.hasOwn(response.data.data, index)) {
+            let current = response.data.data[index];
             result[current.attributes.name] = current.attributes.data;
             window.store.set(current.attributes.name, current.attributes.data);
         }

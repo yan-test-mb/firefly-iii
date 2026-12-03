@@ -107,9 +107,9 @@ trait TimeCollection
         }
         $startStr = $start->format('Y-m-d 00:00:00');
         $endStr   = $end->format('Y-m-d 23:59:59');
-        $this->query->where(function (EloquentBuilder $q) use ($startStr, $endStr): void {
-            $q->where('transaction_journals.date', '<', $startStr);
-            $q->orWhere('transaction_journals.date', '>', $endStr);
+        $this->query->where(function (EloquentBuilder $query) use ($startStr, $endStr): void {
+            $query->where('transaction_journals.date', '<', $startStr);
+            $query->orWhere('transaction_journals.date', '>', $endStr);
         });
 
         return $this;

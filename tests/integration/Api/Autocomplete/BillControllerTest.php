@@ -109,10 +109,10 @@ final class BillControllerTest extends TestCase
 
     private function createTestBills(int $count, User $user): void
     {
-        for ($i = 1; $i <= $count; ++$i) {
+        for ($index = 1; $index <= $count; ++$index) {
             $bill = Bill::create([
                 'user_id'       => $user->id,
-                'name'          => 'Bill '.$i,
+                'name'          => 'Bill '.$index,
                 'user_group_id' => $user->user_group_id,
                 'amount_min'    => random_int(1, 100), // random amount
                 'amount_max'    => random_int(101, 200), // random amount

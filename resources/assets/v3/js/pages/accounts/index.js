@@ -103,10 +103,10 @@ let index = function () {
             getVariable("listPageSize").then((listPageSize) => {
                 this.listPageSize = listPageSize;
                 this.downloadObjects(null);
-                document.addEventListener("firefly-iii-drag-complete", (e) => {
-                    for (let i = 0; i < e.detail.length; i++) {
-                        if (Object.hasOwn(e.detail, i)) {
-                            let item = e.detail[i];
+                document.addEventListener("firefly-iii-drag-complete", (event) => {
+                    for (let position = 0; position < event.detail.length; position++) {
+                        if (Object.hasOwn(event.detail, position)) {
+                            let item = event.detail[position];
                             if (item.order !== item.currentOrder) {
                                 // PUT new order to system.
                                 new Put().put({ order: item.order }, { id: item.id });
@@ -128,8 +128,8 @@ let index = function () {
             let tableId;
             for (tableId in this.groupedObjects) {
                 if (Object.hasOwn(this.groupedObjects, tableId)) {
-                    for (let i = 0; i < this.groupedObjects[tableId].items.length; i++) {
-                        if (id === this.groupedObjects[tableId].items[i].id) {
+                    for (let position = 0; position < this.groupedObjects[tableId].items.length; position++) {
+                        if (id === this.groupedObjects[tableId].items[position].id) {
                             // submit, only change when comes back OK.
                             // needs loading screen?
                             let put = new Put();
@@ -137,10 +137,10 @@ let index = function () {
                             submission[field] = value;
                             put.put(submission, { id: id })
                                 .then(() => {
-                                    this.groupedObjects[tableId].items[i][field] = value;
+                                    this.groupedObjects[tableId].items[position][field] = value;
                                 })
-                                .catch((e) => {
-                                    console.error(e);
+                                .catch((error) => {
+                                    console.error(error);
                                 });
 
                             // console.log('Found account', this.groupedObjects[tableId].items[i]);
@@ -175,8 +175,8 @@ let index = function () {
         },
         createParsedAndFloatingAmounts(account, code, prefix) {
             let keys = ["balance_difference", "current_balance", "debt_amount"];
-            for (let i = 0; i < keys.length; i++) {
-                let key = keys[i];
+            for (let position = 0; position < keys.length; position++) {
+                let key = keys[position];
                 account.attributes[prefix + key + "_formatted"] = formatMoney(
                     account.attributes[prefix + key],
                     code,
@@ -264,9 +264,9 @@ let index = function () {
                     // console.log(
                     //     "Have " + response.data.data.length + " accounts in this search result for tableId " + tableId,
                     // );
-                    for (let i = 0; i < response.data.data.length; i++) {
-                        if (Object.hasOwn(response.data.data, i)) {
-                            let current = this.filterAmounts(response.data.data[i]);
+                    for (let position = 0; position < response.data.data.length; position++) {
+                        if (Object.hasOwn(response.data.data, position)) {
+                            let current = this.filterAmounts(response.data.data[position]);
                             let objectGroupTitle = current.attributes.object_group_title;
                             let objectGroupId = parseInt(current.attributes.object_group_id);
                             let group = "ungrouped";
@@ -309,25 +309,25 @@ let index = function () {
                                 continue;
                             }
 
-                            let cc = current.attributes.currency_code;
-                            let pcc = current.attributes.primary_currency_code;
-                            this.prepareSumArrays(group, cc);
-                            this.prepareSumArrays(group, pcc);
+                            let currencyCode = current.attributes.currency_code;
+                            let primaryCurrencyCode = current.attributes.primary_currency_code;
+                            this.prepareSumArrays(group, currencyCode);
+                            this.prepareSumArrays(group, primaryCurrencyCode);
 
                             // add formatted amount property.
-                            current = this.createParsedAndFloatingAmounts(current, cc, "");
-                            current = this.createParsedAndFloatingAmounts(current, pcc, "pc_");
+                            current = this.createParsedAndFloatingAmounts(current, currencyCode, "");
+                            current = this.createParsedAndFloatingAmounts(current, primaryCurrencyCode, "pc_");
                             //console.log(current);
 
                             if (!this.convertToPrimary) {
-                                this.sums[group][cc] += current.attributes.current_balance_float;
-                                this.debts[group][cc] += current.attributes.debt_amount_float;
-                                this.differences[group][cc] += current.attributes.balance_difference_float;
+                                this.sums[group][currencyCode] += current.attributes.current_balance_float;
+                                this.debts[group][currencyCode] += current.attributes.debt_amount_float;
+                                this.differences[group][currencyCode] += current.attributes.balance_difference_float;
                             }
                             if (this.convertToPrimary) {
-                                this.sums[group][pcc] += current.attributes.pc_current_balance_float;
-                                this.debts[group][pcc] += current.attributes.pc_debt_amount_float;
-                                this.differences[group][pcc] += current.attributes.pc_balance_difference_float;
+                                this.sums[group][primaryCurrencyCode] += current.attributes.pc_current_balance_float;
+                                this.debts[group][primaryCurrencyCode] += current.attributes.pc_debt_amount_float;
+                                this.differences[group][primaryCurrencyCode] += current.attributes.pc_balance_difference_float;
                             }
                             let lastActivity = formatDate(
                                 current.attributes.last_activity,

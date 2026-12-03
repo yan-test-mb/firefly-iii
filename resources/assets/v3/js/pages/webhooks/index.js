@@ -48,9 +48,9 @@ let index = function () {
         },
         downloadWebhooks: function (page) {
             new Get().list({ page: page }).then((response) => {
-                for (let i in response.data.data) {
-                    if (Object.hasOwn(response.data.data, i)) {
-                        let current = response.data.data[i];
+                for (let position in response.data.data) {
+                    if (Object.hasOwn(response.data.data, position)) {
+                        let current = response.data.data[position];
                         let webhook = {
                             id: current.id,
                             title: current.attributes.title,

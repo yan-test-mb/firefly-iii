@@ -33,7 +33,7 @@ export function processUploadError(event) {
     }
     if ("create" === this.formBehaviour.formType) {
         // delete transaction and let user try again.
-        let del = new Delete();
-        del.delete(this.groupProperties.id);
+        let deleteRequest = new Delete();
+        deleteRequest.delete(this.groupProperties.id);
     }
 }

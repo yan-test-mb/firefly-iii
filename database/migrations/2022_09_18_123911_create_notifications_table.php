@@ -53,8 +53,8 @@ return new class extends Migration {
                     $table->timestamp('read_at')->nullable();
                     $table->timestamps();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "notifications": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "notifications": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );

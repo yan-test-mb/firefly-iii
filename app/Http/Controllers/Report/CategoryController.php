@@ -284,11 +284,11 @@ final class CategoryController extends Controller
 
         try {
             $result = view('reports.category.partials.avg-expenses', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -335,11 +335,11 @@ final class CategoryController extends Controller
 
         try {
             $result = view('reports.category.partials.avg-income', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -514,11 +514,11 @@ final class CategoryController extends Controller
 
         try {
             $result = view('reports.partials.category-period', ['report' => $report, 'periods' => $periods])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render category::expenses: %s', $e->getMessage()));
-            $result = sprintf('An error prevented Firefly III from rendering: %s. Apologies.', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render category::expenses: %s', $exception->getMessage()));
+            $result = sprintf('An error prevented Firefly III from rendering: %s. Apologies.', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         $cache->store($result);
@@ -586,11 +586,11 @@ final class CategoryController extends Controller
 
         try {
             $result = view('reports.partials.category-period', ['report' => $report, 'periods' => $periods])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render category::expenses: %s', $e->getMessage()));
-            $result = sprintf('An error prevented Firefly III from rendering: %s. Apologies.', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render category::expenses: %s', $exception->getMessage()));
+            $result = sprintf('An error prevented Firefly III from rendering: %s. Apologies.', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         $cache->store($result);
@@ -627,11 +627,11 @@ final class CategoryController extends Controller
         try {
             $result = view('reports.partials.categories', ['report' => $report, 'incomeTopLength' => $incomeTopLength])->render();
             $cache->store($result);
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render category::expenses: %s', $e->getMessage()));
-            $result = sprintf('An error prevented Firefly III from rendering: %s. Apologies.', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render category::expenses: %s', $exception->getMessage()));
+            $result = sprintf('An error prevented Firefly III from rendering: %s. Apologies.', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -677,11 +677,11 @@ final class CategoryController extends Controller
 
         try {
             $result = view('reports.category.partials.top-expenses', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         return $result;
@@ -726,11 +726,11 @@ final class CategoryController extends Controller
 
         try {
             $result = view('reports.category.partials.top-income', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         return $result;

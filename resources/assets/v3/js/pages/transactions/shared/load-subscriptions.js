@@ -42,9 +42,9 @@ export function loadSubscriptions(includeInactive) {
                 ],
             },
         };
-        for (let i in response.data.data) {
-            if (Object.hasOwn(response.data.data, i)) {
-                let current = response.data.data[i];
+        for (let index in response.data.data) {
+            if (Object.hasOwn(response.data.data, index)) {
+                let current = response.data.data[index];
                 let objectGroupId = parseInt(current.attributes.object_group_id ?? "0");
                 let objectGroupTitle = current.attributes.object_group_title ?? "(no group)";
                 let subscription = {
@@ -67,7 +67,7 @@ export function loadSubscriptions(includeInactive) {
                     };
                 }
                 subscriptions[objectGroupId].subscriptions.push(subscription);
-                subscriptions[objectGroupId].subscriptions.sort((a, b) => a.order - b.order);
+                subscriptions[objectGroupId].subscriptions.sort((left, right) => left.order - right.order);
             }
         }
         return Object.keys(subscriptions)

@@ -58,12 +58,12 @@ final class RuleController extends Controller
                 'oldValue'   => null,
                 'oldChecked' => null,
             ])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Cannot render rules.partials.action: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $view = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Cannot render rules.partials.action: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $view = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FireflyException($view, 0, $exception);
         }
 
         return response()->json(['html' => $view]);
@@ -95,12 +95,12 @@ final class RuleController extends Controller
                 'oldValue'      => null,
                 'oldChecked'    => null,
             ])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Cannot render rules.partials.trigger: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $view = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Cannot render rules.partials.trigger: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $view = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FireflyException($view, 0, $exception);
         }
 
         return response()->json(['html' => $view]);

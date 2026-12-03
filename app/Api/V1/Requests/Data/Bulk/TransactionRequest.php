@@ -53,9 +53,9 @@ final class TransactionRequest extends FormRequest
 
         try {
             $data = ['query' => json_decode($this->get('query'), true, 8, JSON_THROW_ON_ERROR)];
-        } catch (JsonException $e) {
+        } catch (JsonException $exception) {
             // don't really care. the validation should catch invalid json.
-            Log::error($e->getMessage());
+            Log::error($exception->getMessage());
         }
 
         return $data;

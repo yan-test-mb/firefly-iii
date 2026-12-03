@@ -55,10 +55,10 @@ final class IsValidSortInstruction implements ValidationRule
             return;
         }
         $parts           = explode(',', $value);
-        foreach ($parts as $i => $part) {
+        foreach ($parts as $index => $part) {
             $part = trim($part);
             if (strlen($part) < 2) {
-                $fail('validation.invalid_sort_instruction_index')->translate(['index' => $i, 'object' => $shortClass]);
+                $fail('validation.invalid_sort_instruction_index')->translate(['index' => $index, 'object' => $shortClass]);
 
                 return;
             }
@@ -66,7 +66,7 @@ final class IsValidSortInstruction implements ValidationRule
                 $part = substr($part, 1);
             }
             if (!in_array($part, $validParameters, true)) {
-                $fail('validation.invalid_sort_instruction_index')->translate(['index' => $i, 'object' => $shortClass]);
+                $fail('validation.invalid_sort_instruction_index')->translate(['index' => $index, 'object' => $shortClass]);
 
                 return;
             }

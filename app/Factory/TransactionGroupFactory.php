@@ -63,10 +63,10 @@ final class TransactionGroupFactory
 
         try {
             $collection = $this->journalFactory->create($data);
-        } catch (DuplicateTransactionException $e) {
+        } catch (DuplicateTransactionException $exception) {
             Log::warning('GroupFactory::create() caught journalFactory::create() with a duplicate!');
 
-            throw new DuplicateTransactionException($e->getMessage(), 0, $e);
+            throw new DuplicateTransactionException($exception->getMessage(), 0, $exception);
         }
         $title        = $data['group_title'] ?? null;
         $title        = '' === $title ? null : $title;

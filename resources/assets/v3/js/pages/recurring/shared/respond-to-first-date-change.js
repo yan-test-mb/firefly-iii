@@ -28,19 +28,19 @@ function parseRepetitionSuggestions(response) {
 
     select.innerHTML = "";
     let opt;
-    for (var k in data) {
-        if (Object.hasOwn(data, k)) {
+    for (var key in data) {
+        if (Object.hasOwn(data, key)) {
             // console.log(
             //     "label: " + data[k].label + ", selected: " + data[k].selected,
             // );
             opt = document.createElement("option");
-            opt.value = k;
-            if ("" !== currentValue && k.startsWith(currentValue)) {
+            opt.value = key;
+            if ("" !== currentValue && key.startsWith(currentValue)) {
                 opt.selected = true;
             }
-            opt.label = data[k].label;
-            opt.text = data[k].label;
-            if (data[k].selected) {
+            opt.label = data[key].label;
+            opt.text = data[key].label;
+            if (data[key].selected) {
                 opt.selected = true;
             }
             select.appendChild(opt);

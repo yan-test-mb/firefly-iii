@@ -261,17 +261,17 @@ trait AccountCollection
     {
         if ($accounts->count() > 0) {
             $accountIds = $accounts->pluck('id')->toArray();
-            $this->query->where(static function (EloquentBuilder $q1) use ($accountIds): void {
+            $this->query->where(static function (EloquentBuilder $firstNestedQuery) use ($accountIds): void {
                 // sourceAccount is in the set, and destination is NOT.
 
-                $q1->where(static function (EloquentBuilder $q2) use ($accountIds): void {
-                    $q2->whereIn('source.account_id', $accountIds);
-                    $q2->whereNotIn('destination.account_id', $accountIds);
+                $firstNestedQuery->where(static function (EloquentBuilder $secondNestedQuery) use ($accountIds): void {
+                    $secondNestedQuery->whereIn('source.account_id', $accountIds);
+                    $secondNestedQuery->whereNotIn('destination.account_id', $accountIds);
                 });
                 // destination is in the set, and source is NOT
-                $q1->orWhere(static function (EloquentBuilder $q3) use ($accountIds): void {
-                    $q3->whereNotIn('source.account_id', $accountIds);
-                    $q3->whereIn('destination.account_id', $accountIds);
+                $firstNestedQuery->orWhere(static function (EloquentBuilder $thirdNestedQuery) use ($accountIds): void {
+                    $thirdNestedQuery->whereNotIn('source.account_id', $accountIds);
+                    $thirdNestedQuery->whereIn('destination.account_id', $accountIds);
                 });
             });
 

@@ -79,14 +79,14 @@ final class CorrectsAccountTypes extends Command
         ;
 
         // list all valid combinations, those are allowed. So we select those which are broken.
-        $query->where(static function (Builder $q) use ($expected): void {
+        $query->where(static function (Builder $subQuery) use ($expected): void {
             foreach ($expected as $transactionType => $info) {
                 foreach ($info as $source => $destinations) {
                     foreach ($destinations as $destination) {
-                        $q->whereNot(static function (Builder $q1) use ($transactionType, $source, $destination): void {
-                            $q1->where('transaction_types.type', $transactionType);
-                            $q1->where('source_account_type.type', $source);
-                            $q1->where('destination_account_type.type', $destination);
+                        $subQuery->whereNot(static function (Builder $firstNestedQuery) use ($transactionType, $source, $destination): void {
+                            $firstNestedQuery->where('transaction_types.type', $transactionType);
+                            $firstNestedQuery->where('source_account_type.type', $source);
+                            $firstNestedQuery->where('destination_account_type.type', $destination);
                         });
                     }
                 }
@@ -232,24 +232,24 @@ final class CorrectsAccountTypes extends Command
 
     private function getDestinationTransaction(TransactionJournal $journal): Transaction
     {
-        /** @var null|Transaction $res */
-        $res = $journal->transactions->firstWhere('amount', '>', 0);
-        if (null === $res) {
+        /** @var null|Transaction $response */
+        $response = $journal->transactions->firstWhere('amount', '>', 0);
+        if (null === $response) {
             throw new FireflyException('Could not find transaction.');
         }
 
-        return $res;
+        return $response;
     }
 
     private function getSourceTransaction(TransactionJournal $journal): Transaction
     {
-        /** @var null|Transaction $res */
-        $res = $journal->transactions->firstWhere('amount', '<', 0);
-        if (null === $res) {
+        /** @var null|Transaction $response */
+        $response = $journal->transactions->firstWhere('amount', '<', 0);
+        if (null === $response) {
             throw new FireflyException('Could not find transaction.');
         }
 
-        return $res;
+        return $response;
     }
 
     private function giveNewDestinationAccount(TransactionJournal $journal, Account $newDestination): void

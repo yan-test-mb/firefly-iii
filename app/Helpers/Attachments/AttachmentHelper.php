@@ -84,8 +84,8 @@ final class AttachmentHelper implements AttachmentHelperInterface
 
         try {
             $unencryptedData = SafeDecrypter::decryptString($encryptedData); // verified
-        } catch (DecryptException $e) {
-            Log::error(sprintf('Could not decrypt data of attachment #%d: %s', $attachment->id, $e->getMessage()));
+        } catch (DecryptException $exception) {
+            Log::error(sprintf('Could not decrypt data of attachment #%d: %s', $attachment->id, $exception->getMessage()));
             $unencryptedData = $encryptedData;
         }
 
@@ -138,8 +138,8 @@ final class AttachmentHelper implements AttachmentHelperInterface
 
         try {
             $resource = tmpfile();
-        } catch (FilesystemException $e) {
-            Log::error(sprintf('Cannot create temp-file for file upload: %s', $e->getMessage()));
+        } catch (FilesystemException $exception) {
+            Log::error(sprintf('Cannot create temp-file for file upload: %s', $exception->getMessage()));
 
             return false;
         }
@@ -155,8 +155,8 @@ final class AttachmentHelper implements AttachmentHelperInterface
 
         try {
             $result = fwrite($resource, $content);
-        } catch (FilesystemException $e) {
-            Log::error(sprintf('Could not write to temp file: %s', $e->getMessage()));
+        } catch (FilesystemException $exception) {
+            Log::error(sprintf('Could not write to temp file: %s', $exception->getMessage()));
 
             return false;
         }
@@ -164,8 +164,8 @@ final class AttachmentHelper implements AttachmentHelperInterface
 
         try {
             $finfo = finfo_open(FILEINFO_MIME_TYPE);
-        } catch (FileinfoException $e) {
-            Log::error(sprintf('Could not open finfo handler: %s', $e->getMessage()));
+        } catch (FileinfoException $exception) {
+            Log::error(sprintf('Could not open finfo handler: %s', $exception->getMessage()));
 
             return false;
         }
@@ -182,8 +182,8 @@ final class AttachmentHelper implements AttachmentHelperInterface
         $parts                = explode('/', $attachment->fileName());
         $file                 = $parts[count($parts) - 1];
         Log::debug(sprintf('Write file to disk in file named "%s"', $file));
-        $res                  = $this->uploadDisk->put($file, $content);
-        if (false === $res) {
+        $response                  = $this->uploadDisk->put($file, $content);
+        if (false === $response) {
             Log::error('Could not write to disk.');
 
             return false;

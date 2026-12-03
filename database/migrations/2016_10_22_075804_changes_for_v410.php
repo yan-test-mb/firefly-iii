@@ -58,8 +58,8 @@ return new class extends Migration {
                     $table->string('title')->nullable();
                     $table->text('text')->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "notes": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "notes": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );

@@ -405,8 +405,8 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
     {
         $query = TransactionCurrency::query()->orderBy('code', 'ASC');
         if ('' !== $search) {
-            $query->where(function (Builder $q1) use ($search): void {
-                $q1
+            $query->where(function (Builder $firstNestedQuery) use ($search): void {
+                $firstNestedQuery
                     ->whereLike('code', sprintf('%%%s%%', $search))
                     ->orWhereLike('name', sprintf('%%%s%%', $search))
                     ->orWhereLike('symbol', sprintf('%%%s%%', $search))
@@ -423,10 +423,10 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
     #[Override]
     public function setExchangeRate(TransactionCurrency $fromCurrency, TransactionCurrency $toCurrency, Carbon $date, float $rate): CurrencyExchangeRate
     {
-        $res = new CurrencyExchangeRate();
+        $response = new CurrencyExchangeRate();
 
         try {
-            $res = CurrencyExchangeRate::create([
+            $response = CurrencyExchangeRate::create([
                 'user_id'          => $this->user->id,
                 'user_group_id'    => $this->userGroup->id,
                 'from_currency_id' => $fromCurrency->id,
@@ -435,12 +435,12 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
                 'date_tz'          => $date->format('e'),
                 'rate'             => $rate,
             ]);
-        } catch (QueryException $e) {
-            $message = $e->getMessage();
+        } catch (QueryException $exception) {
+            $message = $exception->getMessage();
             Log::error(sprintf('Could not save exchange rate: %s', $message));
             if (str_contains($message, 'Integrity constraint violation')) {
                 Log::warning(sprintf('Currency exchange rate already exists, so return existing one: %s', $message));
-                $res = CurrencyExchangeRate::query()
+                $response = CurrencyExchangeRate::query()
                     ->where('user_id', $this->user->id)
                     ->where('user_group_id', $this->userGroup->id)
                     ->where('from_currency_id', $fromCurrency->id)
@@ -448,17 +448,17 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
                     ->where('date', $date)
                     ->first()
                 ;
-                if (null === $res) {
+                if (null === $response) {
                     Log::warning('Could not find currency exchange rate, throw exception.');
 
                     throw new FireflyException('Could not save new currency exchange rate, and returned null when trying to find existing one.');
                 }
 
-                return $res;
+                return $response;
             }
         }
 
-        return $res;
+        return $response;
     }
 
     /**

@@ -17,7 +17,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-var fixBillHelper = function (e, tr) {
+var fixBillHelper = function (event, tr) {
     "use strict";
     var $originals = tr.children();
     var $helper = tr.clone();
@@ -61,8 +61,8 @@ $(function () {
 function stopSorting() {
     "use strict";
 
-    $.each($('table.bill-sortable>tbody>tr.bill-sortable'), function (i, v) {
-        var holder = $(v);
+    $.each($('table.bill-sortable>tbody>tr.bill-sortable'), function (index, element) {
+        var holder = $(element);
         var parentBody = holder.parent();
         var objectGroupTitle = parentBody.data('title');
         var position = parseInt(holder.data('position'));
@@ -70,20 +70,20 @@ function stopSorting() {
         var name = holder.data('name');
         var id = parseInt(holder.data('id'));
         var newOrder;
-        if (position === i) {
+        if (position === index) {
             // not changed, position is what it should be.
             return;
         }
-        if (position < i) {
+        if (position < index) {
             // position is less.
-            console.log('"' + name + '" ("' + objectGroupTitle + '") has moved down from position ' + originalOrder + ' to ' + (i + 1));
+            console.log('"' + name + '" ("' + objectGroupTitle + '") has moved down from position ' + originalOrder + ' to ' + (index + 1));
         }
-        if (position > i) {
-            console.log('"' + name + '" ("' + objectGroupTitle + '") has moved up from position ' + originalOrder + ' to ' + (i + 1));
+        if (position > index) {
+            console.log('"' + name + '" ("' + objectGroupTitle + '") has moved up from position ' + originalOrder + ' to ' + (index + 1));
         }
         // update position:
-        holder.data('position', i);
-        newOrder = i+1;
+        holder.data('position', index);
+        newOrder = index+1;
 
         $.post('bills/set-order/' + id, {order: newOrder, objectGroupTitle: objectGroupTitle, _token: token})
     });

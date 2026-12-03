@@ -56,8 +56,8 @@ return new class extends Migration {
                     $table->foreign('transaction_currency_id')->references('id')->on('transaction_currencies')->onDelete('cascade');
                     $table->unique(['user_id', 'transaction_currency_id'], 'unique_combo');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "transaction_currency_user": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "transaction_currency_user": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -77,8 +77,8 @@ return new class extends Migration {
                     $table->foreign('transaction_currency_id')->references('id')->on('transaction_currencies')->onDelete('cascade');
                     $table->unique(['user_group_id', 'transaction_currency_id'], 'unique_combo_ug');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "transaction_currency_user_group": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "transaction_currency_user_group": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );

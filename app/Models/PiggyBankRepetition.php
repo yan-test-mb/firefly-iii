@@ -73,12 +73,12 @@ final class PiggyBankRepetition extends Model
     #[Scope]
     public function relevantOnDate(EloquentBuilder $query, Carbon $date)
     {
-        return $query->where(static function (EloquentBuilder $q) use ($date): void {
-            $q->where('start_date', '<=', $date->format('Y-m-d 00:00:00'));
-            $q->orWhereNull('start_date');
-        })->where(static function (EloquentBuilder $q) use ($date): void {
-            $q->where('target_date', '>=', $date->format('Y-m-d 00:00:00'));
-            $q->orWhereNull('target_date');
+        return $query->where(static function (EloquentBuilder $subQuery) use ($date): void {
+            $subQuery->where('start_date', '<=', $date->format('Y-m-d 00:00:00'));
+            $subQuery->orWhereNull('start_date');
+        })->where(static function (EloquentBuilder $subQuery) use ($date): void {
+            $subQuery->where('target_date', '>=', $date->format('Y-m-d 00:00:00'));
+            $subQuery->orWhereNull('target_date');
         });
     }
 

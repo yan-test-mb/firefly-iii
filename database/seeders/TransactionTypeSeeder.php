@@ -41,7 +41,7 @@ final class TransactionTypeSeeder extends Seeder
             if (null === TransactionType::query()->where('type', $type->value)->first()) {
                 try {
                     TransactionType::create(['type' => $type->value]);
-                } catch (PDOException $e) {
+                } catch (PDOException $exception) {
                     Log::debug(sprintf('Transaction type with value "%s" already exists and that is OK.', $type->value));
                 }
             }

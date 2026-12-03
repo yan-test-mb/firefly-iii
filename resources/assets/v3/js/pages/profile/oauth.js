@@ -111,9 +111,9 @@ let index = function () {
             api.get("./oauth/personal-access-tokens").then((response) => {
                 this.tokens = [];
                 // console.log(response.data);
-                for (let i = 0; i < response.data.length; i++) {
-                    if (Object.hasOwn(response.data, i)) {
-                        let token = response.data[i];
+                for (let position = 0; position < response.data.length; position++) {
+                    if (Object.hasOwn(response.data, position)) {
+                        let token = response.data[position];
                         // console.log(i18next.t("config.date_time_fns", { lng: locale }));
                         token.expires_at = formatDate(
                             new Date(token.expires_at),
@@ -156,9 +156,9 @@ let index = function () {
                     console.warn("Bad POST new token, show error.", error);
                     this.form.errors = [];
                     if (typeof error.response.data === "object") {
-                        for (let i in error.response.data.errors) {
-                            if (Object.hasOwn(error.response.data.errors, i)) {
-                                this.form.errors.push(error.response.data.errors[i]);
+                        for (let position in error.response.data.errors) {
+                            if (Object.hasOwn(error.response.data.errors, position)) {
+                                this.form.errors.push(error.response.data.errors[position]);
                             }
                         }
                     } else {

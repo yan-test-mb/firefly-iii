@@ -213,17 +213,17 @@ final class AccountFactory
         // create opening balance (only asset accounts)
         try {
             $this->storeOpeningBalance($account, $data);
-        } catch (FireflyException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
         }
 
         // create credit liability data (only liabilities)
         try {
             $this->storeCreditLiability($account, $data);
-        } catch (FireflyException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
         }
 
         // create notes

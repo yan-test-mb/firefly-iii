@@ -56,14 +56,14 @@ final class IsValidDateRange implements ValidationRule
         try {
             $left  = Carbon::parse($value);
             $right = Carbon::parse($otherValue);
-        } catch (InvalidDateException $e) {
-            Log::error(sprintf('"%s" or "%s" is not a valid date or time: %s', $value, $otherValue, $e->getMessage()));
+        } catch (InvalidDateException $exception) {
+            Log::error(sprintf('"%s" or "%s" is not a valid date or time: %s', $value, $otherValue, $exception->getMessage()));
 
             $fail('validation.date_or_time')->translate();
 
             return;
-        } catch (InvalidFormatException $e) {
-            Log::error(sprintf('"%s" or "%s" is of an invalid format: %s', $value, $otherValue, $e->getMessage()));
+        } catch (InvalidFormatException $exception) {
+            Log::error(sprintf('"%s" or "%s" is of an invalid format: %s', $value, $otherValue, $exception->getMessage()));
 
             $fail('validation.date_or_time')->translate();
 

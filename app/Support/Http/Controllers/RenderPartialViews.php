@@ -71,11 +71,11 @@ trait RenderPartialViews
 
         try {
             $view = view('popup.report.balance-amount', ['journals' => $journals, 'budget' => $budget, 'account' => $account])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render: %s', $e->getMessage()));
-            $view = sprintf('Firefly III could not render the view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render: %s', $exception->getMessage()));
+            $view = sprintf('Firefly III could not render the view: %s', $exception->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FireflyException($view, 0, $exception);
         }
 
         return $view;
@@ -94,11 +94,11 @@ trait RenderPartialViews
 
         try {
             $result = view('reports.options.budget', ['budgets' => $budgets])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Cannot render reports.options.tag: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Cannot render reports.options.tag: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -126,11 +126,11 @@ trait RenderPartialViews
 
         try {
             $view = view('popup.report.budget-spent-amount', ['journals' => $journals, 'budget' => $budget])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render: %s', $e->getMessage()));
-            $view = sprintf('Firefly III could not render the view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render: %s', $exception->getMessage()));
+            $view = sprintf('Firefly III could not render the view: %s', $exception->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FireflyException($view, 0, $exception);
         }
 
         return $view;
@@ -153,11 +153,11 @@ trait RenderPartialViews
 
         try {
             $view = view('popup.report.category-entry', ['journals' => $journals, 'category' => $category])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render: %s', $e->getMessage()));
-            $view = sprintf('Firefly III could not render the view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render: %s', $exception->getMessage()));
+            $view = sprintf('Firefly III could not render the view: %s', $exception->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FireflyException($view, 0, $exception);
         }
 
         return $view;
@@ -176,11 +176,11 @@ trait RenderPartialViews
 
         try {
             $result = view('reports.options.category', ['categories' => $categories])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Cannot render reports.options.category: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Cannot render reports.options.category: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -230,11 +230,11 @@ trait RenderPartialViews
 
         try {
             $result = view('reports.options.double', ['set' => $set])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Cannot render reports.options.tag: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Cannot render reports.options.tag: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -262,11 +262,11 @@ trait RenderPartialViews
 
         try {
             $view = view('popup.report.expense-entry', ['journals' => $journals, 'account' => $account])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render: %s', $e->getMessage()));
-            $view = sprintf('Firefly III could not render the view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render: %s', $exception->getMessage()));
+            $view = sprintf('Firefly III could not render the view: %s', $exception->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FireflyException($view, 0, $exception);
         }
 
         return $view;
@@ -295,11 +295,11 @@ trait RenderPartialViews
                     'oldChecked' => $entry->stop_processing,
                     'count'      => $count,
                 ])->render();
-            } catch (Throwable $e) {
-                Log::debug(sprintf('Throwable was thrown in getCurrentActions(): %s', $e->getMessage()));
-                Log::error($e->getTraceAsString());
+            } catch (Throwable $exception) {
+                Log::debug(sprintf('Throwable was thrown in getCurrentActions(): %s', $exception->getMessage()));
+                Log::error($exception->getTraceAsString());
 
-                throw new FireflyException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
+                throw new FireflyException(sprintf('Could not render: %s', $exception->getMessage()), 0, $exception);
             }
 
             ++$index;
@@ -347,11 +347,11 @@ trait RenderPartialViews
                         'count'         => $count,
                         'triggers'      => $triggers,
                     ])->render();
-                } catch (Throwable $e) {
-                    Log::debug(sprintf('Throwable was thrown in getCurrentTriggers(): %s', $e->getMessage()));
-                    Log::error($e->getTraceAsString());
+                } catch (Throwable $exception) {
+                    Log::debug(sprintf('Throwable was thrown in getCurrentTriggers(): %s', $exception->getMessage()));
+                    Log::error($exception->getTraceAsString());
 
-                    throw new FireflyException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
+                    throw new FireflyException(sprintf('Could not render: %s', $exception->getMessage()), 0, $exception);
                 }
 
                 ++$index;
@@ -383,11 +383,11 @@ trait RenderPartialViews
 
         try {
             $view = view('popup.report.income-entry', ['journals' => $journals, 'account' => $account])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render: %s', $e->getMessage()));
-            $view = sprintf('Firefly III could not render the view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render: %s', $exception->getMessage()));
+            $view = sprintf('Firefly III could not render the view: %s', $exception->getMessage());
 
-            throw new FireflyException($view, 0, $e);
+            throw new FireflyException($view, 0, $exception);
         }
 
         return $view;
@@ -402,11 +402,11 @@ trait RenderPartialViews
     {
         try {
             $result = view('reports.options.no-options')->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Cannot render reports.options.no-options: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Cannot render reports.options.no-options: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -435,11 +435,11 @@ trait RenderPartialViews
 
         try {
             $result = view('reports.options.tag', ['tags' => $grouped])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Cannot render reports.options.tag: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Cannot render reports.options.tag: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;

@@ -36,7 +36,7 @@ function submitAnonymity(value) {
     });
 }
 
-function changeAnonymity(e) {
+function changeAnonymity(event) {
     if (anonymous) {
         console.log('Will DISABLE.');
         submitAnonymity(false);
@@ -52,10 +52,10 @@ function changeAnonymity(e) {
     return false;
 }
 
-function showHelp(e) {
+function showHelp(event) {
     "use strict";
     console.log('showHelp');
-    var target = $(e.currentTarget);
+    var target = $(event.currentTarget);
     var route = target.data('route');
     var specialPage = target.data('extra');
     console.log('route', route);

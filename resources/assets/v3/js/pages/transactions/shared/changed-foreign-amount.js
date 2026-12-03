@@ -18,10 +18,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function changedForeignAmount(e) {
-    if (null !== e) {
-        let index = parseInt(e.target.dataset.index);
-        let value = e.target.value;
+export function changedForeignAmount(event) {
+    if (null !== event) {
+        let index = parseInt(event.target.dataset.index);
+        let value = event.target.value;
         if ("-" === value.charAt(0)) {
             value = value.substring(1);
         }

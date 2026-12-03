@@ -24,8 +24,8 @@ $(function () {
     loadAjaxPartial('categoriesHolder', categoriesUrl);
     loadAjaxPartial('accountPerCategoryHolder', accountPerCategoryUrl);
 
-    $.each($('.main_category_canvas'), function (i, v) {
-        var canvas = $(v);
+    $.each($('.main_category_canvas'), function (index, element) {
+        var canvas = $(element);
         columnChart(canvas.data('url'), canvas.attr('id'));
     });
 

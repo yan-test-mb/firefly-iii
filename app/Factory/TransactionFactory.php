@@ -138,12 +138,12 @@ final class TransactionFactory
         try {
             /** @var null|Transaction $result */
             $result = Transaction::create($data);
-        } catch (QueryException $e) {
-            Log::error(sprintf('Could not create transaction: %s', $e->getMessage()), $data);
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (QueryException $exception) {
+            Log::error(sprintf('Could not create transaction: %s', $exception->getMessage()), $data);
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException(sprintf('Query exception when creating transaction: %s', $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf('Query exception when creating transaction: %s', $exception->getMessage()), 0, $exception);
         }
         if (null === $result) {
             throw new FireflyException('Transaction is NULL.');

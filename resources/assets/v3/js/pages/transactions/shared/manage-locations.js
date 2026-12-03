@@ -18,7 +18,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import L from "leaflet";
+import leaflet from "leaflet";
 
 let maps = [];
 let markers = [];
@@ -31,21 +31,21 @@ document.addEventListener("location-remove", (event) => {
     markers[event.detail.index].remove();
 });
 
-function addPointToMap(e) {
+function addPointToMap(event) {
     // index is always 0.
     // let index = parseInt(e.originalEvent.currentTarget.attributes['data-index'].value);
     let index = 0;
     let hasLocation = document.querySelector("#form")._x_dataStack[0].$data.entries[index].hasLocation;
 
     if (false === hasLocation) {
-        markers[index] = new L.marker(e.latlng, { draggable: true });
+        markers[index] = new leaflet.marker(event.latlng, { draggable: true });
         markers[index].on("dragend", dragEnd);
         markers[index].addTo(maps[index]);
 
         const setEvent = new CustomEvent("location-set", {
             detail: {
-                latitude: e.latlng.lat,
-                longitude: e.latlng.lng,
+                latitude: event.latlng.lat,
+                longitude: event.latlng.lng,
                 index: index,
                 zoomLevel: maps[index].getZoom(),
             },
@@ -69,7 +69,7 @@ function saveZoomOfMap() {
 function dragEnd(event) {
     let marker = event.target;
     let position = marker.getLatLng();
-    marker.setLatLng(new L.LatLng(position.lat, position.lng), {
+    marker.setLatLng(new leaflet.LatLng(position.lat, position.lng), {
         draggable: "true",
     });
     const moveEvent = new CustomEvent("location-move", {
@@ -93,12 +93,12 @@ export function addLocation(index) {
         //let holder = document.getElementById('location_map_' + index);
         let holder = document.getElementById("location_map");
         if (holder) {
-            maps[index] = L.map(holder).setView(
+            maps[index] = leaflet.map(holder).setView(
                 [holder.dataset.latitude, holder.dataset.longitude],
                 holder.dataset.zoomLevel,
             );
 
-            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
                 maxZoom: 19,
                 attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
             }).addTo(maps[index]);

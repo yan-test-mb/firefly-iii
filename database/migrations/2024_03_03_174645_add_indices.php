@@ -70,8 +70,8 @@ return new class extends Migration {
                             $blueprint->index($field);
                         }
                     });
-                } catch (QueryException $e) {
-                    $message = $e->getMessage();
+                } catch (QueryException $exception) {
+                    $message = $exception->getMessage();
 
                     // ignore duplicate key name as error.
                     if (str_contains($message, ' Duplicate key name')) {

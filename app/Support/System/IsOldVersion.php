@@ -108,14 +108,14 @@ trait IsOldVersion
 
         try {
             DB::table('users')->count();
-        } catch (QueryException $e) {
-            $message = $e->getMessage();
+        } catch (QueryException $exception) {
+            $message = $exception->getMessage();
             Log::error(sprintf('Error message trying to access users-table: %s', $message));
             if ($this->isAccessDenied($message)) {
                 throw new FireflyException(
                     'It seems your database configuration is not correct. Please verify the username and password in your .env file.',
                     0,
-                    $e
+                    $exception
                 );
             }
             if ($this->noTablesExist($message)) {
@@ -125,7 +125,7 @@ trait IsOldVersion
                 return true;
             }
 
-            throw new FireflyException(sprintf('Could not access the database: %s', $message), 0, $e);
+            throw new FireflyException(sprintf('Could not access the database: %s', $message), 0, $exception);
         }
 
         Log::debug('Everything seems OK with the tables.');

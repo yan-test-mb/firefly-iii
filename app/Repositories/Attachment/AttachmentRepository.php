@@ -60,8 +60,8 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
 
         try {
             Storage::disk('upload')->delete($path);
-        } catch (UnableToDeleteFile $e) {
-            Log::error(sprintf('Unable to delete file "%s": %s', $path, $e->getMessage()));
+        } catch (UnableToDeleteFile $exception) {
+            Log::error(sprintf('Unable to delete file "%s": %s', $path, $exception->getMessage()));
         }
         $attachment->delete();
 
@@ -96,8 +96,8 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
 
             try {
                 $unencryptedContent = SafeDecrypter::decryptString($encryptedContent); // verified
-            } catch (DecryptException $e) {
-                Log::debug(sprintf('Could not decrypt attachment #%d but this is fine: %s', $attachment->id, $e->getMessage()));
+            } catch (DecryptException $exception) {
+                Log::debug(sprintf('Could not decrypt attachment #%d but this is fine: %s', $attachment->id, $exception->getMessage()));
                 $unencryptedContent = $encryptedContent;
             }
         }
@@ -165,8 +165,8 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
             if (null !== $dbNote) {
                 try {
                     $dbNote->delete();
-                } catch (LogicException $e) {
-                    Log::error($e->getMessage());
+                } catch (LogicException $exception) {
+                    Log::error($exception->getMessage());
                 }
             }
 

@@ -24,8 +24,8 @@ $(document).ready(function () {
     $('.submit-test').click(submitTest);
 });
 
-function submitTest(e) {
-    var current = $(e.currentTarget);
+function submitTest(event) {
+    var current = $(event.currentTarget);
     var channel = current.data('channel');
 
     $.post(postUrl, {channel: channel}, function () {

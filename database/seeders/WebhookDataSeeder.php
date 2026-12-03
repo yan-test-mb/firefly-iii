@@ -47,7 +47,7 @@ final class WebhookDataSeeder extends Seeder
             if (null === WebhookTriggerModel::query()->where('key', $trigger->value)->where('title', $trigger->name)->first()) {
                 try {
                     WebhookTriggerModel::create(['key' => $trigger->value, 'title' => $trigger->name]);
-                } catch (\PDOException $e) {
+                } catch (\PDOException $exception) {
                     Log::debug(sprintf('Webhook trigger with name "%s" already exists and that is OK.', $trigger->name));
                 }
             }
@@ -56,7 +56,7 @@ final class WebhookDataSeeder extends Seeder
             if (null === WebhookResponseModel::query()->where('key', $response->value)->where('title', $response->name)->first()) {
                 try {
                     WebhookResponseModel::create(['key' => $response->value, 'title' => $response->name]);
-                } catch (\PDOException $e) {
+                } catch (\PDOException $exception) {
                     Log::debug(sprintf('Webhook response with name "%s" already exists and that is OK.', $response->name));
                 }
             }
@@ -65,7 +65,7 @@ final class WebhookDataSeeder extends Seeder
             if (null === WebhookDeliveryModel::query()->where('key', $delivery->value)->where('title', $delivery->name)->first()) {
                 try {
                     WebhookDeliveryModel::create(['key' => $delivery->value, 'title' => $delivery->name]);
-                } catch (\PDOException $e) {
+                } catch (\PDOException $exception) {
                     Log::debug(sprintf('Webhook delivery type with name "%s" already exists and that is OK.', $delivery->name));
                 }
             }

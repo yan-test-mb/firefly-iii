@@ -272,11 +272,11 @@ final class TagController extends Controller
 
         try {
             $result = view('reports.tag.partials.avg-expenses', ['incomeTopLength' => $incomeTopLength, 'result' => $result])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -323,11 +323,11 @@ final class TagController extends Controller
 
         try {
             $result = view('reports.tag.partials.avg-income', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -481,11 +481,11 @@ final class TagController extends Controller
 
         try {
             $result = view('reports.tag.partials.top-expenses', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;
@@ -530,11 +530,11 @@ final class TagController extends Controller
 
         try {
             $result = view('reports.tag.partials.top-income', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;

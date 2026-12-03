@@ -48,8 +48,8 @@ return new class extends Migration {
 
                     $table->dropColumn(['transaction_currency_id']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -68,8 +68,8 @@ return new class extends Migration {
                     $table->integer('transaction_currency_id', false, true)->nullable()->after('budget_id');
                     $table->foreign('transaction_currency_id')->references('id')->on('transaction_currencies')->onDelete('set null');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }

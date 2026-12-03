@@ -88,8 +88,8 @@ final class MailError extends Job implements ShouldQueue
                         $message->to($email, $email)->subject((string) trans('email.error_subject'));
                     }
                 });
-            } catch (Exception|TransportException $e) {
-                $message = $e->getMessage();
+            } catch (Exception|TransportException $caughtException) {
+                $message = $caughtException->getMessage();
                 if (str_contains($message, 'Bcc')) {
                     Log::warning('[Bcc] Could not email or log the error. Please validate your email settings, use the .env.example file as a guide.');
 
@@ -100,8 +100,8 @@ final class MailError extends Job implements ShouldQueue
 
                     return;
                 }
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
+                Log::error($caughtException->getMessage());
+                Log::error($caughtException->getTraceAsString());
             }
         }
     }
@@ -129,10 +129,10 @@ final class MailError extends Job implements ShouldQueue
 
             try {
                 file_put_contents($file, json_encode($limits, JSON_PRETTY_PRINT));
-            } catch (FilesystemException $e) {
-                Log::warning(sprintf('[a] Could not write file "%s": %s', $file, $e->getMessage()));
-            } catch (JsonException $e) {
-                Log::warning(sprintf('[b] Could not parse file "%s": %s', $file, $e->getMessage()));
+            } catch (FilesystemException $caughtException) {
+                Log::warning(sprintf('[a] Could not write file "%s": %s', $file, $caughtException->getMessage()));
+            } catch (JsonException $caughtException) {
+                Log::warning(sprintf('[b] Could not parse file "%s": %s', $file, $caughtException->getMessage()));
             }
         }
         if (file_exists($file)) {
@@ -140,10 +140,10 @@ final class MailError extends Job implements ShouldQueue
 
             try {
                 $limits = json_decode(file_get_contents($file), true);
-            } catch (FilesystemException $e) {
-                Log::warning(sprintf('[c] Could not read file "%s": %s', $file, $e->getMessage()));
-            } catch (JsonException $e) {
-                Log::warning(sprintf('[d] Could not parse file "%s": %s', $file, $e->getMessage()));
+            } catch (FilesystemException $caughtException) {
+                Log::warning(sprintf('[c] Could not read file "%s": %s', $file, $caughtException->getMessage()));
+            } catch (JsonException $caughtException) {
+                Log::warning(sprintf('[d] Could not parse file "%s": %s', $file, $caughtException->getMessage()));
             }
         }
         // limit reached?
@@ -173,10 +173,10 @@ final class MailError extends Job implements ShouldQueue
 
         try {
             file_put_contents($file, json_encode($limits, JSON_PRETTY_PRINT));
-        } catch (FilesystemException $e) {
-            Log::warning(sprintf('[c] Could not write file "%s": %s', $file, $e->getMessage()));
-        } catch (JsonException $e) {
-            Log::warning(sprintf('[c] Could not parse file "%s": %s', $file, $e->getMessage()));
+        } catch (FilesystemException $caughtException) {
+            Log::warning(sprintf('[c] Could not write file "%s": %s', $file, $caughtException->getMessage()));
+        } catch (JsonException $caughtException) {
+            Log::warning(sprintf('[c] Could not parse file "%s": %s', $file, $caughtException->getMessage()));
         }
         Log::debug('No limits reached, return FALSE.');
 

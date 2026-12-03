@@ -71,18 +71,18 @@ trait ValidatesWebhooks
                 }
             }
             // some combinations are illegal.
-            foreach ($triggers as $i => $trigger) {
+            foreach ($triggers as $index => $trigger) {
                 $forbidden = config(sprintf('webhooks.forbidden_responses.%s', $trigger));
                 if (null === $forbidden) {
-                    $validator->errors()->add(sprintf('triggers.%d', $i), trans('validation.unknown_webhook_trigger', ['trigger' => $trigger]));
+                    $validator->errors()->add(sprintf('triggers.%d', $index), trans('validation.unknown_webhook_trigger', ['trigger' => $trigger]));
 
                     continue;
                 }
-                foreach ($responses as $ii => $response) {
+                foreach ($responses as $innerIndex => $response) {
                     if (in_array($response, $forbidden, true)) {
                         Log::debug(sprintf('Trigger %s and response %s are forbidden.', $trigger, $response));
                         $validator->errors()->add(
-                            sprintf('responses.%d', $ii),
+                            sprintf('responses.%d', $innerIndex),
                             trans('validation.bad_webhook_combination', ['trigger' => $trigger, 'response' => $response])
                         );
 

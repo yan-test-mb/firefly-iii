@@ -281,8 +281,8 @@ final class ParseDateString
 
         try {
             $result = Carbon::createFromFormat('Y-m-d', $date);
-        } catch (InvalidFormatException $e) {
-            Log::error(sprintf('parseDefaultDate("%s") ran into an error, but dont mind: %s', $date, $e->getMessage()));
+        } catch (InvalidFormatException $exception) {
+            Log::error(sprintf('parseDefaultDate("%s") ran into an error, but dont mind: %s', $date, $exception->getMessage()));
         }
         if (null === $result || false === $result) {
             return today(config('app.timezone'))->startOfDay();

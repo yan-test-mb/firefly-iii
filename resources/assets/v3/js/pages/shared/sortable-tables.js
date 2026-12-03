@@ -46,8 +46,8 @@ export class sortableTable {
         //console.log("Now in sortable tables init()");
 
         //this.tableId = tableId;
-        for (let i = 0; i < this.tableIds.length; i++) {
-            let tableId = this.tableIds[i];
+        for (let index = 0; index < this.tableIds.length; index++) {
+            let tableId = this.tableIds[index];
             //this.sortColumns[tableId] = this.defaultSortcolumns "order";
             //this.sortDirections[tableId] = "asc";
             this.pages[tableId] = 1;
@@ -78,8 +78,8 @@ export class sortableTable {
         const params = new Proxy(new URLSearchParams(window.location.search), {
             get: (searchParams, prop) => searchParams.get(prop),
         });
-        for (let i in this.tableIds) {
-            const tableId = this.tableIds[i];
+        for (let index in this.tableIds) {
+            const tableId = this.tableIds[index];
             document
                 .querySelectorAll('table[data-sort-identifier="' + tableId + '"] thead th[data-filter-column]')
                 .forEach((th) => {
@@ -155,14 +155,14 @@ export class sortableTable {
         this.fireSortOrDataChangeEvent(tableId);
     }
 
-    handlePageClick(e) {
-        let link = e.currentTarget;
+    handlePageClick(event) {
+        let link = event.currentTarget;
         let nav = getNearestParent(link, "nav");
         const tableId = nav.dataset.sortIdentifier;
 
         let page = parseInt(link.dataset.page);
         if (isNaN(page)) {
-            e.preventDefault();
+            event.preventDefault();
             return false;
         }
         // old:
@@ -177,7 +177,7 @@ export class sortableTable {
         this.parent.updateHistory(this.pages, this.sortColumns, this.sortDirections); // TODO give all pages, sort columns and sort directions to parent
         this.loadingNewSorts[tableId] = true;
         this.parent.downloadObjects(tableId);
-        e.preventDefault();
+        event.preventDefault();
         queueMicrotask(() => {
             this.capturePageNavigation();
         });
@@ -220,8 +220,8 @@ export class sortableTable {
 
     addClickEvents() {
         // add sortable click events.
-        for (let i in this.tableIds) {
-            const tableId = this.tableIds[i];
+        for (let index in this.tableIds) {
+            const tableId = this.tableIds[index];
             // add click events to column title:
             document
                 .querySelectorAll('table[data-sort-identifier="' + tableId + '"] th[data-sort-column] span.title')
@@ -378,8 +378,8 @@ export class sortableTable {
 
     updateHeaderClasses() {
         //console.log("Now in updateHeaderClasses()", this.tableIds);
-        for (let i in this.tableIds) {
-            const tableId = this.tableIds[i];
+        for (let index in this.tableIds) {
+            const tableId = this.tableIds[index];
             // console.log('Update headers for table "' + tableId + '"', tableId);
             document
                 .querySelectorAll('table[data-sort-identifier="' + tableId + '"] thead th[data-sort-column]')
@@ -478,10 +478,10 @@ function parseQueryParams(search = window.location.search) {
         const parts = key.split(/[[\]]/).filter(Boolean);
         let current = result;
 
-        for (let i = 0; i < parts.length; i++) {
-            const part = parts[i];
+        for (let index = 0; index < parts.length; index++) {
+            const part = parts[index];
 
-            if (i === parts.length - 1) {
+            if (index === parts.length - 1) {
                 current[part] = value;
             } else {
                 current[part] ??= {};
@@ -602,38 +602,38 @@ export function sortGroupedObjects(downloadedObjectGroups, pageSize) {
     // turn grouped objects into array:
     let array = Object.keys(downloadedObjectGroups).map((key) => downloadedObjectGroups[key]);
     // sort array by order:
-    array.sort((a, b) => a.order - b.order);
+    array.sort((left, right) => left.order - right.order);
     // turn back into object:
     downloadedObjectGroups = {};
-    for (let i = 0; i < array.length; i++) {
-        let group = array[i].group;
+    for (let index = 0; index < array.length; index++) {
+        let group = array[index].group;
         // now also sort the objects if that is necessary.
-        if (true === array[i].differentSortInstructions) {
+        if (true === array[index].differentSortInstructions) {
             // be able to sort on '-name' or 'name' or whatever.
-            let sortInstructions = array[i].specificSortInstructions;
-            array[i].items.sort((a, b) => {
+            let sortInstructions = array[index].specificSortInstructions;
+            array[index].items.sort((left, right) => {
                 // console.log('a', a);
                 if ("name" === sortInstructions) {
-                    return a.name.localeCompare(b.name);
+                    return left.name.localeCompare(right.name);
                 }
                 if ("-name" === sortInstructions) {
-                    return b.name.localeCompare(a.name);
+                    return right.name.localeCompare(left.name);
                 }
                 if ("last_activity" === sortInstructions) {
-                    return a.last_activity_timestamp < b.last_activity_timestamp ? -1 : 1;
+                    return left.last_activity_timestamp < right.last_activity_timestamp ? -1 : 1;
                 }
                 if ("-last_activity" === sortInstructions) {
-                    return b.last_activity_timestamp < a.last_activity_timestamp ? -1 : 1;
+                    return right.last_activity_timestamp < left.last_activity_timestamp ? -1 : 1;
                 }
                 // otherwise, never sort on anything.
                 console.warn('Cannot do custom sort on "' + sortInstructions + '"!');
-                return a;
+                return left;
             });
-            if (array[i].items.length > pageSize) {
-                array[i].items = array[i].items.slice(0, pageSize);
+            if (array[index].items.length > pageSize) {
+                array[index].items = array[index].items.slice(0, pageSize);
             }
         }
-        downloadedObjectGroups[group] = array[i];
+        downloadedObjectGroups[group] = array[index];
     }
 
     return downloadedObjectGroups;
@@ -645,8 +645,8 @@ export function launchSortableTable(groupedObjects) {
     //console.log("All tables are", tables);
     this.sortableTable = new sortableTable(tables);
 
-    for (let i = 0; i < tables.length; i++) {
-        let table = tables[i];
+    for (let index = 0; index < tables.length; index++) {
+        let table = tables[index];
         this.filter[table] = {};
 
         // make sure grouped items is not longer than listPageSize.

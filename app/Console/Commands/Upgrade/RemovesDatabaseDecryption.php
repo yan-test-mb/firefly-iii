@@ -89,12 +89,12 @@ final class RemovesDatabaseDecryption extends Command
         // try to json_decrypt the value.
         try {
             $newValue = json_decode($value, true, 512, JSON_THROW_ON_ERROR) ?? $value;
-        } catch (JsonException $e) {
-            $message = sprintf('Could not JSON decode preference row #%d: %s. This does not have to be a problem.', $id, $e->getMessage());
+        } catch (JsonException $exception) {
+            $message = sprintf('Could not JSON decode preference row #%d: %s. This does not have to be a problem.', $id, $exception->getMessage());
             $this->friendlyError($message);
             Log::warning($message);
             Log::warning($value);
-            Log::warning($e->getTraceAsString());
+            Log::warning($exception->getTraceAsString());
 
             return;
         }
@@ -118,11 +118,11 @@ final class RemovesDatabaseDecryption extends Command
 
         try {
             $value = $this->tryDecrypt($original);
-        } catch (FireflyException $e) {
-            $message = sprintf('Could not decrypt field "%s" in row #%d of table "%s": %s', $field, $id, $table, $e->getMessage());
+        } catch (FireflyException $exception) {
+            $message = sprintf('Could not decrypt field "%s" in row #%d of table "%s": %s', $field, $id, $table, $exception->getMessage());
             $this->friendlyError($message);
             Log::error($message);
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getTraceAsString());
         }
 
         // A separate routine for preferences table:
@@ -158,8 +158,8 @@ final class RemovesDatabaseDecryption extends Command
 
         try {
             $configVar = AppConfiguration::get($configName, false);
-        } catch (FireflyException $e) {
-            Log::error($e->getMessage());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getMessage());
         }
 
         return (bool) $configVar?->data;
@@ -178,9 +178,9 @@ final class RemovesDatabaseDecryption extends Command
     {
         try {
             $value = SafeDecrypter::decryptString($value);
-        } catch (DecryptException $e) {
-            if ('The MAC is invalid.' === $e->getMessage()) {
-                throw new FireflyException($e->getMessage(), 0, $e);
+        } catch (DecryptException $exception) {
+            if ('The MAC is invalid.' === $exception->getMessage()) {
+                throw new FireflyException($exception->getMessage(), 0, $exception);
             }
         }
 

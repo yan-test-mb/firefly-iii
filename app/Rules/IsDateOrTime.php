@@ -53,14 +53,14 @@ final class IsDateOrTime implements ValidationRule
             // probably a date format.
             try {
                 $object = Carbon::createFromFormat('Y-m-d', $value);
-            } catch (InvalidDateException $e) {
-                Log::error(sprintf('"%s" is not a valid date: %s', $value, $e->getMessage()));
+            } catch (InvalidDateException $exception) {
+                Log::error(sprintf('"%s" is not a valid date: %s', $value, $exception->getMessage()));
 
                 $fail('validation.date_or_time')->translate();
 
                 return;
-            } catch (InvalidFormatException $e) {
-                Log::error(sprintf('"%s" is of an invalid format: %s', $value, $e->getMessage()));
+            } catch (InvalidFormatException $exception) {
+                Log::error(sprintf('"%s" is of an invalid format: %s', $value, $exception->getMessage()));
 
                 $fail('validation.date_or_time')->translate();
 
@@ -78,14 +78,14 @@ final class IsDateOrTime implements ValidationRule
         // is an atom string, I hope?
         try {
             $object = Carbon::parse($value);
-        } catch (InvalidDateException $e) {
-            Log::error(sprintf('"%s" is not a valid date or time: %s', $value, $e->getMessage()));
+        } catch (InvalidDateException $exception) {
+            Log::error(sprintf('"%s" is not a valid date or time: %s', $value, $exception->getMessage()));
 
             $fail('validation.date_or_time')->translate();
 
             return;
-        } catch (InvalidFormatException $e) {
-            Log::error(sprintf('"%s" is of an invalid format: %s', $value, $e->getMessage()));
+        } catch (InvalidFormatException $exception) {
+            Log::error(sprintf('"%s" is of an invalid format: %s', $value, $exception->getMessage()));
 
             $fail('validation.date_or_time')->translate();
 

@@ -90,10 +90,10 @@ final class ConvertToWithdrawal implements ActionInterface
             Log::debug('Going to transform a deposit to a withdrawal.');
 
             try {
-                $res = $this->convertDepositArray($object, $actionValue);
-            } catch (FireflyException $e) {
+                $result = $this->convertDepositArray($object, $actionValue);
+            } catch (FireflyException $exception) {
                 Log::debug('Could not convert transfer to deposit.');
-                Log::error($e->getMessage());
+                Log::error($exception->getMessage());
                 event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.complex_error')));
 
                 return false;
@@ -108,16 +108,16 @@ final class ConvertToWithdrawal implements ActionInterface
                 )
             );
 
-            return $res;
+            return $result;
         }
         // can only be transfer at this point.
         Log::debug('Going to transform a transfer to a withdrawal.');
 
         try {
-            $res = $this->convertTransferArray($object, $actionValue);
-        } catch (FireflyException $e) {
+            $result = $this->convertTransferArray($object, $actionValue);
+        } catch (FireflyException $exception) {
             Log::debug('Could not convert transfer to deposit.');
-            Log::error($e->getMessage());
+            Log::error($exception->getMessage());
             event(new RuleActionFailedOnArray($this->action, $journal, trans('rules.complex_error')));
 
             return false;
@@ -132,7 +132,7 @@ final class ConvertToWithdrawal implements ActionInterface
             )
         );
 
-        return $res;
+        return $result;
     }
 
     /**
@@ -234,13 +234,13 @@ final class ConvertToWithdrawal implements ActionInterface
             throw new FireflyException(sprintf('Cannot find destination transaction for journal #%d', $journal->id));
         }
 
-        /** @var null|Account $res */
-        $res             = $destTransaction->account;
-        if (null === $res) {
+        /** @var null|Account $result */
+        $result             = $destTransaction->account;
+        if (null === $result) {
             throw new FireflyException('Account is unexpectedly NULL.');
         }
 
-        return $res;
+        return $result;
     }
 
     /**
@@ -254,12 +254,12 @@ final class ConvertToWithdrawal implements ActionInterface
             throw new FireflyException(sprintf('Cannot find source transaction for journal #%d', $journal->id));
         }
 
-        /** @var null|Account $res */
-        $res               = $sourceTransaction->account;
-        if (null === $res) {
+        /** @var null|Account $result */
+        $result               = $sourceTransaction->account;
+        if (null === $result) {
             throw new FireflyException('Account is unexpectedly NULL.');
         }
 
-        return $res;
+        return $result;
     }
 }

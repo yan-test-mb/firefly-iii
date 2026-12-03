@@ -61,8 +61,8 @@ final class NewIPAddressWarningMail extends Mailable
 
         try {
             $hostName = Steam::getHostName($this->ipAddress);
-        } catch (FireflyException $e) {
-            Log::error($e->getMessage());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getMessage());
             $hostName = $this->ipAddress;
         }
         if ($hostName !== $this->ipAddress) {

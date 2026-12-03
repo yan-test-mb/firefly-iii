@@ -45,8 +45,8 @@ var colourSet = [
 
 var fillColors = [];
 
-for (var i = 0; i < colourSet.length; i++) {
-    fillColors.push("rgba(" + colourSet[i][0] + ", " + colourSet[i][1] + ", " + colourSet[i][2] + ", 0.5)");
+for (var index = 0; index < colourSet.length; index++) {
+    fillColors.push("rgba(" + colourSet[index][0] + ", " + colourSet[index][1] + ", " + colourSet[index][2] + ", 0.5)");
 }
 
 Chart.defaults.global.legend.display = false;

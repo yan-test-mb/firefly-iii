@@ -18,30 +18,30 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function changeCategory(item, ac) {
-    const index = parseInt(ac._searchInput.attributes["data-index"].value);
+export function changeCategory(item, autocomplete) {
+    const index = parseInt(autocomplete._searchInput.attributes["data-index"].value);
     if (typeof item !== "undefined" && item.name) {
         document.querySelector("#form")._x_dataStack[0].$data.entries[index].category_name = item.name;
         return;
     }
-    document.querySelector("#form")._x_dataStack[0].$data.entries[index].category_name = ac._searchInput.value;
+    document.querySelector("#form")._x_dataStack[0].$data.entries[index].category_name = autocomplete._searchInput.value;
 }
 
-export function changeDescription(item, ac) {
-    const index = parseInt(ac._searchInput.attributes["data-index"].value);
+export function changeDescription(item, autocomplete) {
+    const index = parseInt(autocomplete._searchInput.attributes["data-index"].value);
     if (typeof item !== "undefined" && item.description) {
         document.querySelector("#form")._x_dataStack[0].$data.entries[index].description = item.description;
         return;
     }
-    document.querySelector("#form")._x_dataStack[0].$data.entries[index].description = ac._searchInput.value;
+    document.querySelector("#form")._x_dataStack[0].$data.entries[index].description = autocomplete._searchInput.value;
 }
 
-export function changeDestinationAccount(item, ac) {
+export function changeDestinationAccount(item, autocomplete) {
     // console.log("changeDestinationAccount");
     if (typeof item === "object") {
         // console.log("changed account but did not select(?)", item);
         // changed account but did not select.
-        const index = parseInt(ac._searchInput.dataset.index);
+        const index = parseInt(autocomplete._searchInput.dataset.index);
         // only do this when the name is different, or we forget the account type.
         const existingName =
             document.querySelector("#form")._x_dataStack[0].$data.entries[index].destination_account.name ?? "";
@@ -61,23 +61,23 @@ export function changeDestinationAccount(item, ac) {
     }
     if (typeof item === "undefined") {
         // console.log("item is undefined for some reason(?)");
-        const index = parseInt(ac._searchInput.dataset.index);
+        const index = parseInt(autocomplete._searchInput.dataset.index);
         // console.log("[b]changeDestinationAccount("+index+")", document.querySelector("#form"));
         let destination = document.querySelector("#form")._x_dataStack[0].$data.entries[index].destination_account;
-        if (destination.name === ac._searchInput.value) {
-            console.warn('Ignore hallucinated destination account name change to "' + ac._searchInput.value + '"');
+        if (destination.name === autocomplete._searchInput.value) {
+            console.warn('Ignore hallucinated destination account name change to "' + autocomplete._searchInput.value + '"');
             return;
         }
         document.querySelector("#form")._x_dataStack[0].$data.entries[index].destination_account = {
-            name: ac._searchInput.value,
-            alpine_name: ac._searchInput.value,
+            name: autocomplete._searchInput.value,
+            alpine_name: autocomplete._searchInput.value,
         };
         document.querySelector("#form")._x_dataStack[0].changedDestinationAccount();
     }
 }
 
-export function selectDestinationAccount(item, ac) {
-    const index = parseInt(ac._searchInput.attributes["data-index"].value);
+export function selectDestinationAccount(item, autocomplete) {
+    const index = parseInt(autocomplete._searchInput.attributes["data-index"].value);
     // console.log("selectDestinationAccount(" + index + ")");
     document.querySelector("#form")._x_dataStack[0].$data.entries[index].destination_account = {
         id: item.id,
@@ -100,10 +100,10 @@ export function selectDestinationAccount(item, ac) {
         ._x_dataStack[0].changedDestinationAccount("selectDestinationAccount(" + index + ")");
 }
 
-export function changeSourceAccount(item, ac) {
+export function changeSourceAccount(item, autocomplete) {
     if (typeof item === "object") {
         // changed account but did not select.
-        const index = parseInt(ac._searchInput.attributes["data-index"].value);
+        const index = parseInt(autocomplete._searchInput.attributes["data-index"].value);
         document.querySelector("#form")._x_dataStack[0].$data.entries[index].source_account = {
             id: item.id,
             name: item.name,
@@ -116,21 +116,21 @@ export function changeSourceAccount(item, ac) {
     }
 
     if (typeof item === "undefined") {
-        const index = parseInt(ac._searchInput.attributes["data-index"].value);
+        const index = parseInt(autocomplete._searchInput.attributes["data-index"].value);
         let source = document.querySelector("#form")._x_dataStack[0].$data.entries[index].source_account;
-        if (source.name === ac._searchInput.value) {
+        if (source.name === autocomplete._searchInput.value) {
             return;
         }
         document.querySelector("#form")._x_dataStack[0].$data.entries[index].source_account = {
-            name: ac._searchInput.value,
-            alpine_name: ac._searchInput.value,
+            name: autocomplete._searchInput.value,
+            alpine_name: autocomplete._searchInput.value,
         };
         document.querySelector("#form")._x_dataStack[0].changedSourceAccount(index);
     }
 }
 
-export function selectSourceAccount(item, ac) {
-    const index = parseInt(ac._searchInput.attributes["data-index"].value);
+export function selectSourceAccount(item, autocomplete) {
+    const index = parseInt(autocomplete._searchInput.attributes["data-index"].value);
     document.querySelector("#form")._x_dataStack[0].$data.entries[index].source_account = {
         id: item.id,
         name: item.name,

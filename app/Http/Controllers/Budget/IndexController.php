@@ -174,12 +174,12 @@ final class IndexController extends Controller
         Log::debug(sprintf('Start of getAllAvailableBudgets("%s", "%s")', $start->format('Y-m-d H:i:s'), $end->format('Y-m-d H:i:s')));
         $converter        = new ExchangeRateConverter();
         // get all available budgets.
-        $ab               = $this->abRepository->get($start, $end);
+        $availableBudgetList               = $this->abRepository->get($start, $end);
         $availableBudgets = [];
 
         // for each, complement with spent amount:
         /** @var AvailableBudget $entry */
-        foreach ($ab as $entry) {
+        foreach ($availableBudgetList as $entry) {
             $array                = $entry->toArray();
             $array['start_date']  = $entry->start_date;
             $array['end_date']    = $entry->end_date;

@@ -78,9 +78,9 @@ abstract class Controller extends BaseController
         // is site a demo site?
         try {
             $isDemoSiteConfig = AppConfiguration::get('is_demo_site', config('firefly.configuration.is_demo_site', false));
-        } catch (FireflyException $e) {
+        } catch (FireflyException $exception) {
             // if this breaks, just stop right here.
-            Log::error($e->getMessage());
+            Log::error($exception->getMessage());
 
             return;
         }

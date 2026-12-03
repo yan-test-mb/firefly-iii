@@ -17,7 +17,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-var fixPiggyHelper = function (e, tr) {
+var fixPiggyHelper = function (event, tr) {
     "use strict";
     var $originals = tr.children();
     var $helper = tr.clone();
@@ -61,9 +61,9 @@ $(function () {
 });
 
 
-function addMoney(e) {
+function addMoney(event) {
     "use strict";
-    var pigID = parseInt($(e.target).data('id'));
+    var pigID = parseInt($(event.target).data('id'));
     $('#defaultModal').empty().load('piggy-banks/add/' + pigID, function () {
         $('#defaultModal').modal('show');
     });
@@ -71,9 +71,9 @@ function addMoney(e) {
     return false;
 }
 
-function removeMoney(e) {
+function removeMoney(event) {
     "use strict";
-    var pigID = parseInt($(e.target).data('id'));
+    var pigID = parseInt($(event.target).data('id'));
     $('#defaultModal').empty().load('piggy-banks/remove/' + pigID, function () {
         $('#defaultModal').modal('show');
     });
@@ -85,12 +85,12 @@ function stopSorting() {
     "use strict";
     $('.loadSpin').addClass('bi bi-hourglass');
 
-    $.each($('.piggy-sortable>tbody>tr.piggy-sortable'), function (i, v) {
-        var holder = $(v);
+    $.each($('.piggy-sortable>tbody>tr.piggy-sortable'), function (index, element) {
+        var holder = $(element);
         var parentBody = holder.parent();
         var objectGroupTitle = parentBody.data('title');
         var originalOrder = parseInt(holder.data('order'));
-        var newOrder = i+1;
+        var newOrder = index+1;
         var name = holder.data('name');
         var id = holder.data('id');
         if (originalOrder=== newOrder) {

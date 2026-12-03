@@ -28,9 +28,9 @@ $(function () {
     $('.disable-currency').on('click', disableCurrency);
 });
 
-function setDefaultCurrency(e) {
+function setDefaultCurrency(event) {
     console.log('Setting default currency');
-    var button = $(e.currentTarget);
+    var button = $(event.currentTarget);
     // disable everything.
     button.prop('disabled', true);
     $('a').css('pointer-events', 'none');
@@ -64,8 +64,8 @@ function setDefaultCurrency(e) {
     return false;
 }
 
-function enableCurrency(e) {
-    var button = $(e.currentTarget);
+function enableCurrency(event) {
+    var button = $(event.currentTarget);
     var currencyCode = button.data('code');
 
     var params = {
@@ -90,8 +90,8 @@ function enableCurrency(e) {
     return false;
 }
 
-function disableCurrency(e) {
-    var button = $(e.currentTarget);
+function disableCurrency(event) {
+    var button = $(event.currentTarget);
     var currencyCode = button.data('code');
 
     var params = {

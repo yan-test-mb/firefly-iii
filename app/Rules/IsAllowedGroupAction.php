@@ -74,8 +74,8 @@ final class IsAllowedGroupAction implements ValidationRule
 
         try {
             throw new FireflyException('Here we are');
-        } catch (FireflyException $e) {
-            Log::error($e->getTraceAsString());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getTraceAsString());
         }
 
         exit('here we are');

@@ -75,19 +75,19 @@ final class StandardWebhookSender implements WebhookSenderInterface
         $rules               = [
             'url' => [new IsValidWebhookUrl()],
         ];
-        $res                 = Validator::make($data, $rules)->validate();
-        Log::debug('Result of res', $res);
+        $result                 = Validator::make($data, $rules)->validate();
+        Log::debug('Result of res', $result);
 
         try {
             $signature = $signatureGenerator->generate($this->message);
-        } catch (FireflyException $e) {
+        } catch (FireflyException $exception) {
             Log::error('Did not send message because of a Firefly III Exception.');
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
             $attempt                = new WebhookAttempt();
             $attempt->webhookMessage()->associate($this->message);
             $attempt->status_code   = 0;
-            $attempt->logs          = sprintf('Exception: %s', $e->getMessage());
+            $attempt->logs          = sprintf('Exception: %s', $exception->getMessage());
             $attempt->save();
             $this->message->errored = true;
             $this->message->sent    = false;
@@ -100,14 +100,14 @@ final class StandardWebhookSender implements WebhookSenderInterface
 
         try {
             $json = json_encode($this->message->message, JSON_THROW_ON_ERROR);
-        } catch (JsonException $e) {
+        } catch (JsonException $exception) {
             Log::error('Did not send message because of a JSON error.');
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
             $attempt                = new WebhookAttempt();
             $attempt->webhookMessage()->associate($this->message);
             $attempt->status_code   = 0;
-            $attempt->logs          = sprintf('Json error: %s', $e->getMessage());
+            $attempt->logs          = sprintf('Json error: %s', $exception->getMessage());
             $attempt->save();
             $this->message->errored = true;
             $this->message->sent    = false;
@@ -130,13 +130,13 @@ final class StandardWebhookSender implements WebhookSenderInterface
         $client              = new Client();
 
         try {
-            $res = $client->request('POST', $this->message->webhook->url, $options);
-        } catch (ConnectException|RequestException $e) {
+            $result = $client->request('POST', $this->message->webhook->url, $options);
+        } catch (ConnectException|RequestException $exception) {
             Log::error('The webhook could NOT be submitted but Firefly III caught the error below.');
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            $logs                   = sprintf("%s\n%s", $e->getMessage(), $e->getTraceAsString());
+            $logs                   = sprintf("%s\n%s", $exception->getMessage(), $exception->getTraceAsString());
 
             $this->message->errored = true;
             $this->message->sent    = false;
@@ -145,10 +145,10 @@ final class StandardWebhookSender implements WebhookSenderInterface
             $attempt                = new WebhookAttempt();
             $attempt->webhookMessage()->associate($this->message);
             $attempt->status_code   = 0;
-            if (method_exists($e, 'hasResponse') && method_exists($e, 'getResponse')) {
-                $attempt->status_code = $e->hasResponse() ? $e->getResponse()->getStatusCode() : 0;
+            if (method_exists($exception, 'hasResponse') && method_exists($exception, 'getResponse')) {
+                $attempt->status_code = $exception->hasResponse() ? $exception->getResponse()->getStatusCode() : 0;
                 Log::error(sprintf('The status code of the error response is: %d', $attempt->status_code));
-                $body                 = (string) ($e->hasResponse() ? $e->getResponse()->getBody() : '');
+                $body                 = (string) ($exception->hasResponse() ? $exception->getResponse()->getBody() : '');
                 Log::error(sprintf('The body of the error response is: %s', $body));
             }
             $attempt->logs          = $logs;
@@ -159,9 +159,9 @@ final class StandardWebhookSender implements WebhookSenderInterface
         $this->message->sent = true;
         $this->message->save();
 
-        Log::debug(sprintf('Webhook message #%d was sent. Status code %d', $this->message->id, $res->getStatusCode()));
+        Log::debug(sprintf('Webhook message #%d was sent. Status code %d', $this->message->id, $result->getStatusCode()));
         Log::debug(sprintf('Webhook request body size: %d bytes', strlen($json)));
-        Log::debug(sprintf('Response body: %s', $res->getBody()));
+        Log::debug(sprintf('Response body: %s', $result->getBody()));
     }
 
     #[Override]

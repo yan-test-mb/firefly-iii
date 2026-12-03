@@ -52,8 +52,8 @@ return new class extends Migration {
                 Schema::table('rule_groups', static function (Blueprint $table): void {
                     $table->text('description')->nullable()->change();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_UPDATE_ERROR, 'rule_groups', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_UPDATE_ERROR, 'rule_groups', $exception->getMessage()));
                 app('log')->error(self::COLUMN_ALREADY_EXISTS);
             }
         }
@@ -63,8 +63,8 @@ return new class extends Migration {
                 Schema::table('rules', static function (Blueprint $table): void {
                     $table->text('description')->nullable()->change();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_UPDATE_ERROR, 'rules', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_UPDATE_ERROR, 'rules', $exception->getMessage()));
                 app('log')->error(self::COLUMN_ALREADY_EXISTS);
             }
         }

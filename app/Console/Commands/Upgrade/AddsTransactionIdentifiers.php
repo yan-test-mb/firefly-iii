@@ -103,8 +103,8 @@ final class AddsTransactionIdentifiers extends Command
                 ->whereNotIn('id', $exclude)
                 ->first()
             ;
-        } catch (QueryException $e) {
-            Log::error($e->getMessage());
+        } catch (QueryException $exception) {
+            Log::error($exception->getMessage());
             $this->friendlyError('Firefly III could not find the "identifier" field in the "transactions" table.');
             $this->friendlyError(sprintf('This field is required for Firefly III version %s to run.', config('firefly.version')));
             $this->friendlyError('Please run "php artisan migrate --force" to add this field to the table.');

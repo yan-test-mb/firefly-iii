@@ -19,8 +19,8 @@ return new class extends Migration {
                     $table->dropColumn('color');
                 }
             });
-        } catch (RuntimeException $e) {
-            Log::error(sprintf('Could not drop column: %s', $e->getMessage()));
+        } catch (RuntimeException $exception) {
+            Log::error(sprintf('Could not drop column: %s', $exception->getMessage()));
         }
     }
 
@@ -35,8 +35,8 @@ return new class extends Migration {
                     $table->string('color', 6)->nullable()->after('name');
                 }
             });
-        } catch (RuntimeException $e) {
-            Log::error(sprintf('Could not add column: %s', $e->getMessage()));
+        } catch (RuntimeException $exception) {
+            Log::error(sprintf('Could not add column: %s', $exception->getMessage()));
         }
     }
 };

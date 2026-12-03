@@ -225,8 +225,8 @@ trait RecurringTransactionTrait
             if (!in_array($expectedType, $cannotCreate, true)) {
                 try {
                     $result = $factory->findOrCreate($accountName, $expectedType);
-                } catch (FireflyException $e) {
-                    Log::error($e->getMessage());
+                } catch (FireflyException $exception) {
+                    Log::error($exception->getMessage());
                 }
             }
         }

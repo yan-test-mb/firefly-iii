@@ -27,7 +27,7 @@
     const originalBtnText = submitBtn.textContent;
 
     function showErrors(errors) {
-        errorList.innerHTML = errors.map(function(e) { return '<li>' + e + '</li>'; }).join('');
+        errorList.innerHTML = errors.map(function(message) { return '<li>' + message + '</li>'; }).join('');
         errorBox.style.display = 'block';
         errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -35,7 +35,7 @@
     async function sha1Hex(str) {
         const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(str));
         return Array.from(new Uint8Array(buf))
-            .map(function(b) { return b.toString(16).padStart(2, '0'); })
+            .map(function(byteValue) { return byteValue.toString(16).padStart(2, '0'); })
             .join('')
             .toUpperCase();
     }
@@ -54,8 +54,8 @@
         });
     }
 
-    form.addEventListener('submit', async function (e) {
-        e.preventDefault();
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
         errorBox.style.display = 'none';
 
         const password = form.querySelector('[name="password"]').value;

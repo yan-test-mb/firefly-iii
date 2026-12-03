@@ -18,9 +18,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function switchLink(e) {
-    let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
-    let index = parseInt(e.currentTarget.dataset.index);
+export function switchLink(event) {
+    let rowIndex = parseInt(event.currentTarget.dataset.rowIndex);
+    let index = parseInt(event.currentTarget.dataset.index);
     let linkTypeId = parseInt(this.links[index][rowIndex].link_type.split("_")[0]);
     let linkTypeDirection = this.links[index][rowIndex].link_type.split("_")[1];
     let linkType = this.formData.linkTypes.find((link) => link.id === linkTypeId);

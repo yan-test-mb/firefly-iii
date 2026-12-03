@@ -90,9 +90,9 @@ if (!function_exists('escape_for_js')) {
 
                 // Split characters outside the BMP into surrogate pairs
                 // https://tools.ietf.org/html/rfc2781.html#section-2.1
-                $u         = $codepoint - 0x1_0000;
-                $high      = 0xD800 | ($u >> 10);
-                $low       = 0xDC00 | ($u & 0x3FF);
+                $codepointOffset         = $codepoint - 0x1_0000;
+                $high      = 0xD800 | ($codepointOffset >> 10);
+                $low       = 0xDC00 | ($codepointOffset & 0x3FF);
 
                 return sprintf('\u%04X\u%04X', $high, $low);
             },
@@ -635,9 +635,9 @@ if (!function_exists('blade_escape_js')) {
 
                 // Split characters outside the BMP into surrogate pairs
                 // https://tools.ietf.org/html/rfc2781.html#section-2.1
-                $u         = $codepoint - 0x10_000;
-                $high      = 0xD800 | ($u >> 10);
-                $low       = 0xDC00 | ($u & 0x3FF);
+                $codepointOffset         = $codepoint - 0x10_000;
+                $high      = 0xD800 | ($codepointOffset >> 10);
+                $low       = 0xDC00 | ($codepointOffset & 0x3FF);
 
                 return sprintf('\u%04X\u%04X', $high, $low);
             },

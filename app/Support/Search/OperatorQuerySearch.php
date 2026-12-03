@@ -191,11 +191,11 @@ final class OperatorQuerySearch implements SearchInterface
 
         try {
             $parsedQuery = $parser->parse($query);
-        } catch (LogicException|TypeError $e) {
-            Log::error($e->getMessage());
+        } catch (LogicException|TypeError $exception) {
+            Log::error($exception->getMessage());
             Log::error(sprintf('Could not parse search: "%s".', $query));
 
-            throw new FireflyException(sprintf('Invalid search value "%s". See the logs.', e($query)), 0, $e);
+            throw new FireflyException(sprintf('Invalid search value "%s". See the logs.', e($query)), 0, $exception);
         }
 
         // Log::debug(sprintf('Found %d node(s) at top-level', count($parsedQuery->getNodes())));

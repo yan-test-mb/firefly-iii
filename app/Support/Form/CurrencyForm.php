@@ -163,11 +163,11 @@ final class CurrencyForm
                 'value'           => $value,
                 'options'         => $options,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render currencyField(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render currencyField(): %s', $exception->getMessage()));
             $html = 'Could not render currencyField.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -223,11 +223,11 @@ final class CurrencyForm
                 'value'           => $value,
                 'options'         => $options,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render currencyField(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render currencyField(): %s', $exception->getMessage()));
             $html = 'Could not render currencyField.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;

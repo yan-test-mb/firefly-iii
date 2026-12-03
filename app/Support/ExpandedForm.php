@@ -64,11 +64,11 @@ final class ExpandedForm
                 'value'   => $value,
                 'options' => $options,
             ])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render amountNoCurrency(): %s', $e->getMessage()));
-            $html = sprintf('Could not render amountNoCurrency: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render amountNoCurrency(): %s', $exception->getMessage()));
+            $html = sprintf('Could not render amountNoCurrency: %s', $exception->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -107,11 +107,11 @@ final class ExpandedForm
                 'options'      => $options,
                 'inputClasses' => $inputClasses,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render checkbox(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render checkbox(): %s', $exception->getMessage()));
             $html = 'Could not render checkbox.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -132,11 +132,11 @@ final class ExpandedForm
 
         try {
             $html = view('form.date', ['classes' => $classes, 'name' => $name, 'label' => $label, 'value' => $value, 'options' => $options])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render date(): %s', $e->getMessage()));
-            $html = sprintf('Could not render date: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render date(): %s', $exception->getMessage()));
+            $html = sprintf('Could not render date: %s', $exception->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -154,11 +154,11 @@ final class ExpandedForm
 
         try {
             $html = view('form.file', ['classes' => $classes, 'name' => $name, 'label' => $label, 'options' => $options])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render file(): %s', $e->getMessage()));
-            $html = sprintf('Could not render file-element: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render file(): %s', $exception->getMessage()));
+            $html = sprintf('Could not render file-element: %s', $exception->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -171,11 +171,11 @@ final class ExpandedForm
     {
         try {
             $html = view('form.hidden', ['name' => $name, 'value' => $value])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render hidden(): %s', $e->getMessage()));
-            $html = sprintf('Could not render hidden: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render hidden(): %s', $exception->getMessage()));
+            $html = sprintf('Could not render hidden: %s', $exception->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -203,11 +203,11 @@ final class ExpandedForm
                 'value'   => $value,
                 'options' => $options,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render integer(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render integer(): %s', $exception->getMessage()));
             $html = 'Could not render integer.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -234,11 +234,11 @@ final class ExpandedForm
                 'value'   => $value,
                 'options' => $options,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render location(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render location(): %s', $exception->getMessage()));
             $html = 'Could not render location.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -293,11 +293,11 @@ final class ExpandedForm
                 'value'   => $value,
                 'options' => $options,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render objectGroup(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render objectGroup(): %s', $exception->getMessage()));
             $html = 'Could not render objectGroup.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -310,11 +310,11 @@ final class ExpandedForm
     {
         try {
             $html = view('form.options', ['type' => $type, 'name' => $name])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render select(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render select(): %s', $exception->getMessage()));
             $html = 'Could not render optionsList.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -331,11 +331,11 @@ final class ExpandedForm
 
         try {
             $html = view('form.password', ['classes' => $classes, 'name' => $name, 'label' => $label, 'options' => $options])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render password(): %s', $e->getMessage()));
-            $html = sprintf('Could not render password: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render password(): %s', $exception->getMessage()));
+            $html = sprintf('Could not render password: %s', $exception->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -358,11 +358,11 @@ final class ExpandedForm
                 'label'   => $label,
                 'options' => $options,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render passwordWithValue(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render passwordWithValue(): %s', $exception->getMessage()));
             $html = 'Could not render passwordWithValue.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -392,11 +392,11 @@ final class ExpandedForm
                 'value'   => $value,
                 'options' => $options,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render percentage(): %s', $e->getMessage()));
-            $html = sprintf('Could not render percentage: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render percentage(): %s', $exception->getMessage()));
+            $html = sprintf('Could not render percentage: %s', $exception->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -415,11 +415,11 @@ final class ExpandedForm
 
         try {
             $html = view('form.static', ['classes' => $classes, 'name' => $name, 'label' => $label, 'value' => $value, 'options' => $options])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render staticText(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render staticText(): %s', $exception->getMessage()));
             $html = 'Could not render staticText.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -439,11 +439,11 @@ final class ExpandedForm
 
         try {
             $html = view('form.text', ['classes' => $classes, 'name' => $name, 'label' => $label, 'value' => $value, 'options' => $options])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render text(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render text(): %s', $exception->getMessage()));
             $html = 'Could not render text.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;
@@ -474,11 +474,11 @@ final class ExpandedForm
                 'value'   => $value,
                 'options' => $options,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render textarea(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render textarea(): %s', $exception->getMessage()));
             $html = 'Could not render textarea.';
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;

@@ -144,12 +144,12 @@ final class SearchController extends Controller
 
         try {
             $html = view('search.search', ['groups' => $groups, 'hasPages' => $hasPages, 'searchTime' => $searchTime])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Cannot render search.search: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $html = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Cannot render search.search: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $html = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return response()->json(['count' => $groups->count(), 'html' => $html]);
