@@ -52,7 +52,6 @@ final class AccountBalanceGrouped
 
     /**
      * Creates the grouper with an exchange-rate converter for amounts in other currencies.
-     *
      */
     public function __construct()
     {

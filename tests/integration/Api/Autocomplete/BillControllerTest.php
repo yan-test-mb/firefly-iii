@@ -44,7 +44,7 @@ final class BillControllerTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * Test given an unauthenticated request when calling the bills endpoint then returns401 http code.
+     * Checks that the bills autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
      *
      * @return void Nothing is returned.
      */
@@ -58,7 +58,7 @@ final class BillControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the bills endpoint then returns200 http code.
+     * Checks that the bills autocomplete endpoint returns HTTP 200 for a logged-in user.
      *
      * @return void Nothing is returned.
      */
@@ -74,7 +74,7 @@ final class BillControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the bills endpoint then returns bills.
+     * Checks that the endpoint returns all five bills created for the user.
      *
      * @return void Nothing is returned.
      */
@@ -93,7 +93,7 @@ final class BillControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the bills endpoint with query then returns bills that match query.
+     * Checks that searching 20 bills for "Bill 1" returns the 11 whose names start with it.
      *
      * @return void Nothing is returned.
      */
@@ -113,7 +113,7 @@ final class BillControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the bills endpoint with query then returns bills with limit.
+     * Checks that a limit of 3 returns only three of five bills.
      *
      * @return void Nothing is returned.
      */

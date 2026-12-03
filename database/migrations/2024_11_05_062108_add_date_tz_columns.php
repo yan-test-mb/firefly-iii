@@ -32,7 +32,6 @@ return new class extends Migration {
 
     /**
      * Lists the tables and date columns that get a matching time zone column.
-     *
      */
     public function __construct()
     {

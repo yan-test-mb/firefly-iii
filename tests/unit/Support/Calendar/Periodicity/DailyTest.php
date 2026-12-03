@@ -41,9 +41,9 @@ use FireflyIII\Support\Calendar\Periodicity\Daily;
 final class DailyTest extends IntervalTestCase
 {
     /**
-     * Factory.
+     * Returns the Daily periodicity under test.
      *
-     * @return Daily The resulting Daily.
+     * @return Daily A new instance of the periodicity.
      */
     public static function factory(): Daily
     {
@@ -51,9 +51,9 @@ final class DailyTest extends IntervalTestCase
     }
 
     /**
-     * Provide intervals.
+     * Provides start dates with the expected next date, one day later.
      *
-     * @return array The resulting array.
+     * @return IntervalProvider[] The start dates with their expected next dates.
      */
     public static function provideIntervals(): array
     {

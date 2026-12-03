@@ -45,11 +45,11 @@ final class NavigationStartOfPeriodTest extends TestCase
     private Navigation $navigation;
 
     /**
-     * Test given adate and frequency when calculate the date then returns the expected date successful.
+     * Checks that startOfPeriod() returns the expected date for each frequency.
      *
-     * @param string $frequency Frequency.
-     * @param Carbon $from From.
-     * @param Carbon $expected Expected.
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
      *
      * @return void Nothing is returned.
      */
@@ -61,9 +61,9 @@ final class NavigationStartOfPeriodTest extends TestCase
     }
 
     /**
-     * Provide dates.
+     * Provides frequencies and dates with the expected start of the period.
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
      */
     public static function provideDates(): iterable
     {
@@ -117,11 +117,11 @@ final class NavigationStartOfPeriodTest extends TestCase
     }
 
     /**
-     * Test given adate and unknown frequency when calculate the date then returns the same date successful.
+     * Checks that startOfPeriod() with an unknown frequency returns the date (or its start of day) unchanged.
      *
-     * @param string $frequency Frequency.
-     * @param Carbon $from From.
-     * @param Carbon $expected Expected.
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
      *
      * @return void Nothing is returned.
      */
@@ -140,9 +140,9 @@ final class NavigationStartOfPeriodTest extends TestCase
     }
 
     /**
-     * Provide unknown frequencies.
+     * Provides unknown frequencies with the date that is expected back.
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
      */
     public static function provideUnknownFrequencies(): iterable
     {

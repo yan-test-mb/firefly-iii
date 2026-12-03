@@ -44,7 +44,7 @@ final class ObjectGroupControllerTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * Test given an unauthenticated request when calling the object group endpoint then return401 http code.
+     * Checks that the object groups autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
      *
      * @return void Nothing is returned.
      */
@@ -57,7 +57,7 @@ final class ObjectGroupControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the object groups endpoint then returns200 http code.
+     * Checks that the object groups autocomplete endpoint returns HTTP 200 for a logged-in user.
      *
      * @return void Nothing is returned.
      */
@@ -74,7 +74,7 @@ final class ObjectGroupControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the object groups endpoint then returns object groups.
+     * Checks that the endpoint returns all five object groups created for the user.
      *
      * @return void Nothing is returned.
      */
@@ -93,7 +93,7 @@ final class ObjectGroupControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the object groups endpoint with query then returns object groups that match query.
+     * Checks that searching 20 object groups for "Object group 1" returns the 11 whose names start with it.
      *
      * @return void Nothing is returned.
      */
@@ -113,7 +113,7 @@ final class ObjectGroupControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the object groups endpoint with query then returns object groups with limit.
+     * Checks that a limit of 3 returns only three of five object groups.
      *
      * @return void Nothing is returned.
      */

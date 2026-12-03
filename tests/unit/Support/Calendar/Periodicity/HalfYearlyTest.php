@@ -41,9 +41,9 @@ use FireflyIII\Support\Calendar\Periodicity\HalfYearly;
 final class HalfYearlyTest extends IntervalTestCase
 {
     /**
-     * Factory.
+     * Returns the HalfYearly periodicity under test.
      *
-     * @return HalfYearly The resulting HalfYearly.
+     * @return HalfYearly A new instance of the periodicity.
      */
     public static function factory(): HalfYearly
     {
@@ -51,9 +51,9 @@ final class HalfYearlyTest extends IntervalTestCase
     }
 
     /**
-     * Provide intervals.
+     * Provides start dates with the expected next date, six months later.
      *
-     * @return array The resulting array.
+     * @return IntervalProvider[] The start dates with their expected next dates.
      */
     public static function provideIntervals(): array
     {

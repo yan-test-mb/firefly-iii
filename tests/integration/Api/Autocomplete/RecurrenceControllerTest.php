@@ -44,7 +44,7 @@ final class RecurrenceControllerTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * Test authenticated call.
+     * Checks that the recurring transactions autocomplete endpoint returns HTTP 200 for a logged-in user.
      *
      * @return void Nothing is returned.
      */
@@ -60,7 +60,7 @@ final class RecurrenceControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request with items.
+     * Checks that the endpoint returns all five recurring transactions created for the user.
      *
      * @return void Nothing is returned.
      */
@@ -79,7 +79,7 @@ final class RecurrenceControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request with items limited.
+     * Checks that a limit of 3 returns only three of five recurring transactions.
      *
      * @return void Nothing is returned.
      */
@@ -99,7 +99,7 @@ final class RecurrenceControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request with items lots.
+     * Checks that searching 20 recurring transactions for "Recurrence 1" returns the 11 whose names start with it.
      *
      * @return void Nothing is returned.
      */
@@ -119,7 +119,7 @@ final class RecurrenceControllerTest extends TestCase
     }
 
     /**
-     * Test un authenticated call.
+     * Checks that the recurring transactions autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
      *
      * @return void Nothing is returned.
      */

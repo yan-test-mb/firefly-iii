@@ -45,7 +45,7 @@ final class ListControllerTest extends TestCase
     private Account $account;
 
     /**
-     * Test index.
+     * Checks that listing the attachments of an account returns both of its attachments on one page.
      *
      * @return void Nothing is returned.
      */
@@ -58,7 +58,7 @@ final class ListControllerTest extends TestCase
     }
 
     /**
-     * Test index can change page size.
+     * Checks that a limit of 1 spreads the two attachments of the account over two pages.
      *
      * @return void Nothing is returned.
      */

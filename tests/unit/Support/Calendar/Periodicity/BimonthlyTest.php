@@ -41,9 +41,9 @@ use FireflyIII\Support\Calendar\Periodicity\Bimonthly;
 final class BimonthlyTest extends IntervalTestCase
 {
     /**
-     * Factory.
+     * Returns the Bimonthly periodicity under test.
      *
-     * @return Bimonthly The resulting Bimonthly.
+     * @return Bimonthly A new instance of the periodicity.
      */
     public static function factory(): Bimonthly
     {
@@ -51,9 +51,9 @@ final class BimonthlyTest extends IntervalTestCase
     }
 
     /**
-     * Provide intervals.
+     * Provides start dates with the expected next date, two months later.
      *
-     * @return array The resulting array.
+     * @return IntervalProvider[] The start dates with their expected next dates.
      */
     public static function provideIntervals(): array
     {

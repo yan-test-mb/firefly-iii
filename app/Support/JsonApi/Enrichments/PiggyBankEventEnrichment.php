@@ -52,7 +52,6 @@ final class PiggyBankEventEnrichment implements EnrichmentInterface
 
     /**
      * Creates the enrichment; nothing is set up.
-     *
      */
     public function __construct()
     {

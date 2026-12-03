@@ -44,7 +44,6 @@ final class BudgetLimitTransformer extends AbstractTransformer
 
     /**
      * Stores the user's primary currency and whether amounts should be converted to it.
-     *
      */
     public function __construct()
     {

@@ -47,7 +47,6 @@ final class AvailableBudgetCalculator
 
     /**
      * Creates an empty calculator; set the user, currency and dates before use.
-     *
      */
     public function __construct()
     {

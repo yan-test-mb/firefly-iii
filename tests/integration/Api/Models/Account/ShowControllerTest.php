@@ -43,7 +43,7 @@ final class ShowControllerTest extends TestCase
     private User $user;
 
     /**
-     * Test index.
+     * Checks that the account list returns all five accounts.
      *
      * @return void Nothing is returned.
      */
@@ -56,7 +56,7 @@ final class ShowControllerTest extends TestCase
     }
 
     /**
-     * Test index can filter on account type.
+     * Checks that filtering on type "asset" returns only the two asset accounts.
      *
      * @return void Nothing is returned.
      */
@@ -72,7 +72,7 @@ final class ShowControllerTest extends TestCase
     }
 
     /**
-     * Test index fails on unknown account type.
+     * Checks that an unknown account type is rejected with HTTP 422 and a validation error on type.
      *
      * @return void Nothing is returned.
      */

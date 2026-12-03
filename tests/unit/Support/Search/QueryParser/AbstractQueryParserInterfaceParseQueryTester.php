@@ -38,7 +38,6 @@ abstract class AbstractQueryParserInterfaceParseQueryTester extends TestCase
      * @param string $query    The query string to parse
      * @param Node   $expected The expected parse result
      *
-     *
      * @return void Nothing is returned.
      */
     #[DataProvider('queryDataProvider')]
@@ -50,9 +49,9 @@ abstract class AbstractQueryParserInterfaceParseQueryTester extends TestCase
     }
 
     /**
-     * Query data provider.
+     * Provides search queries with the node tree the parser should produce for each.
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array{string, Node >} The query text and expected node tree, keyed by case name.
      */
     public static function queryDataProvider(): iterable
     {

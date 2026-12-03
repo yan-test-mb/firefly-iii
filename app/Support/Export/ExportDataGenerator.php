@@ -95,7 +95,6 @@ final class ExportDataGenerator
 
     /**
      * Creates the generator with no accounts and a date range from one year ago until today.
-     *
      */
     public function __construct()
     {

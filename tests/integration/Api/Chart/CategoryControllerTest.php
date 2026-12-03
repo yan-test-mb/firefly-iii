@@ -41,7 +41,7 @@ final class CategoryControllerTest extends TestCase
     private ?User $user = null;
 
     /**
-     * Test get overview chart.
+     * Checks that the category overview chart returns HTTP 200 for January 2024.
      *
      * @return void Nothing is returned.
      */
@@ -54,7 +54,7 @@ final class CategoryControllerTest extends TestCase
     }
 
     /**
-     * Test get overview chart fails.
+     * Checks that the category overview chart returns HTTP 422 when the start and end dates are missing.
      *
      * @return void Nothing is returned.
      */

@@ -80,7 +80,6 @@ final class RemoteUserProvider implements UserProvider
      *
      * @throws FireflyException
      *
-     *
      * @return User The user with that e-mail address; a new user is created (as owner when it is the first) when none exists.
      */
     #[Override]
@@ -114,7 +113,6 @@ final class RemoteUserProvider implements UserProvider
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
-     *
      *
      * @return Authenticatable|null Never returns: remember-me tokens are not supported, so a FireflyException is always thrown.
      */

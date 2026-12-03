@@ -75,7 +75,6 @@ final class FireflyValidator extends Validator
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     *
      * @return bool True when the value is a 6-character code that matches the temporary MFA secret of the logged-in user; false otherwise.
      */
     public function validate2faCode($attribute, $value): bool
@@ -105,7 +104,6 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
-     *
      *
      * @return bool True when the value is 0 or exactly one row in the given table belongs to the logged-in user and matches it; false otherwise.
      */
@@ -326,7 +324,6 @@ final class FireflyValidator extends Validator
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     *
      * @return bool True when the value is less than the number in the first parameter (0 by default); false otherwise.
      */
     public function validateLess($attribute, $value, $parameters): bool
@@ -344,7 +341,6 @@ final class FireflyValidator extends Validator
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     *
      * @return bool True when the value is greater than the number in the first parameter (0 by default); false otherwise.
      */
     public function validateMore($attribute, $value, $parameters): bool
@@ -361,7 +357,6 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
-     *
      *
      * @return bool True when the value is 0 or exactly one row in the given table matches it; false otherwise.
      */
@@ -602,7 +597,6 @@ final class FireflyValidator extends Validator
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     *
      * @return bool True when the logged-in user has no other account of the same type with this name; false otherwise, including for an array value.
      */
     public function validateUniqueAccountForUser($attribute, $value, $parameters): bool
@@ -659,7 +653,6 @@ final class FireflyValidator extends Validator
      * @throws JsonException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
-     *
      *
      * @return bool True when no other account of the logged-in user has this account number; false otherwise.
      */
@@ -774,7 +767,6 @@ final class FireflyValidator extends Validator
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     *
      * @return bool True when no other webhook of the logged-in user has the same URL, trigger, response and delivery; false when it does, the webhook does not exist or nobody is logged in.
      */
     public function validateUniqueExistingWebhook($value, $parameters, $something): bool
@@ -833,7 +825,6 @@ final class FireflyValidator extends Validator
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     *
      * @return bool True when no other non-deleted row of the logged-in user in the given table has this value in the given field; false otherwise.
      */
     public function validateUniqueObjectForUser($attribute, $value, $parameters): bool
@@ -872,7 +863,6 @@ final class FireflyValidator extends Validator
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     *
      * @return bool True when the logged-in user has no other object group with this title; false otherwise.
      */
     public function validateUniqueObjectGroup($attribute, $value, $parameters): bool
@@ -897,7 +887,6 @@ final class FireflyValidator extends Validator
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     *
      * @return bool True when the logged-in user has no other piggy bank with this name; false otherwise.
      */
     public function validateUniquePiggyBankForUser($attribute, $value, $parameters): bool
@@ -920,7 +909,6 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
-     *
      *
      * @return bool True when the logged-in user has no webhook with the same URL, trigger, response and delivery; false when it does or nobody is logged in.
      */

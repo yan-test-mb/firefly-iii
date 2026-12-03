@@ -43,7 +43,7 @@ final class CurrencyControllerTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * Test given an unauthenticated request when calling the currencies endpoint then returns401 http code.
+     * Checks that the currencies autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
      *
      * @return void Nothing is returned.
      */
@@ -57,7 +57,7 @@ final class CurrencyControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the currencies endpoint does not return disabled currencies.
+     * Checks that disabled currencies are left out, so only the default EUR currency is returned.
      *
      * @return void Nothing is returned.
      */
@@ -78,7 +78,7 @@ final class CurrencyControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the currencies endpoint then returns200 http code.
+     * Checks that the currencies autocomplete endpoint returns HTTP 200 for a logged-in user.
      *
      * @return void Nothing is returned.
      */
@@ -95,7 +95,7 @@ final class CurrencyControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the currencies endpoint then returns acollection of enabled currencies.
+     * Checks that the endpoint returns the nine enabled test currencies plus EUR, each with id, name, code, symbol and decimal places.
      *
      * @return void Nothing is returned.
      */
@@ -120,7 +120,7 @@ final class CurrencyControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the currencies endpoint with query then returns currencies that match query.
+     * Checks that searching 20 currencies for "Currency 1" returns the 11 whose names start with it.
      *
      * @return void Nothing is returned.
      */
@@ -138,7 +138,7 @@ final class CurrencyControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the currencies endpoint with query then returns currencies with limit.
+     * Checks that searching five test currencies for "Currency 1" returns only that currency.
      *
      * @return void Nothing is returned.
      */

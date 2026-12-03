@@ -44,11 +44,11 @@ final class NavigationPreferredEndOfPeriodTest extends TestCase
     private Navigation $navigation;
 
     /**
-     * Test given start and end dates when call preferred end of period then returns the expected format successful.
+     * Checks that preferredEndOfPeriod() returns the expected end-of-period method name for a date range.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param string $expected Expected.
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
+     * @param string $expected The expected method name, such as "endOfMonth".
      *
      * @return void Nothing is returned.
      */
@@ -63,9 +63,9 @@ final class NavigationPreferredEndOfPeriodTest extends TestCase
     }
 
     /**
-     * Provide periods.
+     * Provides date ranges with the Carbon end-of-period method name expected for each, such as "endOfMonth".
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array{Carbon, Carbon, string >} The start, end and expected value, keyed by range length.
      */
     public static function providePeriods(): iterable
     {

@@ -41,7 +41,6 @@ final class SummaryBalanceGrouped
 
     /**
      * Creates the grouper with a currency repository to look up currencies.
-     *
      */
     public function __construct()
     {

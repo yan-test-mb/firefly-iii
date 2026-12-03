@@ -480,7 +480,6 @@ final class User extends Authenticatable implements OAuthenticatable
      * Send the password reset notification.
      *
      * @param string $token The password reset token to put in the reset link.
-     *
      */
     #[Override]
     public function sendPasswordResetNotification(#[SensitiveParameter] $token): void
@@ -495,7 +494,6 @@ final class User extends Authenticatable implements OAuthenticatable
      *
      * @param string $domain
      *
-     *
      * @return void Nothing is returned.
      */
     #[Deprecated]
@@ -508,7 +506,6 @@ final class User extends Authenticatable implements OAuthenticatable
      * Set the models LDAP GUID.
      *
      * @param string $guid
-     *
      *
      * @return void Nothing is returned.
      */

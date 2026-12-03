@@ -41,9 +41,9 @@ use FireflyIII\Support\Calendar\Periodicity\Fortnightly;
 final class FortnightlyTest extends IntervalTestCase
 {
     /**
-     * Factory.
+     * Returns the Fortnightly periodicity under test.
      *
-     * @return Fortnightly The resulting Fortnightly.
+     * @return Fortnightly A new instance of the periodicity.
      */
     public static function factory(): Fortnightly
     {
@@ -51,9 +51,9 @@ final class FortnightlyTest extends IntervalTestCase
     }
 
     /**
-     * Provide intervals.
+     * Provides start dates with the expected next date, two weeks later.
      *
-     * @return array The resulting array.
+     * @return IntervalProvider[] The start dates with their expected next dates.
      */
     public static function provideIntervals(): array
     {

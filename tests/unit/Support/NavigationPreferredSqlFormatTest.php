@@ -44,11 +44,11 @@ final class NavigationPreferredSqlFormatTest extends TestCase
     private Navigation $navigation;
 
     /**
-     * Test given start and end dates when call preferred sql format then returns the expected format successful.
+     * Checks that preferredSqlFormat() returns the expected SQL date format for a date range.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param string $expected Expected.
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
+     * @param string $expected The expected SQL date format, such as "%Y-%m".
      *
      * @return void Nothing is returned.
      */
@@ -63,9 +63,9 @@ final class NavigationPreferredSqlFormatTest extends TestCase
     }
 
     /**
-     * Provide dates.
+     * Provides date ranges with the SQL date format expected for each, such as "%Y-%m".
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array{Carbon, Carbon, string >} The start, end and expected value, keyed by range length.
      */
     public static function provideDates(): iterable
     {

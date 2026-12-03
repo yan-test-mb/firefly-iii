@@ -50,7 +50,6 @@ final class CreditRecalculateService
 
     /**
      * Starts with empty lists of journals and accounts to recalculate.
-     *
      */
     public function __construct()
     {

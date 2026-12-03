@@ -31,23 +31,23 @@ use Tests\integration\TestCase;
 abstract class IntervalTestCase extends TestCase
 {
     /**
-     * Factory.
+     * Returns the periodicity under test.
      *
-     * @return Interval The resulting Interval.
+     * @return Interval A new instance of the periodicity.
      */
     abstract public static function factory(): Interval;
 
     /**
-     * Provide intervals.
+     * Provides start dates with the date one period later.
      *
-     * @return array The resulting array.
+     * @return IntervalProvider[] The start dates with their expected next dates.
      */
     abstract public static function provideIntervals(): array;
 
     /**
-     * Test given an epoch when call the next date then returns the expected date successful.
+     * Checks that nextDate() returns the expected date for a start date.
      *
-     * @param IntervalProvider $provider Provider.
+     * @param IntervalProvider $provider The test case with the start date and expected date.
      *
      * @return void Nothing is returned.
      */
@@ -59,9 +59,9 @@ abstract class IntervalTestCase extends TestCase
     }
 
     /**
-     * Provider.
+     * Turns the intervals of the periodicity into data-provider cases keyed by their label.
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array{IntervalProvider >} One case per interval, keyed by its label.
      */
     public static function provider(): iterable
     {

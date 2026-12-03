@@ -42,7 +42,6 @@ final class GdbotsQueryParser implements QueryParserInterface
 
     /**
      * Creates the parser with a new gdbots query parser.
-     *
      */
     public function __construct()
     {

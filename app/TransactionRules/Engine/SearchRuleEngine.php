@@ -59,7 +59,6 @@ final class SearchRuleEngine implements RuleEngineInterface
 
     /**
      * Creates the engine with no rules, rule groups or operators.
-     *
      */
     public function __construct()
     {

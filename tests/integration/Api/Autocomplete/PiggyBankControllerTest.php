@@ -48,7 +48,7 @@ final class PiggyBankControllerTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * Test given an unauthenticated request when calling the budgets endpoint then returns401 http code.
+     * Checks that the piggy banks autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
      *
      * @return void Nothing is returned.
      */
@@ -62,7 +62,7 @@ final class PiggyBankControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the budgets endpoint then returns200 http code.
+     * Checks that the piggy banks autocomplete endpoint returns HTTP 200 for a logged-in user.
      *
      * @return void Nothing is returned.
      */
@@ -78,7 +78,7 @@ final class PiggyBankControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the budgets endpoint then returns budgets.
+     * Checks that the endpoint returns all five piggy banks created for the user.
      *
      * @return void Nothing is returned.
      */
@@ -97,7 +97,7 @@ final class PiggyBankControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the budgets endpoint with query then returns budgets that match query.
+     * Checks that searching 20 piggy banks for "Piggy bank 1" returns the 11 whose names start with it.
      *
      * @return void Nothing is returned.
      */
@@ -117,7 +117,7 @@ final class PiggyBankControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request when calling the budgets endpoint with query then returns budgets with limit.
+     * Checks that a limit of 3 returns only three of five piggy banks.
      *
      * @return void Nothing is returned.
      */

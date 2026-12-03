@@ -55,7 +55,6 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
 
     /**
      * Reads whether amounts are converted to the primary currency and loads the budget repositories used to collect spent amounts.
-     *
      */
     public function __construct()
     {

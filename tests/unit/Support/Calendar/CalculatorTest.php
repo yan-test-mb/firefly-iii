@@ -68,7 +68,7 @@ final class CalculatorTest extends TestCase
     /**
      * @throws IntervalException
      *
-     * @param CalculatorProvider $provider Provider.
+     * @param CalculatorProvider $provider The test case with the start date, periodicity, skip count and expected date.
      *
      * @return void Nothing is returned.
      */
@@ -81,9 +81,9 @@ final class CalculatorTest extends TestCase
     }
 
     /**
-     * Provide all periodicity.
+     * Provides the interval cases of every periodicity, from daily to yearly, as calculator test cases.
      *
-     * @return iterable The resulting iterable.
+     * @return array<string, array{CalculatorProvider >} One calculator case per interval, keyed by index and label.
      */
     public static function provideAllPeriodicity(): iterable
     {
@@ -106,7 +106,7 @@ final class CalculatorTest extends TestCase
     /**
      * @throws IntervalException
      *
-     * @param CalculatorProvider $provider Provider.
+     * @param CalculatorProvider $provider The test case with the start date, periodicity, skip count and expected date.
      *
      * @return void Nothing is returned.
      */
@@ -120,9 +120,9 @@ final class CalculatorTest extends TestCase
     }
 
     /**
-     * Provide skipped intervals.
+     * Provides the calculator test cases that skip one or more periods.
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array{CalculatorProvider >} One calculator case per entry, keyed by its label.
      */
     public static function provideSkippedIntervals(): iterable
     {

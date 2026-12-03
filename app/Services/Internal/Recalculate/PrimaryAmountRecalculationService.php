@@ -57,7 +57,6 @@ final class PrimaryAmountRecalculationService
 
     /**
      * Sets the start date for recalculating transactions to 1 January 1970, so all transactions are included.
-     *
      */
     public function __construct()
     {

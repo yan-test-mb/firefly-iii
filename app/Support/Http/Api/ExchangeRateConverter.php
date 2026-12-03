@@ -50,7 +50,6 @@ final class ExchangeRateConverter
 
     /**
      * Creates the converter for the logged-in user's financial administration, if anyone is logged in.
-     *
      */
     public function __construct()
     {

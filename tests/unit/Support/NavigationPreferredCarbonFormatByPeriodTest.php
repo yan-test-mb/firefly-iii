@@ -43,10 +43,10 @@ final class NavigationPreferredCarbonFormatByPeriodTest extends TestCase
     private Navigation $navigation;
 
     /**
-     * Test given aperiod when call preferred carbon format by period then returns expected format.
+     * Checks that preferredCarbonFormatByPeriod() returns the expected date format for a period.
      *
-     * @param string $period Period.
-     * @param string $expected Expected.
+     * @param string $period The period identifier, such as "1W" or "1M".
+     * @param string $expected The expected Carbon date format, such as "Y-m".
      *
      * @return void Nothing is returned.
      */
@@ -58,9 +58,9 @@ final class NavigationPreferredCarbonFormatByPeriodTest extends TestCase
     }
 
     /**
-     * Provide periods.
+     * Provides period identifiers with the Carbon date format expected for each.
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array{string, string >} The period identifier and expected format, keyed by case name.
      */
     public static function providePeriods(): iterable
     {

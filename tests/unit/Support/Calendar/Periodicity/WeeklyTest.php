@@ -41,9 +41,9 @@ use FireflyIII\Support\Calendar\Periodicity\Weekly;
 final class WeeklyTest extends IntervalTestCase
 {
     /**
-     * Factory.
+     * Returns the Weekly periodicity under test.
      *
-     * @return Weekly The resulting Weekly.
+     * @return Weekly A new instance of the periodicity.
      */
     public static function factory(): Weekly
     {
@@ -51,9 +51,9 @@ final class WeeklyTest extends IntervalTestCase
     }
 
     /**
-     * Provide intervals.
+     * Provides start dates with the expected next date, one week later.
      *
-     * @return array The resulting array.
+     * @return IntervalProvider[] The start dates with their expected next dates.
      */
     public static function provideIntervals(): array
     {

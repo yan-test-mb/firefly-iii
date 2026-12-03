@@ -57,7 +57,6 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
 
     /**
      * Stores the primary currency and the list of journal meta fields that hold dates.
-     *
      */
     public function __construct()
     {

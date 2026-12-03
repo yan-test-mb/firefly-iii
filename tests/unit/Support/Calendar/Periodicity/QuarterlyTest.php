@@ -41,9 +41,9 @@ use FireflyIII\Support\Calendar\Periodicity\Quarterly;
 final class QuarterlyTest extends IntervalTestCase
 {
     /**
-     * Factory.
+     * Returns the Quarterly periodicity under test.
      *
-     * @return Quarterly The resulting Quarterly.
+     * @return Quarterly A new instance of the periodicity.
      */
     public static function factory(): Quarterly
     {
@@ -51,9 +51,9 @@ final class QuarterlyTest extends IntervalTestCase
     }
 
     /**
-     * Provide intervals.
+     * Provides start dates with the expected next date, three months later.
      *
-     * @return array The resulting array.
+     * @return IntervalProvider[] The start dates with their expected next dates.
      */
     public static function provideIntervals(): array
     {

@@ -49,7 +49,6 @@ final class NullArrayObject extends ArrayObject
     /**
      * @param mixed $key
      *
-     *
      * @return mixed The value under the key, or null when the key does not exist.
      */
     #[Override]

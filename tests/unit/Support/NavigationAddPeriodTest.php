@@ -45,12 +45,12 @@ final class NavigationAddPeriodTest extends TestCase
     private Navigation $navigation;
 
     /**
-     * Test given afrequency and skip interval when calculate the date then returns the skipped date successful.
+     * Checks that addPeriod() skips the given number of periods.
      *
-     * @param int $skip Skip.
-     * @param string $frequency Frequency.
-     * @param Carbon $from From.
-     * @param Carbon $expected Expected.
+     * @param int $skip The number of periods to skip.
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
      *
      * @return void Nothing is returned.
      */
@@ -66,9 +66,9 @@ final class NavigationAddPeriodTest extends TestCase
     }
 
     /**
-     * Provide periods with skipping param.
+     * Provides frequencies, skip counts and start dates with the expected date after skipping.
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
      */
     public static function providePeriodsWithSkippingParam(): iterable
     {
@@ -241,11 +241,11 @@ final class NavigationAddPeriodTest extends TestCase
     }
 
     /**
-     * Test given afrequency when calculate the date then returns the expected date successful.
+     * Checks that addPeriod() adds one period for each frequency.
      *
-     * @param string $frequency Frequency.
-     * @param Carbon $from From.
-     * @param Carbon $expected Expected.
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
      *
      * @return void Nothing is returned.
      */
@@ -257,9 +257,9 @@ final class NavigationAddPeriodTest extends TestCase
     }
 
     /**
-     * Provide periods.
+     * Provides period identifiers and start dates with the date one period later.
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
      */
     public static function providePeriods(): iterable
     {
@@ -305,11 +305,11 @@ final class NavigationAddPeriodTest extends TestCase
     }
 
     /**
-     * Test given ainterval when call the next date by interval method then returns the expected date successful.
+     * Checks that nextDateByInterval() returns the next date for each periodicity.
      *
-     * @param Periodicity $periodicity Periodicity.
-     * @param Carbon $from From.
-     * @param Carbon $expected Expected.
+     * @param Periodicity $periodicity The periodicity to calculate the next date with.
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
      *
      * @return void Nothing is returned.
      */
@@ -324,9 +324,9 @@ final class NavigationAddPeriodTest extends TestCase
     }
 
     /**
-     * Provide frequencies.
+     * Provides periodicities and start dates with the expected next date.
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array{Periodicity, Carbon, Carbon >} The periodicity, start date and expected date, keyed by periodicity or case name.
      */
     public static function provideFrequencies(): iterable
     {
@@ -376,11 +376,11 @@ final class NavigationAddPeriodTest extends TestCase
     }
 
     /**
-     * Test given amonth frequency when calculate the date then returns the last day of month successful.
+     * Checks that adding a month to a date late in the month stops at the last day of the next month.
      *
-     * @param string $frequency Frequency.
-     * @param Carbon $from From.
-     * @param Carbon $expected Expected.
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
      *
      * @return void Nothing is returned.
      */
@@ -392,9 +392,9 @@ final class NavigationAddPeriodTest extends TestCase
     }
 
     /**
-     * Provide month periods.
+     * Provides monthly frequencies and start dates late in the month with the expected date a month later, capped at the month end.
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
      */
     public static function provideMonthPeriods(): iterable
     {

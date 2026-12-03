@@ -44,7 +44,7 @@ final class AboutControllerTest extends TestCase
     private ?User $user = null;
 
     /**
-     * Test given authenticated request returns system information.
+     * Checks that the about endpoint returns the Firefly III version, API version, PHP version, OS and database driver.
      *
      * @return void Nothing is returned.
      */
@@ -57,7 +57,7 @@ final class AboutControllerTest extends TestCase
     }
 
     /**
-     * Test given authenticated request returns user information.
+     * Checks that the about/user endpoint returns the e-mail address and role of the logged-in user.
      *
      * @return void Nothing is returned.
      */

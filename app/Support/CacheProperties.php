@@ -42,7 +42,6 @@ final class CacheProperties
 
     /**
      * Creates the cache key builder, starting with the logged-in user's ID, last activity and anonymous setting.
-     *
      */
     public function __construct()
     {
@@ -56,7 +55,6 @@ final class CacheProperties
 
     /**
      * @param mixed $property
-     *
      *
      * @return void Nothing is returned.
      */
@@ -100,7 +98,6 @@ final class CacheProperties
 
     /**
      * @param mixed $data
-     *
      *
      * @return void Nothing is returned.
      */

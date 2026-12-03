@@ -32,9 +32,9 @@ use FireflyIII\User;
 trait CollectsValues
 {
     /**
-     * User.
+     * Returns the demo user james@firefly.
      *
-     * @return User The resulting User.
+     * @return User The user with e-mail address james@firefly.
      */
     public function user(): User
     {

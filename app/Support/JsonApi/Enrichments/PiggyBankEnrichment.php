@@ -59,7 +59,6 @@ final class PiggyBankEnrichment implements EnrichmentInterface
 
     /**
      * Stores the primary currency and uses today as the date for suggested monthly amounts.
-     *
      */
     public function __construct()
     {

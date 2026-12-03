@@ -41,9 +41,9 @@ use FireflyIII\Support\Calendar\Periodicity\Yearly;
 final class YearlyTest extends IntervalTestCase
 {
     /**
-     * Factory.
+     * Returns the Yearly periodicity under test.
      *
-     * @return Yearly The resulting Yearly.
+     * @return Yearly A new instance of the periodicity.
      */
     public static function factory(): Yearly
     {
@@ -51,9 +51,9 @@ final class YearlyTest extends IntervalTestCase
     }
 
     /**
-     * Provide intervals.
+     * Provides start dates with the expected next date, one year later.
      *
-     * @return array The resulting array.
+     * @return IntervalProvider[] The start dates with their expected next dates.
      */
     public static function provideIntervals(): array
     {

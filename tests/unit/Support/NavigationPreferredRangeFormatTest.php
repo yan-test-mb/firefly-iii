@@ -44,11 +44,11 @@ final class NavigationPreferredRangeFormatTest extends TestCase
     private Navigation $navigation;
 
     /**
-     * Test given start and end dates when call preferred range format then returns the expected format successful.
+     * Checks that preferredRangeFormat() returns the expected period identifier for a date range.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param string $expected Expected.
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
+     * @param string $expected The expected period identifier, such as "1M".
      *
      * @return void Nothing is returned.
      */
@@ -63,9 +63,9 @@ final class NavigationPreferredRangeFormatTest extends TestCase
     }
 
     /**
-     * Provide periods.
+     * Provides date ranges with the period identifier expected for each, such as "1D" or "1M".
      *
-     * @return iterable The resulting iterable.
+     * @return iterable<string, array{Carbon, Carbon, string >} The start, end and expected value, keyed by range length.
      */
     public static function providePeriods(): iterable
     {

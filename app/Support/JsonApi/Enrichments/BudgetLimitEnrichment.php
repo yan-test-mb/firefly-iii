@@ -55,7 +55,6 @@ final class BudgetLimitEnrichment implements EnrichmentInterface
 
     /**
      * Stores the primary currency and whether amounts are converted to it.
-     *
      */
     public function __construct()
     {
