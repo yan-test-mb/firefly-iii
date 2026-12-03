@@ -26,9 +26,9 @@ import i18next from "i18next";
 
 window.enableDates = false;
 
-function selectOrUnselect(e) {
-    e.preventDefault();
-    let button = e.target;
+function selectOrUnselect(event) {
+    event.preventDefault();
+    let button = event.target;
     let holder = document.querySelector('div[data-period="' + button.dataset.period + '"]');
     // console.log("holder", holder.dataset.period);
     let first = holder.querySelector('input[type="checkbox"]');
@@ -69,8 +69,8 @@ let index = function () {
             let list = document.querySelectorAll(".select-all");
             // console.log("List", list);
             if (list.length > 0) {
-                list.forEach((e) => {
-                    e.addEventListener("click", selectOrUnselect);
+                list.forEach((event) => {
+                    event.addEventListener("click", selectOrUnselect);
                 });
             }
         },

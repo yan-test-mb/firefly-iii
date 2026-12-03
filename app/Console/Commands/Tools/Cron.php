@@ -87,7 +87,7 @@ final class Cron extends Command
 
         try {
             $date = new Carbon($this->option('date'));
-        } catch (InvalidArgumentException $e) {
+        } catch (InvalidArgumentException $exception) {
             $this->friendlyError(sprintf('"%s" is not a valid date', $this->option('date')));
         }
         $force       = (bool) $this->option('force');
@@ -98,10 +98,10 @@ final class Cron extends Command
         if (true === AppConfiguration::get('enable_external_rates', config('cer.download_enabled'))->data && ($doAll || $this->option('download-cer'))) {
             try {
                 $this->exchangeRatesCronJob($force, $date);
-            } catch (FireflyException $e) {
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
-                $this->friendlyError($e->getMessage());
+            } catch (FireflyException $exception) {
+                Log::error($exception->getMessage());
+                Log::error($exception->getTraceAsString());
+                $this->friendlyError($exception->getMessage());
             }
         }
 
@@ -109,10 +109,10 @@ final class Cron extends Command
         if ($doAll || $this->option('check-version')) {
             try {
                 $this->checkForUpdates($force);
-            } catch (FireflyException $e) {
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
-                $this->friendlyError($e->getMessage());
+            } catch (FireflyException $exception) {
+                Log::error($exception->getMessage());
+                Log::error($exception->getTraceAsString());
+                $this->friendlyError($exception->getMessage());
             }
         }
 
@@ -120,10 +120,10 @@ final class Cron extends Command
         if ($doAll || $this->option('create-recurring')) {
             try {
                 $this->recurringCronJob($force, $date);
-            } catch (FireflyException $e) {
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
-                $this->friendlyError($e->getMessage());
+            } catch (FireflyException $exception) {
+                Log::error($exception->getMessage());
+                Log::error($exception->getTraceAsString());
+                $this->friendlyError($exception->getMessage());
             }
         }
 
@@ -131,10 +131,10 @@ final class Cron extends Command
         if ($doAll || $this->option('create-auto-budgets')) {
             try {
                 $this->autoBudgetCronJob($force, $date);
-            } catch (FireflyException $e) {
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
-                $this->friendlyError($e->getMessage());
+            } catch (FireflyException $exception) {
+                Log::error($exception->getMessage());
+                Log::error($exception->getTraceAsString());
+                $this->friendlyError($exception->getMessage());
             }
         }
 
@@ -142,20 +142,20 @@ final class Cron extends Command
         if ($doAll || $this->option('send-subscription-warnings')) {
             try {
                 $this->subscriptionWarningCronJob($force, $date);
-            } catch (FireflyException $e) {
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
-                $this->friendlyError($e->getMessage());
+            } catch (FireflyException $exception) {
+                Log::error($exception->getMessage());
+                Log::error($exception->getTraceAsString());
+                $this->friendlyError($exception->getMessage());
             }
         }
         // Fire webhook messages cron job.
         if ($doAll || $this->option('send-webhook-messages')) {
             try {
                 $this->webhookCronJob($force, $date);
-            } catch (FireflyException $e) {
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
-                $this->friendlyError($e->getMessage());
+            } catch (FireflyException $exception) {
+                Log::error($exception->getMessage());
+                Log::error($exception->getTraceAsString());
+                $this->friendlyError($exception->getMessage());
             }
         }
 

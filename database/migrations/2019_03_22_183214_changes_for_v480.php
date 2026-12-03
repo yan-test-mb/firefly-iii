@@ -47,8 +47,8 @@ return new class extends Migration {
                     if ('sqlite' !== config('database.default')) {
                         try {
                             $table->dropForeign('transaction_journals_transaction_group_id_foreign');
-                        } catch (QueryException $e) {
-                            app('log')->error(sprintf('Could not drop foreign ID: %s', $e->getMessage()));
+                        } catch (QueryException $exception) {
+                            app('log')->error(sprintf('Could not drop foreign ID: %s', $exception->getMessage()));
                             app('log')->error(
                                 'If the foreign ID does not exist (see error), this is not an problem. Otherwise, please open a GitHub discussion.'
                             );
@@ -57,13 +57,13 @@ return new class extends Migration {
 
                     try {
                         $table->dropColumn('transaction_group_id');
-                    } catch (QueryException $e) {
-                        app('log')->error(sprintf('Could not drop column: %s', $e->getMessage()));
+                    } catch (QueryException $exception) {
+                        app('log')->error(sprintf('Could not drop column: %s', $exception->getMessage()));
                         app('log')->error('If the column does not exist, this is not an problem. Otherwise, please open a GitHub discussion.');
                     }
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -74,13 +74,13 @@ return new class extends Migration {
                 Schema::table('rule_groups', static function (Blueprint $table): void {
                     try {
                         $table->dropColumn('stop_processing');
-                    } catch (QueryException $e) {
-                        app('log')->error(sprintf('Could not drop column: %s', $e->getMessage()));
+                    } catch (QueryException $exception) {
+                        app('log')->error(sprintf('Could not drop column: %s', $exception->getMessage()));
                         app('log')->error('If the column does not exist, this is not an problem. Otherwise, please open a GitHub discussion.');
                     }
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -91,13 +91,13 @@ return new class extends Migration {
                 Schema::table('users', static function (Blueprint $table): void {
                     try {
                         $table->dropColumn('mfa_secret');
-                    } catch (QueryException $e) {
-                        app('log')->error(sprintf('Could not drop column: %s', $e->getMessage()));
+                    } catch (QueryException $exception) {
+                        app('log')->error(sprintf('Could not drop column: %s', $exception->getMessage()));
                         app('log')->error('If the column does not exist, this is not an problem. Otherwise, please open a GitHub discussion.');
                     }
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -122,15 +122,15 @@ return new class extends Migration {
                     // add foreign key for "transaction_group_id"
                     try {
                         $table->foreign('transaction_group_id')->references('id')->on('transaction_groups')->onDelete('cascade');
-                    } catch (QueryException $e) {
-                        app('log')->error(sprintf('Could not create foreign index: %s', $e->getMessage()));
+                    } catch (QueryException $exception) {
+                        app('log')->error(sprintf('Could not create foreign index: %s', $exception->getMessage()));
                         app('log')->error(
                             'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                         );
                     }
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -141,8 +141,8 @@ return new class extends Migration {
                 Schema::table('rule_groups', static function (Blueprint $table): void {
                     $table->boolean('stop_processing')->default(false);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -153,8 +153,8 @@ return new class extends Migration {
                 Schema::table('users', static function (Blueprint $table): void {
                     $table->string('mfa_secret', 50)->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }

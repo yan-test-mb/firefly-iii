@@ -180,8 +180,8 @@ final class CategoryController extends Controller
         $return     = array_values($return);
 
         // order by amount
-        usort($return, static fn (array $a, array $b): int => ((float) $a['entries']['spent'] + (float) $a['entries']['earned'])
-            < ((float) $b['entries']['spent'] + (float) $b['entries']['earned'])
+        usort($return, static fn (array $left, array $right): int => ((float) $left['entries']['spent'] + (float) $left['entries']['earned'])
+            < ((float) $right['entries']['spent'] + (float) $right['entries']['earned'])
                 ? 1
                 : -1);
 

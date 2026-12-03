@@ -107,8 +107,8 @@ final class ValidRecurrenceRepetitionValue implements ValidationRule
 
         try {
             Carbon::createFromFormat('Y-m-d', $dateString);
-        } catch (InvalidArgumentException $e) {
-            Log::debug(sprintf('Could not parse date %s: %s', $dateString, $e->getMessage()));
+        } catch (InvalidArgumentException $exception) {
+            Log::debug(sprintf('Could not parse date %s: %s', $dateString, $exception->getMessage()));
 
             return false;
         }

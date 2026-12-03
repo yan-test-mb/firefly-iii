@@ -213,9 +213,9 @@ final class FireflyValidator extends Validator
         // replace characters outside of ASCI range.
         try {
             $value = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value);
-        } catch (ErrorException $e) {
+        } catch (ErrorException $exception) {
             Log::error(sprintf('Could not convert IBAN "%s" to safe characters. Future steps may fail.', $value));
-            Log::error($e->getMessage());
+            Log::error($exception->getMessage());
         }
         $search  = [' ', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
         $replace = [
@@ -259,10 +259,10 @@ final class FireflyValidator extends Validator
 
         try {
             $checksum = bcmod($iban, '97');
-        } catch (ValueError $e) {
+        } catch (ValueError $exception) {
             $message = sprintf('Could not validate IBAN check value "%s" (IBAN "%s")', $iban, $value);
             Log::error($message);
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getTraceAsString());
 
             return false;
         }
@@ -506,8 +506,8 @@ final class FireflyValidator extends Validator
 
             try {
                 $parser->parseDate($value);
-            } catch (FireflyException $e) {
-                Log::error($e->getMessage());
+            } catch (FireflyException $exception) {
+                Log::error($exception->getMessage());
 
                 return false;
             }

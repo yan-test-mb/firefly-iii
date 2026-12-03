@@ -127,10 +127,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         $dbQuery = $this->user->accounts()
             ->leftJoin('account_meta', 'accounts.id', '=', 'account_meta.account_id')
             ->where('accounts.active', true)
-            ->where(static function (EloquentBuilder $q1) use ($number): void {
+            ->where(static function (EloquentBuilder $firstNestedQuery) use ($number): void {
                 $json = json_encode($number);
-                $q1->where('account_meta.name', '=', 'account_number');
-                $q1->where('account_meta.data', '=', $json);
+                $firstNestedQuery->where('account_meta.name', '=', 'account_number');
+                $firstNestedQuery->where('account_meta.data', '=', $json);
             })
         ;
 
@@ -241,7 +241,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     #[Override]
     public function getAccountsByType(array $types, ?array $sort = [], ?array $filter = [], ?bool $filterActive = null): Collection
     {
-        $res     = array_intersect([
+        $response     = array_intersect([
             AccountTypeEnum::ASSET->value,
             AccountTypeEnum::MORTGAGE->value,
             AccountTypeEnum::LOAN->value,
@@ -297,9 +297,9 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
                         $join->on('account_meta.name', '=', DB::raw("'account_number'"));
                     });
 
-                    $query->where(function (EloquentBuilder $q1) use ($search): void {
-                        $q1->whereLike('account_meta.data', sprintf('%%%s%%', $search));
-                        $q1->orWhereLike('accounts.iban', sprintf('%%%s%%', $search));
+                    $query->where(function (EloquentBuilder $firstNestedQuery) use ($search): void {
+                        $firstNestedQuery->whereLike('account_meta.data', sprintf('%%%s%%', $search));
+                        $firstNestedQuery->orWhereLike('accounts.iban', sprintf('%%%s%%', $search));
                     });
 
                     continue;
@@ -313,7 +313,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         }
 
         if (0 === $sorted) {
-            if (0 !== count($res)) {
+            if (0 !== count($response)) {
                 $query->orderBy('accounts.order', 'ASC');
             }
             $query->orderBy('accounts.active', 'DESC');
@@ -330,7 +330,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     #[Override]
     public function getAccountsByTypeForGroup(array $types, ?array $sort = []): Collection
     {
-        $res     = array_intersect([
+        $response     = array_intersect([
             AccountTypeEnum::ASSET->value,
             AccountTypeEnum::MORTGAGE->value,
             AccountTypeEnum::LOAN->value,
@@ -354,7 +354,7 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         }
 
         if (0 === $sorted) {
-            if (0 !== count($res)) {
+            if (0 !== count($response)) {
                 $query->orderBy('accounts.order', 'ASC');
             }
             $query->orderBy('accounts.active', 'DESC');
@@ -777,8 +777,8 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         ];
         $this->user->accounts()
             ->leftJoin('account_types', 'account_types.id', '=', 'accounts.account_type_id')
-            ->where(function (EloquentBuilder $q1) use ($all): void {
-                $q1->where('accounts.order', '!=', 0)->whereNotIn('account_types.type', $all);
+            ->where(function (EloquentBuilder $firstNestedQuery) use ($all): void {
+                $firstNestedQuery->where('accounts.order', '!=', 0)->whereNotIn('account_types.type', $all);
             })
             ->update(['accounts.order' => 0])
         ;
@@ -853,11 +853,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
             $parts = explode(' ', $query);
             foreach ($parts as $part) {
                 $search = sprintf('%%%s%%', $part);
-                $dbQuery->where(static function (EloquentBuilder $q1) use ($search): void {
-                    $q1->whereLike('accounts.iban', $search);
-                    $q1->orWhere(static function (EloquentBuilder $q2) use ($search): void {
-                        $q2->where('account_meta.name', '=', 'account_number');
-                        $q2->whereLike('account_meta.data', $search);
+                $dbQuery->where(static function (EloquentBuilder $firstNestedQuery) use ($search): void {
+                    $firstNestedQuery->whereLike('accounts.iban', $search);
+                    $firstNestedQuery->orWhere(static function (EloquentBuilder $secondNestedQuery) use ($search): void {
+                        $secondNestedQuery->where('account_meta.name', '=', 'account_number');
+                        $secondNestedQuery->whereLike('account_meta.data', $search);
                     });
                 });
             }

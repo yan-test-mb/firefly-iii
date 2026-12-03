@@ -118,12 +118,12 @@ final class Amount
         if (!$user instanceof User) {
             $pref = $instance->getPreference('convert_to_primary_no_user');
             if (null === $pref) {
-                $res
+                $response
                     = true === Preferences::get('convert_to_primary', false)->data
                     && true === AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data;
-                $instance->setPreference('convert_to_primary_no_user', $res);
+                $instance->setPreference('convert_to_primary_no_user', $response);
 
-                return $res;
+                return $response;
             }
 
             return $pref;
@@ -131,12 +131,12 @@ final class Amount
         $key      = sprintf('convert_to_primary_%d', $user->id);
         $pref     = $instance->getPreference($key);
         if (null === $pref) {
-            $res
+            $response
                 = true === Preferences::getForUser($user, 'convert_to_primary', false)->data
                 && true === AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data;
-            $instance->setPreference($key, $res);
+            $instance->setPreference($key, $response);
 
-            return $res;
+            return $response;
         }
 
         return $pref;
@@ -173,11 +173,11 @@ final class Amount
         $rounded = Steam::bcround($amount, $decimalPlaces);
         $coloured ??= true;
 
-        $fmt     = new NumberFormatter($locale, NumberFormatter::CURRENCY);
-        $fmt->setSymbol(NumberFormatter::CURRENCY_SYMBOL, $symbol);
-        $fmt->setAttribute(NumberFormatter::MIN_FRACTION_DIGITS, $decimalPlaces);
-        $fmt->setAttribute(NumberFormatter::MAX_FRACTION_DIGITS, $decimalPlaces);
-        $result  = (string) $fmt->format((float) $rounded); // intentional float
+        $formatter     = new NumberFormatter($locale, NumberFormatter::CURRENCY);
+        $formatter->setSymbol(NumberFormatter::CURRENCY_SYMBOL, $symbol);
+        $formatter->setAttribute(NumberFormatter::MIN_FRACTION_DIGITS, $decimalPlaces);
+        $formatter->setAttribute(NumberFormatter::MAX_FRACTION_DIGITS, $decimalPlaces);
+        $result  = (string) $formatter->format((float) $rounded); // intentional float
 
         if ($coloured) {
             if (1 === bccomp($rounded, '0')) {
@@ -327,12 +327,12 @@ final class Amount
 
     public function getSystemCurrency(): TransactionCurrency
     {
-        $res = TransactionCurrency::query()->whereNull('deleted_at')->where('code', 'EUR')->first();
-        if (null === $res) {
+        $response = TransactionCurrency::query()->whereNull('deleted_at')->where('code', 'EUR')->first();
+        if (null === $response) {
             throw new FireflyException('Could not find system currency EUR.');
         }
 
-        return $res;
+        return $response;
     }
 
     public function getTransactionCurrencyByCode(string $code): TransactionCurrency
@@ -408,10 +408,10 @@ final class Amount
         $info['n_sep_by_space']    = $this->getLocaleField($info, 'n_sep_by_space');
         $info['p_sep_by_space']    = $this->getLocaleField($info, 'p_sep_by_space');
 
-        $fmt                       = new NumberFormatter($locale, NumberFormatter::CURRENCY);
+        $formatter                       = new NumberFormatter($locale, NumberFormatter::CURRENCY);
 
-        $info['mon_decimal_point'] = $fmt->getSymbol(NumberFormatter::MONETARY_SEPARATOR_SYMBOL);
-        $info['mon_thousands_sep'] = $fmt->getSymbol(NumberFormatter::MONETARY_GROUPING_SEPARATOR_SYMBOL);
+        $info['mon_decimal_point'] = $formatter->getSymbol(NumberFormatter::MONETARY_SEPARATOR_SYMBOL);
+        $info['mon_thousands_sep'] = $formatter->getSymbol(NumberFormatter::MONETARY_GROUPING_SEPARATOR_SYMBOL);
 
         return $info;
     }

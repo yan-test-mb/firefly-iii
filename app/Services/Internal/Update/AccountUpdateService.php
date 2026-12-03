@@ -219,12 +219,12 @@ final class AccountUpdateService
 
     private function getAccountType(string $type): AccountType
     {
-        $res = AccountType::whereType(ucfirst($type))->first();
-        if (null === $res) {
+        $result = AccountType::whereType(ucfirst($type))->first();
+        if (null === $result) {
             throw new FireflyException(sprintf('Account type "%s" not found.', $type));
         }
 
-        return $res;
+        return $result;
     }
 
     private function getTypeIds(array $array): array

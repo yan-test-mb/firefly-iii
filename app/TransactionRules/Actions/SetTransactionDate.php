@@ -62,7 +62,7 @@ final class SetTransactionDate implements ActionInterface
         // needs to be parseable date:
         try {
             $carbon = Carbon::parse($search);
-        } catch (InvalidFormatException $e) {
+        } catch (InvalidFormatException $exception) {
             Log::debug(sprintf(
                 'RuleAction SetTransactionDate failed because the date "%s" is invalid for journal #%d.',
                 $search,

@@ -149,9 +149,9 @@ function catchSubmit() {
     return true;
 }
 
-function preSelectDate(e) {
+function preSelectDate(event) {
     "use strict";
-    let link  = $(e.currentTarget);
+    let link  = $(event.currentTarget);
     var startMoment= moment(link.data('start'), "Y-MM-DD");
     var endMoment= moment(link.data('end'), "Y-MM-DD");
     document.getElementById('dateRange-start').value = startMoment.format("YYYY-MM-DD");

@@ -56,8 +56,8 @@ final class RuleAction extends Model
         try {
             $journal['date'] = $journal['date']->toW3cString();
             $result          = $expr->evaluate($journal);
-        } catch (SyntaxError $e) {
-            Log::error(sprintf('Expression engine failed to evaluate expression "%s" with error "%s".', $this->action_value, $e->getMessage()));
+        } catch (SyntaxError $exception) {
+            Log::error(sprintf('Expression engine failed to evaluate expression "%s" with error "%s".', $this->action_value, $exception->getMessage()));
             $result = (string) $this->action_value;
         }
         Log::debug(sprintf('Expression engine is enabled, result of expression "%s" is "%s".', $this->action_value, $result));

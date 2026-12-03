@@ -129,11 +129,11 @@ final class GroupUpdateService
 
         try {
             $collection = $factory->create($submission);
-        } catch (FireflyException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException(sprintf('Could not create new transaction journal: %s', $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf('Could not create new transaction journal: %s', $exception->getMessage()), 0, $exception);
         }
         $collection->each(static function (TransactionJournal $journal) use ($transactionGroup): void {
             $transactionGroup->transactionJournals()->save($journal);

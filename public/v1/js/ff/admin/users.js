@@ -23,8 +23,8 @@ $(function () {
     $('.delete-invite').on('click', deleteInvite);
 });
 
-function deleteInvite(e) {
-    let link = $(e.currentTarget);
+function deleteInvite(event) {
+    let link = $(event.currentTarget);
 
     $.post(link.attr('href'), {_token: token}).then(function () {
         location.reload();

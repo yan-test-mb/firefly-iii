@@ -119,10 +119,10 @@ final class PiggyBankControllerTest extends TestCase
         if (null === $currency) {
             $currency = TransactionCurrency::create(['code' => 'EUR', 'name' => 'Euro', 'symbol' => '€']);
         }
-        for ($i = 1; $i <= $count; ++$i) {
+        for ($index = 1; $index <= $count; ++$index) {
             $piggyBank = PiggyBank::create([
                 'user_id'                 => $user->id,
-                'name'                    => 'Piggy bank '.$i,
+                'name'                    => 'Piggy bank '.$index,
                 'target_amount'           => 1000,
                 'transaction_currency_id' => $currency->id,
                 'target_date'             => now()->addDays(30),
@@ -131,7 +131,7 @@ final class PiggyBankControllerTest extends TestCase
             ]);
             $account   = Account::create([
                 'user_id'         => $user->id,
-                'name'            => 'Account '.$i,
+                'name'            => 'Account '.$index,
                 'user_group_id'   => $user->user_group_id,
                 'account_type_id' => $type->id,
                 'active'          => 1,

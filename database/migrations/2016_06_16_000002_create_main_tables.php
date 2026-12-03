@@ -108,8 +108,8 @@ return new class extends Migration {
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                     $table->foreign('account_type_id')->references('id')->on('account_types')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'accounts', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'accounts', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -124,8 +124,8 @@ return new class extends Migration {
                     $table->text('data');
                     $table->foreign('account_id')->references('id')->on('accounts')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'account_meta', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'account_meta', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -154,8 +154,8 @@ return new class extends Migration {
                     // link user id to users table
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'attachments', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'attachments', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -185,8 +185,8 @@ return new class extends Migration {
                     // link user id to users table
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'bills', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'bills', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -206,8 +206,8 @@ return new class extends Migration {
                     $table->boolean('encrypted')->default(0);
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'budgets', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'budgets', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -223,8 +223,8 @@ return new class extends Migration {
                     $table->boolean('repeats')->default(0);
                     $table->foreign('budget_id')->references('id')->on('budgets')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'budget_limits', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'budget_limits', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -245,8 +245,8 @@ return new class extends Migration {
                     // link user id to users table
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'categories', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'categories', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -270,8 +270,8 @@ return new class extends Migration {
                     $table->boolean('encrypted')->default(1);
                     $table->foreign('account_id')->references('id')->on('accounts')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'piggy_banks', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'piggy_banks', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -287,8 +287,8 @@ return new class extends Migration {
                     $table->decimal('currentamount', 32, 12);
                     $table->foreign('piggy_bank_id')->references('id')->on('piggy_banks')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'piggy_bank_repetitions', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'piggy_bank_repetitions', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -307,8 +307,8 @@ return new class extends Migration {
 
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'preferences', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'preferences', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -327,8 +327,8 @@ return new class extends Migration {
 
                     $table->primary(['user_id', 'role_id']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'role_user', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'role_user', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -354,8 +354,8 @@ return new class extends Migration {
                     // link user id to users table
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'rule_groups', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'rule_groups', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -379,8 +379,8 @@ return new class extends Migration {
                     // link rule group id to rule group table
                     $table->foreign('rule_group_id')->references('id')->on('rule_groups')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'rules', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'rules', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -401,8 +401,8 @@ return new class extends Migration {
                     // link rule id to rules table
                     $table->foreign('rule_id')->references('id')->on('rules')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'rule_actions', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'rule_actions', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -423,8 +423,8 @@ return new class extends Migration {
                     // link rule id to rules table
                     $table->foreign('rule_id')->references('id')->on('rules')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'rule_triggers', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'rule_triggers', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -451,8 +451,8 @@ return new class extends Migration {
                     // link user id to users table
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'tags', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'tags', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -488,8 +488,8 @@ return new class extends Migration {
                     $table->foreign('bill_id')->references('id')->on('bills')->onDelete('set null');
                     $table->foreign('transaction_currency_id')->references('id')->on('transaction_currencies')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'transaction_journals', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'transaction_journals', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -505,8 +505,8 @@ return new class extends Migration {
                     $table->string('hash', 64);
                     $table->foreign('transaction_journal_id')->references('id')->on('transaction_journals')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'journal_meta', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'journal_meta', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -523,8 +523,8 @@ return new class extends Migration {
                     // unique combi:
                     $table->unique(['tag_id', 'transaction_journal_id']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'tag_transaction_journal', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'tag_transaction_journal', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -538,8 +538,8 @@ return new class extends Migration {
                     $table->foreign('budget_id')->references('id')->on('budgets')->onDelete('cascade');
                     $table->foreign('transaction_journal_id')->references('id')->on('transaction_journals')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'budget_transaction_journal', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'budget_transaction_journal', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -553,8 +553,8 @@ return new class extends Migration {
                     $table->foreign('category_id')->references('id')->on('categories')->onDelete('cascade');
                     $table->foreign('transaction_journal_id')->references('id')->on('transaction_journals')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'category_transaction_journal', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'category_transaction_journal', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -572,8 +572,8 @@ return new class extends Migration {
                     $table->foreign('piggy_bank_id')->references('id')->on('piggy_banks')->onDelete('cascade');
                     $table->foreign('transaction_journal_id')->references('id')->on('transaction_journals')->onDelete('set null');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'piggy_bank_events', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'piggy_bank_events', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -592,8 +592,8 @@ return new class extends Migration {
                     $table->foreign('account_id')->references('id')->on('accounts')->onDelete('cascade');
                     $table->foreign('transaction_journal_id')->references('id')->on('transaction_journals')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'transactions', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'transactions', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -608,8 +608,8 @@ return new class extends Migration {
                     $table->foreign('budget_id')->references('id')->on('budgets')->onDelete('cascade');
                     $table->foreign('transaction_id')->references('id')->on('transactions')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'budget_transaction', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'budget_transaction', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -624,8 +624,8 @@ return new class extends Migration {
                     $table->foreign('category_id')->references('id')->on('categories')->onDelete('cascade');
                     $table->foreign('transaction_id')->references('id')->on('transactions')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'category_transaction', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'category_transaction', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }

@@ -117,13 +117,13 @@ final class RuleControllerTest extends TestCase
             'active'          => 1,
             'stop_processing' => 0,
         ]);
-        for ($i = 1; $i <= $count; ++$i) {
+        for ($index = 1; $index <= $count; ++$index) {
             $rule = Rule::create([
                 'user_id'         => $user->id,
                 'user_group_id'   => $user->user_group_id,
                 'rule_group_id'   => $ruleGroup->id,
-                'title'           => 'Rule '.$i,
-                'description'     => 'Rule '.$i,
+                'title'           => 'Rule '.$index,
+                'description'     => 'Rule '.$index,
                 'order'           => 1,
                 'active'          => 1,
                 'stop_processing' => 0,

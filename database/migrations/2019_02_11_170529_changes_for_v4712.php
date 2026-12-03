@@ -57,8 +57,8 @@ return new class extends Migration {
             Schema::table('transaction_journals', static function (Blueprint $table): void {
                 $table->dateTime('date')->change();
             });
-        } catch (QueryException $e) {
-            app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        } catch (QueryException $exception) {
+            app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
             app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
         }
     }

@@ -261,25 +261,25 @@ let transactions = function () {
                         data.attributes.group_title ?? data.attributes.transactions[0].description;
                     this.entries = parseDownloadedSplits(data.attributes.transactions, parseInt(data.id));
                     // set empty arrays
-                    for (let i = 0; i < this.entries.length; i++) {
-                        this.links[i] = []; // empty set of links.
+                    for (let index = 0; index < this.entries.length; index++) {
+                        this.links[index] = []; // empty set of links.
                     }
 
                     // set amountCurrency.
-                    for (let i in this.formData.enabledCurrencies) {
-                        if (Object.hasOwn(this.formData.enabledCurrencies, i)) {
-                            if (this.formData.enabledCurrencies[i].code === this.entries[0].currency_code) {
-                                this.formData.amountCurrency = this.formData.enabledCurrencies[i];
+                    for (let index in this.formData.enabledCurrencies) {
+                        if (Object.hasOwn(this.formData.enabledCurrencies, index)) {
+                            if (this.formData.enabledCurrencies[index].code === this.entries[0].currency_code) {
+                                this.formData.amountCurrency = this.formData.enabledCurrencies[index];
                             }
                         }
                     }
                     // limit foreignCurrencies to a single one when it's a transfer
                     if ("transfer" === this.groupProperties.transactionType) {
                         this.formData.foreignCurrencies = [];
-                        for (let i in this.formData.enabledCurrencies) {
-                            if (Object.hasOwn(this.formData.enabledCurrencies, i)) {
-                                if (this.formData.enabledCurrencies[i].code === this.entries[0].foreign_currency_code) {
-                                    this.formData.foreignCurrencies.push(this.formData.enabledCurrencies[i]);
+                        for (let index in this.formData.enabledCurrencies) {
+                            if (Object.hasOwn(this.formData.enabledCurrencies, index)) {
+                                if (this.formData.enabledCurrencies[index].code === this.entries[0].foreign_currency_code) {
+                                    this.formData.foreignCurrencies.push(this.formData.enabledCurrencies[index]);
                                 }
                             }
                         }
@@ -292,22 +292,22 @@ let transactions = function () {
                     focusFirstInput();
                     let tagSelect;
                     this.groupProperties.totalAmount = 0;
-                    for (let i in this.entries) {
-                        if (Object.hasOwn(this.entries, i)) {
-                            if ("" !== this.entries[i].amount) {
+                    for (let index in this.entries) {
+                        if (Object.hasOwn(this.entries, index)) {
+                            if ("" !== this.entries[index].amount) {
                                 this.groupProperties.totalAmount =
-                                    this.groupProperties.totalAmount + parseFloat(this.entries[i].amount);
+                                    this.groupProperties.totalAmount + parseFloat(this.entries[index].amount);
                             }
                             // console.log("totalAmount is now", this.groupProperties.totalAmount);
                             // add the tags. This is not done in Alpine itself because the combination between
                             // the Autocomplete library and Alpine breaks for some reason.
-                            tagSelect = document.getElementById("tags_" + i);
+                            tagSelect = document.getElementById("tags_" + index);
                             if (null !== tagSelect) {
                                 // console.log("Is not null.");
-                                for (let j in this.entries[i].tags) {
-                                    if (Object.hasOwn(this.entries[i].tags, j)) {
+                                for (let innerIndex in this.entries[index].tags) {
+                                    if (Object.hasOwn(this.entries[index].tags, innerIndex)) {
                                         tagSelect.options.add(
-                                            new Option(this.entries[i].tags[j], this.entries[i].tags[j], true, true),
+                                            new Option(this.entries[index].tags[innerIndex], this.entries[index].tags[innerIndex], true, true),
                                         );
                                     }
                                 }
@@ -391,9 +391,9 @@ let transactions = function () {
             this.formStates.isSubmitting = true;
 
             // reset all errors in the entries array:
-            for (let i in this.entries) {
-                if (Object.hasOwn(this.entries, i)) {
-                    this.entries[i].errors = defaultErrorSet();
+            for (let index in this.entries) {
+                if (Object.hasOwn(this.entries, index)) {
+                    this.entries[index].errors = defaultErrorSet();
                 }
             }
             // parse transaction:
@@ -432,9 +432,9 @@ let transactions = function () {
                     // process transaction links
                     // submit all transaction links, based on the order of the transaction IDs
                     let transactions = [];
-                    for (let i = 0; i < group.attributes.transactions.length; i++) {
-                        if (Object.hasOwn(group.attributes.transactions, i)) {
-                            transactions.push(parseInt(group.attributes.transactions[i].transaction_journal_id));
+                    for (let index = 0; index < group.attributes.transactions.length; index++) {
+                        if (Object.hasOwn(group.attributes.transactions, index)) {
+                            transactions.push(parseInt(group.attributes.transactions[index].transaction_journal_id));
                         }
                     }
                     this.processTransactionLinks(transactions);

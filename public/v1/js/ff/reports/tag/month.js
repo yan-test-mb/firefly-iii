@@ -24,8 +24,8 @@ $(function () {
     loadAjaxPartial('tagsHolder', tagsUrl);
     loadAjaxPartial('accountPerTagHolder', accountPerTagUrl);
 
-    $.each($('.main_tag_canvas'), function (i, v) {
-        var canvas = $(v);
+    $.each($('.main_tag_canvas'), function (index, element) {
+        var canvas = $(element);
         columnChart(canvas.data('url'), canvas.attr('id'));
     });
 

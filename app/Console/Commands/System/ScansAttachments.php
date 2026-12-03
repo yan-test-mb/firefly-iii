@@ -75,8 +75,8 @@ final class ScansAttachments extends Command
 
             try {
                 $decryptedContent = SafeDecrypter::decryptString($encryptedContent); // verified
-            } catch (DecryptException $e) {
-                Log::error(sprintf('Could not decrypt data of attachment #%d: %s', $attachment->id, $e->getMessage()));
+            } catch (DecryptException $exception) {
+                Log::error(sprintf('Could not decrypt data of attachment #%d: %s', $attachment->id, $exception->getMessage()));
                 $decryptedContent = $encryptedContent;
             }
             $tempFileName     = tempnam(sys_get_temp_dir(), 'FireflyIII');

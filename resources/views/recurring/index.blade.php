@@ -29,83 +29,83 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @foreach($paginator as $rt)
+                            @foreach($paginator as $recurrence)
                                 <tr>
-                                    <td data-value="{{ $rt['title'] }}">
-                                        @if($rt['attachments'] > 0)
+                                    <td data-value="{{ $recurrence['title'] }}">
+                                        @if($recurrence['attachments'] > 0)
                                             <span class="bi bi-paperclip"></span>
                                         @endif
-                                        @if(false === $rt['active'])<s>@endif
-                                            {{ __('firefly.'.$rt['type']) }}:
-                                            <a href="{{ route('recurring.show', $rt['id']) }}">{{ $rt['title'] }}</a>
-                                            @if(false === $rt['active'])</s> ({{ strtolower(__('firefly.inactive')) }})@endif
-                                        @if(strlen($rt['description']) > 0)
-                                            <small><br>{{ $rt['description'] }}</small>
+                                        @if(false === $recurrence['active'])<s>@endif
+                                            {{ __('firefly.'.$recurrence['type']) }}:
+                                            <a href="{{ route('recurring.show', $recurrence['id']) }}">{{ $recurrence['title'] }}</a>
+                                            @if(false === $recurrence['active'])</s> ({{ strtolower(__('firefly.inactive')) }})@endif
+                                        @if(strlen($recurrence['description']) > 0)
+                                            <small><br>{{ $recurrence['description'] }}</small>
                                         @endif
                                     </td>
                                     <td data-value="0">
                                         <ol>
-                                            @foreach($rt['transactions'] as $rtt)
+                                            @foreach($recurrence['transactions'] as $recurrenceTransaction)
                                                 <li>
                                                     {{-- normal amount + comma --}}
-                                                    {!! format_amount_by_symbol($rtt['amount'],$rtt['currency_symbol'],$rtt['currency_decimal_places'])  !!}@if(null === $rtt['foreign_amount']),@endif
+                                                    {!! format_amount_by_symbol($recurrenceTransaction['amount'],$recurrenceTransaction['currency_symbol'],$recurrenceTransaction['currency_decimal_places'])  !!}@if(null === $recurrenceTransaction['foreign_amount']),@endif
 
                                                     {{-- foreign amount + comma --}}
-                                                    @if('' !== (string) $rtt['foreign_amount'])
-                                                        ({!! format_amount_by_symbol($rtt['foreign_amount'],$rtt['foreign_currency_symbol'],$rtt['foreign_currency_decimal_places']) !!}),
+                                                    @if('' !== (string) $recurrenceTransaction['foreign_amount'])
+                                                        ({!! format_amount_by_symbol($recurrenceTransaction['foreign_amount'],$recurrenceTransaction['foreign_currency_symbol'],$recurrenceTransaction['foreign_currency_decimal_places']) !!}),
                                                     @endif
-                                                    <a href="{{ route('accounts.show', $rtt['source_id']) }}">{{ $rtt['source_name'] }}</a>
+                                                    <a href="{{ route('accounts.show', $recurrenceTransaction['source_id']) }}">{{ $recurrenceTransaction['source_name'] }}</a>
                                                     &rarr;
-                                                    <a href="{{ route('accounts.show', $rtt['destination_id']) }}">{{ $rtt['destination_name'] }}</a>
+                                                    <a href="{{ route('accounts.show', $recurrenceTransaction['destination_id']) }}">{{ $recurrenceTransaction['destination_name'] }}</a>
                                                 </li>
                                             @endforeach
                                         </ol>
                                     </td>
                                     <td>
-                                        @if(null !== $rt['repeat_until'] && $today > $rt['repeat_until'])
+                                        @if(null !== $recurrence['repeat_until'] && $today > $recurrence['repeat_until'])
                                             <span class="text-danger">
-                                            {{ trans('firefly.repeat_until_in_past', ['date' => $rt['repeat_until']->isoFormat($monthAndDayFormat)]) }}
+                                            {{ trans('firefly.repeat_until_in_past', ['date' => $recurrence['repeat_until']->isoFormat($monthAndDayFormat)]) }}
                                         </span>
                                         @endif
                                         <ul>
-                                            @foreach($rt['repetitions'] as $rep)
-                                                <li>{{ $rep['description'] }}
-                                                    @if(1 === $rep['skip'])
+                                            @foreach($recurrence['repetitions'] as $repetition)
+                                                <li>{{ $repetition['description'] }}
+                                                    @if(1 === $repetition['skip'])
                                                         ({{ strtolower(trans('firefly.recurring_skips_one')) }}).
                                                     @endif
-                                                    @if($rep['skip'] > 1)
-                                                        ({{ strtolower(trans('firefly.recurring_skips_more', ['count' => $rep['skip']])) }}).
+                                                    @if($repetition['skip'] > 1)
+                                                        ({{ strtolower(trans('firefly.recurring_skips_more', ['count' => $repetition['skip']])) }}).
                                                     @endif
-                                                    @if(3 === $rep['weekend'])
+                                                    @if(3 === $repetition['weekend'])
                                                         <br>{{ __('firefly.will_jump_friday') }}
                                                     @endif
-                                                    @if(4 === $rep['weekend'])
+                                                    @if(4 === $repetition['weekend'])
                                                         <br>{{ __('firefly.will_jump_monday') }}
                                                     @endif
-                                                    @if(2 === $rep['weekend'])
+                                                    @if(2 === $repetition['weekend'])
                                                         <br>{{ __('firefly.except_weekends') }}
                                                     @endif
                                                 </li>
                                             @endforeach
                                         </ul>
                                         <p>
-                                            @if(null === $rt['repeat_until'] && 0 === $rt['repetitions'])
+                                            @if(null === $recurrence['repeat_until'] && 0 === $recurrence['repetitions'])
                                                 {{ __('firefly.recurring_repeats_forever') }}.
                                             @endif
-                                            @if(null !== $rt['repeat_until'] && 0 === $rt['repetitions'])
-                                                {{ trans('firefly.recurring_repeats_until', ['date' => $rt['repeat_until']->isoFormat($monthAndDayFormat)]) }}.
+                                            @if(null !== $recurrence['repeat_until'] && 0 === $recurrence['repetitions'])
+                                                {{ trans('firefly.recurring_repeats_until', ['date' => $recurrence['repeat_until']->isoFormat($monthAndDayFormat)]) }}.
                                             @endif
-                                            @if(null === $rt['repeat_until'] && 0 !== (int)$rt['nr_of_repetitions'])
-                                               {{ trans_choice('firefly.recurring_repeats_x_times', $rt['nr_of_repetitions']) }}.
+                                            @if(null === $recurrence['repeat_until'] && 0 !== (int)$recurrence['nr_of_repetitions'])
+                                               {{ trans_choice('firefly.recurring_repeats_x_times', $recurrence['nr_of_repetitions']) }}.
                                             @endif
                                         </p>
                                     </td>
                                     <td>
                                         <ul>
-                                            @foreach($rt['repetitions'] as $rep)
-                                                @foreach($rep['occurrences'] as $occ)
+                                            @foreach($recurrence['repetitions'] as $repetition)
+                                                @foreach($repetition['occurrences'] as $occurrence)
                                                     @if($loop->index < 2)
-                                                        <li>{{ $occ->isoFormat($monthAndDayFormat) }}</li>
+                                                        <li>{{ $occurrence->isoFormat($monthAndDayFormat) }}</li>
                                                     @endif
                                                 @endforeach
                                             @endforeach
@@ -117,8 +117,8 @@
                                                 {{ __('firefly.actions') }}
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="{{ route('recurring.edit',$rt['id']) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
-                                                <li><a class="dropdown-item text-danger" href="{{ route('recurring.delete',$rt['id']) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
+                                                <li><a class="dropdown-item" href="{{ route('recurring.edit',$recurrence['id']) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-pencil"></span> {{ __('firefly.edit') }}</a></li>
+                                                <li><a class="dropdown-item text-danger" href="{{ route('recurring.delete',$recurrence['id']) }}?_from={{ urlencode($FF3_FROM) }}"><span class="bi bi-trash"></span> {{ __('firefly.delete') }}</a></li>
                                             </ul>
                                         </div>
                                     </td>

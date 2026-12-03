@@ -61,8 +61,8 @@ return new class extends Migration {
 
                     $table->unique(['name', 'outward', 'inward']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "link_types": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "link_types": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -85,8 +85,8 @@ return new class extends Migration {
 
                     $table->unique(['link_type_id', 'source_id', 'destination_id']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "journal_links": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "journal_links": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );

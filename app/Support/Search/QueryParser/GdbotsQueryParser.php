@@ -57,12 +57,12 @@ final class GdbotsQueryParser implements QueryParserInterface
             $nodes  = array_map($this->convertNode(...), $result->getNodes());
 
             return new NodeGroup($nodes);
-        } catch (LogicException|TypeError $e) {
+        } catch (LogicException|TypeError $exception) {
             fwrite(STDERR, "Setting up GdbotsQueryParserTest\n");
-            Log::error($e->getMessage());
+            Log::error($exception->getMessage());
             Log::error(sprintf('Could not parse search: "%s".', $query));
 
-            throw new FireflyException(sprintf('Invalid search value "%s". See the logs.', e($query)), 0, $e);
+            throw new FireflyException(sprintf('Invalid search value "%s". See the logs.', e($query)), 0, $exception);
         }
     }
 

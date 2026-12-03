@@ -10,9 +10,9 @@ export function loadTransactionLinks(index, journalId) {
     new Get().transactionLinks(journalId).then((data) => {
         let links = data.data.data;
         // console.log('Get link info for links.');
-        for (let i = 0; i < links.length; i++) {
-            if (Object.hasOwn(links, i)) {
-                let current = links[i];
+        for (let position = 0; position < links.length; position++) {
+            if (Object.hasOwn(links, position)) {
+                let current = links[position];
                 // console.log('Get link info for link #' + current.id);
                 let direction = parseInt(journalId) === parseInt(current.attributes.inward_id) ? "outward" : "inward";
                 let otherJournal = parseInt(current.attributes.inward_id);
@@ -22,9 +22,9 @@ export function loadTransactionLinks(index, journalId) {
                 new Get().showJournal(otherJournal).then((response) => {
                     let group = response.data.data;
                     let foundJournal = null;
-                    for (let j = 0; j < group.attributes.transactions.length; j++) {
-                        if (Object.hasOwn(group.attributes.transactions, j)) {
-                            let journal = group.attributes.transactions[j];
+                    for (let innerIndex = 0; innerIndex < group.attributes.transactions.length; innerIndex++) {
+                        if (Object.hasOwn(group.attributes.transactions, innerIndex)) {
+                            let journal = group.attributes.transactions[innerIndex];
                             if (parseInt(journal.transaction_journal_id) === otherJournal) {
                                 foundJournal = journal;
                             }

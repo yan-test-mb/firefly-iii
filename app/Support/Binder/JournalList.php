@@ -76,6 +76,6 @@ final class JournalList implements BinderInterface
 
         $list = array_unique(array_map(\intval(...), explode(',', $value)));
 
-        return array_map(fn (int $n): int => clamp($n, 0, 2_147_483_646), $list);
+        return array_map(fn (int $identifier): int => clamp($identifier, 0, 2_147_483_646), $list);
     }
 }

@@ -72,19 +72,19 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     public function createdPreviously(Recurrence $recurrence, Carbon $date): bool
     {
         // if not, loop set and try to read the recurrence_date. If it matches start or end, return it as well.
-        $set = TransactionJournalMeta::query()->where(static function (Builder $q1) use ($recurrence): void {
-            $q1->where('name', 'recurrence_id');
-            $q1->where('data', json_encode((string) $recurrence->id));
+        $set = TransactionJournalMeta::query()->where(static function (Builder $firstNestedQuery) use ($recurrence): void {
+            $firstNestedQuery->where('name', 'recurrence_id');
+            $firstNestedQuery->where('data', json_encode((string) $recurrence->id));
         })->get(['journal_meta.transaction_journal_id']);
 
         // there are X journals made for this recurrence. Any of them meant for today?
         foreach ($set as $journalMeta) {
             $count = TransactionJournalMeta::query()
-                ->where(static function (Builder $q2) use ($date): void {
+                ->where(static function (Builder $secondNestedQuery) use ($date): void {
                     $string = (string) $date;
                     Log::debug(sprintf('Search for date: %s', json_encode($string)));
-                    $q2->where('name', 'recurrence_date');
-                    $q2->where('data', json_encode($string));
+                    $secondNestedQuery->where('name', 'recurrence_date');
+                    $secondNestedQuery->where('data', json_encode($string));
                 })
                 ->where('transaction_journal_id', $journalMeta->transaction_journal_id)
                 ->count()

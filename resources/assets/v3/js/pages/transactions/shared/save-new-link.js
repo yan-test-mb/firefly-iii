@@ -18,8 +18,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function saveNewLink(e) {
-    let index = parseInt(e.currentTarget.dataset.index);
+export function saveNewLink(event) {
+    let index = parseInt(event.currentTarget.dataset.index);
 
     let linkSelect = document.getElementById("link_type_id_" + index);
     let linkType = linkSelect.value;

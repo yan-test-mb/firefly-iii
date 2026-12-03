@@ -100,14 +100,14 @@ final class InstallController extends Controller
 
                 try {
                     $result = $this->executeCommand($command, $parameters);
-                } catch (FireflyException $e) {
-                    Log::error(sprintf('%s when trying %s', $e->getMessage(), $command));
-                    Log::error($e->getTraceAsString());
-                    if (str_contains($e->getMessage(), 'open_basedir restriction in effect')) {
+                } catch (FireflyException $exception) {
+                    Log::error(sprintf('%s when trying %s', $exception->getMessage(), $command));
+                    Log::error($exception->getTraceAsString());
+                    if (str_contains($exception->getMessage(), 'open_basedir restriction in effect')) {
                         $this->lastError = self::BASEDIR_ERROR;
                     }
                     $result          = false;
-                    $this->lastError = sprintf('%s %s', sprintf(self::OTHER_ERROR, $command), $e->getMessage());
+                    $this->lastError = sprintf('%s %s', sprintf(self::OTHER_ERROR, $command), $exception->getMessage());
                 }
                 if (false === $result) {
                     $response['errorMessage'] = $this->lastError;
@@ -123,8 +123,8 @@ final class InstallController extends Controller
                     try {
                         AppConfiguration::set('ff3_version', (string) config('firefly.version'));
                         AppConfiguration::set('ff3_build_time', (int) config('firefly.build_time'));
-                    } catch (FireflyException $e) {
-                        Log::warning($e->getMessage());
+                    } catch (FireflyException $exception) {
+                        Log::warning($exception->getMessage());
                     }
                 }
             }
@@ -167,10 +167,10 @@ final class InstallController extends Controller
                 Artisan::call($command, $args);
                 Log::debug(Artisan::output());
             }
-        } catch (Exception $e) { // intentional generic exception
+        } catch (Exception $exception) { // intentional generic exception
             Cache::clear();
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
         Cache::set($key, Carbon::now()->timestamp);
 

@@ -247,8 +247,8 @@ final class AccountBalanceGrouped
     {
         try {
             $rate = $this->converter->getCurrencyRate($currency, $this->primary, $date);
-        } catch (FireflyException $e) {
-            Log::error($e->getMessage());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getMessage());
             $rate = '1';
         }
 

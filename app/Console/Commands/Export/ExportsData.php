@@ -95,8 +95,8 @@ final class ExportsData extends Command
         // get the options.
         try {
             $options = $this->parseOptions();
-        } catch (FireflyException $e) {
-            $this->friendlyError(sprintf('Could not work with your options: %s', $e));
+        } catch (FireflyException $exception) {
+            $this->friendlyError(sprintf('Could not work with your options: %s', $exception));
 
             return 1;
         }
@@ -126,8 +126,8 @@ final class ExportsData extends Command
         if (0 !== count($data)) {
             try {
                 $this->exportData($options, $data);
-            } catch (FireflyException $e) {
-                $this->friendlyError(sprintf('Could not store data: %s', $e->getMessage()));
+            } catch (FireflyException $exception) {
+                $this->friendlyError(sprintf('Could not store data: %s', $exception->getMessage()));
 
                 $returnCode = 1;
             }
@@ -203,8 +203,8 @@ final class ExportsData extends Command
         if (is_string($this->option($field))) {
             try {
                 $date = Carbon::createFromFormat('!Y-m-d', $this->option($field));
-            } catch (InvalidArgumentException $e) {
-                Log::error($e->getMessage());
+            } catch (InvalidArgumentException $exception) {
+                Log::error($exception->getMessage());
                 $this->friendlyError(sprintf('%s date "%s" must be formatted YYYY-MM-DD. Field will be ignored.', $field, $this->option('start')));
                 $error = true;
             }

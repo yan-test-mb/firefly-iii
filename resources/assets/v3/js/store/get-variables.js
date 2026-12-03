@@ -29,8 +29,8 @@ export function getVariables(preferences) {
     // let fromStore;
 
     // first, check cache if elements are present.
-    for (let i = 0; i < preferences.length; i++) {
-        let name = preferences[i];
+    for (let index = 0; index < preferences.length; index++) {
+        let name = preferences[index];
         // console.log('Now checking ' + name);
         // currently unused, window.X can be used by the blade template
         // to make things available quicker than if the store has to grab it through the API.
@@ -93,9 +93,9 @@ export function getVariables(preferences) {
 
 export function parseResponses(response) {
     let result = {};
-    for (let i in response.data.data) {
-        if (Object.hasOwn(response.data.data, i)) {
-            let current = response.data.data[i];
+    for (let index in response.data.data) {
+        if (Object.hasOwn(response.data.data, index)) {
+            let current = response.data.data[index];
             result[current.attributes.name] = current.attributes.data;
             window.store.set(current.attributes.name, current.attributes.data);
         }

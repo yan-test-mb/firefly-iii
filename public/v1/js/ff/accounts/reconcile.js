@@ -69,9 +69,9 @@ $(function () {
 
 });
 
-function selectAllReconcile(e) {
+function selectAllReconcile(event) {
     // loop all, check.
-    var el = $(e.target);
+    var el = $(event.target);
     var doCheck = true;
     if (el.prop('checked') === true) {
         $('.check_all_btn').prop('checked', true);
@@ -81,8 +81,8 @@ function selectAllReconcile(e) {
         doCheck = false;
     }
 
-    $('.reconcile_checkbox').each(function (i, v) {
-        var check = $(v);
+    $('.reconcile_checkbox').each(function (index, element) {
+        var check = $(element);
         var amount = parseFloat(check.val());
         var journalId = parseInt(check.data('id'));
         var identifier = 'checked_' + journalId;
@@ -115,8 +115,8 @@ function storeReconcile() {
     //console.log('in storeReconcile()');
     // get modal HTML:
     var ids = [];
-    $.each($('.reconcile_checkbox:checked'), function (i, v) {
-        var obj = $(v);
+    $.each($('.reconcile_checkbox:checked'), function (index, element) {
+        var obj = $(element);
         if (obj.data('inrange') === true) {
             //console.log('Added item with amount to list of checked ' + obj.val());
             ids.push(obj.data('id'));
@@ -125,8 +125,8 @@ function storeReconcile() {
         }
     });
     var cleared = [];
-    $.each($('input[class="cleared"]'), function (i, v) {
-        var obj = $(v);
+    $.each($('input[class="cleared"]'), function (index, element) {
+        var obj = $(element);
         //console.log('Added item with amount to list of cleared ' + obj.val());
         // todo here we need to check previous transactions etc.
         cleared.push(obj.data('id'));
@@ -152,9 +152,9 @@ function storeReconcile() {
  * What happens when you check a checkbox:
  * @param e
  */
-function checkReconciledBox(e) {
+function checkReconciledBox(event) {
 
-    var el = $(e.target);
+    var el = $(event.target);
     var amount = parseFloat(el.val());
     var journalId = parseInt(el.data('id'));
     var identifier = 'checked_' + journalId;
@@ -229,8 +229,8 @@ function exceptionHandling() {
  */
 function includeClearedTransactions() {
     console.log('in includeClearedTransactions()');
-    $.each($('input[class="cleared"]'), function (i, v) {
-        var obj = $(v);
+    $.each($('input[class="cleared"]'), function (index, element) {
+        var obj = $(element);
         var amount = parseFloat(obj.val());
         if (obj.data('inrange') === true) {
             console.log('Amount is ' + amount + '  and inrange = true');
@@ -282,8 +282,8 @@ function placeTransactions(data) {
 }
 
 function restoreFromLocalStorage() {
-    $('.reconcile_checkbox').each(function (i, v) {
-        var el = $(v);
+    $('.reconcile_checkbox').each(function (index, element) {
+        var el = $(element);
         var journalId = el.data('id')
         var identifier = 'checked_' + journalId;
         var amount = parseFloat(el.val());

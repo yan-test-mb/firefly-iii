@@ -115,13 +115,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
     #[Override]
     public function getFirstRuleGroup(): RuleGroup
     {
-        /** @var null|RuleGroup $res */
-        $res = $this->user->ruleGroups()->first();
-        if (null === $res) {
+        /** @var null|RuleGroup $result */
+        $result = $this->user->ruleGroups()->first();
+        if (null === $result) {
             throw new FireflyException(sprintf('No rule group found for user #%d', $this->user->id));
         }
 
-        return $res;
+        return $result;
     }
 
     #[Override]

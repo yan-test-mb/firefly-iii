@@ -20,9 +20,9 @@
 
 import Delete from "../../../api/model/transaction-link/delete.js";
 
-export function removeLink(e) {
-    let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
-    let index = parseInt(e.currentTarget.dataset.index);
+export function removeLink(event) {
+    let rowIndex = parseInt(event.currentTarget.dataset.rowIndex);
+    let index = parseInt(event.currentTarget.dataset.index);
     if (0 !== this.links[index][rowIndex].id) {
         // also actually delete it.
         new Delete().delete(this.links[index][rowIndex].id);

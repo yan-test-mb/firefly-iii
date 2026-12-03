@@ -48,11 +48,11 @@ final class ConfigurationController extends Controller
     {
         try {
             $dynamicData = $this->getDynamicConfiguration();
-        } catch (FireflyException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException('200030: Could not load config variables.', 0, $e);
+            throw new FireflyException('200030: Could not load config variables.', 0, $exception);
         }
         $staticData = $this->getStaticConfiguration();
         $return     = [];
@@ -189,8 +189,8 @@ final class ConfigurationController extends Controller
             case 'webhook.triggers':
                 $cases = WebhookTrigger::cases();
                 $data  = [];
-                foreach ($cases as $c) {
-                    $data[$c->name] = $c->value;
+                foreach ($cases as $case) {
+                    $data[$case->name] = $case->value;
                 }
 
                 return $data;
@@ -198,8 +198,8 @@ final class ConfigurationController extends Controller
             case 'webhook.responses':
                 $cases = WebhookResponse::cases();
                 $data  = [];
-                foreach ($cases as $c) {
-                    $data[$c->name] = $c->value;
+                foreach ($cases as $case) {
+                    $data[$case->name] = $case->value;
                 }
 
                 return $data;
@@ -207,8 +207,8 @@ final class ConfigurationController extends Controller
             case 'webhook.deliveries':
                 $cases = WebhookDelivery::cases();
                 $data  = [];
-                foreach ($cases as $c) {
-                    $data[$c->name] = $c->value;
+                foreach ($cases as $case) {
+                    $data[$case->name] = $case->value;
                 }
 
                 return $data;

@@ -205,12 +205,12 @@ final class EditController extends Controller
                     'count'         => $index + 1,
                     'triggers'      => $triggers,
                 ])->render();
-            } catch (Throwable $e) {
-                $message = sprintf('Throwable was thrown in getPreviousTriggers(): %s', $e->getMessage());
+            } catch (Throwable $exception) {
+                $message = sprintf('Throwable was thrown in getPreviousTriggers(): %s', $exception->getMessage());
                 Log::debug($message);
-                Log::error($e->getTraceAsString());
+                Log::error($exception->getTraceAsString());
 
-                throw new FireflyException($message, 0, $e);
+                throw new FireflyException($message, 0, $exception);
             }
             ++$index;
         }

@@ -30,9 +30,9 @@ $(function () {
 });
 
 
-function unreconcile(e) {
-    e.preventDefault();
-    var obj = $(e.currentTarget);
+function unreconcile(event) {
+    event.preventDefault();
+    var obj = $(event.currentTarget);
     $.post(obj.attr('href'), {
         _token: token
     }).done(function () {
@@ -44,9 +44,9 @@ function unreconcile(e) {
     return false
 }
 
-function switchLink(e) {
-    e.preventDefault();
-    var obj = $(e.currentTarget);
+function switchLink(event) {
+    event.preventDefault();
+    var obj = $(event.currentTarget);
     $.post(switchLinkUrl, {
         _token: token,
         id: obj.data('id')
@@ -59,9 +59,9 @@ function switchLink(e) {
     return false
 }
 
-function cloneTransaction(e) {
-    e.preventDefault();
-    var button = $(e.currentTarget);
+function cloneTransaction(event) {
+    event.preventDefault();
+    var button = $(event.currentTarget);
     var groupId = parseInt(button.data('id'));
     $.post(cloneGroupUrl, {
         id: groupId
@@ -74,9 +74,9 @@ function cloneTransaction(e) {
     return false;
 }
 
-function cloneTransactionAndEdit(e) {
-    e.preventDefault();
-    var button = $(e.currentTarget);
+function cloneTransactionAndEdit(event) {
+    event.preventDefault();
+    var button = $(event.currentTarget);
     var groupId = parseInt(button.data('id'));
 
     $.post(cloneAndEditUrl, {

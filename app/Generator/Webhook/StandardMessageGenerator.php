@@ -239,13 +239,13 @@ final class StandardMessageGenerator implements MessageGeneratorInterface
 
                 try {
                     $basicMessage['content'] = $transformer->transformObject($model);
-                } catch (FireflyException $e) {
+                } catch (FireflyException $exception) {
                     Log::error(sprintf(
                         'The transformer could not include the requested transaction group for webhook #%d: %s',
                         $webhook->id,
-                        $e->getMessage()
+                        $exception->getMessage()
                     ));
-                    Log::error($e->getTraceAsString());
+                    Log::error($exception->getTraceAsString());
 
                     return;
                 }

@@ -18,7 +18,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import L from "leaflet";
+import leaflet from "leaflet";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerRetinaIcon from "leaflet/dist/images/marker-icon-2x.png";
 import shadow from "leaflet/dist/images/marker-shadow.png";
@@ -39,18 +39,18 @@ export function renderMap(index, useDefault) {
     // console.log('long', longitude);
     // console.log('zoom', zoomLevel);
 
-    this.maps[index] = L.map(el).setView([latitude, longitude], zoomLevel);
+    this.maps[index] = leaflet.map(el).setView([latitude, longitude], zoomLevel);
     this.maps[index].on("click", this.onMapClick.bind(this));
     this.maps[index].on("zoom", this.onMapZoom.bind(this));
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         referrerPolicy: "origin-when-cross-origin",
         attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(this.maps[index]);
 
     if ("true" === el.dataset.addMarker) {
-        L.Marker.prototype.setIcon(
-            L.icon({
+        leaflet.Marker.prototype.setIcon(
+            leaflet.icon({
                 iconUrl: markerIcon,
                 iconRetinaIcon: markerRetinaIcon,
                 shadowUrl: shadow,
@@ -63,7 +63,7 @@ export function renderMap(index, useDefault) {
         if (Object.hasOwn(this.markers, index)) {
             this.maps[index].removeLayer(this.markers[index]);
         }
-        this.markers[index] = L.marker([latitude, longitude]);
+        this.markers[index] = leaflet.marker([latitude, longitude]);
         this.markers[index].addTo(this.maps[index]);
     }
 }

@@ -38,8 +38,8 @@ trait AmountCollection
      */
     public function amountIs(string $amount): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($amount): void {
-            $q->where('source.amount', Steam::negative($amount));
+        $this->query->where(static function (EloquentBuilder $query) use ($amount): void {
+            $query->where('source.amount', Steam::negative($amount));
         });
 
         return $this;
@@ -47,8 +47,8 @@ trait AmountCollection
 
     public function amountIsNot(string $amount): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($amount): void {
-            $q->where('source.amount', '!=', Steam::negative($amount));
+        $this->query->where(static function (EloquentBuilder $query) use ($amount): void {
+            $query->where('source.amount', '!=', Steam::negative($amount));
         });
 
         return $this;
@@ -59,8 +59,8 @@ trait AmountCollection
      */
     public function amountLess(string $amount): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($amount): void {
-            $q->where('destination.amount', '<=', Steam::positive($amount));
+        $this->query->where(static function (EloquentBuilder $query) use ($amount): void {
+            $query->where('destination.amount', '<=', Steam::positive($amount));
         });
 
         return $this;
@@ -71,8 +71,8 @@ trait AmountCollection
      */
     public function amountMore(string $amount): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($amount): void {
-            $q->where('destination.amount', '>=', Steam::positive($amount));
+        $this->query->where(static function (EloquentBuilder $query) use ($amount): void {
+            $query->where('destination.amount', '>=', Steam::positive($amount));
         });
 
         return $this;
@@ -83,9 +83,9 @@ trait AmountCollection
      */
     public function foreignAmountIs(string $amount): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($amount): void {
-            $q->whereNotNull('source.foreign_amount');
-            $q->where('source.foreign_amount', Steam::negative($amount));
+        $this->query->where(static function (EloquentBuilder $query) use ($amount): void {
+            $query->whereNotNull('source.foreign_amount');
+            $query->where('source.foreign_amount', Steam::negative($amount));
         });
 
         return $this;
@@ -96,9 +96,9 @@ trait AmountCollection
      */
     public function foreignAmountIsNot(string $amount): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($amount): void {
-            $q->whereNull('source.foreign_amount');
-            $q->orWhere('source.foreign_amount', '!=', Steam::negative($amount));
+        $this->query->where(static function (EloquentBuilder $query) use ($amount): void {
+            $query->whereNull('source.foreign_amount');
+            $query->orWhere('source.foreign_amount', '!=', Steam::negative($amount));
         });
 
         return $this;
@@ -109,9 +109,9 @@ trait AmountCollection
      */
     public function foreignAmountLess(string $amount): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($amount): void {
-            $q->whereNotNull('destination.foreign_amount');
-            $q->where('destination.foreign_amount', '<=', Steam::positive($amount));
+        $this->query->where(static function (EloquentBuilder $query) use ($amount): void {
+            $query->whereNotNull('destination.foreign_amount');
+            $query->where('destination.foreign_amount', '<=', Steam::positive($amount));
         });
 
         return $this;
@@ -122,9 +122,9 @@ trait AmountCollection
      */
     public function foreignAmountMore(string $amount): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($amount): void {
-            $q->whereNotNull('destination.foreign_amount');
-            $q->where('destination.foreign_amount', '>=', Steam::positive($amount));
+        $this->query->where(static function (EloquentBuilder $query) use ($amount): void {
+            $query->whereNotNull('destination.foreign_amount');
+            $query->where('destination.foreign_amount', '>=', Steam::positive($amount));
         });
 
         return $this;
@@ -132,8 +132,8 @@ trait AmountCollection
 
     public function hasForeignCurrencyId(): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q): void {
-            $q->whereNotNull('source.foreign_currency_id');
+        $this->query->where(static function (EloquentBuilder $query): void {
+            $query->whereNotNull('source.foreign_currency_id');
         });
 
         return $this;
@@ -141,8 +141,8 @@ trait AmountCollection
 
     public function hasNoForeignCurrencyId(): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q): void {
-            $q->whereNull('source.foreign_currency_id');
+        $this->query->where(static function (EloquentBuilder $query): void {
+            $query->whereNull('source.foreign_currency_id');
         });
 
         return $this;

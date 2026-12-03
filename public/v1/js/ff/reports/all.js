@@ -52,14 +52,14 @@ function createCookie(name, value, days) {
 function readCookie(name) {
     "use strict";
     var nameEQ = encodeURIComponent(name) + "=";
-    var ca = document.cookie.split(';');
-    for (var i = 0; i < ca.length; i++) {
-        var c = ca[i];
-        while (c.charAt(0) === ' ') {
-            c = c.substring(1, c.length);
+    var cookies = document.cookie.split(';');
+    for (var index = 0; index < cookies.length; index++) {
+        var cookie = cookies[index];
+        while (cookie.charAt(0) === ' ') {
+            cookie = cookie.substring(1, cookie.length);
         }
-        if (c.indexOf(nameEQ) === 0) {
-            return decodeURIComponent(c.substring(nameEQ.length, c.length));
+        if (cookie.indexOf(nameEQ) === 0) {
+            return decodeURIComponent(cookie.substring(nameEQ.length, cookie.length));
         }
     }
     return null;
@@ -72,10 +72,10 @@ function triggerInfoClick() {
     $('.firefly-info-button').unbind('click').click(clickInfoButton);
 }
 
-function clickInfoButton(e) {
+function clickInfoButton(event) {
     "use strict";
     // find all data tags, regardless of what they are:
-    var element = $(e.target);
+    var element = $(event.target);
     var attributes = element.data();
 
     // set wait cursor
@@ -130,9 +130,9 @@ function displayAjaxPartial(data, holder) {
     $('.category-chart-activate').unbind('click').on('click', clickCategoryChart);
 }
 
-function clickCategoryChart(e) {
+function clickCategoryChart(event) {
     "use strict";
-    var link = $(e.target);
+    var link = $(event.target);
     var categoryId = link.data('category');
     $('#category_help').remove();
 
@@ -142,9 +142,9 @@ function clickCategoryChart(e) {
     return false;
 }
 
-function clickBudgetChart(e) {
+function clickBudgetChart(event) {
     "use strict";
-    var link = $(e.target);
+    var link = $(event.target);
     var budgetId = link.data('budget');
     var currencyId = parseInt(link.data('currency'));
     $('#budget_help').remove();

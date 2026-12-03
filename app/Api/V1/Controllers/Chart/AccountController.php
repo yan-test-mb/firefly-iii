@@ -146,7 +146,7 @@ final class AccountController extends Controller
         }
         // create array of values to collect.
 
-        $rangeDates        = array_map(static fn (string $d): Carbon => Carbon::createFromFormat('Y-m-d', $d)->startOfDay(), array_keys($range));
+        $rangeDates        = array_map(static fn (string $date): Carbon => Carbon::createFromFormat('Y-m-d', $date)->startOfDay(), array_keys($range));
         $rangeVals         = array_values($range);
         $rangeIdx          = 0;
         $rangeCount        = count($rangeDates);

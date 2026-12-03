@@ -113,8 +113,8 @@ final class CreateController extends Controller
 
         try {
             $currency = $this->repository->store($data);
-        } catch (FireflyException $e) {
-            Log::error($e->getMessage());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getMessage());
             Log::channel('audit')->warning('Could not store (POST) currency without admin rights.', $data);
             $request->session()->flash('error', (string) trans('firefly.could_not_store_currency'));
             $currency = null;

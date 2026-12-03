@@ -308,8 +308,8 @@ final class JournalUpdateService
 
         try {
             $result = $this->getAccount($expectedType, 'destination', $destInfo);
-        } catch (FireflyException $e) {
-            Log::error(sprintf('getValidDestinationAccount() threw unexpected error: %s', $e->getMessage()));
+        } catch (FireflyException $exception) {
+            Log::error(sprintf('getValidDestinationAccount() threw unexpected error: %s', $exception->getMessage()));
             $result = $this->getOriginalDestinationAccount();
         }
         if (null === $result) {
@@ -342,8 +342,8 @@ final class JournalUpdateService
 
         try {
             $result = $this->getAccount($expectedType, 'source', $sourceInfo);
-        } catch (FireflyException $e) {
-            Log::error(sprintf('Cant get the valid source account: %s', $e->getMessage()));
+        } catch (FireflyException $exception) {
+            Log::error(sprintf('Cant get the valid source account: %s', $exception->getMessage()));
 
             $result = $this->getOriginalSourceAccount();
         }
@@ -518,8 +518,8 @@ final class JournalUpdateService
 
         try {
             $amount = $this->getAmount($value);
-        } catch (FireflyException $e) {
-            Log::debug(sprintf('getAmount("%s") returns error: %s', $value, $e->getMessage()));
+        } catch (FireflyException $exception) {
+            Log::debug(sprintf('getAmount("%s") returns error: %s', $value, $exception->getMessage()));
 
             return;
         }
@@ -674,17 +674,17 @@ final class JournalUpdateService
                 // do some parsing.
                 Log::debug(sprintf('Create date value from string "%s".', $value));
                 $this->transactionJournal->date_tz = $value->format('e');
-                $res                               = $value->gt($this->transactionJournal->date);
+                $response                               = $value->gt($this->transactionJournal->date);
                 Log::debug(sprintf('Old date: %s, new date: %s', $this->transactionJournal->date->toW3cString(), $value->toW3cString()));
 
                 /** @var TransactionJournalMetaFactory $factory */
                 $factory                           = app(TransactionJournalMetaFactory::class);
                 $set                               = ['journal' => $this->transactionJournal, 'name' => '_internal_previous_date', 'data' => null];
-                if ($res) {
+                if ($response) {
                     Log::debug('Transaction is set to be AFTER its current date. Save also the "_internal_previous_date"-field.');
                     $set['data'] = clone $this->transactionJournal->date;
                 }
-                if (!$res) {
+                if (!$response) {
                     Log::debug('Transaction is NOT set to be AFTER its current date. Remove the "_internal_previous_date"-field.');
                 }
                 $factory->updateOrCreate($set);
@@ -888,8 +888,8 @@ final class JournalUpdateService
             if ($this->hasFields([$field])) {
                 try {
                     $value = '' === (string) $this->data[$field] ? null : new Carbon($this->data[$field]);
-                } catch (InvalidDateException|InvalidFormatException $e) {
-                    Log::debug(sprintf('%s is not a valid date value: %s', $this->data[$field], $e->getMessage()));
+                } catch (InvalidDateException|InvalidFormatException $exception) {
+                    Log::debug(sprintf('%s is not a valid date value: %s', $this->data[$field], $exception->getMessage()));
 
                     return;
                 }

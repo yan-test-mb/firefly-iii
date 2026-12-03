@@ -62,12 +62,12 @@ final class TransactionCurrencyFactory
                 'decimal_places' => $data['decimal_places'],
                 'enabled'        => false,
             ]);
-        } catch (QueryException $e) {
+        } catch (QueryException $exception) {
             $result = null;
-            Log::error(sprintf('Could not create new currency: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
+            Log::error(sprintf('Could not create new currency: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException('400004: Could not store new currency.', 0, $e);
+            throw new FireflyException('400004: Could not store new currency.', 0, $exception);
         }
 
         return $result;

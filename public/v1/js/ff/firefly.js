@@ -47,8 +47,8 @@ $(function () {
     configAccounting(currencySymbol);
 
     // on submit of logout button:
-    $('.logout-link').click(function (e) {
-        e.preventDefault();
+    $('.logout-link').click(function (event) {
+        event.preventDefault();
         document.getElementById('logout-form').submit();
         return false;
     });
@@ -123,11 +123,11 @@ $(function () {
 
 });
 
-function currencySelect(e) {
+function currencySelect(event) {
     "use strict";
     console.log('In currencySelect() because somebody clicked a .currency-option.');
     // clicked on
-    var target = $(e.target); // target is the <A> tag.
+    var target = $(event.target); // target is the <A> tag.
 
     // name of the field in question:
     var name = target.data('name');
@@ -191,9 +191,9 @@ function listLengthInitial() {
  * @param e
  * @returns {boolean}
  */
-function triggerList(e) {
+function triggerList(event) {
     "use strict";
-    var link = $(e.target);
+    var link = $(event.target);
     var table = $(link.parent().parent().parent().parent());
     if (table.attr('data-hidden') === 'no') {
         // hide all elements, return false.

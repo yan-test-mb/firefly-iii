@@ -106,9 +106,9 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
 
             let datasets = {};
             // loop all collected data.
-            for (let i = 0; i < all.length; i++) {
-                if (Object.hasOwn(all, i)) {
-                    let current = all[i];
+            for (let index = 0; index < all.length; index++) {
+                if (Object.hasOwn(all, index)) {
+                    let current = all[index];
                     let label = current.label + " (" + current.currency_code + ")";
                     //console.log("Now processing", label);
 
@@ -139,8 +139,8 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
                     dus je moet nu vier datasets maken. Die elk 6 entries hebben.
                      */
                     let keys = ["budgeted", "spent", "left", "overspent"];
-                    for (let i in keys) {
-                        let key = keys[i] + current.currency_code;
+                    for (let index in keys) {
+                        let key = keys[index] + current.currency_code;
                         if (!Object.hasOwn(datasets, key)) {
                             datasets[key] = {
                                 label: key,
@@ -149,7 +149,7 @@ function drawMultiCurrencyStackedColumnChart(url, holder, anonymous, colorData) 
                                 yAxisID: "y" + current.currency_code,
                             };
                             // make sure that data set is all zeroes when we start:
-                            for (let j = 0; j < all.length; j++) {
+                            for (let innerIndex = 0; innerIndex < all.length; innerIndex++) {
                                 datasets[key].data.push(0);
                             }
                         }
@@ -323,9 +323,9 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
             let labelCount;
 
             // loop all collected data.
-            for (let i = 0; i < all.length; i++) {
-                if (Object.hasOwn(all, i)) {
-                    let current = all[i];
+            for (let index = 0; index < all.length; index++) {
+                if (Object.hasOwn(all, index)) {
+                    let current = all[index];
                     let currentCurrencyCode = current.currency_code;
                     let currentEntryKey = "entries";
                     if (
@@ -341,15 +341,15 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                     firstScale = "y" + currentCurrencyCode;
                     labelCount = 0;
                     let locale = window.store.get("locale");
-                    if (0 === i) {
-                        for (let j in current[currentEntryKey]) {
-                            if (Object.hasOwn(current[currentEntryKey], j)) {
+                    if (0 === index) {
+                        for (let innerIndex in current[currentEntryKey]) {
+                            if (Object.hasOwn(current[currentEntryKey], innerIndex)) {
                                 labelCount++;
 
                                 // is the marker to be set on this date?
-                                let date = new Date(j);
+                                let date = new Date(innerIndex);
                                 if (drawTodayMarker && isSameDay(date, today)) {
-                                    drawTodayLabel = j;
+                                    drawTodayLabel = innerIndex;
                                     drawTodayIndex = labelCount;
                                 }
                                 // add the label to the array
@@ -368,9 +368,9 @@ function drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, col
                         yAxisID: "y" + currentCurrencyCode,
                     };
                     // add the data to the dataset.
-                    for (let j in current[currentEntryKey]) {
-                        if (Object.hasOwn(current[currentEntryKey], j)) {
-                            dataset.data.push(current[currentEntryKey][j]);
+                    for (let innerIndex in current[currentEntryKey]) {
+                        if (Object.hasOwn(current[currentEntryKey], innerIndex)) {
+                            dataset.data.push(current[currentEntryKey][innerIndex]);
                         }
                     }
                     // add it to the dataset collection.
@@ -584,37 +584,37 @@ const colors = [
 
 function colorizeAllData(data) {
     let transparency = 0.8;
-    for (let i in data.datasets) {
-        if (Object.hasOwn(data.datasets, i)) {
-            let index = i % colors.length;
-            if (data.datasets[i].label.startsWith("budgeted")) {
+    for (let position in data.datasets) {
+        if (Object.hasOwn(data.datasets, position)) {
+            let index = position % colors.length;
+            if (data.datasets[position].label.startsWith("budgeted")) {
                 index = 10;
                 transparency = 0.8;
             }
-            if (data.datasets[i].label.startsWith("overspent")) {
+            if (data.datasets[position].label.startsWith("overspent")) {
                 index = 15;
                 transparency = 0.8;
             }
-            if (data.datasets[i].label.startsWith("spent")) {
+            if (data.datasets[position].label.startsWith("spent")) {
                 index = 15;
                 transparency = 0.8;
             }
-            if (data.datasets[i].label.startsWith("left")) {
+            if (data.datasets[position].label.startsWith("left")) {
                 index = 8;
                 transparency = 0.8;
             }
             let color = colors[index];
             // grab color from colors, use modulo to make sure we don't go out of bounds.
-            data.datasets[i].backgroundColor = "rgba(" + color.join(",") + ", " + transparency + ")";
-            data.datasets[i].borderColor = "rgba(" + color.join(",") + ", 1)";
+            data.datasets[position].backgroundColor = "rgba(" + color.join(",") + ", " + transparency + ")";
+            data.datasets[position].borderColor = "rgba(" + color.join(",") + ", 1)";
         }
     }
     return data;
 }
 
 // https://stackoverflow.com/questions/43855166/how-to-tell-if-two-dates-are-in-the-same-day-or-in-the-same-hour
-function isSameDay(d1, d2) {
-    return d1.getFullYear() === d2.getFullYear() && d1.getMonth() === d2.getMonth() && d1.getDate() === d2.getDate();
+function isSameDay(firstDate, secondDate) {
+    return firstDate.getFullYear() === secondDate.getFullYear() && firstDate.getMonth() === secondDate.getMonth() && firstDate.getDate() === secondDate.getDate();
 }
 
 function formatLabel(str, maxWidth) {

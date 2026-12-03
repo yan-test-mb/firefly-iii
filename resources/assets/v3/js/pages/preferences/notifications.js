@@ -123,12 +123,12 @@ let index = function () {
                         });
                         this.loadingNotifications = false;
                         this.$watch("notifications", (newValue, oldValue) => {
-                            for (let i = 0; i < newValue.length; i++) {
-                                if (newValue[i].enabled !== oldValue[i].enabled) {
+                            for (let position = 0; position < newValue.length; position++) {
+                                if (newValue[position].enabled !== oldValue[position].enabled) {
                                     // show "saved" message, then fade out:
-                                    const key = "notification_" + newValue[i].key;
-                                    new Post().post(key, newValue[i].enabled);
-                                    this.showIcon(newValue[i].key);
+                                    const key = "notification_" + newValue[position].key;
+                                    new Post().post(key, newValue[position].enabled);
+                                    this.showIcon(newValue[position].key);
                                 }
                             }
                         });
@@ -175,11 +175,11 @@ let index = function () {
                 //console.log("Channels", this.channels);
             });
         },
-        testChannel(e) {
+        testChannel(event) {
             this.success_message = "";
             this.error_message = "";
-            const channel = e.currentTarget.dataset.channel;
-            const target = e.currentTarget;
+            const channel = event.currentTarget.dataset.channel;
+            const target = event.currentTarget;
             target.disabled = true;
             new Notifications()
                 .testNotification(channel)

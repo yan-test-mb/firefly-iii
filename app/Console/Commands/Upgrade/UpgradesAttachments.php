@@ -62,25 +62,25 @@ final class UpgradesAttachments extends Command
         $attachments = Attachment::get();
         $count       = 0;
 
-        /** @var Attachment $att */
-        foreach ($attachments as $att) {
+        /** @var Attachment $attachment */
+        foreach ($attachments as $attachment) {
             // move description:
-            $attDescription = (string) $att->description;
+            $attDescription = (string) $attachment->description;
             if ('' !== $attDescription) {
                 // find or create note:
-                $note             = $att->notes()->first();
+                $note             = $attachment->notes()->first();
                 if (null === $note) {
                     $note = new Note();
-                    $note->noteable()->associate($att);
+                    $note->noteable()->associate($attachment);
                 }
                 $note->text       = $attDescription;
                 $note->save();
 
                 // clear description:
-                $att->description = '';
-                $att->save();
+                $attachment->description = '';
+                $attachment->save();
 
-                Log::debug(sprintf('Migrated attachment #%s description to note #%d.', $att->id, $note->id));
+                Log::debug(sprintf('Migrated attachment #%s description to note #%d.', $attachment->id, $note->id));
                 ++$count;
             }
         }

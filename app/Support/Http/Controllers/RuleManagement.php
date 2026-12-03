@@ -53,11 +53,11 @@ trait RuleManagement
                         'oldChecked' => 1 === (int) ($oldAction['stop_processing'] ?? '0'),
                         'count'      => $index + 1,
                     ])->render();
-                } catch (Throwable $e) {
-                    Log::error(sprintf('Throwable was thrown in getPreviousActions(): %s', $e->getMessage()));
-                    Log::error($e->getTraceAsString());
+                } catch (Throwable $exception) {
+                    Log::error(sprintf('Throwable was thrown in getPreviousActions(): %s', $exception->getMessage()));
+                    Log::error($exception->getTraceAsString());
 
-                    throw new FireflyException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
+                    throw new FireflyException(sprintf('Could not render: %s', $exception->getMessage()), 0, $exception);
                 }
                 ++$index;
             }
@@ -95,11 +95,11 @@ trait RuleManagement
                         'count'         => $index + 1,
                         'triggers'      => $triggers,
                     ])->render();
-                } catch (Throwable $e) {
-                    Log::debug(sprintf('Throwable was thrown in getPreviousTriggers(): %s', $e->getMessage()));
-                    Log::error($e->getTraceAsString());
+                } catch (Throwable $exception) {
+                    Log::debug(sprintf('Throwable was thrown in getPreviousTriggers(): %s', $exception->getMessage()));
+                    Log::error($exception->getTraceAsString());
 
-                    throw new FireflyException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
+                    throw new FireflyException(sprintf('Could not render: %s', $exception->getMessage()), 0, $exception);
                 }
                 ++$index;
             }
@@ -138,11 +138,11 @@ trait RuleManagement
                     'count'         => $index + 1,
                     'triggers'      => $triggers,
                 ])->render();
-            } catch (Throwable $e) {
-                Log::debug(sprintf('Throwable was thrown in getPreviousTriggers(): %s', $e->getMessage()));
-                Log::error($e->getTraceAsString());
+            } catch (Throwable $exception) {
+                Log::debug(sprintf('Throwable was thrown in getPreviousTriggers(): %s', $exception->getMessage()));
+                Log::error($exception->getTraceAsString());
 
-                throw new FireflyException(sprintf('Could not render: %s', $e->getMessage()), 0, $e);
+                throw new FireflyException(sprintf('Could not render: %s', $exception->getMessage()), 0, $exception);
             }
             ++$index;
         }

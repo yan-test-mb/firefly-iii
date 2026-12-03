@@ -129,9 +129,9 @@ final class ForcesDecimalSize extends Command
             ->where('account_meta.name', 'currency_id')
             ->where('account_meta.data', json_encode((string) $currency->id))
         ;
-        $query->where(static function (Builder $q) use ($fields, $currency, $operator, $cast, $regularExpression): void {
+        $query->where(static function (Builder $subQuery) use ($fields, $currency, $operator, $cast, $regularExpression): void {
             foreach ($fields as $field) {
-                $q->orWhere(
+                $subQuery->orWhere(
                     DB::raw(sprintf('CAST(accounts.%s AS %s)', $field, $cast)),
                     $operator,
                     DB::raw(sprintf($regularExpression, $currency->decimal_places))
@@ -280,10 +280,10 @@ final class ForcesDecimalSize extends Command
 
         /** @var Builder $query */
         $query             = $class::where('transaction_currency_id', $currency->id)
-            ->where(static function (Builder $q) use ($fields, $currency, $operator, $cast, $regularExpression): void {
+            ->where(static function (Builder $subQuery) use ($fields, $currency, $operator, $cast, $regularExpression): void {
                 /** @var string $field */
                 foreach ($fields as $field) {
-                    $q->orWhere(DB::raw(sprintf('CAST(%s AS %s)', $field, $cast)), $operator, DB::raw(sprintf($regularExpression, $currency->decimal_places)));
+                    $subQuery->orWhere(DB::raw(sprintf('CAST(%s AS %s)', $field, $cast)), $operator, DB::raw(sprintf($regularExpression, $currency->decimal_places)));
                 }
             })
         ;
@@ -329,9 +329,9 @@ final class ForcesDecimalSize extends Command
             ->leftJoin('account_meta', 'accounts.id', '=', 'account_meta.account_id')
             ->where('account_meta.name', 'currency_id')
             ->where('account_meta.data', json_encode((string) $currency->id))
-            ->where(static function (Builder $q) use ($fields, $currency, $operator, $cast, $regularExpression): void {
+            ->where(static function (Builder $subQuery) use ($fields, $currency, $operator, $cast, $regularExpression): void {
                 foreach ($fields as $field) {
-                    $q->orWhere(
+                    $subQuery->orWhere(
                         DB::raw(sprintf('CAST(piggy_banks.%s AS %s)', $field, $cast)),
                         $operator,
                         DB::raw(sprintf($regularExpression, $currency->decimal_places))
@@ -382,9 +382,9 @@ final class ForcesDecimalSize extends Command
             ->leftJoin('account_meta', 'accounts.id', '=', 'account_meta.account_id')
             ->where('account_meta.name', 'currency_id')
             ->where('account_meta.data', json_encode((string) $currency->id))
-            ->where(static function (Builder $q) use ($fields, $currency, $cast, $operator, $regularExpression): void {
+            ->where(static function (Builder $subQuery) use ($fields, $currency, $cast, $operator, $regularExpression): void {
                 foreach ($fields as $field) {
-                    $q->orWhere(
+                    $subQuery->orWhere(
                         DB::raw(sprintf('CAST(piggy_bank_events.%s AS %s)', $field, $cast)),
                         $operator,
                         DB::raw(sprintf($regularExpression, $currency->decimal_places))
@@ -442,9 +442,9 @@ final class ForcesDecimalSize extends Command
             ->leftJoin('account_meta', 'accounts.id', '=', 'account_meta.account_id')
             ->where('account_meta.name', 'currency_id')
             ->where('account_meta.data', json_encode((string) $currency->id))
-            ->where(static function (Builder $q) use ($fields, $currency, $operator, $cast, $regularExpression): void {
+            ->where(static function (Builder $subQuery) use ($fields, $currency, $operator, $cast, $regularExpression): void {
                 foreach ($fields as $field) {
-                    $q->orWhere(
+                    $subQuery->orWhere(
                         DB::raw(sprintf('CAST(piggy_bank_repetitions.%s AS %s)', $field, $cast)),
                         $operator,
                         DB::raw(sprintf($regularExpression, $currency->decimal_places))

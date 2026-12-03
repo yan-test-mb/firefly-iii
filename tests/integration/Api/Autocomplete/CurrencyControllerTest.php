@@ -133,12 +133,12 @@ final class CurrencyControllerTest extends TestCase
 
     private function createTestCurrencies(int $count, bool $enabled): void
     {
-        for ($i = 1; $i <= $count; ++$i) {
+        for ($index = 1; $index <= $count; ++$index) {
             $currency = TransactionCurrency::create([
-                'name'           => 'Currency '.$i,
-                'code'           => 'CUR'.$i,
-                'symbol'         => 'C'.$i,
-                'decimal_places' => $i,
+                'name'           => 'Currency '.$index,
+                'code'           => 'CUR'.$index,
+                'symbol'         => 'C'.$index,
+                'decimal_places' => $index,
                 'enabled'        => $enabled,
             ]);
         }

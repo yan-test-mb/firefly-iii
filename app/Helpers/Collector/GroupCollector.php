@@ -163,18 +163,18 @@ final class GroupCollector implements GroupCollectorInterface
     #[Override]
     public function descriptionDoesNotEnd(array $array): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($array): void {
-            $q->where(static function (EloquentBuilder $q1) use ($array): void {
+        $this->query->where(static function (EloquentBuilder $subQuery) use ($array): void {
+            $subQuery->where(static function (EloquentBuilder $firstNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%%%s', $word);
-                    $q1->whereNotLike('transaction_journals.description', $keyword);
+                    $firstNestedQuery->whereNotLike('transaction_journals.description', $keyword);
                 }
             });
-            $q->where(static function (EloquentBuilder $q2) use ($array): void {
+            $subQuery->where(static function (EloquentBuilder $secondNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%%%s', $word);
-                    $q2->whereNotLike('transaction_groups.title', $keyword);
-                    $q2->orWhereNull('transaction_groups.title');
+                    $secondNestedQuery->whereNotLike('transaction_groups.title', $keyword);
+                    $secondNestedQuery->orWhereNull('transaction_groups.title');
                 }
             });
         });
@@ -185,18 +185,18 @@ final class GroupCollector implements GroupCollectorInterface
     #[Override]
     public function descriptionDoesNotStart(array $array): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($array): void {
-            $q->where(static function (EloquentBuilder $q1) use ($array): void {
+        $this->query->where(static function (EloquentBuilder $subQuery) use ($array): void {
+            $subQuery->where(static function (EloquentBuilder $firstNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%s%%', $word);
-                    $q1->whereNotLike('transaction_journals.description', $keyword);
+                    $firstNestedQuery->whereNotLike('transaction_journals.description', $keyword);
                 }
             });
-            $q->where(static function (EloquentBuilder $q2) use ($array): void {
+            $subQuery->where(static function (EloquentBuilder $secondNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%s%%', $word);
-                    $q2->whereNotLike('transaction_groups.title', $keyword);
-                    $q2->orWhereNull('transaction_groups.title');
+                    $secondNestedQuery->whereNotLike('transaction_groups.title', $keyword);
+                    $secondNestedQuery->orWhereNull('transaction_groups.title');
                 }
             });
         });
@@ -207,17 +207,17 @@ final class GroupCollector implements GroupCollectorInterface
     #[Override]
     public function descriptionEnds(array $array): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($array): void {
-            $q->where(static function (EloquentBuilder $q1) use ($array): void {
+        $this->query->where(static function (EloquentBuilder $subQuery) use ($array): void {
+            $subQuery->where(static function (EloquentBuilder $firstNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%%%s', $word);
-                    $q1->whereLike('transaction_journals.description', $keyword);
+                    $firstNestedQuery->whereLike('transaction_journals.description', $keyword);
                 }
             });
-            $q->orWhere(static function (EloquentBuilder $q2) use ($array): void {
+            $subQuery->orWhere(static function (EloquentBuilder $secondNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%%%s', $word);
-                    $q2->whereLike('transaction_groups.title', $keyword);
+                    $secondNestedQuery->whereLike('transaction_groups.title', $keyword);
                 }
             });
         });
@@ -228,9 +228,9 @@ final class GroupCollector implements GroupCollectorInterface
     #[Override]
     public function descriptionIs(string $value): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($value): void {
-            $q->where('transaction_journals.description', '=', $value);
-            $q->orWhere('transaction_groups.title', '=', $value);
+        $this->query->where(static function (EloquentBuilder $subQuery) use ($value): void {
+            $subQuery->where('transaction_journals.description', '=', $value);
+            $subQuery->orWhere('transaction_groups.title', '=', $value);
         });
 
         return $this;
@@ -239,11 +239,11 @@ final class GroupCollector implements GroupCollectorInterface
     #[Override]
     public function descriptionIsNot(string $value): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($value): void {
-            $q->where('transaction_journals.description', '!=', $value);
-            $q->where(static function (EloquentBuilder $q2) use ($value): void {
-                $q2->where('transaction_groups.title', '!=', $value);
-                $q2->orWhereNull('transaction_groups.title');
+        $this->query->where(static function (EloquentBuilder $subQuery) use ($value): void {
+            $subQuery->where('transaction_journals.description', '!=', $value);
+            $subQuery->where(static function (EloquentBuilder $secondNestedQuery) use ($value): void {
+                $secondNestedQuery->where('transaction_groups.title', '!=', $value);
+                $secondNestedQuery->orWhereNull('transaction_groups.title');
             });
         });
 
@@ -253,17 +253,17 @@ final class GroupCollector implements GroupCollectorInterface
     #[Override]
     public function descriptionStarts(array $array): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($array): void {
-            $q->where(static function (EloquentBuilder $q1) use ($array): void {
+        $this->query->where(static function (EloquentBuilder $subQuery) use ($array): void {
+            $subQuery->where(static function (EloquentBuilder $firstNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%s%%', $word);
-                    $q1->whereLike('transaction_journals.description', $keyword);
+                    $firstNestedQuery->whereLike('transaction_journals.description', $keyword);
                 }
             });
-            $q->orWhere(static function (EloquentBuilder $q2) use ($array): void {
+            $subQuery->orWhere(static function (EloquentBuilder $secondNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%s%%', $word);
-                    $q2->whereLike('transaction_groups.title', $keyword);
+                    $secondNestedQuery->whereLike('transaction_groups.title', $keyword);
                 }
             });
         });
@@ -306,11 +306,11 @@ final class GroupCollector implements GroupCollectorInterface
     #[Override]
     public function excludeCurrency(TransactionCurrency $currency): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($currency): void {
-            $q->where('source.transaction_currency_id', '!=', $currency->id);
-            $q->where(static function (EloquentBuilder $q2) use ($currency): void {
-                $q2->where('source.foreign_currency_id', '!=', $currency->id);
-                $q2->orWhereNull('source.foreign_currency_id');
+        $this->query->where(static function (EloquentBuilder $subQuery) use ($currency): void {
+            $subQuery->where('source.transaction_currency_id', '!=', $currency->id);
+            $subQuery->where(static function (EloquentBuilder $secondNestedQuery) use ($currency): void {
+                $secondNestedQuery->where('source.foreign_currency_id', '!=', $currency->id);
+                $secondNestedQuery->orWhereNull('source.foreign_currency_id');
             });
         });
 
@@ -320,9 +320,9 @@ final class GroupCollector implements GroupCollectorInterface
     #[Override]
     public function excludeForeignCurrency(TransactionCurrency $currency): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q2) use ($currency): void {
-            $q2->where('source.foreign_currency_id', '!=', $currency->id);
-            $q2->orWhereNull('source.foreign_currency_id');
+        $this->query->where(static function (EloquentBuilder $secondNestedQuery) use ($currency): void {
+            $secondNestedQuery->where('source.foreign_currency_id', '!=', $currency->id);
+            $secondNestedQuery->orWhereNull('source.foreign_currency_id');
         });
 
         return $this;
@@ -367,18 +367,18 @@ final class GroupCollector implements GroupCollectorInterface
             return $this;
         }
         Log::debug(sprintf('%d excluded search words provided.', count($array)));
-        $this->query->where(static function (EloquentBuilder $q) use ($array): void {
-            $q->where(static function (EloquentBuilder $q1) use ($array): void {
+        $this->query->where(static function (EloquentBuilder $subQuery) use ($array): void {
+            $subQuery->where(static function (EloquentBuilder $firstNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%%%s%%', $word);
-                    $q1->whereNotLike('transaction_journals.description', $keyword);
+                    $firstNestedQuery->whereNotLike('transaction_journals.description', $keyword);
                 }
             });
-            $q->where(static function (EloquentBuilder $q2) use ($array): void {
+            $subQuery->where(static function (EloquentBuilder $secondNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%%%s%%', $word);
-                    $q2->whereNotLike('transaction_groups.title', $keyword);
-                    $q2->orWhereNull('transaction_groups.title');
+                    $secondNestedQuery->whereNotLike('transaction_groups.title', $keyword);
+                    $secondNestedQuery->orWhereNull('transaction_groups.title');
                 }
             });
         });
@@ -528,9 +528,9 @@ final class GroupCollector implements GroupCollectorInterface
     #[Override]
     public function setCurrency(TransactionCurrency $currency): GroupCollectorInterface
     {
-        $this->query->where(static function (EloquentBuilder $q) use ($currency): void {
-            $q->where('source.transaction_currency_id', $currency->id);
-            $q->orWhere('source.foreign_currency_id', $currency->id);
+        $this->query->where(static function (EloquentBuilder $subQuery) use ($currency): void {
+            $subQuery->where('source.transaction_currency_id', $currency->id);
+            $subQuery->orWhere('source.foreign_currency_id', $currency->id);
         });
 
         return $this;
@@ -628,17 +628,17 @@ final class GroupCollector implements GroupCollectorInterface
             return $this;
         }
         Log::debug(sprintf('%d word(s) in array', count($array)));
-        $this->query->where(static function (EloquentBuilder $q) use ($array): void {
-            $q->where(static function (EloquentBuilder $q1) use ($array): void {
+        $this->query->where(static function (EloquentBuilder $subQuery) use ($array): void {
+            $subQuery->where(static function (EloquentBuilder $firstNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%%%s%%', $word);
-                    $q1->whereLike('transaction_journals.description', $keyword);
+                    $firstNestedQuery->whereLike('transaction_journals.description', $keyword);
                 }
             });
-            $q->orWhere(static function (EloquentBuilder $q2) use ($array): void {
+            $subQuery->orWhere(static function (EloquentBuilder $secondNestedQuery) use ($array): void {
                 foreach ($array as $word) {
                     $keyword = sprintf('%%%s%%', $word);
-                    $q2->whereLike('transaction_groups.title', $keyword);
+                    $secondNestedQuery->whereLike('transaction_groups.title', $keyword);
                 }
             });
         });
@@ -815,8 +815,8 @@ final class GroupCollector implements GroupCollectorInterface
 
             try {
                 $tagDate = Carbon::parse($newArray['tag_date']);
-            } catch (InvalidFormatException $e) {
-                Log::debug(sprintf('Could not parse date: %s', $e->getMessage()));
+            } catch (InvalidFormatException $exception) {
+                Log::debug(sprintf('Could not parse date: %s', $exception->getMessage()));
             }
 
             $existingJournal['tags'][$tagId] = [
@@ -909,10 +909,10 @@ final class GroupCollector implements GroupCollectorInterface
             $result['date']->setTimezone(config('app.timezone'));
             $result['created_at']->setTimezone(config('app.timezone'));
             $result['updated_at']->setTimezone(config('app.timezone'));
-        } catch (Exception $e) { // intentional generic exception
-            Log::error($e->getMessage());
+        } catch (Exception $exception) { // intentional generic exception
+            Log::error($exception->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         // try to process meta date value (if present)
@@ -940,8 +940,8 @@ final class GroupCollector implements GroupCollectorInterface
 
             try {
                 $tagDate = Carbon::parse($augumentedJournal['tag_date']);
-            } catch (InvalidFormatException $e) {
-                Log::debug(sprintf('Could not parse date: %s', $e->getMessage()));
+            } catch (InvalidFormatException $exception) {
+                Log::debug(sprintf('Could not parse date: %s', $exception->getMessage()));
             }
 
             $result['tags'][$tagId] = [

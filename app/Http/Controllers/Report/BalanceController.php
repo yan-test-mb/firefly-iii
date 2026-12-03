@@ -139,12 +139,12 @@ final class BalanceController extends Controller
         //        print_r($report);exit;
         try {
             $result = view('reports.partials.balance', ['report' => $report])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.balance: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.balance: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return $result;

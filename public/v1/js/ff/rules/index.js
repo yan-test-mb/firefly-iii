@@ -17,7 +17,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-var fixHelper = function (e, tr) {
+var fixHelper = function (event, tr) {
     "use strict";
     var $originals = tr.children();
     var $helper = tr.clone();
@@ -45,21 +45,21 @@ function createCookie(name, value, days) {
 function readCookie(name) {
     "use strict";
     var nameEQ = encodeURIComponent(name) + "=";
-    var ca = document.cookie.split(';');
-    for (var i = 0; i < ca.length; i++) {
-        var c = ca[i];
-        while (c.charAt(0) === ' ') {
-            c = c.substring(1, c.length);
+    var cookies = document.cookie.split(';');
+    for (var card = 0; card < cookies.length; card++) {
+        var cookie = cookies[card];
+        while (cookie.charAt(0) === ' ') {
+            cookie = cookie.substring(1, cookie.length);
         }
-        if (c.indexOf(nameEQ) === 0) {
-            return decodeURIComponent(c.substring(nameEQ.length, c.length));
+        if (cookie.indexOf(nameEQ) === 0) {
+            return decodeURIComponent(cookie.substring(nameEQ.length, cookie.length));
         }
     }
     return null;
 }
 
-function moveRuleGroup(e) {
-    let box = $(e.currentTarget);
+function moveRuleGroup(event) {
+    let box = $(event.currentTarget);
     var direction = box.data('direction');
     var groupId = box.data('id');
 
@@ -72,8 +72,8 @@ function moveRuleGroup(e) {
     return false;
 }
 
-function duplicateRule(e) {
-    let box = $(e.currentTarget);
+function duplicateRule(event) {
+    let box = $(event.currentTarget);
     var ruleId = box.data('id');
     $.post(duplicateRuleUrl, {_token: token, id: ruleId}).then(function () {
         location.reload();
@@ -115,28 +115,28 @@ $(function () {
       );
 
       // show rule triggers
-      $('.rule-triggers-show').click(function (e) {
-          var obj = $(e.currentTarget);
+      $('.rule-triggers-show').click(function (event) {
+          var obj = $(event.currentTarget);
           $('.rule-trigger-list[data-id="' + obj.data('id') + '"]').removeClass('d-none');
           $('.rule-triggers-show[data-id="' + obj.data('id') + '"]').addClass('d-none');
       });
 
-      $('.rule-trigger-list').each(function(i,v) {
-          var obj = $(v);
+      $('.rule-trigger-list').each(function(card,element) {
+          var obj = $(element);
           if(obj.data('count') > 2) {
               obj.addClass('d-none');
               $('.rule-triggers-show[data-id="' + obj.data('id') + '"]').removeClass('d-none');
           }
       });
     // show rule actions
-    $('.rule-actions-show').click(function (e) {
-        var obj = $(e.currentTarget);
+    $('.rule-actions-show').click(function (event) {
+        var obj = $(event.currentTarget);
         $('.rule-action-list[data-id="' + obj.data('id') + '"]').removeClass('d-none');
         $('.rule-actions-show[data-id="' + obj.data('id') + '"]').addClass('d-none');
     });
 
-    $('.rule-action-list').each(function(i,v) {
-        var obj = $(v);
+    $('.rule-action-list').each(function(card,element) {
+        var obj = $(element);
         if(obj.data('count') > 1) {
             obj.addClass('d-none');
             $('.rule-actions-show[data-id="' + obj.data('id') + '"]').removeClass('d-none');
@@ -146,8 +146,8 @@ $(function () {
       $('.move-group').click(moveRuleGroup);
       $('.duplicate-rule').click(duplicateRule);
 
-      $('.rules-card').each(function (i, v) {
-          var box = $(v);
+      $('.rules-card').each(function (card, element) {
+          var box = $(element);
           var groupId = box.data('group');
           var cookieName = 'rule-box-collapse-' + groupId;
           if ('collapsed' === readCookie(cookieName)) {
@@ -158,17 +158,17 @@ $(function () {
           console.log('Card ' + groupId + ' is not collapsed');
       });
 
-      document.querySelectorAll('.rules-card').forEach(function (i) {
-          i.addEventListener('collapsed.lte.card-widget', function (e) {
-              var box = $(e.currentTarget);
+      document.querySelectorAll('.rules-card').forEach(function (card) {
+          card.addEventListener('collapsed.lte.card-widget', function (event) {
+              var box = $(event.currentTarget);
               console.log('Card ' + box.data('group') + ' is now collapsed.');
               var groupId = box.data('group');
               var cookieName = 'rule-box-collapse-' + groupId;
               createCookie(cookieName, 'collapsed', 90);
               //alert('ho!')
           });
-          i.addEventListener('expanded.lte.card-widget', function (e) {
-              var box = $(e.currentTarget);
+          card.addEventListener('expanded.lte.card-widget', function (event) {
+              var box = $(event.currentTarget);
               console.log('Card ' + box.data('group') + ' is now expanded.');
               var groupId = box.data('group');
               var cookieName = 'rule-box-collapse-' + groupId;
@@ -196,8 +196,8 @@ $(function () {
   }
 );
 
-function testRuleTriggers(e) {
-    var obj = $(e.target);
+function testRuleTriggers(event) {
+    var obj = $(event.target);
     var ruleId = parseInt(obj.data('id'));
     var icon = obj;
     if (obj.prop("tagName") === 'A') {
@@ -244,8 +244,8 @@ function sortStop(event, ui) {
     "use strict";
 
     // resort / move rule
-    $.each($('.group-rules'), function (i, v) {
-        $.each($('tr.single-rule', $(v)), function (counter, value) {
+    $.each($('.group-rules'), function (card, element) {
+        $.each($('tr.single-rule', $(element)), function (counter, value) {
             var holder = $(value);
             var position = parseInt(holder.data('position'));
             var ruleGroupId = holder.data('group-id');

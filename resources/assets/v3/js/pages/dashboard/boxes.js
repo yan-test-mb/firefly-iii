@@ -90,9 +90,9 @@ export default () => ({
         let subtitles = {};
         let sumMoneyLeft = 0;
         // process new content:
-        for (const i in data) {
-            if (Object.hasOwn(data, i)) {
-                const current = data[i];
+        for (const index in data) {
+            if (Object.hasOwn(data, index)) {
+                const current = data[index];
                 if (!Object.hasOwn(current, "key")) {
                     continue;
                 }
@@ -164,9 +164,9 @@ export default () => ({
 
         this.noMoneyLeft = sumMoneyLeft <= 0;
         this.noMoneyLeft = this.anonymous ? true : this.noMoneyLeft;
-        for (let i in subtitles) {
-            if (Object.hasOwn(subtitles, i)) {
-                this.balanceBox.subtitles.push(subtitles[i]);
+        for (let index in subtitles) {
+            if (Object.hasOwn(subtitles, index)) {
+                this.balanceBox.subtitles.push(subtitles[index]);
             }
         }
         this.loading = false;

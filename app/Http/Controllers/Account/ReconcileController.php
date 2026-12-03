@@ -265,8 +265,8 @@ final class ReconcileController extends Controller
 
         try {
             $factory->create($submission);
-        } catch (FireflyException $e) {
-            return $e->getMessage();
+        } catch (FireflyException $exception) {
+            return $exception->getMessage();
         }
 
         return '';

@@ -61,12 +61,12 @@ final class RecurrenceFactory
     {
         try {
             $type = $this->findTransactionType(ucfirst((string) $data['recurrence']['type']));
-        } catch (FireflyException $e) {
+        } catch (FireflyException $exception) {
             $message = sprintf('Cannot make a recurring transaction of type "%s"', $data['recurrence']['type']);
             Log::error($message);
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException($message, 0, $e);
+            throw new FireflyException($message, 0, $exception);
         }
         $firstDate         = null;
         $repeatUntil       = null;
@@ -124,14 +124,14 @@ final class RecurrenceFactory
 
         try {
             $this->createTransactions($recurrence, $data['transactions'] ?? []);
-        } catch (FireflyException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
             $recurrence->forceDelete();
-            $message = sprintf('Could not create recurring transaction: %s', $e->getMessage());
+            $message = sprintf('Could not create recurring transaction: %s', $exception->getMessage());
             $this->errors->add('store', $message);
 
-            throw new FireflyException($message, 0, $e);
+            throw new FireflyException($message, 0, $exception);
         }
 
         return $recurrence;

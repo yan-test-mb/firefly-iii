@@ -83,11 +83,11 @@ final class BillFactory
                 'automatch'               => true,
                 'active'                  => $active,
             ]);
-        } catch (QueryException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (QueryException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException('400000: Could not store bill.', 0, $e);
+            throw new FireflyException('400000: Could not store bill.', 0, $exception);
         }
 
         if (array_key_exists('notes', $data)) {

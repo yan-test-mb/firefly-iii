@@ -23,10 +23,10 @@ import formatDate from "../../../util/format-date.js";
 
 export function parseDownloadedSplits(downloads, groupId) {
     let returnArray = [];
-    for (let i in downloads) {
-        if (Object.hasOwn(downloads, i)) {
+    for (let index in downloads) {
+        if (Object.hasOwn(downloads, index)) {
             // we have at least all default values!
-            let download = downloads[i];
+            let download = downloads[index];
             let current = createEmptySplit();
 
             // meta data

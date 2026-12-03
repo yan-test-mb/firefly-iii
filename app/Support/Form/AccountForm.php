@@ -120,11 +120,11 @@ final class AccountForm
                 'options'  => $options,
                 'grouped'  => $grouped,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render assetAccountCheckList(): %s', $e->getMessage()));
-            $html = sprintf('Could not render assetAccountCheckList: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render assetAccountCheckList(): %s', $exception->getMessage()));
+            $html = sprintf('Could not render assetAccountCheckList: %s', $exception->getMessage());
 
-            throw new FireflyException($html, 0, $e);
+            throw new FireflyException($html, 0, $exception);
         }
 
         return $html;

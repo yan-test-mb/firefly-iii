@@ -53,38 +53,38 @@ final class GracefulNotFoundHandler extends ExceptionHandler
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
      */
     #[Override]
-    public function render($request, Throwable $e): Response
+    public function render($request, Throwable $caughtException): Response
     {
         $route = $request->route();
         if (null === $route) {
-            return parent::render($request, $e);
+            return parent::render($request, $caughtException);
         }
         $name  = $route->getName();
         if (!auth()->check()) {
-            return parent::render($request, $e);
+            return parent::render($request, $caughtException);
         }
 
         switch ($name) {
             default:
                 Log::warning(sprintf('GracefulNotFoundHandler cannot handle route with name "%s"', $name));
 
-                return parent::render($request, $e);
+                return parent::render($request, $caughtException);
 
             case 'accounts.show':
             case 'accounts.edit':
             case 'accounts.show.all':
-                return $this->handleAccount($request, $e);
+                return $this->handleAccount($request, $caughtException);
 
             case 'transactions.show':
             case 'transactions.edit':
-                return $this->handleGroup($request, $e);
+                return $this->handleGroup($request, $caughtException);
 
             case 'attachments.show':
             case 'attachments.edit':
             case 'attachments.download':
             case 'attachments.view':
                 // redirect to original attachment holder.
-                return $this->handleAttachment($request, $e);
+                return $this->handleAttachment($request, $caughtException);
 
             case 'bills.show':
             case 'subscriptions.show':
@@ -144,7 +144,7 @@ final class GracefulNotFoundHandler extends ExceptionHandler
                     return redirect(route('index'));
                 }
 
-                return parent::render($request, $e);
+                return parent::render($request, $caughtException);
         }
     }
 

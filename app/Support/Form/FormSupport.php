@@ -54,8 +54,8 @@ trait FormSupport
                 'options'  => $options,
                 'list'     => $list,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render multi-select(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render multi-select(): %s', $exception->getMessage()));
             $html = 'Could not render multi-select.';
         }
 
@@ -83,8 +83,8 @@ trait FormSupport
                 'options'  => $options,
                 'list'     => $list,
             ])->render();
-        } catch (Throwable $e) {
-            Log::debug(sprintf('Could not render select(): %s', $e->getMessage()));
+        } catch (Throwable $exception) {
+            Log::debug(sprintf('Could not render select(): %s', $exception->getMessage()));
             $html = 'Could not render select.';
         }
 

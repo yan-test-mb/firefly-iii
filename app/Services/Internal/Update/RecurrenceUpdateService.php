@@ -319,12 +319,12 @@ final class RecurrenceUpdateService
         $combinations         = [];
         $originalTransactions = $recurrence->recurrenceTransactions()->get()->toArray();
         // First, make sure to loop all existing transactions and match them to a counterpart in the submitted transactions array.
-        foreach ($originalTransactions as $i => $originalTransaction) {
-            foreach ($transactions as $ii => $submittedTransaction) {
+        foreach ($originalTransactions as $index => $originalTransaction) {
+            foreach ($transactions as $innerIndex => $submittedTransaction) {
                 if (array_key_exists('id', $submittedTransaction) && (int) $originalTransaction['id'] === (int) $submittedTransaction['id']) {
                     Log::debug(sprintf('Match original transaction #%d with an entry in the submitted array.', $originalTransaction['id']));
                     $combinations[] = ['original' => $originalTransaction, 'submitted' => $submittedTransaction];
-                    unset($originalTransactions[$i], $transactions[$ii]);
+                    unset($originalTransactions[$index], $transactions[$innerIndex]);
                 }
             }
         }

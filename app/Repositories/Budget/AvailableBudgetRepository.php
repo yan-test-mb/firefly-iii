@@ -128,9 +128,9 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $this->user->availableBudgets()
             ->where('transaction_currency_id', $currency->id)
             // start date OR end date must be the same or equal to start or END respectively.
-            ->where(function ($q1) use ($start, $end): void {
-                $q1->whereBetween('start_date', [$start, $end]);
-                $q1->orWhereBetween('end_date', [$start, $end]);
+            ->where(function ($firstNestedQuery) use ($start, $end): void {
+                $firstNestedQuery->whereBetween('start_date', [$start, $end]);
+                $firstNestedQuery->orWhereBetween('end_date', [$start, $end]);
             })
             ->get(['available_budgets.*'])
         ;
@@ -144,9 +144,9 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
     {
         $query  = $this->user->availableBudgets()->with(['transactionCurrency']);
         if ($start instanceof Carbon && $end instanceof Carbon) {
-            $query->where(static function (Builder $q1) use ($start, $end): void {
-                $q1->where('start_date', '=', $start->format('Y-m-d'));
-                $q1->where('end_date', '=', $end->format('Y-m-d'));
+            $query->where(static function (Builder $firstNestedQuery) use ($start, $end): void {
+                $firstNestedQuery->where('start_date', '=', $start->format('Y-m-d'));
+                $firstNestedQuery->where('end_date', '=', $end->format('Y-m-d'));
             });
         }
         $result = $query->get(['available_budgets.*']);

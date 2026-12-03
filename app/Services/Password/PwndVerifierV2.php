@@ -53,17 +53,17 @@ final class PwndVerifierV2 implements Verifier
 
         try {
             $client = new Client();
-            $res    = $client->request('GET', $url, $opt);
-        } catch (GuzzleException|RequestException $e) {
-            Log::error(sprintf('Could not verify password security: %s', $e->getMessage()));
+            $result    = $client->request('GET', $url, $opt);
+        } catch (GuzzleException|RequestException $exception) {
+            Log::error(sprintf('Could not verify password security: %s', $exception->getMessage()));
 
             return true;
         }
-        Log::debug(sprintf('Status code returned is %d', $res->getStatusCode()));
-        if (404 === $res->getStatusCode()) {
+        Log::debug(sprintf('Status code returned is %d', $result->getStatusCode()));
+        if (404 === $result->getStatusCode()) {
             return true;
         }
-        $strpos = stripos($res->getBody()->getContents(), $rest);
+        $strpos = stripos($result->getBody()->getContents(), $rest);
         if (false === $strpos) {
             Log::debug(sprintf('%s was not found in result body. Return true.', $rest));
 

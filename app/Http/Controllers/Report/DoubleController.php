@@ -103,11 +103,11 @@ final class DoubleController extends Controller
 
         try {
             $result = view('reports.double.partials.avg-expenses', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         return $result;
@@ -154,11 +154,11 @@ final class DoubleController extends Controller
 
         try {
             $result = view('reports.double.partials.avg-income', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         return $result;
@@ -415,11 +415,11 @@ final class DoubleController extends Controller
 
         try {
             $result = view('reports.double.partials.top-expenses', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         return $result;
@@ -464,11 +464,11 @@ final class DoubleController extends Controller
 
         try {
             $result = view('reports.double.partials.top-income', ['result' => $result, 'incomeTopLength' => $incomeTopLength])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $e->getMessage()));
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.budget-period: %s', $exception->getMessage()));
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         return $result;

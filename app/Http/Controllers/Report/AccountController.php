@@ -60,12 +60,12 @@ final class AccountController extends Controller
 
         try {
             $result = view('reports.partials.accounts', ['accountReport' => $accountReport])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Could not render reports.partials.accounts: %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
-            $result = sprintf('Could not render view: %s', $e->getMessage());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Could not render reports.partials.accounts: %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
+            $result = sprintf('Could not render view: %s', $exception->getMessage());
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         $cache->store($result);

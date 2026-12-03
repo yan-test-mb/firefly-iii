@@ -107,11 +107,11 @@ final class TagControllerTest extends TestCase
 
     private function createTestTags(int $count, User $user): void
     {
-        for ($i = 1; $i <= $count; ++$i) {
+        for ($index = 1; $index <= $count; ++$index) {
             $tag = Tag::create([
                 'user_id'       => $user->id,
                 'user_group_id' => $user->user_group_id,
-                'tag'           => 'Tag '.$i,
+                'tag'           => 'Tag '.$index,
                 'tag_mode'      => 'nothing',
             ]);
         }

@@ -354,9 +354,9 @@ let create = function () {
             this.notifications.wait.text = i18next.t("firefly.save_transaction_working");
             this.formStates.isSubmitting = true;
 
-            for (let i in this.entries) {
-                if (Object.hasOwn(this.entries, i)) {
-                    this.entries[i].errors = defaultErrorSet();
+            for (let index in this.entries) {
+                if (Object.hasOwn(this.entries, index)) {
+                    this.entries[index].errors = defaultErrorSet();
                 }
             }
 
@@ -391,9 +391,9 @@ let create = function () {
 
                     // submit all transaction links, based on the order of the transaction IDs
                     let transactions = [];
-                    for (let i = 0; i < group.attributes.transactions.length; i++) {
-                        if (Object.hasOwn(group.attributes.transactions, i)) {
-                            transactions.push(parseInt(group.attributes.transactions[i].transaction_journal_id));
+                    for (let index = 0; index < group.attributes.transactions.length; index++) {
+                        if (Object.hasOwn(group.attributes.transactions, index)) {
+                            transactions.push(parseInt(group.attributes.transactions[index].transaction_journal_id));
                         }
                     }
                     // console.log("Go to process transactions", transactions);

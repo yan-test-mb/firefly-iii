@@ -106,7 +106,7 @@ let edit = function () {
                     this.error_message = error.response.data.message;
                 });
         },
-        submit: function (e) {
+        submit: function (event) {
             // reset messages
             this.error_message = "";
             this.success_message = "";
@@ -150,8 +150,8 @@ let edit = function () {
                     // enable button again
                     document.getElementById("submitButton").disabled = false;
                 });
-            if (e) {
-                e.preventDefault();
+            if (event) {
+                event.preventDefault();
             }
         },
     };

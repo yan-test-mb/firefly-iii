@@ -296,8 +296,8 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
 
         try {
             $journalLink->save();
-        } catch (QueryException $e) {
-            Log::error($e->getMessage());
+        } catch (QueryException $exception) {
+            Log::error($exception->getMessage());
 
             throw new ValidationException('Invalid link.');
         }

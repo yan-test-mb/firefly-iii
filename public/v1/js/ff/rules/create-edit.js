@@ -130,9 +130,9 @@ function addNewAction() {
  *
  * @param e
  */
-function removeTrigger(e) {
+function removeTrigger(event) {
     "use strict";
-    var target = $(e.currentTarget);
+    var target = $(event.currentTarget);
     if (target.prop("tagName") === "SPAN") {
         target = target.parent();
     }
@@ -151,9 +151,9 @@ function removeTrigger(e) {
  *
  * @param e
  */
-function removeAction(e) {
+function removeAction(event) {
     "use strict";
-    var target = $(e.target);
+    var target = $(event.target);
     if (target.prop("tagName") === "SPAN") {
         target = target.parent();
     }
@@ -181,14 +181,14 @@ function onAddNewAction() {
     console.log('Select query is "' + selectQuery + '" and the result length is ' + selectResult.length);
 
     // update all "select action type" dropdown buttons so they will respond correctly
-    selectResult.unbind('change').change(function (e) {
-        var target = $(e.target);
+    selectResult.unbind('change').change(function (event) {
+        var target = $(event.target);
         updateActionInput(target)
     });
 
     // make sure each select thing is triggered at least once.
-    $.each($('.rule-action-holder'), function (i, v) {
-        var holder = $(v);
+    $.each($('.rule-action-holder'), function (index, element) {
+        var holder = $(element);
         var select = holder.find('select');
 
         console.log('Trigger updateActionInput() for select ' + select);
@@ -210,13 +210,13 @@ function onAddNewTrigger() {
     console.log('Select query is "' + selectQuery + '" and the result length is ' + selectResult.length);
 
     // trigger when user changes the trigger type.
-    selectResult.unbind('change').change(function (e) {
-        var target = $(e.target);
+    selectResult.unbind('change').change(function (event) {
+        var target = $(event.target);
         updateTriggerInput(target)
     });
 
-    $.each($('.rule-trigger-holder'), function (i, v) {
-        var holder = $(v);
+    $.each($('.rule-trigger-holder'), function (index, element) {
+        var holder = $(element);
         var select = holder.find('select');
         console.log('Trigger updateTriggerInput() for select ' + select);
         updateTriggerInput(select);
@@ -456,9 +456,9 @@ function createAutoComplete(input, URL) {
                 .then((response) => response.json())
                 .then((data) => {
                     var result = [];
-                    for (var i in data) {
-                        if (data.hasOwnProperty(i)) {
-                            result.push(data[i].name);
+                    for (var index in data) {
+                        if (data.hasOwnProperty(index)) {
+                            result.push(data[index].name);
                         }
                     }
                     // Process data if needed

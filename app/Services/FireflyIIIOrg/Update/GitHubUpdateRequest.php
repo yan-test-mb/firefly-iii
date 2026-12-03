@@ -97,8 +97,8 @@ final class GitHubUpdateRequest implements UpdateRequestInterface
         }
 
         // if not, compare version.
-        $res                  = version_compare($newest['version'], $currentVersion);
-        if ($res < 1) {
+        $result                  = version_compare($newest['version'], $currentVersion);
+        if ($result < 1) {
             $response->setNewVersionAvailable(false);
 
             return $response;
@@ -165,8 +165,8 @@ final class GitHubUpdateRequest implements UpdateRequestInterface
             if (!str_contains($release['version'], 'develop') && !str_contains($latest['version'], 'develop')) {
                 Log::debug('[a] Compare based on version.');
                 // compare version.
-                $res = version_compare($release['version'], $latest['version']);
-                if (1 === $res) {
+                $result = version_compare($release['version'], $latest['version']);
+                if (1 === $result) {
                     Log::debug(sprintf('Version "%s" is newer than version "%s".', $release['version'], $latest['version']));
                     $latest = $release;
                 }
@@ -188,14 +188,14 @@ final class GitHubUpdateRequest implements UpdateRequestInterface
         }
         if (!$this->localDebug) {
             try {
-                $res = $client->get('https://api.github.com/repos/firefly-iii/firefly-iii/releases', $opts);
-            } catch (ClientException|Exception $e) {
-                Log::error($e->getMessage());
+                $result = $client->get('https://api.github.com/repos/firefly-iii/firefly-iii/releases', $opts);
+            } catch (ClientException|Exception $exception) {
+                Log::error($exception->getMessage());
 
                 return [];
             }
             Log::debug('Successfully contacted GitHub');
-            $body = (string) $res->getBody();
+            $body = (string) $result->getBody();
         }
 
         if (!json_validate($body)) {

@@ -21,9 +21,9 @@ import i18next from "i18next";
 
 function cleanupErrors(fullName, shortName, errors) {
     let newErrors = [];
-    for (let i in errors) {
-        if (Object.hasOwn(errors, i)) {
-            newErrors.push(errors[i].replace(fullName, shortName));
+    for (let index in errors) {
+        if (Object.hasOwn(errors, index)) {
+            newErrors.push(errors[index].replace(fullName, shortName));
         }
     }
     return newErrors;

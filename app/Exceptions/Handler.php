@@ -100,122 +100,122 @@ final class Handler extends ExceptionHandler
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
      */
     #[Override]
-    public function render($request, Throwable $e): Response
+    public function render($request, Throwable $caughtException): Response
     {
         $expectsJson = $request->expectsJson();
 
         Log::debug('Now in Handler::render()');
 
-        if ($e instanceof LaravelValidationException && $expectsJson) {
+        if ($caughtException instanceof LaravelValidationException && $expectsJson) {
             // ignore it: controller will handle it.
 
-            Log::debug(sprintf('Return to parent to handle LaravelValidationException(%d)', $e->status));
+            Log::debug(sprintf('Return to parent to handle LaravelValidationException(%d)', $caughtException->status));
 
-            return parent::render($request, $e);
+            return parent::render($request, $caughtException);
         }
-        if ($e instanceof NotFoundHttpException && $expectsJson) {
+        if ($caughtException instanceof NotFoundHttpException && $expectsJson) {
             // JSON error:
             Log::debug('Return JSON not found error.');
 
             return response()->json(['message' => 'Resource not found', 'exception' => 'NotFoundHttpException'], 404);
         }
 
-        if ($e instanceof AuthorizationException && $expectsJson) {
+        if ($caughtException instanceof AuthorizationException && $expectsJson) {
             // somehow Laravel handler does not catch this:
             Log::debug('Return JSON unauthorized error.');
 
-            return response()->json(['message' => $e->getMessage(), 'exception' => 'AuthorizationException'], 401);
+            return response()->json(['message' => $caughtException->getMessage(), 'exception' => 'AuthorizationException'], 401);
         }
 
-        if ($e instanceof AuthenticationException && $expectsJson) {
+        if ($caughtException instanceof AuthenticationException && $expectsJson) {
             // somehow Laravel handler does not catch this:
             Log::debug('Return JSON unauthenticated error.');
 
-            return response()->json(['message' => $e->getMessage(), 'exception' => 'AuthenticationException'], 401);
+            return response()->json(['message' => $caughtException->getMessage(), 'exception' => 'AuthenticationException'], 401);
         }
 
-        if ($e instanceof OAuthServerException && $expectsJson) {
+        if ($caughtException instanceof OAuthServerException && $expectsJson) {
             Log::debug('Return JSON OAuthServerException.');
 
             // somehow Laravel handler does not catch this:
-            return response()->json(['message' => $e->getMessage(), 'exception' => 'OAuthServerException'], 401);
+            return response()->json(['message' => $caughtException->getMessage(), 'exception' => 'OAuthServerException'], 401);
         }
-        if ($e instanceof BadRequestHttpException) {
+        if ($caughtException instanceof BadRequestHttpException) {
             Log::debug('Return JSON BadRequestHttpException.');
 
-            return response()->json(['message' => $e->getMessage(), 'exception' => 'HttpException'], 400);
+            return response()->json(['message' => $caughtException->getMessage(), 'exception' => 'HttpException'], 400);
         }
 
-        if ($e instanceof BadHttpHeaderException) {
+        if ($caughtException instanceof BadHttpHeaderException) {
             // is always API exception.
             Log::debug('Return JSON BadHttpHeaderException.');
 
-            return response()->json(['message' => $e->getMessage(), 'exception' => 'BadHttpHeaderException'], $e->statusCode);
+            return response()->json(['message' => $caughtException->getMessage(), 'exception' => 'BadHttpHeaderException'], $caughtException->statusCode);
         }
-        if (($e instanceof ValidationException || $e instanceof NumberFormatException) && $expectsJson) {
+        if (($caughtException instanceof ValidationException || $caughtException instanceof NumberFormatException) && $expectsJson) {
             $errorCode = 422;
 
             return response()->json([
-                'message' => sprintf('Validation exception: %s', $e->getMessage()),
+                'message' => sprintf('Validation exception: %s', $caughtException->getMessage()),
                 'errors'  => ['field' => 'Field is invalid'],
             ], $errorCode);
         }
 
         if ($expectsJson) {
             $errorCode = 500;
-            $errorCode = $e instanceof MethodNotAllowedHttpException ? 405 : $errorCode;
+            $errorCode = $caughtException instanceof MethodNotAllowedHttpException ? 405 : $errorCode;
 
             $isDebug   = (bool) config('app.debug', false);
             if ($isDebug) {
-                Log::debug(sprintf('Return JSON %s with debug.', $e::class));
+                Log::debug(sprintf('Return JSON %s with debug.', $caughtException::class));
 
                 return response()->json([
-                    'message'   => $e->getMessage(),
-                    'exception' => $e::class,
-                    'line'      => $e->getLine(),
-                    'file'      => $e->getFile(),
-                    'trace'     => $e->getTrace(),
+                    'message'   => $caughtException->getMessage(),
+                    'exception' => $caughtException::class,
+                    'line'      => $caughtException->getLine(),
+                    'file'      => $caughtException->getFile(),
+                    'trace'     => $caughtException->getTrace(),
                 ], $errorCode);
             }
-            Log::debug(sprintf('Return JSON %s.', $e::class));
+            Log::debug(sprintf('Return JSON %s.', $caughtException::class));
 
             return response()->json([
-                'message'   => sprintf('Internal Firefly III Exception: %s', $e->getMessage()),
+                'message'   => sprintf('Internal Firefly III Exception: %s', $caughtException->getMessage()),
                 'exception' => 'UndisclosedException',
             ], $errorCode);
         }
-        if ($e instanceof NotFoundHttpException) {
+        if ($caughtException instanceof NotFoundHttpException) {
             Log::debug('Refer to GracefulNotFoundHandler');
             $handler = app(GracefulNotFoundHandler::class);
 
-            return $handler->render($request, $e);
+            return $handler->render($request, $caughtException);
         }
 
         // special view for database errors with extra instructions
-        if ($e instanceof QueryException) {
+        if ($caughtException instanceof QueryException) {
             Log::debug('Return Firefly III database exception view.');
             $isDebug = config('app.debug');
 
-            return response()->view('errors.DatabaseException', ['exception' => $e, 'debug' => $isDebug], 500);
+            return response()->view('errors.DatabaseException', ['exception' => $caughtException, 'debug' => $isDebug], 500);
         }
-        if ($e instanceof LockedOutException) {
+        if ($caughtException instanceof LockedOutException) {
             Log::debug('Return Firefly III error view.');
             $isDebug = config('app.debug');
 
-            return response()->view('errors.FireflyException', ['exception' => $e, 'debug' => $isDebug], 429);
+            return response()->view('errors.FireflyException', ['exception' => $caughtException, 'debug' => $isDebug], 429);
         }
 
-        if ($e instanceof FireflyException || $e instanceof ErrorException || $e instanceof OAuthServerException) {
+        if ($caughtException instanceof FireflyException || $caughtException instanceof ErrorException || $caughtException instanceof OAuthServerException) {
             Log::debug('Return Firefly III error view.');
             $isDebug = config('app.debug');
 
-            return response()->view('errors.FireflyException', ['exception' => $e, 'debug' => $isDebug], 500);
+            return response()->view('errors.FireflyException', ['exception' => $caughtException, 'debug' => $isDebug], 500);
         }
 
-        Log::debug(sprintf('Error "%s" has no Firefly III treatment, parent will handle.', $e::class));
-        Log::error($e->getMessage());
+        Log::debug(sprintf('Error "%s" has no Firefly III treatment, parent will handle.', $caughtException::class));
+        Log::error($caughtException->getMessage());
 
-        return parent::render($request, $e);
+        return parent::render($request, $caughtException);
     }
 
     /**
@@ -224,12 +224,12 @@ final class Handler extends ExceptionHandler
      * @throws Throwable
      */
     #[Override]
-    public function report(Throwable $e): void
+    public function report(Throwable $caughtException): void
     {
-        self::$lastError = $e;
+        self::$lastError = $caughtException;
         $doMailError     = (bool) config('firefly.send_error_message');
-        if ($this->shouldntReportLocal($e) || !$doMailError) {
-            parent::report($e);
+        if ($this->shouldntReportLocal($caughtException) || !$doMailError) {
+            parent::report($caughtException);
 
             return;
         }
@@ -258,13 +258,13 @@ final class Handler extends ExceptionHandler
         unset($headers['authorization'], $headers['cookie'], $headers['x-csrf-token']);
 
         $data            = [
-            'class'        => $e::class,
-            'errorMessage' => $e->getMessage(),
+            'class'        => $caughtException::class,
+            'errorMessage' => $caughtException->getMessage(),
             'time'         => Carbon::now()->format('r'),
-            'stackTrace'   => $e->getTraceAsString(),
-            'file'         => $e->getFile(),
-            'line'         => $e->getLine(),
-            'code'         => $e->getCode(),
+            'stackTrace'   => $caughtException->getTraceAsString(),
+            'file'         => $caughtException->getFile(),
+            'line'         => $caughtException->getLine(),
+            'code'         => $caughtException->getCode(),
             'version'      => config('firefly.version'),
             'url'          => request()->fullUrl(),
             'userAgent'    => request()->userAgent(),
@@ -279,7 +279,7 @@ final class Handler extends ExceptionHandler
         $job             = new MailError($userData, (string) config('firefly.site_owner'), $ipAddress, $data);
         dispatch($job);
 
-        parent::report($e);
+        parent::report($caughtException);
     }
 
     /**
@@ -316,8 +316,8 @@ final class Handler extends ExceptionHandler
         return null !== $previousHost && $previousHost === $safeHost ? $previous : $safe;
     }
 
-    private function shouldntReportLocal(Throwable $e): bool
+    private function shouldntReportLocal(Throwable $caughtException): bool
     {
-        return null !== Arr::first($this->dontReport, static fn ($type): bool => $e instanceof $type);
+        return null !== Arr::first($this->dontReport, static fn ($type): bool => $caughtException instanceof $type);
     }
 }

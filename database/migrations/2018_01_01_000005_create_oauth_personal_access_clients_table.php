@@ -55,8 +55,8 @@ return new class extends Migration {
                     $table->integer('client_id')->index();
                     $table->timestamps();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "oauth_personal_access_clients": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "oauth_personal_access_clients": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );

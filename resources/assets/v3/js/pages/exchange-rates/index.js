@@ -46,9 +46,9 @@ let index = function () {
         },
         downloadCurrencies: function (page) {
             new Get().list({ enabled: 1, page: page }).then((response) => {
-                for (let i in response.data.data) {
-                    if (Object.hasOwn(response.data.data, i)) {
-                        let current = response.data.data[i];
+                for (let position in response.data.data) {
+                    if (Object.hasOwn(response.data.data, position)) {
+                        let current = response.data.data[position];
                         if (current.attributes.enabled) {
                             let currency = {
                                 id: current.id,

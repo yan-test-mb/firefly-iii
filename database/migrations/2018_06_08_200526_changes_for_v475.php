@@ -76,8 +76,8 @@ return new class extends Migration {
                     $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                     $table->foreign('transaction_type_id')->references('id')->on('transaction_types')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "recurrences": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "recurrences": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -105,8 +105,8 @@ return new class extends Migration {
                     $table->foreign('source_id')->references('id')->on('accounts')->onDelete('cascade');
                     $table->foreign('destination_id')->references('id')->on('accounts')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "recurrences_transactions": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "recurrences_transactions": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -127,8 +127,8 @@ return new class extends Migration {
 
                     $table->foreign('recurrence_id')->references('id')->on('recurrences')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "recurrences_repetitions": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "recurrences_repetitions": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -148,8 +148,8 @@ return new class extends Migration {
 
                     $table->foreign('recurrence_id')->references('id')->on('recurrences')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "recurrences_meta": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "recurrences_meta": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -169,8 +169,8 @@ return new class extends Migration {
 
                     $table->foreign('rt_id')->references('id')->on('recurrences_transactions')->onDelete('cascade');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "rt_meta": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "rt_meta": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );

@@ -52,7 +52,7 @@ final class CorrectsGroupAccounts extends Command
     {
         Log::debug('Start of correction:group-accounts');
         $groups                   = [];
-        //        $res                      = TransactionJournal::query()
+        //        $result                      = TransactionJournal::query()
         //            ->groupBy('transaction_group_id')
         //            ->havingRaw('the_count > 1')
         //            ->get([
@@ -72,7 +72,7 @@ final class CorrectsGroupAccounts extends Command
         ;
 
         //        /** @var TransactionJournal $journal */
-        //        foreach ($res as $journal) {
+        //        foreach ($result as $journal) {
         //            if ((int) $journal->the_count > 1) {
         //                $groups[] = (int) $journal->transaction_group_id;
         //            }

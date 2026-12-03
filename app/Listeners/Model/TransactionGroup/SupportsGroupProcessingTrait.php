@@ -182,8 +182,8 @@ trait SupportsGroupProcessingTrait
         $array   = $entries->toArray();
         $return  = today()->subDay();
         if (count($array) > 0) {
-            usort($array, function (array $a, array $b) {
-                return Carbon::parse($a['data'])->gt(Carbon::parse($b['data']));
+            usort($array, function (array $left, array $right) {
+                return Carbon::parse($left['data'])->gt(Carbon::parse($right['data']));
             });
 
             $date   = Carbon::parse($array[0]['data']);

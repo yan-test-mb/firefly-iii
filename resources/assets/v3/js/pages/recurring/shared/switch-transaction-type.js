@@ -20,15 +20,15 @@
 
 function switchTransactionType(transactionType) {
     let list = document.getElementsByClassName("switch-button");
-    for (let i = 0; i < list.length; i++) {
-        let currentType = list[i].dataset.value;
+    for (let index = 0; index < list.length; index++) {
+        let currentType = list[index].dataset.value;
         if (currentType === transactionType) {
-            list[i].classList.add("btn-primary");
-            list[i].classList.remove("btn-secondary");
+            list[index].classList.add("btn-primary");
+            list[index].classList.remove("btn-secondary");
         }
         if (currentType !== transactionType) {
-            list[i].classList.remove("btn-primary");
-            list[i].classList.add("btn-secondary");
+            list[index].classList.remove("btn-primary");
+            list[index].classList.add("btn-secondary");
         }
     }
     document.querySelector('input[type="hidden"][name="transaction_type"]').value = transactionType;

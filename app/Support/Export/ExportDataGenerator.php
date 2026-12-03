@@ -295,8 +295,8 @@ final class ExportDataGenerator
         // insert the header
         try {
             $csv->insertOne($header);
-        } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+        } catch (CannotInsertRecord $exception) {
+            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $exception->getMessage()), 0, $exception);
         }
 
         // insert all the records
@@ -304,10 +304,10 @@ final class ExportDataGenerator
 
         try {
             $string = $csv->toString();
-        } catch (Exception $e) { // intentional generic exception
-            Log::error($e->getMessage());
+        } catch (Exception $exception) { // intentional generic exception
+            Log::error($exception->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf(self::EXPORT_ERR, $exception->getMessage()), 0, $exception);
         }
 
         return $string;
@@ -366,8 +366,8 @@ final class ExportDataGenerator
         // insert the header
         try {
             $csv->insertOne($header);
-        } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+        } catch (CannotInsertRecord $exception) {
+            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $exception->getMessage()), 0, $exception);
         }
 
         // insert all the records
@@ -375,10 +375,10 @@ final class ExportDataGenerator
 
         try {
             $string = $csv->toString();
-        } catch (Exception $e) { // intentional generic exception
-            Log::error($e->getMessage());
+        } catch (Exception $exception) { // intentional generic exception
+            Log::error($exception->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf(self::EXPORT_ERR, $exception->getMessage()), 0, $exception);
         }
 
         return $string;
@@ -427,8 +427,8 @@ final class ExportDataGenerator
         // insert the header
         try {
             $csv->insertOne($header);
-        } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+        } catch (CannotInsertRecord $exception) {
+            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $exception->getMessage()), 0, $exception);
         }
 
         // insert all the records
@@ -436,10 +436,10 @@ final class ExportDataGenerator
 
         try {
             $string = $csv->toString();
-        } catch (Exception $e) { // intentional generic exception
-            Log::error($e->getMessage());
+        } catch (Exception $exception) { // intentional generic exception
+            Log::error($exception->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf(self::EXPORT_ERR, $exception->getMessage()), 0, $exception);
         }
 
         return $string;
@@ -474,8 +474,8 @@ final class ExportDataGenerator
         // insert the header
         try {
             $csv->insertOne($header);
-        } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+        } catch (CannotInsertRecord $exception) {
+            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $exception->getMessage()), 0, $exception);
         }
 
         // insert all the records
@@ -483,10 +483,10 @@ final class ExportDataGenerator
 
         try {
             $string = $csv->toString();
-        } catch (Exception $e) { // intentional generic exception
-            Log::error($e->getMessage());
+        } catch (Exception $exception) { // intentional generic exception
+            Log::error($exception->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf(self::EXPORT_ERR, $exception->getMessage()), 0, $exception);
         }
 
         return $string;
@@ -556,8 +556,8 @@ final class ExportDataGenerator
         // insert the header
         try {
             $csv->insertOne($header);
-        } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+        } catch (CannotInsertRecord $exception) {
+            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $exception->getMessage()), 0, $exception);
         }
 
         // insert all the records
@@ -565,10 +565,10 @@ final class ExportDataGenerator
 
         try {
             $string = $csv->toString();
-        } catch (Exception $e) { // intentional generic exception
-            Log::error($e->getMessage());
+        } catch (Exception $exception) { // intentional generic exception
+            Log::error($exception->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf(self::EXPORT_ERR, $exception->getMessage()), 0, $exception);
         }
 
         return $string;
@@ -725,8 +725,8 @@ final class ExportDataGenerator
         // insert the header
         try {
             $csv->insertOne($header);
-        } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+        } catch (CannotInsertRecord $exception) {
+            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $exception->getMessage()), 0, $exception);
         }
 
         // insert all the records
@@ -734,10 +734,10 @@ final class ExportDataGenerator
 
         try {
             $string = $csv->toString();
-        } catch (Exception $e) { // intentional generic exception
-            Log::error($e->getMessage());
+        } catch (Exception $exception) { // intentional generic exception
+            Log::error($exception->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf(self::EXPORT_ERR, $exception->getMessage()), 0, $exception);
         }
 
         return $string;
@@ -874,8 +874,8 @@ final class ExportDataGenerator
         // insert the header
         try {
             $csv->insertOne($header);
-        } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+        } catch (CannotInsertRecord $exception) {
+            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $exception->getMessage()), 0, $exception);
         }
 
         // insert all the records
@@ -883,10 +883,10 @@ final class ExportDataGenerator
 
         try {
             $string = $csv->toString();
-        } catch (Exception $e) { // intentional generic exception
-            Log::error($e->getMessage());
+        } catch (Exception $exception) { // intentional generic exception
+            Log::error($exception->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf(self::EXPORT_ERR, $exception->getMessage()), 0, $exception);
         }
 
         return $string;
@@ -932,8 +932,8 @@ final class ExportDataGenerator
         // insert the header
         try {
             $csv->insertOne($header);
-        } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+        } catch (CannotInsertRecord $exception) {
+            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $exception->getMessage()), 0, $exception);
         }
 
         // insert all the records
@@ -941,10 +941,10 @@ final class ExportDataGenerator
 
         try {
             $string = $csv->toString();
-        } catch (Exception $e) { // intentional generic exception
-            Log::error($e->getMessage());
+        } catch (Exception $exception) { // intentional generic exception
+            Log::error($exception->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf(self::EXPORT_ERR, $exception->getMessage()), 0, $exception);
         }
 
         return $string;
@@ -1130,8 +1130,8 @@ final class ExportDataGenerator
         // insert the header
         try {
             $csv->insertOne($header);
-        } catch (CannotInsertRecord $e) {
-            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $e->getMessage()), 0, $e);
+        } catch (CannotInsertRecord $exception) {
+            throw new FireflyException(sprintf(self::ADD_RECORD_ERR, $exception->getMessage()), 0, $exception);
         }
 
         // insert all the records
@@ -1139,10 +1139,10 @@ final class ExportDataGenerator
 
         try {
             $string = $csv->toString();
-        } catch (Exception $e) { // intentional generic exception
-            Log::error($e->getMessage());
+        } catch (Exception $exception) { // intentional generic exception
+            Log::error($exception->getMessage());
 
-            throw new FireflyException(sprintf(self::EXPORT_ERR, $e->getMessage()), 0, $e);
+            throw new FireflyException(sprintf(self::EXPORT_ERR, $exception->getMessage()), 0, $exception);
         }
 
         return $string;

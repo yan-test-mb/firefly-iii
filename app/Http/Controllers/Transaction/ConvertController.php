@@ -154,8 +154,8 @@ final class ConvertController extends Controller
             // catch FF exception.
             try {
                 $this->convertJournal($journal, $destinationType, $request->only(['source_id', 'source_name', 'destination_id', 'destination_name']));
-            } catch (FireflyException $e) {
-                session()->flash('error', $e->getMessage());
+            } catch (FireflyException $exception) {
+                session()->flash('error', $exception->getMessage());
 
                 return redirect()->route('transactions.convert.index', [strtolower($destinationType->type), $group->id])->withInput();
             }

@@ -304,8 +304,8 @@ final class ProfileController extends Controller
 
         try {
             $this->validatePassword($user, $current, $new);
-        } catch (ValidationException $e) {
-            session()->flash('error', $e->getMessage());
+        } catch (ValidationException $exception) {
+            session()->flash('error', $exception->getMessage());
 
             return redirect(route('profile.change-password'));
         }

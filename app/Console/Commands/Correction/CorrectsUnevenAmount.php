@@ -351,16 +351,16 @@ final class CorrectsUnevenAmount extends Command
 
                 continue;
             }
-            $res = -1;
+            $result = -1;
 
             try {
-                $res = bccomp($sum, '0.0');
-            } catch (ValueError $e) {
+                $result = bccomp($sum, '0.0');
+            } catch (ValueError $exception) {
                 $this->friendlyError(sprintf('Could not bccomp("%s", "0").', $sum));
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
+                Log::error($exception->getMessage());
+                Log::error($exception->getTraceAsString());
             }
-            if (0 !== $res) {
+            if (0 !== $result) {
                 $fix = $this->fixJournal((int) $entry->transaction_journal_id);
                 if (true === $fix) {
                     ++$count;

@@ -109,13 +109,13 @@ final class RecurrenceControllerTest extends TestCase
 
     private function createTestRecurrences(int $count, User $user): void
     {
-        for ($i = 1; $i <= $count; ++$i) {
+        for ($index = 1; $index <= $count; ++$index) {
             $recurrence = Recurrence::create([
                 'user_id'             => $user->id,
                 'user_group_id'       => $user->user_group_id,
                 'transaction_type_id' => 1,
-                'title'               => 'Recurrence '.$i,
-                'description'         => 'Recurrence '.$i,
+                'title'               => 'Recurrence '.$index,
+                'description'         => 'Recurrence '.$index,
                 'first_date'          => today(),
                 'apply_rules'         => 1,
                 'active'              => 1,

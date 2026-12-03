@@ -30,14 +30,14 @@ window.enableDates = false;
 
 let edit = function () {
     return {
-        detectCategoryChange(e) {
-            if ("" !== e.target.value) {
+        detectCategoryChange(event) {
+            if ("" !== event.target.value) {
                 // tags_action_do_nothing
                 document.querySelector('input[name="ignore_category"]').checked = false;
             }
         },
-        detectBudgetChange(e) {
-            if (0 !== parseInt(e.target.value)) {
+        detectBudgetChange(event) {
+            if (0 !== parseInt(event.target.value)) {
                 // tags_action_do_nothing
                 document.querySelector('input[name="ignore_budget"]').checked = false;
             }
@@ -45,8 +45,8 @@ let edit = function () {
         detectTagChange() {
             let count = 0;
             let options = document.querySelector('select[name="tags"]').options;
-            for (let i = 0; i < options.length; i++) {
-                if (true === options[i].selected) {
+            for (let index = 0; index < options.length; index++) {
+                if (true === options[index].selected) {
                     count++;
                 }
             }

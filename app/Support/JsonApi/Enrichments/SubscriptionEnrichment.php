@@ -86,7 +86,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         $this->collection = $this->collection->map(function (Bill $item) use ($notes, $paidDates, $payDates): Bill {
             $id            = (int) $item->id;
             $currency      = $item->transactionCurrency;
-            $nem           = $this->getNextExpectedMatch($payDates[$id] ?? []);
+            $nextExpectedMatch           = $this->getNextExpectedMatch($payDates[$id] ?? []);
 
             $meta          = [
                 'notes'              => null,
@@ -96,8 +96,8 @@ final class SubscriptionEnrichment implements EnrichmentInterface
                 'last_paid_date'     => $this->getLastPaidDate($paidDates[$id] ?? []),
                 'paid_dates'         => $this->filterPaidDates($paidDates[$id] ?? []),
                 'pay_dates'          => $payDates[$id] ?? [],
-                'nem'                => $nem,
-                'nem_diff'           => $this->getNextExpectedMatchDiff($nem, $payDates[$id] ?? []),
+                'nem'                => $nextExpectedMatch,
+                'nem_diff'           => $this->getNextExpectedMatchDiff($nextExpectedMatch, $payDates[$id] ?? []),
             ];
             $amounts       = [
                 'amount_min'    => Steam::bcround($item->amount_min, $currency->decimal_places),
@@ -411,7 +411,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     private function getNextExpectedMatch(array $payDates): ?Carbon
     {
         // next expected match
-        $nem          = null;
+        $nextExpectedMatch          = null;
         $firstPayDate = $payDates[0] ?? null;
 
         if (null !== $firstPayDate) {
@@ -420,32 +420,32 @@ final class SubscriptionEnrichment implements EnrichmentInterface
             } catch (InvalidFormatException) {
                 $nemDate = today(config('app.timezone'));
             }
-            $nem = $nemDate;
+            $nextExpectedMatch = $nemDate;
 
             // nullify again when it's outside the current view range.
             if ($this->start instanceof Carbon && $nemDate->lt($this->start) || $this->end instanceof Carbon && $nemDate->gt($this->end)) {
-                $nem          = null;
+                $nextExpectedMatch          = null;
                 $nemDate      = null;
                 $firstPayDate = null;
             }
         }
 
-        return $nem;
+        return $nextExpectedMatch;
     }
 
-    private function getNextExpectedMatchDiff(?Carbon $nem, array $payDates): string
+    private function getNextExpectedMatchDiff(?Carbon $nextExpectedMatch, array $payDates): string
     {
-        if (!$nem instanceof Carbon) {
+        if (!$nextExpectedMatch instanceof Carbon) {
             return trans('firefly.not_expected_period');
         }
         $nemDiff = trans('firefly.not_expected_period');
         // converting back and forth is bad code but OK.
-        if ($nem->isToday()) {
+        if ($nextExpectedMatch->isToday()) {
             $nemDiff = trans('firefly.today');
         }
 
         $current = $payDates[0] ?? null;
-        if (null !== $current && !$nem->isToday()) {
+        if (null !== $current && !$nextExpectedMatch->isToday()) {
             try {
                 $temp2 = Carbon::parse($current, config('app.timezone'));
             } catch (InvalidFormatException) {

@@ -83,8 +83,8 @@ return new class extends Migration {
                     // type must be unique.
                     $table->unique(['type']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'account_types', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'account_types', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -101,8 +101,8 @@ return new class extends Migration {
                     $table->string('name', 50);
                     $table->text('data');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'configuration', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'configuration', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -123,8 +123,8 @@ return new class extends Migration {
                     // code must be unique.
                     $table->unique(['code']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'transaction_currencies', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'transaction_currencies', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -146,8 +146,8 @@ return new class extends Migration {
                     $table->unsignedInteger('created_at');
                     $table->index(['queue', 'reserved', 'reserved_at']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'jobs', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'jobs', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -163,8 +163,8 @@ return new class extends Migration {
                     $table->string('token')->index();
                     $table->timestamp('created_at')->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'password_resets', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'password_resets', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -183,8 +183,8 @@ return new class extends Migration {
 
                     $table->primary(['permission_id', 'role_id']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'permission_role', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'permission_role', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -201,8 +201,8 @@ return new class extends Migration {
                     $table->string('display_name')->nullable();
                     $table->string('description')->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'permissions', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'permissions', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -219,8 +219,8 @@ return new class extends Migration {
                     $table->string('display_name')->nullable();
                     $table->string('description')->nullable();
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'roles', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'roles', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -238,8 +238,8 @@ return new class extends Migration {
                     $table->text('payload');
                     $table->integer('last_activity');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'sessions', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'sessions', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }
@@ -258,8 +258,8 @@ return new class extends Migration {
                     // type must be unique.
                     $table->unique(['type']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf(self::TABLE_ERROR, 'transaction_types', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf(self::TABLE_ERROR, 'transaction_types', $exception->getMessage()));
                 app('log')->error(self::TABLE_ALREADY_EXISTS);
             }
         }

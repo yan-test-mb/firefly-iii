@@ -92,9 +92,9 @@ final class CorrectsTimezoneInformation extends Command
 
         try {
             $count = $model::whereNull($timezoneField)->count();
-        } catch (QueryException $e) {
+        } catch (QueryException $exception) {
             $this->friendlyError(sprintf('Cannot add timezone information to field "%s" of model "%s". Field does not exist.', $field, $shortModel));
-            Log::error($e->getMessage());
+            Log::error($exception->getMessage());
         }
         if (0 === $count) {
             return;

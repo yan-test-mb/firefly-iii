@@ -29,8 +29,8 @@ $(function () {
     multiCurrencyPieChart(tagOutUrl, 'tag-out-pie-chart');
     multiCurrencyPieChart(tagInUrl, 'tag-in-pie-chart');
 
-    $.each($('.main_double_canvas'), function (i, v) {
-        var canvas = $(v);
+    $.each($('.main_double_canvas'), function (index, element) {
+        var canvas = $(element);
         columnChart(canvas.data('url'), canvas.attr('id'));
     });
 

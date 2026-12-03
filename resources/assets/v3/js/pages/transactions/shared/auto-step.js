@@ -34,9 +34,9 @@ export function autoStep() {
         this.formStates.loadingLinks = true;
         loadLinkTypes().then((data) => {
             // console.log("done loadLinkTypes()");
-            for (let i = 0; i < data.length; i++) {
-                if (Object.hasOwn(data, i)) {
-                    let current = data[i];
+            for (let index = 0; index < data.length; index++) {
+                if (Object.hasOwn(data, index)) {
+                    let current = data[index];
                     current.id = parseInt(current.id);
                     current.name_translated = i18next.t("firefly." + current.name + "_name");
                     current.inward_translation = i18next.t("firefly." + current.inward);
@@ -60,15 +60,15 @@ export function autoStep() {
         Object.hasOwn(this.formBehaviour.customFields, "links") &&
         true === this.formBehaviour.customFields.links
     ) {
-        for (let i = 0; i < this.entries.length; i++) {
-            if (Object.hasOwn(this.entries, i)) {
-                this.createLinkAutocomplete("links_modal_search_" + i, "api/v1/autocomplete/transactions-with-meta");
+        for (let index = 0; index < this.entries.length; index++) {
+            if (Object.hasOwn(this.entries, index)) {
+                this.createLinkAutocomplete("links_modal_search_" + index, "api/v1/autocomplete/transactions-with-meta");
                 if (
-                    0 !== parseInt(this.entries[i].transaction_journal_id) &&
-                    !isNaN(parseInt(this.entries[i].transaction_journal_id))
+                    0 !== parseInt(this.entries[index].transaction_journal_id) &&
+                    !isNaN(parseInt(this.entries[index].transaction_journal_id))
                 ) {
                     // load the links for this transaction journal.
-                    this.loadTransactionLinks(i, parseInt(this.entries[i].transaction_journal_id));
+                    this.loadTransactionLinks(index, parseInt(this.entries[index].transaction_journal_id));
                 }
             }
         }

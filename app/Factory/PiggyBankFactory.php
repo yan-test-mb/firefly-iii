@@ -261,10 +261,10 @@ final class PiggyBankFactory
         try {
             /** @var PiggyBank $piggyBank */
             $piggyBank = PiggyBank::createQuietly($piggyBankData);
-        } catch (QueryException $e) {
-            Log::error(sprintf('Could not store piggy bank: %s', $e->getMessage()), $piggyBankData);
+        } catch (QueryException $exception) {
+            Log::error(sprintf('Could not store piggy bank: %s', $exception->getMessage()), $piggyBankData);
 
-            throw new FireflyException('400005: Could not store new piggy bank.', 0, $e);
+            throw new FireflyException('400005: Could not store new piggy bank.', 0, $exception);
         }
         $piggyBank                                = $this->setOrder($piggyBank, $data);
         $this->linkToAccountIds($piggyBank, $data['accounts']);

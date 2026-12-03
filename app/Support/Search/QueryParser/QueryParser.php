@@ -60,8 +60,8 @@ final class QueryParser implements QueryParserInterface
             $query          = mb_convert_encoding($query, 'UTF-8', 'UTF-8');
 
             $this->chrArray = preg_split('//u', $query, -1, PREG_SPLIT_NO_EMPTY);
-        } catch (PcreException $e) {
-            Log::error($e->getMessage());
+        } catch (PcreException $exception) {
+            Log::error($exception->getMessage());
             $this->chrArray = [];
         }
         $this->count    = count($this->chrArray);

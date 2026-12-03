@@ -150,12 +150,12 @@ final class ReportFormRequest extends FormRequest
         if (0 !== $result) {
             try {
                 $date = new Carbon($end);
-            } catch (Exception $e) { // intentional generic exception
-                $error = sprintf('"%s" is not a valid end: %s', $end, $e->getMessage());
+            } catch (Exception $exception) { // intentional generic exception
+                $error = sprintf('"%s" is not a valid end: %s', $end, $exception->getMessage());
                 Log::error($error);
-                Log::error($e->getTraceAsString());
+                Log::error($exception->getTraceAsString());
 
-                throw new FireflyException($error, 0, $e);
+                throw new FireflyException($error, 0, $exception);
             }
 
             return $date;
@@ -181,12 +181,12 @@ final class ReportFormRequest extends FormRequest
         if (0 !== $result) {
             try {
                 $date = new Carbon($start);
-            } catch (Exception $e) { // intentional generic exception
-                $error = sprintf('"%s" is not a valid date range: %s', $start, $e->getMessage());
+            } catch (Exception $exception) { // intentional generic exception
+                $error = sprintf('"%s" is not a valid date range: %s', $start, $exception->getMessage());
                 Log::error($error);
-                Log::error($e->getTraceAsString());
+                Log::error($exception->getTraceAsString());
 
-                throw new FireflyException($error, 0, $e);
+                throw new FireflyException($error, 0, $exception);
             }
 
             return $date;

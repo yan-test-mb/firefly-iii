@@ -93,17 +93,17 @@ final class StoreController extends Controller
 
         try {
             $transactionGroup = $this->groupRepository->store($data);
-        } catch (DuplicateTransactionException $e) {
+        } catch (DuplicateTransactionException $exception) {
             Log::warning('Caught a duplicate transaction. Return error message.');
-            $validator = Validator::make(['transactions' => [['description' => $e->getMessage()]]], [
+            $validator = Validator::make(['transactions' => [['description' => $exception->getMessage()]]], [
                 'transactions.0.description' => new IsDuplicateTransaction(),
             ]);
 
             throw new ValidationException($validator);
-        } catch (FireflyException $e) {
+        } catch (FireflyException $exception) {
             Log::warning('Caught an exception. Return error message.');
-            Log::error($e->getMessage());
-            $message   = sprintf('Internal exception: %s', $e->getMessage());
+            Log::error($exception->getMessage());
+            $message   = sprintf('Internal exception: %s', $exception->getMessage());
             $validator = Validator::make(['transactions' => [['description' => $message]]], ['transactions.0.description' => new IsDuplicateTransaction()]);
 
             throw new ValidationException($validator);

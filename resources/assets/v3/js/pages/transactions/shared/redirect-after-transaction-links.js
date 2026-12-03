@@ -1,11 +1,11 @@
 export function redirectAfterTransactionLinks(oldI, oldJ) {
     this.links[oldI][oldJ].stored = true;
     let completed = true;
-    for (let i = 0; i < this.links.length; i++) {
-        if (Object.hasOwn(this.links, i)) {
-            for (let j = 0; j < this.links[i].length; j++) {
-                if (Object.hasOwn(this.links[i], j)) {
-                    if (false === this.links[i][i].stored) {
+    for (let index = 0; index < this.links.length; index++) {
+        if (Object.hasOwn(this.links, index)) {
+            for (let innerIndex = 0; innerIndex < this.links[index].length; innerIndex++) {
+                if (Object.hasOwn(this.links[index], innerIndex)) {
+                    if (false === this.links[index][index].stored) {
                         completed = false;
                     }
                 }

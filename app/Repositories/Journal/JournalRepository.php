@@ -157,13 +157,13 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
             throw new FireflyException(sprintf('Your administration is broken. Transaction journal #%d has no destination transaction.', $journal->id));
         }
 
-        /** @var null|Account $res */
-        $res         = $transaction->account;
-        if (null === $res) {
+        /** @var null|Account $result */
+        $result         = $transaction->account;
+        if (null === $result) {
             throw new FireflyException('Account is unexpectedly NULL.');
         }
 
-        return $res;
+        return $result;
     }
 
     /**
@@ -236,13 +236,13 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
             throw new FireflyException(sprintf('Your administration is broken. Transaction journal #%d has no source transaction.', $journal->id));
         }
 
-        /** @var null|Account $res */
-        $res         = $transaction->account;
-        if (null === $res) {
+        /** @var null|Account $result */
+        $result         = $transaction->account;
+        if (null === $result) {
             throw new FireflyException('Account is unexpectedly NULL.');
         }
 
-        return $res;
+        return $result;
     }
 
     #[Override]

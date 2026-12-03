@@ -23,9 +23,9 @@ export default function filterForeignCurrencies(code) {
     // console.log("Source currency code is ", this.entries[0].source_account.currency_code);
     let list = [];
     let currency = null;
-    for (let i in this.formData.enabledCurrencies) {
-        if (Object.hasOwn(this.formData.enabledCurrencies, i)) {
-            let current = this.formData.enabledCurrencies[i];
+    for (let index in this.formData.enabledCurrencies) {
+        if (Object.hasOwn(this.formData.enabledCurrencies, index)) {
+            let current = this.formData.enabledCurrencies[index];
             if (current.code === code) {
                 currency = current;
             }
@@ -47,9 +47,9 @@ export default function filterForeignCurrencies(code) {
     }
 
     // this also forces the currency_code on ALL entries.
-    for (let i in this.entries) {
-        if (Object.hasOwn(this.entries, i)) {
-            this.entries[i].foreign_currency_code = code;
+    for (let index in this.entries) {
+        if (Object.hasOwn(this.entries, index)) {
+            this.entries[index].foreign_currency_code = code;
         }
     }
 }

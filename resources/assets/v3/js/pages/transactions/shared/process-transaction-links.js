@@ -6,13 +6,13 @@ export function processTransactionLinks(transactions) {
     this.notifications.wait.show = true;
     this.notifications.wait.text = i18next.t("firefly.save_links_working");
     let count = 0;
-    for (let i = 0; i < transactions.length; i++) {
-        if (Object.hasOwn(transactions, i) && Object.hasOwn(this.links, i)) {
-            let journalId = transactions[i];
-            for (let j = 0; j < this.links[i].length; j++) {
-                if (Object.hasOwn(this.links[i], j)) {
+    for (let index = 0; index < transactions.length; index++) {
+        if (Object.hasOwn(transactions, index) && Object.hasOwn(this.links, index)) {
+            let journalId = transactions[index];
+            for (let innerIndex = 0; innerIndex < this.links[index].length; innerIndex++) {
+                if (Object.hasOwn(this.links[index], innerIndex)) {
                     count++;
-                    let link = this.links[i][j];
+                    let link = this.links[index][innerIndex];
                     let inwardId = journalId;
                     let outwardId = parseInt(link.journal_id);
                     // console.log(
@@ -34,10 +34,10 @@ export function processTransactionLinks(transactions) {
                         new PostLink()
                             .post(link.link_type_id, inwardId, outwardId, null)
                             .then(() => {
-                                this.redirectAfterTransactionLinks(i, j);
+                                this.redirectAfterTransactionLinks(index, innerIndex);
                             })
-                            .catch(function (e) {
-                                console.error(e);
+                            .catch(function (error) {
+                                console.error(error);
                             });
                     }
                     if (link.id > 0) {
@@ -53,10 +53,10 @@ export function processTransactionLinks(transactions) {
                                 null,
                             )
                             .then(() => {
-                                this.redirectAfterTransactionLinks(i, j);
+                                this.redirectAfterTransactionLinks(index, innerIndex);
                             })
-                            .catch(function (e) {
-                                console.error(e);
+                            .catch(function (error) {
+                                console.error(error);
                             });
                     }
                 }

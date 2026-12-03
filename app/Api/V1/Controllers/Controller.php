@@ -153,12 +153,12 @@ abstract class Controller extends BaseController
         $resource = new FractalCollection($objects, $transformer, $key);
         $resource->setPaginator(new IlluminatePaginatorAdapter($paginator));
 
-        $res      = $manager->createData($resource)->toArray();
-        if (null === $res) {
+        $result      = $manager->createData($resource)->toArray();
+        if (null === $result) {
             throw new FireflyException('Res is null in jsonApiList(), but it should not be.');
         }
 
-        return $res;
+        return $result;
     }
 
     /**
@@ -175,12 +175,12 @@ abstract class Controller extends BaseController
 
         $resource = new Item($object, $transformer, $key);
 
-        $res      = $manager->createData($resource)->toArray();
-        if (null === $res) {
+        $result      = $manager->createData($resource)->toArray();
+        if (null === $result) {
             throw new FireflyException('Res is null in jsonApiObject(), but it should not be.');
         }
 
-        return $res;
+        return $result;
     }
 
     #[Deprecated(message: <<<'TXT'
@@ -201,18 +201,18 @@ abstract class Controller extends BaseController
 
             try {
                 $date = request()->query->get($field);
-            } catch (BadRequestException $e) {
+            } catch (BadRequestException $exception) {
                 Log::error(sprintf('Request field "%s" contains a non-scalar value. Value set to NULL.', $field));
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
+                Log::error($exception->getMessage());
+                Log::error($exception->getTraceAsString());
             }
             $obj  = null;
             if (null !== $date) {
                 try {
                     $obj = Carbon::parse((string) $date, config('app.timezone'));
-                } catch (InvalidFormatException $e) {
+                } catch (InvalidFormatException $exception) {
                     // don't care
-                    Log::warning(sprintf('Ignored invalid date "%s" in API controller parameter check: %s', substr((string) $date, 0, 20), $e->getMessage()));
+                    Log::warning(sprintf('Ignored invalid date "%s" in API controller parameter check: %s', substr((string) $date, 0, 20), $exception->getMessage()));
                 }
             }
             if ($obj instanceof Carbon) {
@@ -225,10 +225,10 @@ abstract class Controller extends BaseController
         foreach ($integers as $integer) {
             try {
                 $value = request()->query->get($integer);
-            } catch (BadRequestException $e) {
+            } catch (BadRequestException $exception) {
                 Log::error(sprintf('Request field "%s" contains a non-scalar value. Value set to NULL.', $integer));
-                Log::error($e->getMessage());
-                Log::error($e->getTraceAsString());
+                Log::error($exception->getMessage());
+                Log::error($exception->getTraceAsString());
                 $value = null;
             }
             if (null !== $value) {

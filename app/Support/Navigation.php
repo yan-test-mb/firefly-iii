@@ -258,18 +258,18 @@ final class Navigation
         if ('MTD' === $repeatFreq) {
             $today = today();
             if ($today->isSameMonth($end)) {
-                $res = $today->endOfDay()->milli(0);
+                $response = $today->endOfDay()->milli(0);
                 // add sanity check.
-                if ($res->lt($end)) {
+                if ($response->lt($end)) {
                     throw new FireflyException(sprintf(
                         '[b] endOfPeriod(%s, %s) failed, because it resulted in %s.',
                         $end->toW3cString(),
                         $repeatFreq,
-                        $res->toW3cString()
+                        $response->toW3cString()
                     ));
                 }
 
-                return $res;
+                return $response;
             }
 
             // add sanity check.

@@ -69,9 +69,9 @@ let show = function () {
         toggleSecret: function () {
             this.show_secret = !this.show_secret;
         },
-        submitTest: function (e) {
-            if (e) {
-                e.preventDefault();
+        submitTest: function (event) {
+            if (event) {
+                event.preventDefault();
             }
             let journalId = parseInt(prompt("Enter a transaction ID"));
             if (journalId !== null && journalId > 0 && journalId <= 16777216) {
@@ -85,10 +85,10 @@ let show = function () {
                         this.loading = false;
                         this.disabledTrigger = false;
                     })
-                    .catch((e) => {
+                    .catch((error) => {
                         this.getWebhook();
                         this.loading = false;
-                        this.error_message = i18next.t("firefly.webhook_triggered_error") + " " + e;
+                        this.error_message = i18next.t("firefly.webhook_triggered_error") + " " + error;
                         this.disabledTrigger = false;
                     });
 
@@ -121,9 +121,9 @@ let show = function () {
             let locale = window.store.get("locale");
             this.messages = [];
             new Get().messages(this.id, {}).then((response) => {
-                for (let i in response.data.data) {
-                    if (Object.hasOwn(response.data.data, i)) {
-                        let current = response.data.data[i];
+                for (let index in response.data.data) {
+                    if (Object.hasOwn(response.data.data, index)) {
+                        let current = response.data.data[index];
                         this.messages.push({
                             id: current.id,
                             created_at: formatDate(
@@ -155,9 +155,9 @@ let show = function () {
             // console.log("showWebhookAttempts", id);
             this.message_attempts = [];
             new Get().attempts(this.id, id, {}).then((response) => {
-                for (let i in response.data.data) {
-                    if (Object.hasOwn(response.data.data, i)) {
-                        let current = response.data.data[i];
+                for (let index in response.data.data) {
+                    if (Object.hasOwn(response.data.data, index)) {
+                        let current = response.data.data[index];
                         this.message_attempts.push({
                             id: current.id,
                             created_at: formatDate(

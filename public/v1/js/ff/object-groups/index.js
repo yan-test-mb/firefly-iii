@@ -17,7 +17,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-var fixGroupHelper = function (e, tr) {
+var fixGroupHelper = function (event, tr) {
     "use strict";
     var $originals = tr.children();
     var $helper = tr.clone();
@@ -62,9 +62,9 @@ $(function () {
 function stopSorting() {
     "use strict";
 
-    $.each($('#sortable>tbody>tr.group-sortable'), function (i, v) {
-        var holder = $(v);
-        var index = i+1;
+    $.each($('#sortable>tbody>tr.group-sortable'), function (position, element) {
+        var holder = $(element);
+        var index = position+1;
         var originalOrder = parseInt(holder.data('order'));
         var id = holder.data('id');
         var name = holder.data('name');

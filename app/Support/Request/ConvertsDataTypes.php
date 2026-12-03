@@ -320,12 +320,12 @@ trait ConvertsDataTypes
             // probably a date format.
             try {
                 $carbon = Carbon::createFromFormat('Y-m-d', $value, config('app.timezone'));
-            } catch (InvalidDateException $e) {
-                Log::error(sprintf('[1] "%s" is not a valid date: %s', $value, $e->getMessage()));
+            } catch (InvalidDateException $exception) {
+                Log::error(sprintf('[1] "%s" is not a valid date: %s', $value, $exception->getMessage()));
 
                 return null;
-            } catch (InvalidFormatException $e) {
-                Log::error(sprintf('[2] "%s" is of an invalid format: %s', $value, $e->getMessage()));
+            } catch (InvalidFormatException $exception) {
+                Log::error(sprintf('[2] "%s" is of an invalid format: %s', $value, $exception->getMessage()));
 
                 return null;
             }
@@ -342,12 +342,12 @@ trait ConvertsDataTypes
         try {
             $carbon = Carbon::parse($value);
             $carbon->setTimezone(config('app.timezone'));
-        } catch (InvalidDateException $e) {
-            Log::error(sprintf('[3] "%s" is not a valid date or time: %s', $value, $e->getMessage()));
+        } catch (InvalidDateException $exception) {
+            Log::error(sprintf('[3] "%s" is not a valid date or time: %s', $value, $exception->getMessage()));
 
             return null;
-        } catch (InvalidFormatException $e) {
-            Log::error(sprintf('[4] "%s" is of an invalid format: %s', $value, $e->getMessage()));
+        } catch (InvalidFormatException $exception) {
+            Log::error(sprintf('[4] "%s" is of an invalid format: %s', $value, $exception->getMessage()));
 
             return null;
         }
@@ -360,12 +360,12 @@ trait ConvertsDataTypes
      */
     protected function convertFloat(string $field): ?float
     {
-        $res = $this->get($field);
-        if (null === $res) {
+        $result = $this->get($field);
+        if (null === $result) {
             return null;
         }
 
-        return (float) $res;
+        return (float) $result;
     }
 
     protected function dateFromValue(?string $string): ?Carbon

@@ -62,11 +62,11 @@ function storeCheckboxes(checkboxes) {
 function readCheckboxes() {
     "use strict";
     var checkboxes = [];
-    $.each($('.audit-option-checkbox'), function (i, v) {
-        var c = $(v);
-        if (c.prop('checked')) {
+    $.each($('.audit-option-checkbox'), function (index, element) {
+        var checkbox = $(element);
+        if (checkbox.prop('checked')) {
             //url += c.val() + ',';
-            checkboxes.push(c.val());
+            checkboxes.push(checkbox.val());
         }
     });
     return checkboxes;
@@ -75,8 +75,8 @@ function readCheckboxes() {
 function showOnlyColumns(checkboxes) {
     "use strict";
 
-    for (var i = 0; i < hideable.length; i++) {
-        var opt = hideable[i];
+    for (var index = 0; index < hideable.length; index++) {
+        var opt = hideable[index];
         if (checkboxes.indexOf(opt) > -1) {
             $('td.hide-' + opt).show();
             $('th.hide-' + opt).show();

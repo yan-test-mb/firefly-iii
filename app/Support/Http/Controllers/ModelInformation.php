@@ -54,12 +54,12 @@ trait ModelInformation
                 'oldChecked' => false,
                 'count'      => 1,
             ])->render();
-        } catch (Throwable $e) {
-            Log::error(sprintf('Throwable was thrown in getActionsForBill(): %s', $e->getMessage()));
-            Log::error($e->getTraceAsString());
+        } catch (Throwable $exception) {
+            Log::error(sprintf('Throwable was thrown in getActionsForBill(): %s', $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
             $result = 'Could not render view. See log files.';
 
-            throw new FireflyException($result, 0, $e);
+            throw new FireflyException($result, 0, $exception);
         }
 
         return [$result];
@@ -134,11 +134,11 @@ trait ModelInformation
                     'count'         => $index + 1,
                     'triggers'      => $triggers,
                 ])->render();
-            } catch (Throwable $e) {
-                Log::debug(sprintf('Throwable was thrown in getTriggersForBill(): %s', $e->getMessage()));
-                Log::debug($e->getTraceAsString());
+            } catch (Throwable $exception) {
+                Log::debug(sprintf('Throwable was thrown in getTriggersForBill(): %s', $exception->getMessage()));
+                Log::debug($exception->getTraceAsString());
 
-                throw new FireflyException(sprintf('Could not render trigger: %s', $e->getMessage()), 0, $e);
+                throw new FireflyException(sprintf('Could not render trigger: %s', $exception->getMessage()), 0, $exception);
             }
             if ('' !== $string) {
                 $result[] = $string;
@@ -240,22 +240,22 @@ trait ModelInformation
             $values[$index]          = $notes->text;
         }
 
-        foreach ($journalTriggers as $ii => $trigger) {
+        foreach ($journalTriggers as $innerIndex => $trigger) {
             try {
                 $renderInfo = [
                     'oldTrigger'    => $trigger,
-                    'oldValue'      => $values[$ii],
+                    'oldValue'      => $values[$innerIndex],
                     'oldProhibited' => null,
                     'oldChecked'    => false,
-                    'count'         => $ii + 1,
+                    'count'         => $innerIndex + 1,
                     'triggers'      => $triggers,
                 ];
                 $string     = view('rules.partials.trigger', $renderInfo)->render();
-            } catch (Throwable $e) {
-                Log::debug(sprintf('Throwable was thrown in getTriggersForJournal(): %s', $e->getMessage()));
-                Log::debug($e->getTraceAsString());
+            } catch (Throwable $exception) {
+                Log::debug(sprintf('Throwable was thrown in getTriggersForJournal(): %s', $exception->getMessage()));
+                Log::debug($exception->getTraceAsString());
 
-                throw new FireflyException(sprintf('Could not render trigger: %s', $e->getMessage()), 0, $e);
+                throw new FireflyException(sprintf('Could not render trigger: %s', $exception->getMessage()), 0, $exception);
             }
             if ('' !== $string) {
                 $result[] = $string;

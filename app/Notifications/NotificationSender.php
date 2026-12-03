@@ -64,10 +64,10 @@ final class NotificationSender
              * security issue that can be fixed by setting $user->validateFirst = true.
              */
             NotificationFacade::locale($lang)->send($user, $notification);
-        } catch (ClientException $e) {
-            Log::error(sprintf('[a] Error sending notification: %s', $e->getMessage()));
-        } catch (Exception $e) {
-            $message = $e->getMessage();
+        } catch (ClientException $exception) {
+            Log::error(sprintf('[a] Error sending notification: %s', $exception->getMessage()));
+        } catch (Exception $exception) {
+            $message = $exception->getMessage();
             if (str_contains($message, 'Bcc')) {
                 Log::warning('[Bcc] Could not send notification. Please validate your email settings, use the .env.example file as a guide.');
 
@@ -79,8 +79,8 @@ final class NotificationSender
                 return;
             }
             Log::error('Could not send notification :(.');
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
         }
     }
 }

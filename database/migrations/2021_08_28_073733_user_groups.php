@@ -67,8 +67,8 @@ return new class extends Migration {
                             $table->dropColumn('user_group_id');
                         }
                     });
-                } catch (QueryException $e) {
-                    app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+                } catch (QueryException $exception) {
+                    app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                     app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
                 }
             }
@@ -84,8 +84,8 @@ return new class extends Migration {
                         $table->dropColumn('user_group_id');
                     }
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }
@@ -117,8 +117,8 @@ return new class extends Migration {
                     $table->string('title', 255);
                     $table->unique('title');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "user_groups": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "user_groups": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -134,8 +134,8 @@ return new class extends Migration {
                     $table->string('title', 255);
                     $table->unique('title');
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "user_roles": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "user_roles": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -156,8 +156,8 @@ return new class extends Migration {
                     $table->foreign('user_role_id')->references('id')->on('user_roles')->onUpdate('cascade')->onDelete('cascade');
                     $table->unique(['user_id', 'user_group_id', 'user_role_id']);
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not create table "group_memberships": %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not create table "group_memberships": %s', $exception->getMessage()));
                 app('log')->error(
                     'If this table exists already (see the error message), this is not a problem. Other errors? Please open a discussion on GitHub.'
                 );
@@ -171,8 +171,8 @@ return new class extends Migration {
                     $table->foreign('user_group_id', 'type_user_group_id')->references('id')->on('user_groups')->onDelete('set null')->onUpdate('cascade');
                 }
             });
-        } catch (QueryException $e) {
-            app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+        } catch (QueryException $exception) {
+            app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
             app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
         }
 
@@ -191,8 +191,8 @@ return new class extends Migration {
                             ->onUpdate('cascade');
                     }
                 });
-            } catch (QueryException $e) {
-                app('log')->error(sprintf('Could not execute query: %s', $e->getMessage()));
+            } catch (QueryException $exception) {
+                app('log')->error(sprintf('Could not execute query: %s', $exception->getMessage()));
                 app('log')->error('If the column or index already exists (see error), this is not an problem. Otherwise, please open a GitHub discussion.');
             }
         }

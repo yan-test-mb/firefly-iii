@@ -21,9 +21,9 @@
 export function determineAmountCurrency(code) {
     let list = [];
     let currency;
-    for (let i in this.formData.enabledCurrencies) {
-        if (Object.hasOwn(this.formData.enabledCurrencies, i)) {
-            let current = this.formData.enabledCurrencies[i];
+    for (let index in this.formData.enabledCurrencies) {
+        if (Object.hasOwn(this.formData.enabledCurrencies, index)) {
+            let current = this.formData.enabledCurrencies[index];
             if (current.code === code) {
                 currency = current;
             }
@@ -33,9 +33,9 @@ export function determineAmountCurrency(code) {
     if (1 === list.length) {
         this.formData.amountCurrency = list[0];
         // this also forces the currency_code on ALL entries.
-        for (let i in this.entries) {
-            if (Object.hasOwn(this.entries, i)) {
-                this.entries[i].currency_code = code;
+        for (let index in this.entries) {
+            if (Object.hasOwn(this.entries, index)) {
+                this.entries[index].currency_code = code;
             }
         }
     }

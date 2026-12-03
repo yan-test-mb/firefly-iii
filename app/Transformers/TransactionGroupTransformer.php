@@ -110,11 +110,11 @@ final class TransactionGroupTransformer extends AbstractTransformer
                 'transactions' => $this->transformJournals($group->transactionJournals),
                 'links'        => [['rel' => 'self', 'uri' => '/transactions/'.$group->id]],
             ];
-        } catch (FireflyException $e) {
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+        } catch (FireflyException $exception) {
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
 
-            throw new FireflyException(sprintf('Transaction group #%d is broken. Please check out your log files.', $group->id), 0, $e);
+            throw new FireflyException(sprintf('Transaction group #%d is broken. Please check out your log files.', $group->id), 0, $exception);
         }
 
         // do something else.

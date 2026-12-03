@@ -8,9 +8,9 @@ export function loadLinkTypes() {
     let getter = new Get();
     return getter.list(params).then((response) => {
         let set = [];
-        for (let i in response.data.data) {
-            if (Object.hasOwn(response.data.data, i)) {
-                let current = response.data.data[i];
+        for (let index in response.data.data) {
+            if (Object.hasOwn(response.data.data, index)) {
+                let current = response.data.data[index];
                 let entry = {
                     id: current.id,
                     name: current.attributes.name,

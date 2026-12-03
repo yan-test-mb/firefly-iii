@@ -68,9 +68,9 @@ final class RemovesEmptyJournals extends Command
                 /** @var null|TransactionJournal $journal */
                 $journal = TransactionJournal::find($entry->id);
                 $journal?->delete();
-            } catch (QueryException $e) {
-                Log::info(sprintf('Could not delete entry: %s', $e->getMessage()));
-                Log::error($e->getTraceAsString());
+            } catch (QueryException $exception) {
+                Log::info(sprintf('Could not delete entry: %s', $exception->getMessage()));
+                Log::error($exception->getTraceAsString());
             }
 
             $this->friendlyInfo(sprintf('Deleted empty transaction journal #%d', $entry->id));
@@ -102,9 +102,9 @@ final class RemovesEmptyJournals extends Command
                     /** @var null|TransactionJournal $journal */
                     $journal = TransactionJournal::find($row->transaction_journal_id);
                     $journal?->delete();
-                } catch (QueryException $e) {
-                    Log::info(sprintf('Could not delete journal: %s', $e->getMessage()));
-                    Log::error($e->getTraceAsString());
+                } catch (QueryException $exception) {
+                    Log::info(sprintf('Could not delete journal: %s', $exception->getMessage()));
+                    Log::error($exception->getTraceAsString());
                 }
 
                 Transaction::query()->where('transaction_journal_id', $row->transaction_journal_id)->delete();

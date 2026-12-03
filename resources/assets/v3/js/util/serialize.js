@@ -1,14 +1,14 @@
 export default function serialize(obj, prefix) {
     let str = [],
-        p;
-    for (p in obj) {
-        if (Object.hasOwn(obj, p)) {
-            let k = prefix ? prefix + "[" + p + "]" : p,
-                v = obj[p];
+        property;
+    for (property in obj) {
+        if (Object.hasOwn(obj, property)) {
+            let key = prefix ? prefix + "[" + property + "]" : property,
+                value = obj[property];
             str.push(
-                v !== null && typeof v === "object"
-                    ? serialize(v, k)
-                    : encodeURIComponent(k) + "=" + encodeURIComponent(v),
+                value !== null && typeof value === "object"
+                    ? serialize(value, key)
+                    : encodeURIComponent(key) + "=" + encodeURIComponent(value),
             );
         }
     }

@@ -294,14 +294,14 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         $factory = app(TagFactory::class);
         $factory->setUser($this->user);
 
-        $res     = $factory->create($data);
-        if (null === $res) {
+        $result     = $factory->create($data);
+        if (null === $result) {
             Log::error('Could not store tag based on this data', $data);
 
             throw new FireflyException('Could not store tag. See the logs');
         }
 
-        return $res;
+        return $result;
     }
 
     #[Override]

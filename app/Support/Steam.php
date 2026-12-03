@@ -670,8 +670,8 @@ final class Steam
 
         try {
             $hostName = gethostbyaddr($ipAddress);
-        } catch (Exception $e) {
-            Log::error($e->getMessage());
+        } catch (Exception $exception) {
+            Log::error($exception->getMessage());
             $hostName = $ipAddress;
         }
 
@@ -782,16 +782,16 @@ final class Steam
         //        die('in get safe url');
         try {
             $unknownHost = parse_url($unknownUrl, PHP_URL_HOST);
-        } catch (UrlException $e) {
-            Log::error(sprintf('Could not parse "%s": %s', $unknownUrl, $e->getMessage()));
+        } catch (UrlException $exception) {
+            Log::error(sprintf('Could not parse "%s": %s', $unknownUrl, $exception->getMessage()));
 
             return $returnUrl;
         }
 
         try {
             $safeHost = parse_url($safeUrl, PHP_URL_HOST);
-        } catch (UrlException $e) {
-            Log::error(sprintf('Could not parse "%s": %s', $unknownUrl, $e->getMessage()));
+        } catch (UrlException $exception) {
+            Log::error(sprintf('Could not parse "%s": %s', $unknownUrl, $exception->getMessage()));
 
             return $returnUrl;
         }
@@ -870,9 +870,9 @@ final class Steam
             if (-1 === bccomp($amount, '0')) {
                 $amount = bcmul($amount, '-1');
             }
-        } catch (ValueError $e) {
-            Log::error(sprintf('ValueError in Steam::positive("%s"): %s', $amount, $e->getMessage()));
-            Log::error($e->getTraceAsString());
+        } catch (ValueError $exception) {
+            Log::error(sprintf('ValueError in Steam::positive("%s"): %s', $amount, $exception->getMessage()));
+            Log::error($exception->getTraceAsString());
 
             return '0';
         }

@@ -113,8 +113,8 @@ final class StoreRequest extends FormRequest
 
             try {
                 $result = bccomp($min, $max);
-            } catch (ValueError $e) {
-                Log::error($e->getMessage());
+            } catch (ValueError $exception) {
+                Log::error($exception->getMessage());
                 $validator->errors()->add('amount_min', (string) trans('validation.generic_invalid'));
                 $validator->errors()->add('amount_max', (string) trans('validation.generic_invalid'));
             }
@@ -127,8 +127,8 @@ final class StoreRequest extends FormRequest
 
         try {
             $failed = $validator->fails();
-        } catch (TypeError $e) {
-            Log::error($e->getMessage());
+        } catch (TypeError $exception) {
+            Log::error($exception->getMessage());
         }
         if ($failed) {
             Log::channel('audit')->error(sprintf('Validation errors in %s', self::class), $validator->errors()->toArray());

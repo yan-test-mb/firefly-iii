@@ -105,10 +105,10 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
             return;
         }
         $count = $this->userGroup->periodStatistics()
-            ->where(function (Builder $q) use ($dates): void {
+            ->where(function (Builder $query) use ($dates): void {
                 foreach ($dates as $date) {
-                    $q->where(function (Builder $q1) use ($date): void {
-                        $q1->where('start', '<=', $date)->where('end', '>=', $date);
+                    $query->where(function (Builder $firstNestedQuery) use ($date): void {
+                        $firstNestedQuery->where('start', '<=', $date)->where('end', '>=', $date);
                     });
                 }
             })
@@ -129,10 +129,10 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         $count = PeriodStatistic::query()
             ->where('primary_statable_type', $class)
             ->whereIn('primary_statable_id', $objects->pluck('id')->toArray())
-            ->where(function (Builder $q) use ($dates): void {
+            ->where(function (Builder $query) use ($dates): void {
                 foreach ($dates as $date) {
-                    $q->where(function (Builder $q1) use ($date): void {
-                        $q1->where('start', '<=', $date)->where('end', '>=', $date);
+                    $query->where(function (Builder $firstNestedQuery) use ($date): void {
+                        $firstNestedQuery->where('start', '<=', $date)->where('end', '>=', $date);
                     });
                 }
             })

@@ -29,48 +29,48 @@ export function disableSplitInputs() {
         "transfer" === this.groupProperties.transactionType || "deposit" === this.groupProperties.transactionType;
     // console.log("Activate disableSplitInputs", this.entries.length);
     // disable source and/or destination, based on account type.
-    for (let i = 0; i < this.entries.length; i++) {
+    for (let index = 0; index < this.entries.length; index++) {
         //console.log("Now at index", i);
         let transactionType = this.groupProperties.transactionType;
-        let sourceType = this.entries[i].source_account.type ?? "unknown";
-        let destinationType = this.entries[i].destination_account.type ?? "unknown";
+        let sourceType = this.entries[index].source_account.type ?? "unknown";
+        let destinationType = this.entries[index].destination_account.type ?? "unknown";
 
         let newTypes = getExpectedAccountTypes(transactionType, sourceType, destinationType);
 
-        const el = document.getElementById("dest_" + i);
-        const inst = Autocomplete.getInstance(el);
-        if (null !== inst) {
-            let params = inst.getConfig("serverParams");
+        const el = document.getElementById("dest_" + index);
+        const instance = Autocomplete.getInstance(el);
+        if (null !== instance) {
+            let params = instance.getConfig("serverParams");
             params.types = newTypes;
-            inst.setConfig("serverParams", params);
+            instance.setConfig("serverParams", params);
         }
-        this.entries[i].source_account.disabled = false;
-        this.entries[i].destination_account.disabled = false;
-        if (i > 0) {
+        this.entries[index].source_account.disabled = false;
+        this.entries[index].destination_account.disabled = false;
+        if (index > 0) {
             // disable dates
-            this.entries[i].date_disabled = true;
+            this.entries[index].date_disabled = true;
 
             // if is withdrawal, pre-fill the destination account with the first entry's destination account.
             // unless the user changes it, in which case we will not overwrite it.
             if (
-                "" === this.entries[i].destination_account.alpine_name &&
+                "" === this.entries[index].destination_account.alpine_name &&
                 "withdrawal" === this.groupProperties.transactionType
             ) {
                 // console.log("Prefill destination account #", i, this.entries[i].destination_account);
-                this.entries[i].destination_account = JSON.parse(
-                    JSON.stringify(this.entries[i - 1].destination_account),
+                this.entries[index].destination_account = JSON.parse(
+                    JSON.stringify(this.entries[index - 1].destination_account),
                 ); //structuredClone();
             }
 
             // disable source when withdrawal or transfer
             if (isTransferOrWithdrawal) {
-                this.entries[i].source_account.disabled = true;
+                this.entries[index].source_account.disabled = true;
                 // console.log('Disable source account #' + i + 1);
             }
 
             // disable destination when deposit or transfer
             if (isTransferOrDeposit) {
-                this.entries[i].destination_account.disabled = true;
+                this.entries[index].destination_account.disabled = true;
                 // console.log('Disable destination account #' + i + 1);
             }
         }

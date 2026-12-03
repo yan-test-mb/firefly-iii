@@ -113,8 +113,8 @@ final class VerifySecurityAlerts extends Command
         try {
             AppConfiguration::delete('upgrade_security_message');
             AppConfiguration::delete('upgrade_security_level');
-        } catch (QueryException $e) {
-            Log::debug(sprintf('Could not delete old security advisory, but thats OK: %s', $e->getMessage()));
+        } catch (QueryException $exception) {
+            Log::debug(sprintf('Could not delete old security advisory, but thats OK: %s', $exception->getMessage()));
         }
     }
 
@@ -123,8 +123,8 @@ final class VerifySecurityAlerts extends Command
         try {
             AppConfiguration::set('upgrade_security_message', $array['message']);
             AppConfiguration::set('upgrade_security_level', $array['level']);
-        } catch (QueryException $e) {
-            Log::debug(sprintf('Could not save new security advisory, but thats OK: %s', $e->getMessage()));
+        } catch (QueryException $exception) {
+            Log::debug(sprintf('Could not save new security advisory, but thats OK: %s', $exception->getMessage()));
         }
     }
 }

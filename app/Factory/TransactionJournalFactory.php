@@ -131,20 +131,20 @@ final class TransactionJournalFactory
                     Log::error('The createJournal() method returned NULL. This may indicate an error.');
                 }
             }
-        } catch (DuplicateTransactionException $e) {
+        } catch (DuplicateTransactionException $exception) {
             Log::warning('TransactionJournalFactory::create() caught a duplicate journal in createJournal()');
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
             $this->forceDeleteOnError($collection);
 
-            throw new DuplicateTransactionException($e->getMessage(), 0, $e);
-        } catch (FireflyException $e) {
+            throw new DuplicateTransactionException($exception->getMessage(), 0, $exception);
+        } catch (FireflyException $exception) {
             Log::warning('TransactionJournalFactory::create() caught an exception.');
-            Log::error($e->getMessage());
-            Log::error($e->getTraceAsString());
+            Log::error($exception->getMessage());
+            Log::error($exception->getTraceAsString());
             $this->forceDeleteOnError($collection);
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         return $collection;
@@ -243,9 +243,9 @@ final class TransactionJournalFactory
         try {
             // validate source and destination using a new Validator.
             $this->validateAccounts($row);
-        } catch (FireflyException $e) {
+        } catch (FireflyException $exception) {
             Log::error('Could not validate source or destination.');
-            Log::error($e->getMessage());
+            Log::error($exception->getMessage());
 
             return null;
         }
@@ -337,11 +337,11 @@ final class TransactionJournalFactory
 
         try {
             $negative = $transactionFactory->createNegative((string) $row['amount'], (string) $row['foreign_amount']);
-        } catch (FireflyException $e) {
-            Log::error(sprintf('Exception creating negative transaction: %s', $e->getMessage()));
+        } catch (FireflyException $exception) {
+            Log::error(sprintf('Exception creating negative transaction: %s', $exception->getMessage()));
             $this->forceDeleteOnError(new Collection()->push($journal));
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
 
         /** @var TransactionFactory $transactionFactory */
@@ -373,12 +373,12 @@ final class TransactionJournalFactory
 
         try {
             $transactionFactory->createPositive($amount, $foreignAmount);
-        } catch (FireflyException $e) {
-            Log::error(sprintf('Exception creating positive transaction: %s', $e->getMessage()));
+        } catch (FireflyException $exception) {
+            Log::error(sprintf('Exception creating positive transaction: %s', $exception->getMessage()));
             $this->forceTrDelete($negative);
             $this->forceDeleteOnError(new Collection()->push($journal));
 
-            throw new FireflyException($e->getMessage(), 0, $e);
+            throw new FireflyException($exception->getMessage(), 0, $exception);
         }
         // Log::debug(sprintf('Is part of a batch submission? %s', var_export($row['batch_submission'], true)));
         $journal->save();
@@ -512,8 +512,8 @@ final class TransactionJournalFactory
 
         try {
             $json = json_encode($row, JSON_THROW_ON_ERROR);
-        } catch (JsonException $e) {
-            Log::error(sprintf('Could not encode dataRow: %s', $e->getMessage()));
+        } catch (JsonException $exception) {
+            Log::error(sprintf('Could not encode dataRow: %s', $exception->getMessage()));
             $json = microtime();
         }
         $hash = hash('sha256', $json);

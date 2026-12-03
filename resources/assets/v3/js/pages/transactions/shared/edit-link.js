@@ -18,8 +18,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function editLink(e) {
-    let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
-    let index = parseInt(e.currentTarget.dataset.index);
+export function editLink(event) {
+    let rowIndex = parseInt(event.currentTarget.dataset.rowIndex);
+    let index = parseInt(event.currentTarget.dataset.index);
     this.links[index][rowIndex].editMode = true;
 }

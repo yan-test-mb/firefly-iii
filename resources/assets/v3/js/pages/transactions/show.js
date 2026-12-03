@@ -25,7 +25,7 @@ import i18next from "i18next";
 import Get from "../../api/model/transaction/get.js";
 import Alpine from "@alpinejs/csp";
 import "bootstrap";
-import L from "leaflet";
+import leaflet from "leaflet";
 import "leaflet/dist/leaflet.css";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerRetinaIcon from "leaflet/dist/images/marker-icon-2x.png";
@@ -57,16 +57,16 @@ let show = function () {
                 const lng = parseFloat(container.dataset.longitude);
                 const zoom = parseFloat(container.dataset.zoomLevel);
 
-                const map = L.map(container).setView([lat, lng], zoom);
+                const map = leaflet.map(container).setView([lat, lng], zoom);
 
-                L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
                     maxZoom: 19,
                     referrerPolicy: "origin-when-cross-origin",
                     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
                 }).addTo(map);
 
-                L.Marker.prototype.setIcon(
-                    L.icon({
+                leaflet.Marker.prototype.setIcon(
+                    leaflet.icon({
                         iconUrl: markerIcon,
                         iconRetinaIcon: markerRetinaIcon,
                         shadowUrl: shadow,
@@ -75,7 +75,7 @@ let show = function () {
                     }),
                 );
 
-                L.marker([lat, lng]).addTo(map);
+                leaflet.marker([lat, lng]).addTo(map);
             });
         },
         downloadTransactionGroup() {
@@ -85,9 +85,9 @@ let show = function () {
                 const info = response.data.data;
                 this.group.group_title = info.attributes.group_title;
                 this.group.transactions = [];
-                for (let i = 0; i < info.attributes.transactions.length; i++) {
-                    if (Object.hasOwn(info.attributes.transactions, i)) {
-                        let current = info.attributes.transactions[i];
+                for (let index = 0; index < info.attributes.transactions.length; index++) {
+                    if (Object.hasOwn(info.attributes.transactions, index)) {
+                        let current = info.attributes.transactions[index];
                         current.dateObject = new Date(current.date);
                         current.dateFormatted = formatDate(
                             current.dateObject,

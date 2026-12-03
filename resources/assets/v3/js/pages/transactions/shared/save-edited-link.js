@@ -18,10 +18,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function saveEditedLink(e) {
-    let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
-    let index = parseInt(e.currentTarget.dataset.index);
-    let selector = e.currentTarget.parentNode.querySelector('select[name="new-link-type"]');
+export function saveEditedLink(event) {
+    let rowIndex = parseInt(event.currentTarget.dataset.rowIndex);
+    let index = parseInt(event.currentTarget.dataset.index);
+    let selector = event.currentTarget.parentNode.querySelector('select[name="new-link-type"]');
 
     let linkType = selector.value;
     let linkTypeId = parseInt(linkType.split("_")[0]);

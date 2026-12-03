@@ -162,9 +162,9 @@ let index = function () {
                     // console.log(
                     //     "Have " + response.data.data.length + " categories in this search result for tableId " + tableId,
                     // );
-                    for (let i = 0; i < response.data.data.length; i++) {
-                        if (Object.hasOwn(response.data.data, i)) {
-                            let current = response.data.data[i];
+                    for (let position = 0; position < response.data.data.length; position++) {
+                        if (Object.hasOwn(response.data.data, position)) {
+                            let current = response.data.data[position];
                             let objectGroupTitle = current.attributes.object_group_title;
                             let objectGroupId = parseInt(current.attributes.object_group_id);
                             let group = "ungrouped";
@@ -252,25 +252,25 @@ let index = function () {
                 })
                 .then(() => {
                     // check for collapsed boxes.
-                    document.querySelectorAll(".categories-card").forEach(function (v) {
-                        let configName = "category-card-collapse-" + v.dataset.group;
+                    document.querySelectorAll(".categories-card").forEach(function (card) {
+                        let configName = "category-card-collapse-" + card.dataset.group;
 
                         // also listen for close and open.
-                        v.addEventListener("collapsed.lte.card-widget", function (e) {
-                            var box = e.currentTarget;
+                        card.addEventListener("collapsed.lte.card-widget", function (event) {
+                            var box = event.currentTarget;
                             let configName = "category-card-collapse-" + box.dataset.group;
                             window.store.set(configName, "collapsed");
                             // console.log("Card " + box.dataset.group + " is now collapsed.");
                         });
-                        v.addEventListener("expanded.lte.card-widget", function (e) {
-                            var box = e.currentTarget;
+                        card.addEventListener("expanded.lte.card-widget", function (event) {
+                            var box = event.currentTarget;
                             let configName = "category-card-collapse-" + box.dataset.group;
                             window.store.set(configName, "expanded");
                             // console.log("Card " + box.dataset.group + " is now expanded.");
                         });
 
                         if ("collapsed" === window.store.get(configName)) {
-                            v.classList.add("collapsed-card");
+                            card.classList.add("collapsed-card");
                             // console.log("Card " + v.dataset.group + " is collapsed");
                             return;
                         }

@@ -197,9 +197,9 @@ final class UnifyUserGroupData extends Command
         foreach ($this->tables as $table) {
             $count = DB::table($table)
                 ->where('user_id', (int) $user->id)
-                ->where(function (Builder $q) use ($userGroupId): void {
-                    $q->where('user_group_id', '!=', $userGroupId);
-                    $q->orWhereNull('user_group_id');
+                ->where(function (Builder $query) use ($userGroupId): void {
+                    $query->where('user_group_id', '!=', $userGroupId);
+                    $query->orWhereNull('user_group_id');
                 })
                 ->update(['user_group_id' => $userGroupId])
             ;

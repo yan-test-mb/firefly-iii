@@ -18,9 +18,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export function keyUpFromCategory(e) {
-    let target = null === e.currentTarget ? null : e.currentTarget.nextSibling;
-    if ("Enter" === e.key && "UL" === target.nodeName && !target.classList.contains("show")) {
+export function keyUpFromCategory(event) {
+    let target = null === event.currentTarget ? null : event.currentTarget.nextSibling;
+    if ("Enter" === event.key && "UL" === target.nodeName && !target.classList.contains("show")) {
         this.save();
     }
 }

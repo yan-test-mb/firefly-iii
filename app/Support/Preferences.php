@@ -51,9 +51,9 @@ final class Preferences
         return Preference::query()
             ->where('user_id', $user->id)
             ->where('name', '!=', 'currencyPreference')
-            ->where(static function (Builder $q) use ($user): void {
-                $q->whereNull('user_group_id');
-                $q->orWhere('user_group_id', $user->user_group_id);
+            ->where(static function (Builder $subQuery) use ($user): void {
+                $subQuery->whereNull('user_group_id');
+                $subQuery->orWhere('user_group_id', $user->user_group_id);
             })
             ->get()
         ;
@@ -70,9 +70,9 @@ final class Preferences
         $set               = Preference::query()
             ->where('user_id', $user->id)
             ->where('name', '!=', 'currencyPreference')
-            ->where(static function (Builder $q) use ($user): void {
-                $q->whereNull('user_group_id');
-                $q->orWhere('user_group_id', $user->user_group_id);
+            ->where(static function (Builder $subQuery) use ($user): void {
+                $subQuery->whereNull('user_group_id');
+                $subQuery->orWhere('user_group_id', $user->user_group_id);
             })
             ->whereNotIn('name', $systemPreferences)
             ->get()
@@ -168,9 +168,9 @@ final class Preferences
         $result      = [];
         $preferences = Preference::query()
             ->where('user_id', $user->id)
-            ->where(static function (Builder $q) use ($user): void {
-                $q->whereNull('user_group_id');
-                $q->orWhere('user_group_id', $user->user_group_id);
+            ->where(static function (Builder $subQuery) use ($user): void {
+                $subQuery->whereNull('user_group_id');
+                $subQuery->orWhere('user_group_id', $user->user_group_id);
             })
             ->whereIn('name', $list)
             ->get(['id', 'name', 'data'])
@@ -203,12 +203,12 @@ final class Preferences
 
         try {
             $result->data = SafeDecrypter::decryptValue($result->data);
-        } catch (DecryptException $e) {
-            if ('The MAC is invalid.' === $e->getMessage()) {
+        } catch (DecryptException $exception) {
+            if ('The MAC is invalid.' === $exception->getMessage()) {
                 Log::debug('Set data to NULL');
                 $result->data = null;
             }
-            // Log::error(sprintf('Could not decrypt preference "%s": %s', $name, $e->getMessage()));
+            // Log::error(sprintf('Could not decrypt preference "%s": %s', $name, $exception->getMessage()));
 
             return $result;
         }
@@ -227,12 +227,12 @@ final class Preferences
 
         try {
             $result->data = SafeDecrypter::decryptString($result->data);
-        } catch (DecryptException $e) {
-            if ('The MAC is invalid.' === $e->getMessage()) {
+        } catch (DecryptException $exception) {
+            if ('The MAC is invalid.' === $exception->getMessage()) {
                 Log::debug('Set data to NULL');
                 $result->data = null;
             }
-            // Log::error(sprintf('Could not decrypt preference "%s": %s', $name, $e->getMessage()));
+            // Log::error(sprintf('Could not decrypt preference "%s": %s', $name, $exception->getMessage()));
 
             return $result;
         }
@@ -356,8 +356,8 @@ final class Preferences
 
         try {
             $encrypted = encrypt($value);
-        } catch (EncryptException $e) {
-            Log::error(sprintf('Could not encrypt preference "%s": %s', $name, $e->getMessage()));
+        } catch (EncryptException $exception) {
+            Log::error(sprintf('Could not encrypt preference "%s": %s', $name, $exception->getMessage()));
 
             throw new FireflyException(sprintf('Could not encrypt preference "%s". Cowardly refuse to continue.', $name));
         }

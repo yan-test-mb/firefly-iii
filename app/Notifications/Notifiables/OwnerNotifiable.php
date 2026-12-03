@@ -67,11 +67,11 @@ final class OwnerNotifiable
 
     public function routeNotificationForSlack(): string
     {
-        $res = AppConfiguration::getEncrypted('slack_webhook_url', '')->data;
-        if (is_array($res)) {
-            $res = '';
+        $result = AppConfiguration::getEncrypted('slack_webhook_url', '')->data;
+        if (is_array($result)) {
+            $result = '';
         }
 
-        return (string) $res;
+        return (string) $result;
     }
 }

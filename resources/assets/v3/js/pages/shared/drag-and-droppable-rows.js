@@ -82,14 +82,14 @@ export function addDrag(tbody) {
     }
 
     // add events
-    tbody.addEventListener("mousedown", (e) => {
-        if (e.target.classList.contains("object-handle")) {
-            e.target.closest("tr").setAttribute("draggable", "true");
+    tbody.addEventListener("mousedown", (event) => {
+        if (event.target.classList.contains("object-handle")) {
+            event.target.closest("tr").setAttribute("draggable", "true");
         }
     });
 
-    tbody.addEventListener("dragstart", (e) => {
-        draggedRow = e.target.closest("tr");
+    tbody.addEventListener("dragstart", (event) => {
+        draggedRow = event.target.closest("tr");
         setTimeout(() => draggedRow.classList.add("is-dragging"), 0);
     });
 
@@ -106,16 +106,16 @@ export function addDrag(tbody) {
         }
     });
 
-    tbody.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        handleRowSwap(e.clientY, e.target);
+    tbody.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        handleRowSwap(event.clientY, event.target);
     });
 
     tbody.addEventListener(
         "touchstart",
-        (e) => {
-            if (e.target.classList.contains("object-handle")) {
-                draggedRow = e.target.closest("tr");
+        (event) => {
+            if (event.target.classList.contains("object-handle")) {
+                draggedRow = event.target.closest("tr");
                 draggedRow.classList.add("is-dragging");
             }
         },
@@ -124,11 +124,11 @@ export function addDrag(tbody) {
 
     tbody.addEventListener(
         "touchmove",
-        (e) => {
+        (event) => {
             if (!draggedRow) return;
 
             // Get finger coordinates
-            const touch = e.touches[0];
+            const touch = event.touches[0];
 
             // Find what element is currently underneath the user's finger
             const elementUnderFinger = document.elementFromPoint(touch.clientX, touch.clientY);

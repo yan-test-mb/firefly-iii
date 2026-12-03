@@ -238,13 +238,13 @@ final class ExchangeRateConverter
     private function getRate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): string
     {
         $key    = $this->getCacheKey($from, $to, $date);
-        $res    = Cache::get($key);
+        $response    = Cache::get($key);
 
         // find in cache
-        if (null !== $res) {
-            Log::debug(sprintf('ExchangeRateConverter: Return cached rate (%s) from %s to %s on %s.', $res, $from->code, $to->code, $date->format('Y-m-d')));
+        if (null !== $response) {
+            Log::debug(sprintf('ExchangeRateConverter: Return cached rate (%s) from %s to %s on %s.', $response, $from->code, $to->code, $date->format('Y-m-d')));
 
-            return $res;
+            return $response;
         }
 
         // find in database
