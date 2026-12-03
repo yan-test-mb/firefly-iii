@@ -56,6 +56,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 {
     use UserGroupTrait;
 
+    /**
+     * Check if any currency usage or retention condition prevents removal.
+     *
+     * @param TransactionCurrency $currency Transaction currency whose status or stored record is being changed or checked.
+     *
+     * @return bool True if a use or retention reason exists; false if none was found.
+     */
     #[Override]
     public function currencyInUse(TransactionCurrency $currency): bool
     {
@@ -64,6 +71,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return null !== $result;
     }
 
+    /**
+     * Find the first reason a currency is still required.
+     *
+     * @param TransactionCurrency $currency Transaction currency whose status or stored record is being changed or checked.
+     *
+     * @return string|null Reason code such as journals, bills, last_left or current_default, or null if no check found a use.
+     */
     #[Override]
     public function currencyInUseAt(TransactionCurrency $currency): ?string
     {
@@ -174,6 +188,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return null;
     }
 
+    /**
+     * Invoke currency deletion only when the repository user has the owner role.
+     *
+     * @param TransactionCurrency $currency Transaction currency whose status or stored record is being changed or checked.
+     *
+     * @return bool True after the deletion service returns, or when deletion is skipped because the user is not an owner.
+     */
     #[Override]
     public function destroy(TransactionCurrency $currency): bool
     {
@@ -188,6 +209,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return true;
     }
 
+    /**
+     * Detach the currency from the current administration and clear its enabled flag.
+     *
+     * @param TransactionCurrency $currency Transaction currency whose status or stored record is being changed or checked.
+     *
+     * @return void No value; the administration association and currency record are updated.
+     */
     #[Override]
     public function disable(TransactionCurrency $currency): void
     {
@@ -196,6 +224,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         $currency->save();
     }
 
+    /**
+     * Attach the currency to the current administration without replacing other currencies.
+     *
+     * @param TransactionCurrency $currency Transaction currency whose status or stored record is being changed or checked.
+     *
+     * @return void No value; the currency is linked to the administration and its global enabled flag is saved as false.
+     */
     #[Override]
     public function enable(TransactionCurrency $currency): void
     {
@@ -204,6 +239,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         $currency->save();
     }
 
+    /**
+     * Resolve a transaction currency by its numeric ID.
+     *
+     * @param int $currencyId Primary key of the currency to look up.
+     *
+     * @return TransactionCurrency|null Matched currency, or null if lookup fails.
+     */
     #[Override]
     public function find(int $currencyId): ?TransactionCurrency
     {
@@ -218,6 +260,10 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * Find by currency code, return NULL if unfound.
+     *
+     * @param string $currencyCode Currency code such as EUR or USD.
+     *
+     * @return TransactionCurrency|null Matched currency, or null if lookup fails.
      */
     #[Override]
     public function findByCode(string $currencyCode): ?TransactionCurrency
@@ -231,6 +277,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return $result;
     }
 
+    /**
+     * Look up the currency with the given full name.
+     *
+     * @param string $name Full currency name to match.
+     *
+     * @return TransactionCurrency|null First matching currency, or null if none exists.
+     */
     #[Override]
     public function findByName(string $name): ?TransactionCurrency
     {
@@ -239,6 +292,11 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * Find by object, ID or code. Returns user default or system default.
+     *
+     * @param int|null $currencyId Currency ID to try first; null or zero skips ID lookup.
+     * @param string|null $currencyCode Currency code to try if the ID fails; null or empty skips code lookup.
+     *
+     * @return TransactionCurrency Matched currency, or the user’s administration’s primary currency if neither input matches.
      */
     #[Override]
     public function findCurrency(?int $currencyId, ?string $currencyCode): TransactionCurrency
@@ -258,6 +316,11 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * Find by object, ID or code. Returns NULL if nothing found.
+     *
+     * @param int|null $currencyId Currency ID to try first; null or zero skips ID lookup.
+     * @param string|null $currencyCode Currency code to try if the ID fails; null or empty skips code lookup.
+     *
+     * @return TransactionCurrency|null Matched currency, or null if neither input resolves.
      */
     #[Override]
     public function findCurrencyNull(?int $currencyId, ?string $currencyCode): ?TransactionCurrency
@@ -286,6 +349,11 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return null;
     }
 
+    /**
+     * List the currencies attached to the current administration.
+     *
+     * @return Collection<int, TransactionCurrency> Attached currencies ordered by code and marked with enabled and primary status.
+     */
     #[Override]
     public function get(): Collection
     {
@@ -303,6 +371,8 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * Returns ALL currencies, regardless of whether they are enabled or not.
+     *
+     * @return Collection<int, TransactionCurrency> All currencies ordered by code, with administration flags populated.
      */
     #[Override]
     public function getAll(): Collection
@@ -325,6 +395,8 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
     /**
      * Returns the complete set of transactions but needs
      * no user object.
+     *
+     * @return Collection<int, TransactionCurrency> Globally enabled currencies ordered by code.
      */
     #[Override]
     public function getCompleteSet(): Collection
@@ -334,6 +406,12 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * Get currency exchange rate.
+     *
+     * @param TransactionCurrency $fromCurrency Source currency of the conversion.
+     * @param TransactionCurrency $toCurrency Target currency of the conversion.
+     * @param Carbon $date Calendar date for the exchange rate.
+     *
+     * @return CurrencyExchangeRate|null Stored rate, a synthetic rate of 1 for equal currencies, or null when the user has no matching rate.
      */
     #[Override]
     public function getExchangeRate(TransactionCurrency $fromCurrency, TransactionCurrency $toCurrency, Carbon $date): ?CurrencyExchangeRate
@@ -362,6 +440,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return null;
     }
 
+    /**
+     * Check whether the currency is attached to the active administration.
+     *
+     * @param TransactionCurrency $currency Transaction currency whose status or stored record is being changed or checked.
+     *
+     * @return bool True if the administration has the currency; false if it does not.
+     */
     #[Override]
     public function isEnabled(TransactionCurrency $currency): bool
     {
@@ -377,12 +462,26 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return null !== $currency;
     }
 
+    /**
+     * Check whether the currency code is the system’s configured fallback.
+     *
+     * @param TransactionCurrency $currency Transaction currency whose status or stored record is being changed or checked.
+     *
+     * @return bool True for the configured fallback code, which defaults to EUR; false otherwise.
+     */
     #[Override]
     public function isFallbackCurrency(TransactionCurrency $currency): bool
     {
         return $currency->code === config('firefly.default_currency', 'EUR');
     }
 
+    /**
+     * Set the currency as the current administration’s sole primary currency.
+     *
+     * @param TransactionCurrency $currency Transaction currency whose status or stored record is being changed or checked.
+     *
+     * @return void No value; the primary flags are updated and a change event is dispatched if the primary currency changes.
+     */
     #[Override]
     public function makePrimary(TransactionCurrency $currency): void
     {
@@ -400,6 +499,14 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         }
     }
 
+    /**
+     * Search currency codes, names and symbols by substring.
+     *
+     * @param string $search Substring to match, or an empty string to disable text filtering.
+     * @param int $limit Maximum number of matching records to return.
+     *
+     * @return Collection<int, TransactionCurrency> Up to the requested number of currency records ordered by code.
+     */
     #[Override]
     public function searchCurrency(string $search, int $limit): Collection
     {
@@ -419,6 +526,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * TODO must be a factory
+     *
+     * @param TransactionCurrency $fromCurrency Source currency of the conversion.
+     * @param TransactionCurrency $toCurrency Target currency of the conversion.
+     * @param Carbon $date Calendar date for the exchange rate.
+     * @param float $rate Numeric exchange multiplier from the source currency to the target.
+     *
+     * @return CurrencyExchangeRate Created or existing rate; an unsaved model can be returned if insertion fails for a different database query error.
      */
     #[Override]
     public function setExchangeRate(TransactionCurrency $fromCurrency, TransactionCurrency $toCurrency, Carbon $date, float $rate): CurrencyExchangeRate
@@ -462,7 +576,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
     }
 
     /**
+     * Create a transaction currency and attach it to the administration if requested.
+     *
      * @throws FireflyException
+     *
+     * @param array $data Currency code, name, symbol and decimal precision, plus the enabled flag for administration membership.
+     *
+     * @return TransactionCurrency Created transaction currency.
      */
     #[Override]
     public function store(array $data): TransactionCurrency
@@ -478,6 +598,14 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return $result;
     }
 
+    /**
+     * Save currency fields and apply any requested changes to administration membership or primary status.
+     *
+     * @param TransactionCurrency $currency Transaction currency whose status or stored record is being changed or checked.
+     * @param array $data Mutable currency fields and optional enabled and default flags for the administration.
+     *
+     * @return TransactionCurrency Updated transaction currency.
+     */
     #[Override]
     public function update(TransactionCurrency $currency, array $data): TransactionCurrency
     {

@@ -35,7 +35,15 @@ use Override;
 final class IsValidDateRange implements ValidationRule
 {
     /**
+     * Check that the submitted endpoint is parseable and that the range does not end before it starts.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Range field to validate: startPeriod for the start, otherwise the end.
+     * @param mixed $value Date or timestamp for the submitted endpoint; the other endpoint comes from the request.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

@@ -41,6 +41,9 @@ final class UniqueAccountNumber implements ValidationRule
 {
     /**
      * Create a new rule instance.
+     *
+     * @param Account|null $account Existing account to exclude from the usage count, or null when creating one.
+     * @param string|null $expectedType Account type to validate, or null to skip the check.
      */
     public function __construct(
         private readonly ?Account $account,
@@ -62,6 +65,8 @@ final class UniqueAccountNumber implements ValidationRule
 
     /**
      * Get the validation error message.
+     *
+     * @return string Localized error text for an account number already in use.
      */
     public function message(): string
     {
@@ -69,7 +74,15 @@ final class UniqueAccountNumber implements ValidationRule
     }
 
     /**
+     * Enforce per-type account number limits for the authenticated user.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Proposed account number; arrays are rejected when the rule is active.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

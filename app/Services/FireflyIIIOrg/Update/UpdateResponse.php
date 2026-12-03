@@ -33,41 +33,89 @@ final class UpdateResponse
     private string $newVersion          = '1.0.0';
     private Carbon $publishedAt;
 
+    /**
+     * Read the update-check error from the response.
+     *
+     * @return string Stored error message, or an empty string if none has been set.
+     */
     public function getError(): string
     {
         return $this->error;
     }
 
+    /**
+     * Read the eligible release version from the response.
+     *
+     * @return string Version label of the newest eligible release, or the initial version label 1.0.0 if unset.
+     */
     public function getNewVersion(): string
     {
         return $this->newVersion;
     }
 
+    /**
+     * Read the eligible release timestamp from the response.
+     *
+     * @return Carbon Publication timestamp of the selected release.
+     */
     public function getPublishedAt(): Carbon
     {
         return $this->publishedAt;
     }
 
+    /**
+     * Read the update availability from the response.
+     *
+     * @return bool True when the response marks the eligible release as newer than the installed build; false otherwise.
+     */
     public function isNewVersionAvailable(): bool
     {
         return $this->newVersionAvailable;
     }
 
+    /**
+     * Record the update-check error on the response.
+     *
+     * @param string $error Error message from the update check.
+     *
+     * @return void No value; the response stores the supplied update-check error.
+     */
     public function setError(string $error): void
     {
         $this->error = $error;
     }
 
+    /**
+     * Record the eligible release version on the response.
+     *
+     * @param string $newVersion Version label from the eligible release.
+     *
+     * @return void No value; the response stores the supplied eligible release version.
+     */
     public function setNewVersion(string $newVersion): void
     {
         $this->newVersion = $newVersion;
     }
 
+    /**
+     * Record the update availability on the response.
+     *
+     * @param bool $newVersionAvailable Whether an eligible release is newer than the installed build.
+     *
+     * @return void No value; the response stores the supplied update availability.
+     */
     public function setNewVersionAvailable(bool $newVersionAvailable): void
     {
         $this->newVersionAvailable = $newVersionAvailable;
     }
 
+    /**
+     * Record the eligible release timestamp on the response.
+     *
+     * @param Carbon $publishedAt Time at which the eligible release was published.
+     *
+     * @return void No value; the response stores the supplied eligible release timestamp.
+     */
     public function setPublishedAt(Carbon $publishedAt): void
     {
         $this->publishedAt = $publishedAt;

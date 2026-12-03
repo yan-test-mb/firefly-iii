@@ -40,19 +40,37 @@ final class IsValidBulkClause implements ValidationRule
     private string $error;
     private array $rules;
 
+    /**
+     * Load the validation rules for a bulk-edit operation.
+     *
+     * @param string $type Bulk operation type used as the suffix of the bulk configuration key.
+     */
     public function __construct(string $type)
     {
         $this->rules = config(sprintf('bulk.%s', $type));
         $this->error = (string) trans('firefly.belongs_user');
     }
 
+    /**
+     * Provide the error to display when this rule rejects the input.
+     *
+     * @return string Current bulk-clause error message, initialized to the ownership error and updated on validation failure.
+     */
     public function message(): string
     {
         return $this->error;
     }
 
     /**
+     * Parse the bulk-edit JSON clause and validate it against the configured clause rules.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value JSON-encoded bulk-edit clause to validate.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

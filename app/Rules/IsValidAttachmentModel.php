@@ -53,6 +53,8 @@ final class IsValidAttachmentModel implements ValidationRule
 
     /**
      * IsValidAttachmentModel constructor.
+     *
+     * @param string $model Attachment target model name, normalized to the corresponding model class.
      */
     public function __construct(string $model)
     {
@@ -61,7 +63,15 @@ final class IsValidAttachmentModel implements ValidationRule
     }
 
     /**
+     * Check that the submitted ID identifies an allowed attachment target for the authenticated user.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value ID of the record to attach to, interpreted using the configured model.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

@@ -49,6 +49,11 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 {
     use UserGroupTrait;
 
+    /**
+     * Count the current user’s tags.
+     *
+     * @return int Number of user-owned tags.
+     */
     #[Override]
     public function count(): int
     {
@@ -56,7 +61,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
     }
 
     /**
+     * Remove the tag and detach its transaction journals.
+     *
      * @throws Exception
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     *
+     * @return bool True after the tag and its journal links are deleted.
      */
     #[Override]
     public function destroy(Tag $tag): bool
@@ -70,6 +81,8 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 
     /**
      * Destroy all tags.
+     *
+     * @return void No value; tag and link records are removed.
      */
     #[Override]
     public function destroyAll(): void
@@ -84,6 +97,15 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         }
     }
 
+    /**
+     * Collect tagged withdrawal journals during the specified period.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     *
+     * @return array Extracted withdrawal journal rows with amounts and currencies.
+     */
     #[Override]
     public function expenseInPeriod(Tag $tag, Carbon $start, Carbon $end): array
     {
@@ -96,6 +118,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $collector->getExtractedJournals();
     }
 
+    /**
+     * Look up one of the current user’s tags by ID.
+     *
+     * @param int $tagId Primary key of the tag to retrieve.
+     *
+     * @return Tag|null Matching tag, or null if the ID is not found in the user’s tags.
+     */
     #[Override]
     public function find(int $tagId): ?Tag
     {
@@ -103,6 +132,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->find($tagId);
     }
 
+    /**
+     * Find the current user’s tag with the given exact text.
+     *
+     * @param string $tag Full tag label to match.
+     *
+     * @return Tag|null First matching tag, or null if none exists.
+     */
     #[Override]
     public function findByTag(string $tag): ?Tag
     {
@@ -110,18 +146,37 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->where('tag', $tag)->first();
     }
 
+    /**
+     * Read the date of the earliest journal with the tag.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     *
+     * @return Carbon|null Earliest linked journal date, or null if the tag has not been used.
+     */
     #[Override]
     public function firstUseDate(Tag $tag): ?Carbon
     {
         return $tag->transactionJournals()->orderBy('date', 'ASC')->first()?->date;
     }
 
+    /**
+     * List the current user’s tags by label.
+     *
+     * @return Collection<int, Tag> User-owned tags in label order.
+     */
     #[Override]
     public function get(): Collection
     {
         return $this->user->tags()->orderBy('tag', 'ASC')->get(['tags.*']);
     }
 
+    /**
+     * Load tag attachments and add file status and notes.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     *
+     * @return Collection<int, Attachment> Tag attachments enriched with file availability and note text.
+     */
     #[Override]
     public function getAttachments(Tag $tag): Collection
     {
@@ -137,12 +192,26 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         });
     }
 
+    /**
+     * Find journals carrying the tag.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     *
+     * @return array<int> Primary keys of transaction journals assigned the tag.
+     */
     #[Override]
     public function getJournalIds(Tag $tag): array
     {
         return $tag->transactionJournals->pluck('id')->toArray();
     }
 
+    /**
+     * Read the first location linked to the tag.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     *
+     * @return Location|null Tag location, or null when none is stored.
+     */
     #[Override]
     public function getLocation(Tag $tag): ?Location
     {
@@ -150,6 +219,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $tag->locations()->first();
     }
 
+    /**
+     * Build tag cloud entries for a calendar year or for undated tags.
+     *
+     * @param int|null $year Tag date year clamped to 1970 through 2038, or null to select undated tags.
+     *
+     * @return array Map keyed by tag ID containing label, ID, creation timestamp, first location and attachments.
+     */
     #[Override]
     public function getTagsInYear(?int $year): array
     {
@@ -185,6 +261,15 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $return;
     }
 
+    /**
+     * Collect tagged deposit journals during the specified period.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     *
+     * @return array Extracted deposit journal rows with amounts and currencies.
+     */
     #[Override]
     public function incomeInPeriod(Tag $tag, Carbon $start, Carbon $end): array
     {
@@ -197,6 +282,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $collector->getExtractedJournals();
     }
 
+    /**
+     * Read the date of the latest journal with the tag.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     *
+     * @return Carbon|null Latest linked journal date, or null if the tag has not been used.
+     */
     #[Override]
     public function lastUseDate(Tag $tag): ?Carbon
     {
@@ -205,6 +297,8 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 
     /**
      * Will return the newest tag (if known) or NULL.
+     *
+     * @return Tag|null Tag with the latest non-null date, or null if none of the user’s tags is dated.
      */
     #[Override]
     public function newestTag(): ?Tag
@@ -213,6 +307,11 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->whereNotNull('date')->orderBy('date', 'DESC')->first();
     }
 
+    /**
+     * Find the user’s earliest dated tag.
+     *
+     * @return Tag|null Tag with the earliest non-null date, or null if none of the user’s tags is dated.
+     */
     #[Override]
     public function oldestTag(): ?Tag
     {
@@ -220,6 +319,15 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->whereNotNull('date')->orderBy('date', 'ASC')->first();
     }
 
+    /**
+     * Read positive transaction legs from tagged journals in the inclusive date range.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     *
+     * @return array Rows with transaction dates, types, amounts and currency details.
+     */
     #[Override]
     public function periodCollection(Tag $tag, Carbon $start, Carbon $end): array
     {
@@ -263,6 +371,10 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 
     /**
      * Find one or more tags based on the query.
+     *
+     * @param string $query Substring to look for within the tag label.
+     *
+     * @return Collection<int, Tag> All tags matching the substring.
      */
     #[Override]
     public function searchTag(string $query): Collection
@@ -274,6 +386,11 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 
     /**
      * Search the users tags.
+     *
+     * @param string $query Label substring to match, or an empty string to skip filtering.
+     * @param int $limit Maximum number of matching records to return.
+     *
+     * @return Collection<int, Tag> Limited set of tags that match the query.
      */
     #[Override]
     public function searchTags(string $query, int $limit): Collection
@@ -287,6 +404,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $tags->take($limit)->get(['tags.*']);
     }
 
+    /**
+     * Persist a tag for the current user using the tag factory.
+     *
+     * @param array $data Tag label and optional date, description and location fields.
+     *
+     * @return Tag Created tag; inability to save one causes an exception.
+     */
     #[Override]
     public function store(array $data): Tag
     {
@@ -304,6 +428,15 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $res;
     }
 
+    /**
+     * Total the journal amounts on the tag by currency and transaction type.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     * @param Carbon|null $start Lower date bound; if either bound is null no date range is applied.
+     * @param Carbon|null $end Upper date bound; if either bound is null no date range is applied.
+     *
+     * @return array Currency ID map with metadata and decimal totals for withdrawal, deposit, transfer, reconciliation and opening balance.
+     */
     #[Override]
     public function sumsOfTag(Tag $tag, ?Carbon $start, ?Carbon $end): array
     {
@@ -378,6 +511,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $sums;
     }
 
+    /**
+     * Search the user’s tag labels by suffix.
+     *
+     * @param string $query Suffix to match against the label.
+     *
+     * @return Collection<int, Tag> Tags ending with the supplied text.
+     */
     #[Override]
     public function tagEndsWith(string $query): Collection
     {
@@ -386,6 +526,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->whereLike('tag', $search)->get(['tags.*']);
     }
 
+    /**
+     * Search the user’s tag labels by prefix.
+     *
+     * @param string $query Prefix to match against the label.
+     *
+     * @return Collection<int, Tag> Tags starting with the supplied text.
+     */
     #[Override]
     public function tagStartsWith(string $query): Collection
     {
@@ -394,6 +541,15 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->whereLike('tag', $search)->get(['tags.*']);
     }
 
+    /**
+     * Collect tagged transfer journals during the specified period.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     *
+     * @return array Extracted transfer journal rows with amounts and currencies.
+     */
     #[Override]
     public function transferredInPeriod(Tag $tag, Carbon $start, Carbon $end): array
     {
@@ -405,6 +561,14 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $collector->getExtractedJournals();
     }
 
+    /**
+     * Apply tag field updates and any requested location change or removal.
+     *
+     * @param Tag $tag Tag record whose attributes or journal associations are being accessed.
+     * @param array $data Optional tag label, date or description, location update/removal flags and location coordinates.
+     *
+     * @return Tag Updated tag record.
+     */
     #[Override]
     public function update(Tag $tag, array $data): Tag
     {

@@ -37,7 +37,15 @@ final class IsValidPositiveAmount implements ValidationRule
     use ValidatesAmountsTrait;
 
     /**
+     * Require a plain decimal monetary amount greater than zero and within the supported upper limit.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Positive monetary amount, without scientific notation.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

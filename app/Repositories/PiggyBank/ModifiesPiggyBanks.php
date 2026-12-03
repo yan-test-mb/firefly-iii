@@ -49,6 +49,16 @@ trait ModifiesPiggyBanks
 {
     use CreatesObjectGroups;
 
+    /**
+     * Increase the allocation on one linked account and dispatch a savings change event.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param Account $account Linked account whose allocation or available balance is being checked.
+     * @param string $amount Decimal amount to add to this account’s allocation.
+     * @param TransactionJournal|null $journal Journal associated with the savings change, or null for a manual change.
+     *
+     * @return bool True after saving the allocation and dispatching the event; this method does not return false.
+     */
     public function addAmount(PiggyBank $piggyBank, Account $account, string $amount, ?TransactionJournal $journal = null): bool
     {
         $currentAmount                = $this->getCurrentAmount($piggyBank, $account);
@@ -72,6 +82,15 @@ trait ModifiesPiggyBanks
         return true;
     }
 
+    /**
+     * Apply a journal amount to the piggy bank using the journal’s transfer endpoints.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param string $amount Signed decimal change, where positive adds savings and negative removes savings.
+     * @param TransactionJournal $journal Journal used to find the source or destination account.
+     *
+     * @return void No value; linked savings allocations may change.
+     */
     public function addAmountToPiggyBank(PiggyBank $piggyBank, string $amount, TransactionJournal $journal): void
     {
         Log::debug(sprintf('addAmountToPiggyBank: %s', $amount));
@@ -89,6 +108,15 @@ trait ModifiesPiggyBanks
         }
     }
 
+    /**
+     * Check the free account balance and, for a nonzero target, the remaining savings goal.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param Account $account Linked account whose allocation or available balance is being checked.
+     * @param string $amount Proposed decimal addition in the piggy bank’s currency.
+     *
+     * @return bool True if the proposed addition does not exceed either applicable limit; false if it does.
+     */
     public function canAddAmount(PiggyBank $piggyBank, Account $account, string $amount): bool
     {
         Log::debug('Now in canAddAmount');
@@ -115,6 +143,15 @@ trait ModifiesPiggyBanks
         return $result;
     }
 
+    /**
+     * Compare a proposed withdrawal with the amount saved on one account.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param Account $account Linked account whose allocation or available balance is being checked.
+     * @param string $amount Decimal savings amount proposed for removal.
+     *
+     * @return bool True if the requested amount does not exceed the current allocation; false if it does.
+     */
     public function canRemoveAmount(PiggyBank $piggyBank, Account $account, string $amount): bool
     {
         $savedSoFar = $this->getCurrentAmount($piggyBank, $account);
@@ -123,7 +160,13 @@ trait ModifiesPiggyBanks
     }
 
     /**
+     * Delete the piggy bank and its attachments, events, repetitions and notes, and clear object grouping.
+     *
      * @throws Exception
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     *
+     * @return bool True after deletion; no false result is produced.
      */
     public function destroy(PiggyBank $piggyBank): bool
     {
@@ -146,6 +189,16 @@ trait ModifiesPiggyBanks
         return true;
     }
 
+    /**
+     * Subtract savings from one linked account and dispatch a change event.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param Account $account Linked account whose allocation or available balance is being checked.
+     * @param string $amount Decimal amount to subtract from the account’s allocation.
+     * @param TransactionJournal|null $journal Journal associated with the savings change, or null for a manual change.
+     *
+     * @return bool True after saving the allocation and dispatching the event.
+     */
     public function removeAmount(PiggyBank $piggyBank, Account $account, string $amount, ?TransactionJournal $journal = null): bool
     {
         $currentAmount                = $this->getCurrentAmount($piggyBank, $account);
@@ -169,6 +222,14 @@ trait ModifiesPiggyBanks
         return true;
     }
 
+    /**
+     * Subtract savings across linked accounts until the amount is covered or all allocations are exhausted.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param string $amount Total decimal amount to remove across accounts.
+     *
+     * @return void No value; the affected account allocations are saved.
+     */
     public function removeAmountFromAll(PiggyBank $piggyBank, string $amount): void
     {
         foreach ($piggyBank->accounts as $account) {
@@ -185,6 +246,13 @@ trait ModifiesPiggyBanks
         }
     }
 
+    /**
+     * Clear the piggy bank’s object group memberships.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     *
+     * @return PiggyBank Same piggy bank with its object group memberships cleared.
+     */
     public function removeObjectGroup(PiggyBank $piggyBank): PiggyBank
     {
         $piggyBank->objectGroups()->sync([]);
@@ -192,6 +260,14 @@ trait ModifiesPiggyBanks
         return $piggyBank;
     }
 
+    /**
+     * Set the saved amount on the legacy repetition subject to the target amount.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param string $amount Desired total savings, capped at the nonzero target amount.
+     *
+     * @return PiggyBank Piggy bank; an unavailable repetition cannot be updated and the legacy lookup may throw.
+     */
     public function setCurrentAmount(PiggyBank $piggyBank, string $amount): PiggyBank
     {
         $repetition                 = $this->getRepetition($piggyBank);
@@ -218,6 +294,14 @@ trait ModifiesPiggyBanks
         return $piggyBank;
     }
 
+    /**
+     * Find or create a group by title and assign it to the piggy bank.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param string $objectGroupTitle Title of the object group to find or create.
+     *
+     * @return PiggyBank Piggy bank, with its group assignment replaced if a group resolved.
+     */
     public function setObjectGroup(PiggyBank $piggyBank, string $objectGroupTitle): PiggyBank
     {
         $objectGroup = $this->findOrCreateObjectGroup($objectGroupTitle);
@@ -228,6 +312,14 @@ trait ModifiesPiggyBanks
         return $piggyBank;
     }
 
+    /**
+     * Move a piggy bank to a new display position and shift intervening positions.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param int $newOrder Requested display position for this piggy bank.
+     *
+     * @return bool True once the new position is stored.
+     */
     public function setOrder(PiggyBank $piggyBank, int $newOrder): bool
     {
         $oldOrder         = $piggyBank->order;
@@ -267,7 +359,13 @@ trait ModifiesPiggyBanks
     }
 
     /**
+     * Create a savings goal with its account allocations using the piggy bank factory.
+     *
      * @throws FireflyException
+     *
+     * @param array $data Piggy bank name, currency, target and start dates, target amount and linked account allocations.
+     *
+     * @return PiggyBank Persisted piggy bank.
      */
     public function store(array $data): PiggyBank
     {
@@ -277,6 +375,14 @@ trait ModifiesPiggyBanks
         return $factory->store($data);
     }
 
+    /**
+     * Save piggy bank settings, linked accounts, and any supplied note, ordering or object group.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param array $data Changed goal fields and optional notes, order, accounts, and object group ID or title.
+     *
+     * @return PiggyBank Updated piggy bank.
+     */
     public function update(PiggyBank $piggyBank, array $data): PiggyBank
     {
         $piggyBank     = $this->updateProperties($piggyBank, $data);
@@ -347,6 +453,14 @@ trait ModifiesPiggyBanks
         return $piggyBank;
     }
 
+    /**
+     * Replace or remove the piggy bank’s first note.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose savings or related records are being accessed.
+     * @param string $note Replacement note text, or an empty string to delete the note.
+     *
+     * @return void No value; nonempty note text is saved and an empty note removes the stored note.
+     */
     public function updateNote(PiggyBank $piggyBank, string $note): void
     {
         if ('' === $note) {

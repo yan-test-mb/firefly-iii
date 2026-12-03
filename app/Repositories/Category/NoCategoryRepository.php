@@ -45,6 +45,12 @@ final class NoCategoryRepository implements NoCategoryRepositoryInterface, UserG
      * This method returns a list of all the withdrawal transaction journals (as arrays) set in that period
      * which have no category set to them. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always negative.
+     *
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     * @param Collection|null $accounts Account models to match and exclude as destinations; null or empty leaves accounts unrestricted.
+     *
+     * @return array Withdrawals with negative amounts, nested by currency ID, the synthetic uncategorized category ID 0 and journal ID.
      */
     #[Override]
     public function listExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null): array
@@ -104,6 +110,12 @@ final class NoCategoryRepository implements NoCategoryRepositoryInterface, UserG
      * This method returns a list of all the deposit transaction journals (as arrays) set in that period
      * which have no category set to them. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always positive.
+     *
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     * @param Collection|null $accounts Account models to match and exclude as sources; null or empty leaves accounts unrestricted.
+     *
+     * @return array Deposits with amounts, nested by currency ID, the synthetic uncategorized category ID 0 and journal ID.
      */
     #[Override]
     public function listIncome(Carbon $start, Carbon $end, ?Collection $accounts = null): array
@@ -161,6 +173,12 @@ final class NoCategoryRepository implements NoCategoryRepositoryInterface, UserG
 
     /**
      * Sum of withdrawal journals in period without a category, grouped per currency. Amounts are always negative.
+     *
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     * @param Collection|null $accounts Account models to match; null or an empty collection leaves accounts unrestricted.
+     *
+     * @return array Currency ID map with currency metadata and decimal withdrawal totals.
      */
     #[Override]
     public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null): array
@@ -180,6 +198,12 @@ final class NoCategoryRepository implements NoCategoryRepositoryInterface, UserG
 
     /**
      * Sum of income journals in period without a category, grouped per currency. Amounts are always positive.
+     *
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     * @param Collection|null $accounts Account models to match; null or an empty collection leaves accounts unrestricted.
+     *
+     * @return array Currency ID map with currency metadata and decimal deposit totals.
      */
     #[Override]
     public function sumIncome(Carbon $start, Carbon $end, ?Collection $accounts = null): array
@@ -210,6 +234,15 @@ final class NoCategoryRepository implements NoCategoryRepositoryInterface, UserG
         return $array;
     }
 
+    /**
+     * Total transfers without a category in the requested period.
+     *
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     * @param Collection|null $accounts Account models to match; null or an empty collection leaves accounts unrestricted.
+     *
+     * @return array Currency ID map with currency metadata and decimal transfer totals.
+     */
     #[Override]
     public function sumTransfers(Carbon $start, Carbon $end, ?Collection $accounts = null): array
     {

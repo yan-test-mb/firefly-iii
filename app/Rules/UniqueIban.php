@@ -41,6 +41,9 @@ final class UniqueIban implements ValidationRule
 
     /**
      * Create a new rule instance.
+     *
+     * @param Account|null $account Existing account to exclude from the usage count, or null when creating one.
+     * @param string|null $expectedType Account type to validate, including the liabilities alias, or null to skip the check.
      */
     public function __construct(
         private readonly ?Account $account,
@@ -67,6 +70,8 @@ final class UniqueIban implements ValidationRule
 
     /**
      * Get the validation error message.
+     *
+     * @return string Localized error text for an IBAN already in use.
      */
     public function message(): string
     {
@@ -76,10 +81,12 @@ final class UniqueIban implements ValidationRule
     /**
      * Determine if the validation rule passes.
      *
-     * @param string $attribute
-     * @param mixed  $value
+     * @param string $attribute Name of the field under validation (not used by this check).
+     * @param mixed  $value Proposed IBAN; spaces are removed before comparing stored IBANs.
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @return bool True if usage stays within the limits or the check is disabled; false for an array input or an exceeded limit when the check is active.
      */
     public function passes($attribute, $value): bool
     {
@@ -117,6 +124,15 @@ final class UniqueIban implements ValidationRule
         return true;
     }
 
+    /**
+     * Enforce per-type IBAN usage limits for the authenticated user.
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Proposed IBAN; spaces are removed before checking existing accounts.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
+     */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

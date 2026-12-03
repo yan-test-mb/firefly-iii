@@ -34,12 +34,25 @@ final class IsValidZeroOrMoreAmount implements ValidationRule
 {
     use ValidatesAmountsTrait;
 
+    /**
+     * Configure whether a missing monetary amount is permitted.
+     *
+     * @param bool $nullable True to accept null without testing the amount; false to require a numeric value.
+     */
     public function __construct(
         private bool $nullable = false
     ) {}
 
     /**
+     * Require a plain decimal amount between zero and the supported upper limit, optionally allowing null.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Nonnegative monetary amount, without scientific notation, or null when enabled.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

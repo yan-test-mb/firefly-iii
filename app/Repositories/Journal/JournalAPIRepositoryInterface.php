@@ -46,21 +46,37 @@ interface JournalAPIRepositoryInterface
 {
     /**
      * Returns transaction by ID. Used to validate attachments.
+     *
+     * @param int $transactionId Primary key of the individual transaction leg, not the journal or group ID.
+     *
+     * @return Transaction|null Matching transaction leg, or null if absent or owned by another user.
      */
     public function findTransaction(int $transactionId): ?Transaction;
 
     /**
      * Return all attachments for journal.
+     *
+     * @param TransactionJournal $journal Transaction journal whose related records to retrieve.
+     *
+     * @return Collection<int, \FireflyIII\Models\Attachment> Journal attachments with file_exists and notes_text populated.
      */
     public function getAttachments(TransactionJournal $journal): Collection;
 
     /**
      * Return all journal links for journal.
+     *
+     * @param TransactionJournal $journal Transaction journal whose related records to retrieve.
+     *
+     * @return Collection<int, \FireflyIII\Models\TransactionJournalLink> Incoming and outgoing links for the journal.
      */
     public function getJournalLinks(TransactionJournal $journal): Collection;
 
     /**
      * Get all piggy bank events for a journal.
+     *
+     * @param TransactionJournal $journal Transaction journal whose related records to retrieve.
+     *
+     * @return Collection<int, \FireflyIII\Models\PiggyBankEvent> Journal events enriched with their piggy bank when it exists.
      */
     public function getPiggyBankEvents(TransactionJournal $journal): Collection;
 }

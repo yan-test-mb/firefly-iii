@@ -33,6 +33,15 @@ use function Safe\parse_url;
 
 final class IsValidOriginUrl implements ValidationRule
 {
+    /**
+     * Allow an authenticated user to supply a blank origin or an absolute path without a scheme or host.
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Origin path to validate; encoded slashes are decoded before parsing.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
+     */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

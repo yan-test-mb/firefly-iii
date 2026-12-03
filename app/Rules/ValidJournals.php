@@ -36,7 +36,15 @@ use Override;
 final class ValidJournals implements ValidationRule
 {
     /**
+     * Check that all submitted journal IDs belong to the authenticated user.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Array of transaction journal IDs; non-array inputs are ignored.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

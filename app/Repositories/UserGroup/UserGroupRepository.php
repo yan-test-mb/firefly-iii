@@ -46,6 +46,13 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
 {
     use UserGroupTrait;
 
+    /**
+     * Move members away from the administration and delete its financial records and group record.
+     *
+     * @param UserGroup $userGroup Administration whose records, settings or memberships are being changed.
+     *
+     * @return void No value; memberships are removed and the administration and its records are deleted.
+     */
     #[Override]
     public function destroy(UserGroup $userGroup): void
     {
@@ -110,6 +117,13 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
         Log::debug('Done!');
     }
 
+    /**
+     * Find an administration by its exact title.
+     *
+     * @param string $title Full administration title to match.
+     *
+     * @return UserGroup|null First matching administration, or null if the title is not found.
+     */
     public function findByName(string $title): ?UserGroup
     {
         return UserGroup::whereTitle($title)->first();
@@ -117,6 +131,8 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
 
     /**
      * Returns all groups the user is member in.
+     *
+     * @return Collection<int, UserGroup> Existing administrations the current user belongs to.
      */
     #[Override]
     public function get(): Collection
@@ -144,6 +160,8 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
 
     /**
      * Returns all groups.
+     *
+     * @return Collection<int, UserGroup> All administration records.
      */
     #[Override]
     public function getAll(): Collection
@@ -151,12 +169,26 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
         return UserGroup::all();
     }
 
+    /**
+     * Look up an administration directly by its ID.
+     *
+     * @param int $id Primary key of the administration to retrieve.
+     *
+     * @return UserGroup|null Matching administration, or null if the ID does not exist.
+     */
     #[Override]
     public function getById(int $id): ?UserGroup
     {
         return UserGroup::find($id);
     }
 
+    /**
+     * Load the current user’s membership records for a particular administration.
+     *
+     * @param int $groupId Administration ID used to filter the current user’s memberships.
+     *
+     * @return Collection<int, GroupMembership> The current user’s role memberships in that administration, or an empty collection if none match.
+     */
     #[Override]
     public function getMembershipsFromGroupId(int $groupId): Collection
     {
@@ -164,7 +196,13 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
     }
 
     /**
+     * Create an administration for the repository user through the group factory.
+     *
      * @throws FireflyException
+     *
+     * @param array $data Administration settings such as its title and primary currency; the repository supplies the user.
+     *
+     * @return UserGroup Newly created administration.
      */
     #[Override]
     public function store(array $data): UserGroup
@@ -177,6 +215,14 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
         return $factory->create($data);
     }
 
+    /**
+     * Save the administration’s title and resolve any requested primary currency.
+     *
+     * @param UserGroup $userGroup Administration whose records, settings or memberships are being changed.
+     * @param array $data New title and optional primary_currency_code or primary_currency_id.
+     *
+     * @return UserGroup Saved administration with the supplied settings applied.
+     */
     #[Override]
     public function update(UserGroup $userGroup, array $data): UserGroup
     {
@@ -204,9 +250,16 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
     }
 
     /**
+     * Replace a member’s roles while preventing removal of the last owner or member.
+     *
      * @SuppressWarnings("PHPMD.NPathComplexity")
      *
      * @throws FireflyException
+     *
+     * @param UserGroup $userGroup Administration whose records, settings or memberships are being changed.
+     * @param array $data Member user ID or email and a list of role names; an empty list requests removal.
+     *
+     * @return UserGroup The administration, unchanged if no user resolves; invalid removal of the last owner or member throws.
      */
     #[Override]
     public function updateMembership(UserGroup $userGroup, array $data): UserGroup
@@ -280,6 +333,13 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
         return $userGroup;
     }
 
+    /**
+     * Persist the selected administration as the repository user’s active group.
+     *
+     * @param UserGroup $userGroup Administration whose records, settings or memberships are being changed.
+     *
+     * @return void No value; the user’s active administration ID is saved.
+     */
     #[Override]
     public function useUserGroup(UserGroup $userGroup): void
     {

@@ -40,6 +40,11 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
 {
     use UserGroupTrait;
 
+    /**
+     * Remove the user’s object groups and detach their bills and piggy banks.
+     *
+     * @return void No value; groups and their memberships are removed.
+     */
     #[Override]
     public function deleteAll(): void
     {
@@ -53,6 +58,11 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         }
     }
 
+    /**
+     * Delete the user’s object groups that have no object memberships.
+     *
+     * @return void No value; groups with memberships remain.
+     */
     #[Override]
     public function deleteEmpty(): void
     {
@@ -67,6 +77,13 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         }
     }
 
+    /**
+     * Remove an object group after clearing its piggy bank memberships.
+     *
+     * @param ObjectGroup $objectGroup Object group whose fields or memberships to access.
+     *
+     * @return void No value; the group is deleted.
+     */
     #[Override]
     public function destroy(ObjectGroup $objectGroup): void
     {
@@ -80,6 +97,11 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         $objectGroup->delete();
     }
 
+    /**
+     * List the current user’s ordered object groups.
+     *
+     * @return Collection<int, ObjectGroup> Object groups belonging to the current user.
+     */
     #[Override]
     public function get(): Collection
     {
@@ -91,18 +113,37 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         ;
     }
 
+    /**
+     * Read the bills attached to an object group.
+     *
+     * @param ObjectGroup $objectGroup Object group whose fields or memberships to access.
+     *
+     * @return Collection<int, \FireflyIII\Models\Bill> Bills currently assigned to the group.
+     */
     #[Override]
     public function getBills(ObjectGroup $objectGroup): Collection
     {
         return $objectGroup->bills;
     }
 
+    /**
+     * Read the piggy banks attached to an object group.
+     *
+     * @param ObjectGroup $objectGroup Object group whose fields or memberships to access.
+     *
+     * @return Collection<int, PiggyBank> Piggy banks currently assigned to the group.
+     */
     #[Override]
     public function getPiggyBanks(ObjectGroup $objectGroup): Collection
     {
         return $objectGroup->piggyBanks;
     }
 
+    /**
+     * Assign consecutive positions to the current user’s object groups.
+     *
+     * @return void No value; ordering is saved on the groups.
+     */
     #[Override]
     public function resetOrder(): void
     {
@@ -127,6 +168,14 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         }
     }
 
+    /**
+     * Search the user’s object groups by title.
+     *
+     * @param string $query Title substring to match, or an empty string to skip title filtering.
+     * @param int $limit Maximum number of matching records to return.
+     *
+     * @return Collection<int, ObjectGroup> Up to the requested number of matching object groups.
+     */
     #[Override]
     public function search(string $query, int $limit): Collection
     {
@@ -143,6 +192,14 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         return $dbQuery->take($limit)->get(['object_groups.*']);
     }
 
+    /**
+     * Move an object group and shift groups between its old and new positions.
+     *
+     * @param ObjectGroup $objectGroup Object group whose fields or memberships to access.
+     * @param int $newOrder New display position for the group.
+     *
+     * @return ObjectGroup Saved object group at its new position.
+     */
     #[Override]
     public function setOrder(ObjectGroup $objectGroup, int $newOrder): ObjectGroup
     {
@@ -176,6 +233,14 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         return $objectGroup;
     }
 
+    /**
+     * Apply a new title or position to an existing object group.
+     *
+     * @param ObjectGroup $objectGroup Object group whose fields or memberships to access.
+     * @param array $data Optional title and order fields.
+     *
+     * @return ObjectGroup Updated and saved object group.
+     */
     #[Override]
     public function update(ObjectGroup $objectGroup, array $data): ObjectGroup
     {

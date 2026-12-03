@@ -44,6 +44,10 @@ final class JournalAPIRepository implements JournalAPIRepositoryInterface, UserG
 
     /**
      * Returns transaction by ID. Used to validate attachments.
+     *
+     * @param int $transactionId Primary key of the individual transaction leg, not the journal or group ID.
+     *
+     * @return Transaction|null Matching transaction leg, or null if absent or owned by another user.
      */
     #[Override]
     public function findTransaction(int $transactionId): ?Transaction
@@ -59,6 +63,10 @@ final class JournalAPIRepository implements JournalAPIRepositoryInterface, UserG
      * TODO pretty sure method duplicated.
      *
      * Return all attachments for journal.
+     *
+     * @param TransactionJournal $journal Transaction journal whose related records to retrieve.
+     *
+     * @return Collection<int, Attachment> Journal attachments with file_exists and notes_text populated.
      */
     #[Override]
     public function getAttachments(TransactionJournal $journal): Collection
@@ -76,6 +84,13 @@ final class JournalAPIRepository implements JournalAPIRepositoryInterface, UserG
         });
     }
 
+    /**
+     * Read links in which the journal is either the source or the destination.
+     *
+     * @param TransactionJournal $journal Transaction journal whose related records to retrieve.
+     *
+     * @return Collection<int, \FireflyIII\Models\TransactionJournalLink> Incoming and outgoing links for the journal.
+     */
     #[Override]
     public function getJournalLinks(TransactionJournal $journal): Collection
     {
@@ -86,6 +101,10 @@ final class JournalAPIRepository implements JournalAPIRepositoryInterface, UserG
 
     /**
      * Get all piggy bank events for a journal.
+     *
+     * @param TransactionJournal $journal Transaction journal whose related records to retrieve.
+     *
+     * @return Collection<int, PiggyBankEvent> Journal events enriched with their piggy bank when it exists.
      */
     #[Override]
     public function getPiggyBankEvents(TransactionJournal $journal): Collection

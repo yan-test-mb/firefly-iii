@@ -35,6 +35,8 @@ final class LessThanPiggyTarget implements ValidationRule
 {
     /**
      * Get the validation error message.
+     *
+     * @return string Localized error text for an amount that exceeds the piggy bank target.
      */
     public function message(): string
     {
@@ -42,7 +44,15 @@ final class LessThanPiggyTarget implements ValidationRule
     }
 
     /**
+     * Leave the piggy bank target comparison unimplemented.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Submitted amount, currently unused.
+     * @param Closure $fail Laravel validation failure callback, not invoked by this rule.
+     *
+     * @return void No value; no comparison or failure callback is performed.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

@@ -44,6 +44,11 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
 {
     use UserGroupTrait;
 
+    /**
+     * List the user’s webhooks migrated to the current trigger, response and delivery configuration.
+     *
+     * @return Collection<int, Webhook> User webhooks with all three migration markers set.
+     */
     #[Override]
     public function all(): Collection
     {
@@ -56,6 +61,13 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
         ;
     }
 
+    /**
+     * Delete the webhook and its stored messages.
+     *
+     * @param Webhook $webhook Webhook whose settings or delivery records are being accessed.
+     *
+     * @return void No value; webhook messages and the webhook are removed.
+     */
     #[Override]
     public function destroy(Webhook $webhook): void
     {
@@ -65,30 +77,65 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
         $webhook->delete();
     }
 
+    /**
+     * Delete a single webhook delivery attempt.
+     *
+     * @param WebhookAttempt $attempt Persisted delivery attempt to delete.
+     *
+     * @return void No value; the attempt record is removed.
+     */
     #[Override]
     public function destroyAttempt(WebhookAttempt $attempt): void
     {
         $attempt->delete();
     }
 
+    /**
+     * Delete one webhook message record.
+     *
+     * @param WebhookMessage $message Persisted webhook message to delete.
+     *
+     * @return void No value; the message is removed.
+     */
     #[Override]
     public function destroyMessage(WebhookMessage $message): void
     {
         $message->delete();
     }
 
+    /**
+     * List delivery attempts for the selected webhook message.
+     *
+     * @param WebhookMessage $webhookMessage Webhook message whose delivery attempts to read.
+     *
+     * @return Collection<int, WebhookAttempt> Delivery attempts ordered from newest to oldest.
+     */
     #[Override]
     public function getAttempts(WebhookMessage $webhookMessage): Collection
     {
         return $webhookMessage->webhookAttempts()->orderBy('created_at', 'DESC')->get(['webhook_attempts.*']);
     }
 
+    /**
+     * List stored messages for the selected webhook.
+     *
+     * @param Webhook $webhook Webhook whose settings or delivery records are being accessed.
+     *
+     * @return Collection<int, WebhookMessage> Webhook messages ordered by descending creation time.
+     */
     #[Override]
     public function getMessages(Webhook $webhook): Collection
     {
         return $webhook->webhookMessages()->orderBy('created_at', 'DESC')->get(['webhook_messages.*']);
     }
 
+    /**
+     * Take up to three unsent, non-errored messages with no more than two delivery attempts.
+     *
+     * @param Webhook $webhook Webhook whose settings or delivery records are being accessed.
+     *
+     * @return Collection<int, WebhookMessage> Messages still eligible for delivery, limited to three.
+     */
     #[Override]
     public function getReadyMessages(Webhook $webhook): Collection
     {
@@ -102,6 +149,13 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
         ;
     }
 
+    /**
+     * Create the webhook with a generated secret and resolve its trigger, response and delivery options.
+     *
+     * @param array $data Destination URL, trigger, response and delivery title lists, and optional active flag and title.
+     *
+     * @return Webhook Saved webhook with the configured options attached.
+     */
     #[Override]
     public function store(array $data): Webhook
     {
@@ -160,6 +214,14 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
         return $webhook;
     }
 
+    /**
+     * Save webhook settings and replace the trigger, response and delivery associations.
+     *
+     * @param Webhook $webhook Webhook whose settings or delivery records are being accessed.
+     * @param array $data Trigger, response and delivery title lists; optional active flag, title, URL and secret rotation flag.
+     *
+     * @return Webhook Updated webhook with the replacement associations.
+     */
     #[Override]
     public function update(Webhook $webhook, array $data): Webhook
     {

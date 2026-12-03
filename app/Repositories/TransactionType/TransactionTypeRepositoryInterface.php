@@ -43,9 +43,32 @@ use Illuminate\Support\Collection;
  */
 interface TransactionTypeRepositoryInterface
 {
+    /**
+     * Normalize the supplied name and look up the corresponding transaction type.
+     *
+     * @param string $type Transaction type name to normalize and look up.
+     *
+     * @return TransactionType|null Matching transaction type, or null if none matches.
+     */
     public function findByType(string $type): ?TransactionType;
 
+    /**
+     * Use the supplied type model or resolve it from a name.
+     *
+     * @param TransactionType|null $type Already resolved type model, or null to look up the name.
+     * @param string|null $typeString Type name used when no type model is supplied.
+     *
+     * @return TransactionType Supplied or looked-up transaction type; unresolved names cause an exception.
+     */
     public function findTransactionType(?TransactionType $type, ?string $typeString): TransactionType;
 
+    /**
+     * Search stored transaction type names by substring.
+     *
+     * @param string $query Substring of a transaction type name, or an empty string to list all types.
+     * @param int $limit Maximum number of matching types when a nonempty query is supplied.
+     *
+     * @return Collection<int, TransactionType> All transaction types if the query is empty, otherwise up to the limit of matches.
+     */
     public function searchTypes(string $query, int $limit): Collection;
 }

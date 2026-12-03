@@ -30,10 +30,24 @@ use Override;
 
 final class IsValidFilterInstruction implements ValidationRule
 {
+    /**
+     * Select the model whose filter configuration applies.
+     *
+     * @param string $class Fully qualified model class used to select the allowed filters.
+     */
     public function __construct(
         private readonly string $class
     ) {}
 
+    /**
+     * Check filter keys against the model’s allowlist and limit search terms to 50 characters.
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Array mapping filter names to search terms; an empty array or non-array is ignored.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
+     */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

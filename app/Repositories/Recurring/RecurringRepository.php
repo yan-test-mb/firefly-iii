@@ -68,6 +68,14 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     use UserGroupTrait;
 
+    /**
+     * Check journal metadata for an existing transaction from the recurrence on the given occurrence date.
+     *
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param Carbon $date Scheduled occurrence date to look for in journal metadata.
+     *
+     * @return bool True if both the recurrence ID and occurrence date match a journal’s metadata; false otherwise.
+     */
     #[Override]
     public function createdPreviously(Recurrence $recurrence, Carbon $date): bool
     {
@@ -101,6 +109,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Destroy a recurring transaction.
+     *
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     *
+     * @return void No value; the recurrence is removed.
      */
     #[Override]
     public function destroy(Recurrence $recurrence): void
@@ -110,6 +122,11 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         $service->destroy($recurrence);
     }
 
+    /**
+     * Delete all recurrence definitions for the current user.
+     *
+     * @return void No value; the user’s recurrence definitions are deleted.
+     */
     #[Override]
     public function destroyAll(): void
     {
@@ -119,6 +136,8 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Returns all the user's recurring transactions.
+     *
+     * @return Collection<int, Recurrence> User recurrences, active first and then ordered by transaction type and title.
      */
     #[Override]
     public function get(): Collection
@@ -134,6 +153,8 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get ALL recurring transactions.
+     *
+     * @return Collection<int, Recurrence> All recurrences, ordered by active status and title.
      */
     #[Override]
     public function getAll(): Collection
@@ -147,6 +168,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Read the bill association from the transaction template metadata.
+     *
+     * @param RecurrenceTransaction $recTransaction Transaction template whose stored association metadata is being read.
+     *
+     * @return int|null Bill ID, or null when its metadata is absent.
+     */
     #[Override]
     public function getBillId(RecurrenceTransaction $recTransaction): ?int
     {
@@ -164,6 +192,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get the budget ID from a recurring transaction transaction.
+     *
+     * @param RecurrenceTransaction $recTransaction Transaction template whose stored association metadata is being read.
+     *
+     * @return int|null Budget ID, or null when absent or stored as zero.
      */
     #[Override]
     public function getBudget(RecurrenceTransaction $recTransaction): ?int
@@ -182,6 +214,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get the category from a recurring transaction-transaction.
+     *
+     * @param RecurrenceTransaction $recTransaction Transaction template whose stored association metadata is being read.
+     *
+     * @return int|null Category ID, or null when its metadata is absent.
      */
     #[Override]
     public function getCategoryId(RecurrenceTransaction $recTransaction): ?int
@@ -200,6 +236,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get the category from a recurring transaction transaction.
+     *
+     * @param RecurrenceTransaction $recTransaction Transaction template whose stored association metadata is being read.
+     *
+     * @return string|null Category name, or null when absent or empty.
      */
     #[Override]
     public function getCategoryName(RecurrenceTransaction $recTransaction): ?string
@@ -218,6 +258,12 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Returns the journals created for this recurrence, possibly limited by time.
+     *
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param Carbon|null $start Inclusive lower date bound at midnight, or null to omit it.
+     * @param Carbon|null $end Inclusive upper date bound at midnight, or null to omit it.
+     *
+     * @return int Number of matching generated journals.
      */
     #[Override]
     public function getJournalCount(Recurrence $recurrence, ?Carbon $start = null, ?Carbon $end = null): int
@@ -243,6 +289,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get journal ID's for journals created by this recurring transaction.
+     *
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     *
+     * @return array<int> IDs of journals linked by recurrence_id metadata.
      */
     #[Override]
     public function getJournalIds(Recurrence $recurrence): array
@@ -260,6 +310,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get the notes.
+     *
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     *
+     * @return string Note text, or an empty string when no note exists.
      */
     #[Override]
     public function getNoteText(Recurrence $recurrence): string
@@ -272,6 +326,12 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Generate events in the date range.
+     *
+     * @param RecurrenceRepetition $repetition Scheduling pattern containing a frequency, timing argument, skip interval and weekend behavior.
+     * @param Carbon $start Beginning of the scheduling window, normalized to the start of the day.
+     * @param Carbon $end End of the scheduling window.
+     *
+     * @return array<Carbon> Scheduled dates after applying the weekend rules, or an empty array if no dates qualify.
      */
     #[Override]
     public function getOccurrencesInRange(RecurrenceRepetition $repetition, Carbon $start, Carbon $end): array
@@ -303,6 +363,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $this->filterWeekends($repetition, $occurrences);
     }
 
+    /**
+     * Read the linked piggy bank ID from the transaction template metadata.
+     *
+     * @param RecurrenceTransaction $transaction Transaction template whose stored metadata is being read.
+     *
+     * @return int|null Piggy bank ID, or null if no association is recorded.
+     */
     #[Override]
     public function getPiggyBank(RecurrenceTransaction $transaction): ?int
     {
@@ -320,6 +387,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get the tags from the recurring transaction.
+     *
+     * @param RecurrenceTransaction $transaction Transaction template whose stored metadata is being read.
+     *
+     * @return array<string> Tag names for generated transactions, or an empty array when no tags are recorded.
      */
     #[Override]
     public function getTags(RecurrenceTransaction $transaction): array
@@ -336,6 +407,15 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $tags;
     }
 
+    /**
+     * Retrieve a page of transaction groups generated by the recurrence.
+     *
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param int $page One-based page of results to retrieve.
+     * @param int $pageSize Maximum number of groups per page.
+     *
+     * @return LengthAwarePaginator Paginator of group rows with nested journal data, including total count and page metadata.
+     */
     #[Override]
     public function getTransactionPaginator(Recurrence $recurrence, int $page, int $pageSize): LengthAwarePaginator
     {
@@ -364,6 +444,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $collector->getPaginatedGroups();
     }
 
+    /**
+     * Collect the user’s transaction groups linked to the recurrence by non-deleted journals.
+     *
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     *
+     * @return Collection<int, array<string, mixed>> Generated group rows with nested journal data, or an empty collection when no journals qualify.
+     */
     #[Override]
     public function getTransactions(Recurrence $recurrence): Collection
     {
@@ -399,6 +486,12 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Calculate the next X iterations starting on the date given in $date.
+     *
+     * @param RecurrenceRepetition $repetition Scheduling pattern containing a frequency, timing argument, skip interval and weekend behavior.
+     * @param Carbon $date Starting date for calculating occurrences.
+     * @param int $count Requested number of occurrences, clamped to between 1 and 100.
+     *
+     * @return array<Carbon> Calculated dates after applying weekend rules; an unknown repetition type yields no dates.
      */
     #[Override]
     public function getXOccurrences(RecurrenceRepetition $repetition, Carbon $date, int $count): array
@@ -431,6 +524,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
      * Returns an array of Carbon objects.
      *
      * Only returns them of they are after $afterDate
+     *
+     * @param RecurrenceRepetition $repetition Scheduling pattern containing a frequency, timing argument, skip interval and weekend behavior.
+     * @param Carbon $date Schedule anchor, moved back four days in place before calculation.
+     * @param Carbon $afterDate Cutoff for returned occurrences, moved back four days in place before calculation.
+     * @param int $count Requested number of dates to calculate before filtering.
+     *
+     * @return array<Carbon> Calculated occurrences that are not beyond the schedule’s repeat_until date.
      */
     #[Override]
     public function getXOccurrencesSince(RecurrenceRepetition $repetition, Carbon $date, Carbon $afterDate, int $count): array
@@ -469,6 +569,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $this->filterMaxDate($repeatUntil, $occurrences);
     }
 
+    /**
+     * Set each journal in the supplied groups to the current application time.
+     *
+     * @param Collection $groups Collection of transaction groups whose journals are to be redated.
+     *
+     * @return void No value; journal timestamps are saved.
+     */
     #[Override]
     public function markGroupsAsNow(Collection $groups): void
     {
@@ -485,6 +592,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Parse the repetition in a string that is user readable.
+     *
+     * @param RecurrenceRepetition $repetition Scheduling pattern containing a frequency, timing argument, skip interval and weekend behavior.
+     *
+     * @return string Localized description of the interval and schedule, or an empty string for an unrecognized pattern.
      */
     #[Override]
     public function repetitionDescription(RecurrenceRepetition $repetition): string
@@ -547,6 +658,14 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return '';
     }
 
+    /**
+     * Search the current user’s recurring transaction definitions by title.
+     *
+     * @param string $query Title substring to match, or an empty string to leave titles unfiltered.
+     * @param int $limit Maximum number of matching records to return.
+     *
+     * @return Collection<int, Recurrence> Limited set of matching definitions with ID, title, description and active flag selected.
+     */
     #[Override]
     public function searchRecurrence(string $query, int $limit): Collection
     {
@@ -559,6 +678,14 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $search->take($limit)->get(['id', 'title', 'description', 'active']);
     }
 
+    /**
+     * Write the last generated occurrence’s timestamp and timezone on the recurrence.
+     *
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param Carbon|null $date Latest occurrence timestamp, or null to clear it and its timezone.
+     *
+     * @return Recurrence Saved recurrence with its latest date fields updated.
+     */
     #[Override]
     public function setLatestDate(Recurrence $recurrence, ?Carbon $date): Recurrence
     {
@@ -570,7 +697,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
     }
 
     /**
+     * Create a recurrence for the current user using the recurrence factory.
+     *
      * @throws FireflyException
+     *
+     * @param array $data Recurrence details, scheduling repetitions and transaction templates for the factory.
+     *
+     * @return Recurrence Newly saved recurrence definition.
      */
     #[Override]
     public function store(array $data): Recurrence
@@ -582,6 +715,14 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $factory->create($data);
     }
 
+    /**
+     * Determine the configured maximum number of generated occurrences.
+     *
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param RecurrenceRepetition $repetition Scheduling pattern containing a frequency, timing argument, skip interval and weekend behavior.
+     *
+     * @return int Configured repetition count, calculated date count through repeat_until, or zero for an unbounded recurrence.
+     */
     #[Override]
     public function totalTransactions(Recurrence $recurrence, RecurrenceRepetition $repetition): int
     {
@@ -608,6 +749,11 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
      * Update a recurring transaction.
      *
      * @throws FireflyException
+     *
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param array $data Changes to the recurring transaction definition, schedule and transaction templates.
+     *
+     * @return Recurrence Updated recurrence definition.
      */
     #[Override]
     public function update(Recurrence $recurrence, array $data): Recurrence

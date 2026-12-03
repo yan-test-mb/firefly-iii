@@ -41,6 +41,15 @@ final class GitHubUpdateRequest implements UpdateRequestInterface
     private string $channel        = 'stable';
     private bool   $localDebug     = false;
 
+    /**
+     * Compare the installed build with the newest eligible release.
+     *
+     * @param string $currentVersion Installed Firefly III version; development versions are compared by build time.
+     * @param Carbon $currentBuild Publication cutoff and timestamp of the installed build.
+     * @param string $channel Update channel used to filter prereleases; stable excludes alpha and beta, while beta excludes alpha.
+     *
+     * @return UpdateResponse Update status and, when an eligible release exists, its version and publication timestamp.
+     */
     #[Override]
     public function getUpdateInformation(string $currentVersion, Carbon $currentBuild, string $channel): UpdateResponse
     {

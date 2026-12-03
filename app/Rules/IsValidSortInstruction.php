@@ -30,10 +30,24 @@ use Override;
 
 final class IsValidSortInstruction implements ValidationRule
 {
+    /**
+     * Select the model whose sort-field allowlist applies.
+     *
+     * @param string $class Fully qualified model class used to select the allowed sort fields.
+     */
     public function __construct(
         private readonly string $class
     ) {}
 
+    /**
+     * Check a sort expression against the configured model’s allowed fields.
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Comma-separated sort fields, optionally prefixed with a minus sign, or an empty string.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
+     */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

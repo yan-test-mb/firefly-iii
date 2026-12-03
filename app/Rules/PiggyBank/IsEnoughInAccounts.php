@@ -33,11 +33,26 @@ use Override;
 
 final class IsEnoughInAccounts implements ValidationRule
 {
+    /**
+     * Supply the savings goal and account allocations to check.
+     *
+     * @param PiggyBank $piggyBank Piggy bank whose existing savings allocations are compared.
+     * @param array $data Submitted piggy bank data; the optional accounts list supplies account_id and optional current_amount per account.
+     */
     public function __construct(
         private readonly PiggyBank $piggyBank,
         private readonly array $data
     ) {}
 
+    /**
+     * Check that linked accounts can cover any requested increase in piggy bank savings.
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Field value, unused because the rule reads account amounts from the supplied data.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
+     */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

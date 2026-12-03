@@ -44,6 +44,11 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
 {
     use UserGroupTrait;
 
+    /**
+     * Count all rules belonging to the current user.
+     *
+     * @return int Number of user-owned rules, including inactive ones.
+     */
     #[Override]
     public function count(): int
     {
@@ -51,7 +56,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
     }
 
     /**
+     * Delete the rule and its triggers and actions.
+     *
      * @throws Exception
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     *
+     * @return bool True after the rule and child records are deleted.
      */
     #[Override]
     public function destroy(Rule $rule): bool
@@ -67,6 +78,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return true;
     }
 
+    /**
+     * Create a copy of the rule and its triggers and actions.
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     *
+     * @return Rule New rule record, separate from the original.
+     */
     #[Override]
     public function duplicate(Rule $rule): Rule
     {
@@ -93,6 +111,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $newRule;
     }
 
+    /**
+     * Look up a rule in the current user’s rules by ID.
+     *
+     * @param int $ruleId Primary key of the rule to retrieve.
+     *
+     * @return Rule|null Matching rule, or null if not found.
+     */
     #[Override]
     public function find(int $ruleId): ?Rule
     {
@@ -102,6 +127,8 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
 
     /**
      * Get all the users rules.
+     *
+     * @return Collection<int, Rule> User-owned rules including inactive rules, with group, trigger and action relations loaded.
      */
     #[Override]
     public function getAll(): Collection
@@ -111,6 +138,8 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
 
     /**
      * FIxXME can return null.
+     *
+     * @return RuleGroup The first rule group; absence is reported as an exception, not null.
      */
     #[Override]
     public function getFirstRuleGroup(): RuleGroup
@@ -124,6 +153,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $res;
     }
 
+    /**
+     * Read the largest rule position in the selected group.
+     *
+     * @param RuleGroup $ruleGroup Group whose rules are affected or whose order is queried.
+     *
+     * @return int Highest stored rule order, or zero when the group has no rules.
+     */
     #[Override]
     public function getHighestOrderInRuleGroup(RuleGroup $ruleGroup): int
     {
@@ -131,7 +167,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
     }
 
     /**
+     * Read the user action that activates the rule.
+     *
      * @throws FireflyException
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     *
+     * @return string Stored user-action trigger value, such as store-journal or update-journal.
      */
     #[Override]
     public function getPrimaryTrigger(Rule $rule): string
@@ -144,18 +186,39 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return (string) $rule->ruleTriggers()->where('trigger_type', 'user_action')->first()->trigger_value;
     }
 
+    /**
+     * Load the rule’s actions in execution order.
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     *
+     * @return Collection<int, RuleAction> Action records sorted by ascending order.
+     */
     #[Override]
     public function getRuleActions(Rule $rule): Collection
     {
         return $rule->ruleActions()->orderBy('order', 'ASC')->get();
     }
 
+    /**
+     * Load the rule’s triggers in evaluation order.
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     *
+     * @return Collection<int, RuleTrigger> Trigger records sorted by ascending order.
+     */
     #[Override]
     public function getRuleTriggers(Rule $rule): Collection
     {
         return $rule->ruleTriggers()->orderBy('order', 'ASC')->get();
     }
 
+    /**
+     * Translate the rule’s triggers into transaction search terms.
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     *
+     * @return string Space-separated transaction search expression.
+     */
     #[Override]
     public function getSearchQuery(Rule $rule): string
     {
@@ -182,6 +245,11 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return implode(' ', $params);
     }
 
+    /**
+     * Select active rules in active groups that trigger on newly stored journals.
+     *
+     * @return Collection<int, Rule> Matching rules in group order and then rule order.
+     */
     #[Override]
     public function getStoreRules(): Collection
     {
@@ -210,6 +278,11 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $filtered;
     }
 
+    /**
+     * Select active rules in active groups that trigger on journal updates.
+     *
+     * @return Collection<int, Rule> Matching rules in group order and then rule order.
+     */
     #[Override]
     public function getUpdateRules(): Collection
     {
@@ -238,12 +311,28 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $filtered;
     }
 
+    /**
+     * Read the largest ordering value among a group’s rules.
+     *
+     * @param RuleGroup $ruleGroup Group whose rules are affected or whose order is queried.
+     *
+     * @return int Maximum rule order, or zero for an empty group.
+     */
     #[Override]
     public function maxOrder(RuleGroup $ruleGroup): int
     {
         return (int) $ruleGroup->rules()->max('order');
     }
 
+    /**
+     * Assign the rule to a group and place it at the requested position.
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     * @param RuleGroup $ruleGroup Group whose rules are affected or whose order is queried.
+     * @param int $order Requested position within the target group.
+     *
+     * @return Rule Saved rule in the target group and position.
+     */
     #[Override]
     public function moveRule(Rule $rule, RuleGroup $ruleGroup, int $order): Rule
     {
@@ -257,6 +346,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $rule;
     }
 
+    /**
+     * Renumber rules in the group consecutively.
+     *
+     * @param RuleGroup $ruleGroup Group whose rules are affected or whose order is queried.
+     *
+     * @return bool True after saving the adjusted rule positions.
+     */
     #[Override]
     public function resetRuleOrder(RuleGroup $ruleGroup): bool
     {
@@ -267,6 +363,14 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return true;
     }
 
+    /**
+     * Search the current user’s rules by title substring.
+     *
+     * @param string $query Substring of the rule title, or an empty string to leave titles unfiltered.
+     * @param int $limit Maximum number of matching records to return.
+     *
+     * @return Collection<int, Rule> Limited set of rules with ID, title, description and active status selected.
+     */
     #[Override]
     public function searchRule(string $query, int $limit): Collection
     {
@@ -279,6 +383,14 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $search->take($limit)->get(['id', 'title', 'description', 'active']);
     }
 
+    /**
+     * Move the rule within its group and shift intervening rules.
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     * @param int $newOrder Requested display order for the rule within its group.
+     *
+     * @return void No value; changed positions are saved.
+     */
     #[Override]
     public function setOrder(Rule $rule, int $newOrder): void
     {
@@ -316,7 +428,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
     }
 
     /**
+     * Create a rule, resolve its group, and save its triggers and actions.
+     *
      * @throws FireflyException
+     *
+     * @param array $data Group ID or title, rule fields, activation trigger, trigger and action lists, and optional order.
+     *
+     * @return Rule Newly persisted rule with the selected group and the supplied configuration.
      */
     #[Override]
     public function store(array $data): Rule
@@ -370,6 +488,14 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $rule;
     }
 
+    /**
+     * Append a configured action record to the rule.
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     * @param array $values Action type, optional value, order, active flag and stop_processing flag.
+     *
+     * @return RuleAction Persisted action for the rule.
+     */
     #[Override]
     public function storeAction(Rule $rule, array $values): RuleAction
     {
@@ -385,6 +511,14 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $ruleAction;
     }
 
+    /**
+     * Append a configured trigger record to the rule.
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     * @param array $values Trigger type, optional value, order, active flag and stop_processing flag.
+     *
+     * @return RuleTrigger Persisted trigger for the rule.
+     */
     #[Override]
     public function storeTrigger(Rule $rule, array $values): RuleTrigger
     {
@@ -400,6 +534,14 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $ruleTrigger;
     }
 
+    /**
+     * Update rule settings, order or group, and replace supplied triggers and actions.
+     *
+     * @param Rule $rule Rule whose configuration or related records are being accessed.
+     * @param array $data Rule field changes and optional target group, order, activation trigger, triggers or actions.
+     *
+     * @return Rule Updated rule record.
+     */
     #[Override]
     public function update(Rule $rule, array $data): Rule
     {

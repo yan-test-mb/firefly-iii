@@ -67,6 +67,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 {
     use UserGroupTrait;
 
+    /**
+     * Count attachments on the specified user-owned journal.
+     *
+     * @param int $journalId Primary key of an individual transaction journal.
+     *
+     * @return int Number of attachment records on the journal.
+     */
     #[Override]
     public function countAttachments(int $journalId): int
     {
@@ -76,6 +83,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         return $journal->attachments()->count();
     }
 
+    /**
+     * Delete a transaction group through the transaction group deletion service.
+     *
+     * @param TransactionGroup $group Transaction group whose journals or related records are being accessed.
+     *
+     * @return void No value; the group and its transactions are removed.
+     */
     #[Override]
     public function destroy(TransactionGroup $group): void
     {
@@ -84,6 +98,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         $service->destroy($group);
     }
 
+    /**
+     * Serialize the group and expand each journal into its transaction details.
+     *
+     * @param TransactionGroup $group Transaction group whose journals or related records are being accessed.
+     *
+     * @return array Group fields with a transaction_journals array of expanded journal data.
+     */
     #[Override]
     public function expandGroup(TransactionGroup $group): array
     {
@@ -100,6 +121,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Find a transaction group by its ID.
+     *
+     * @param int $groupId Primary key of the group, not a journal or transaction leg ID.
+     *
+     * @return TransactionGroup|null Matching transaction group, or null if the ID is not found.
      */
     #[Override]
     public function find(int $groupId): ?TransactionGroup
@@ -110,6 +135,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Return all attachments for all journals in the group.
+     *
+     * @param TransactionGroup $group Transaction group whose journals or related records are being accessed.
+     *
+     * @return array Map from journal ID to attachment rows containing file status, notes and journal title.
      */
     #[Override]
     public function getAttachments(TransactionGroup $group): array
@@ -142,6 +171,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         return $result;
     }
 
+    /**
+     * Build a comparison fingerprint from journal timestamps, positive-leg account names and their total amount.
+     *
+     * @param TransactionGroup $group Transaction group whose journals or related records are being accessed.
+     *
+     * @return string Hexadecimal SHA-256 digest of the assembled comparison data.
+     */
     #[Override]
     public function getCompareHash(TransactionGroup $group): string
     {
@@ -166,6 +202,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Return all journal links for all journals in the group.
+     *
+     * @param TransactionGroup $group Transaction group whose journals or related records are being accessed.
+     *
+     * @return array Map from journal ID to link rows with counterpart group, description, formatted amounts and notes.
      */
     #[Override]
     public function getLinks(TransactionGroup $group): array
@@ -227,6 +267,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         return $return;
     }
 
+    /**
+     * Read the first location attached to a user-owned journal.
+     *
+     * @param int $journalId Primary key of an individual transaction journal.
+     *
+     * @return Location|null Journal location, or null when the journal has no location.
+     */
     #[Override]
     public function getLocation(int $journalId): ?Location
     {
@@ -241,6 +288,11 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
      * Return object with all found meta field things as Carbon objects.
      *
      * @throws Exception
+     *
+     * @param int $journalId Primary key of an individual transaction journal.
+     * @param array<string> $fields Metadata keys whose stored values should be parsed as dates.
+     *
+     * @return NullArrayObject Map from metadata field name to Carbon date; missing keys read as null.
      */
     #[Override]
     public function getMetaDateFields(int $journalId, array $fields): NullArrayObject
@@ -262,6 +314,11 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Return object with all found meta field things.
+     *
+     * @param int $journalId Primary key of an individual transaction journal.
+     * @param array<string> $fields Metadata keys to look up.
+     *
+     * @return NullArrayObject Map from metadata keys to decoded values; missing keys read as null.
      */
     #[Override]
     public function getMetaFields(int $journalId, array $fields): NullArrayObject
@@ -283,6 +340,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Get the note text for a journal (by ID).
+     *
+     * @param int $journalId Primary key of an individual transaction journal.
+     *
+     * @return string|null Note text, or null when no journal note was found.
      */
     #[Override]
     public function getNoteText(int $journalId): ?string
@@ -297,6 +358,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
      * Return all piggy bank events for all journals in the group.
      *
      * @throws FireflyException
+     *
+     * @param TransactionGroup $group Transaction group whose journals or related records are being accessed.
+     *
+     * @return array Map from journal ID to entries with piggy bank name, ID and formatted amount; missing piggy banks are skipped.
      */
     #[Override]
     public function getPiggyEvents(TransactionGroup $group): array
@@ -329,6 +394,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         return $return;
     }
 
+    /**
+     * Load non-deleted tag models for the user’s journal.
+     *
+     * @param int $journalId Primary key of an individual transaction journal.
+     *
+     * @return Collection<int, \FireflyIII\Models\Tag> Journal tags, or an empty collection if the journal is not found.
+     */
     #[Override]
     public function getTagObjects(int $journalId): Collection
     {
@@ -343,6 +415,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Get the tags for a journal (by ID).
+     *
+     * @param int $journalId Primary key of an individual transaction journal.
+     *
+     * @return array<string> Names assigned to the journal through the tag pivot table.
      */
     #[Override]
     public function getTags(int $journalId): array
@@ -358,8 +434,14 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
     }
 
     /**
+     * Create a transaction group and dispatch post-creation processing with the supplied flags.
+     *
      * @throws DuplicateTransactionException
      * @throws FireflyException
+     *
+     * @param array $data Owning user and administration, transaction group and journal fields, and optional apply_rules, fire_webhooks and batch_submission flags.
+     *
+     * @return TransactionGroup New persisted group with its transaction journals.
      */
     #[Override]
     public function store(array $data): TransactionGroup
@@ -396,8 +478,15 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
     }
 
     /**
+     * Apply changes to a group through the group update service.
+     *
      * @throws DuplicateTransactionException
      * @throws FireflyException
+     *
+     * @param TransactionGroup $transactionGroup Existing group to modify.
+     * @param array $data Group and transaction journal fields to update.
+     *
+     * @return TransactionGroup Updated transaction group.
      */
     #[Override]
     public function update(TransactionGroup $transactionGroup, array $data): TransactionGroup

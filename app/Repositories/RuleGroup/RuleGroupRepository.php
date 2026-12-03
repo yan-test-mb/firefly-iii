@@ -42,6 +42,11 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
 {
     use UserGroupTrait;
 
+    /**
+     * Correct gaps or inconsistencies in the ordering of the user’s rule groups.
+     *
+     * @return void No value; groups with changed positions are saved.
+     */
     #[Override]
     public function correctRuleGroupOrder(): void
     {
@@ -63,6 +68,11 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         }
     }
 
+    /**
+     * Count rule groups belonging to the current user.
+     *
+     * @return int Number of user-owned rule groups, including inactive ones.
+     */
     #[Override]
     public function count(): int
     {
@@ -70,7 +80,14 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
     }
 
     /**
+     * Delete a rule group and either move its rules or delete them.
+     *
      * @throws Exception
+     *
+     * @param RuleGroup $ruleGroup Existing rule group to modify.
+     * @param RuleGroup|null $moveTo Destination for rules from the deleted group, or null to delete those rules.
+     *
+     * @return bool True after the group is deleted and ordering is reset.
      */
     #[Override]
     public function destroy(RuleGroup $ruleGroup, ?RuleGroup $moveTo): bool
@@ -97,6 +114,11 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return true;
     }
 
+    /**
+     * Delete all of the current user’s rule groups and their rules.
+     *
+     * @return void No value; the user’s groups and their rules are removed.
+     */
     #[Override]
     public function destroyAll(): void
     {
@@ -110,6 +132,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         }
     }
 
+    /**
+     * Look up one of the current user’s rule groups by ID.
+     *
+     * @param int $ruleGroupId Primary key of the rule group to find.
+     *
+     * @return RuleGroup|null Matching rule group, or null when the ID is absent or not owned by the user.
+     */
     #[Override]
     public function find(int $ruleGroupId): ?RuleGroup
     {
@@ -117,6 +146,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return $this->user->ruleGroups()->find($ruleGroupId);
     }
 
+    /**
+     * Look up a rule group by exact title for the current user.
+     *
+     * @param string $title Full rule group title to match.
+     *
+     * @return RuleGroup|null First matching rule group, or null if none matches.
+     */
     #[Override]
     public function findByTitle(string $title): ?RuleGroup
     {
@@ -124,12 +160,22 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return $this->user->ruleGroups()->where('title', $title)->first();
     }
 
+    /**
+     * List the current user’s rule groups in display order.
+     *
+     * @return Collection<int, RuleGroup> All user-owned rule groups sorted by order.
+     */
     #[Override]
     public function get(): Collection
     {
         return $this->user->ruleGroups()->orderBy('order', 'ASC')->get();
     }
 
+    /**
+     * List only the current user’s active rule groups.
+     *
+     * @return Collection<int, RuleGroup> Active groups sorted by order.
+     */
     #[Override]
     public function getActiveGroups(): Collection
     {
@@ -141,12 +187,26 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Read active rules in the supplied group in evaluation order.
+     *
+     * @param RuleGroup $group Rule group whose rules to retrieve.
+     *
+     * @return Collection<int, Rule> Active rules sorted by ascending order.
+     */
     #[Override]
     public function getActiveRules(RuleGroup $group): Collection
     {
         return $group->rules()->where('rules.active', true)->orderBy('rules.order', 'ASC')->get(['rules.*']);
     }
 
+    /**
+     * Read active rules in the group that trigger when a journal is stored.
+     *
+     * @param RuleGroup $group Rule group whose rules to retrieve.
+     *
+     * @return Collection<int, Rule> Active rules with a store-journal user-action trigger.
+     */
     #[Override]
     public function getActiveStoreRules(RuleGroup $group): Collection
     {
@@ -161,6 +221,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Read active rules in the group that trigger when a journal is updated.
+     *
+     * @param RuleGroup $group Rule group whose rules to retrieve.
+     *
+     * @return Collection<int, Rule> Active rules with an update-journal user-action trigger.
+     */
     #[Override]
     public function getActiveUpdateRules(RuleGroup $group): Collection
     {
@@ -174,6 +241,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Load groups with their rules, including inactive entries, and optionally filter rules by user action.
+     *
+     * @param string|null $filter Optional user_action trigger value to match on included rules, or null to keep them unfiltered.
+     *
+     * @return Collection<int, RuleGroup> Groups in order with their loaded rules, triggers and actions; the filter does not remove groups.
+     */
     #[Override]
     public function getAllRuleGroupsWithRules(?string $filter): Collection
     {
@@ -220,6 +294,11 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         });
     }
 
+    /**
+     * Look up the largest rule group order for the current user.
+     *
+     * @return int Highest stored group order, or zero when there are no groups.
+     */
     #[Override]
     public function getHighestOrderRuleGroup(): int
     {
@@ -228,6 +307,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return (int) $entry;
     }
 
+    /**
+     * Load active groups with active rules and optionally filter rules by user action.
+     *
+     * @param string|null $filter Optional user_action trigger value to match on included rules, or null to keep them unfiltered.
+     *
+     * @return Collection<int, RuleGroup> Active groups in order with their active rules, triggers and actions loaded.
+     */
     #[Override]
     public function getRuleGroupsWithRules(?string $filter): Collection
     {
@@ -274,18 +360,35 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         });
     }
 
+    /**
+     * Load all rules assigned to the supplied group.
+     *
+     * @param RuleGroup $group Rule group whose rules to retrieve.
+     *
+     * @return Collection<int, Rule> Group members including inactive rules.
+     */
     #[Override]
     public function getRules(RuleGroup $group): Collection
     {
         return $group->rules()->get(['rules.*']);
     }
 
+    /**
+     * Find the largest order value among the current user’s active rule groups.
+     *
+     * @return int Highest active group order, or zero if there are no active groups.
+     */
     #[Override]
     public function maxOrder(): int
     {
         return (int) $this->user->ruleGroups()->where('active', true)->max('order');
     }
 
+    /**
+     * Renumber the user’s surviving rule groups and reset ordering within each group.
+     *
+     * @return bool True after the group and rule order resets complete.
+     */
     #[Override]
     public function resetOrder(): bool
     {
@@ -313,6 +416,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return true;
     }
 
+    /**
+     * Renumber a group’s rules and reset action and trigger order for each one.
+     *
+     * @param RuleGroup $ruleGroup Existing rule group to modify.
+     *
+     * @return bool True after processing the group’s rules.
+     */
     #[Override]
     public function resetRuleOrder(RuleGroup $ruleGroup): bool
     {
@@ -335,6 +445,14 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return true;
     }
 
+    /**
+     * Search the current user’s rule groups by title substring.
+     *
+     * @param string $query Title substring to match, or an empty string to skip title filtering.
+     * @param int $limit Maximum number of matching records to return.
+     *
+     * @return Collection<int, RuleGroup> Limited set of matching groups, ordered by position then title.
+     */
     #[Override]
     public function searchRuleGroup(string $query, int $limit): Collection
     {
@@ -347,6 +465,14 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return $search->take($limit)->get(['id', 'title', 'description', 'active']);
     }
 
+    /**
+     * Move an existing group and shift intervening groups.
+     *
+     * @param RuleGroup $ruleGroup Existing rule group to modify.
+     * @param int $newOrder Requested display position for the rule group.
+     *
+     * @return void No value; display positions are persisted.
+     */
     #[Override]
     public function setOrder(RuleGroup $ruleGroup, int $newOrder): void
     {
@@ -377,6 +503,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         $ruleGroup->save();
     }
 
+    /**
+     * Create a rule group for the current user and set its position if supplied.
+     *
+     * @param array $data Title, description, optional active flag and optional order.
+     *
+     * @return RuleGroup Newly persisted rule group.
+     */
     #[Override]
     public function store(array $data): RuleGroup
     {
@@ -397,6 +530,14 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return $newRuleGroup;
     }
 
+    /**
+     * Apply the supplied changes to an existing rule group.
+     *
+     * @param RuleGroup $ruleGroup Existing rule group to modify.
+     * @param array $data Optional title, description, active flag and order changes.
+     *
+     * @return RuleGroup Updated rule group.
+     */
     #[Override]
     public function update(RuleGroup $ruleGroup, array $data): RuleGroup
     {

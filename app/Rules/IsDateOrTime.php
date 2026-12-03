@@ -38,7 +38,15 @@ use Override;
 final class IsDateOrTime implements ValidationRule
 {
     /**
+     * Parse a date or timestamp and reject results before 1970.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Nonempty date or timestamp; a ten-character value is parsed as YYYY-MM-DD.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
+     *
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
