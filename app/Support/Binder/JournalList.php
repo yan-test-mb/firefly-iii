@@ -38,10 +38,10 @@ final class JournalList implements BinderInterface
     /**
      * @throws NotFoundHttpException
      *
-     * @param string $value Value.
-     * @param Route $route Route.
+     * @param string $value Route segment from the URL: comma-separated transaction journal IDs.
+     * @param Route $route The matched route; not used.
      *
-     * @return array The resulting array.
+     * @return array The matching withdrawals, deposits, transfers and reconciliations as journal arrays with account, category, budget and tag information; a 404 is thrown when none match or nobody is logged in.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): array

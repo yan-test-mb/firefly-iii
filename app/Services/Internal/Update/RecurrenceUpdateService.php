@@ -53,10 +53,10 @@ final class RecurrenceUpdateService
      *
      * @throws FireflyException
      *
-     * @param Recurrence $recurrence Recurrence.
-     * @param array $data Data.
+     * @param Recurrence $recurrence The recurring transaction to update.
+     * @param array $data The new values: a recurrence array (title, description, first_date, repeat_until, nr_of_repetitions, apply_rules, active, notes), a repetitions list and a transactions list.
      *
-     * @return Recurrence The resulting Recurrence.
+     * @return Recurrence The updated recurring transaction.
      */
     public function update(Recurrence $recurrence, array $data): Recurrence
     {

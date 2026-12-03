@@ -32,9 +32,9 @@ interface ActionInterface
      * Execute the action on an array. Returns "true" if the action was a success and the action
      * was applied. Returns false if otherwise.
      *
-     * @param array $journal Journal.
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when the action changed the journal; false when it was not applied (the reason is reported as a rule-failure event).
      */
     public function actOnArray(array $journal): bool;
 }

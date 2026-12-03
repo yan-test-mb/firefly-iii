@@ -50,9 +50,9 @@ final class RuleTransformer extends AbstractTransformer
      *
      * @throws FireflyException
      *
-     * @param Rule $rule Rule.
+     * @param Rule $rule The rule to convert into its API representation.
      *
-     * @return array The resulting array.
+     * @return array The rule as an API array with the keys id, created_at, updated_at, rule_group_id, rule_group_title, title, description, order, active, strict, stop_processing, trigger, triggers, actions, links.
      */
     public function transform(Rule $rule): array
     {

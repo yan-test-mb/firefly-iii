@@ -42,13 +42,13 @@ final class TransactionRunningBalance extends Component
     /**
      * Create a new component instance.
      *
-     * @param bool|null $balanceDirty Balance dirty.
-     * @param array $source Source.
-     * @param array $destination Destination.
-     * @param array $currency Currency.
-     * @param array $foreign Foreign.
-     * @param string $type Type.
-     * @param Account|null $account Account.
+     * @param bool|null $balanceDirty True when the stored running balances may be wrong and should not be shown; null is treated as false.
+     * @param array $source Source account of the transaction, as an array with keys id, type and balance_after.
+     * @param array $destination Destination account of the transaction, as an array with keys id, type and balance_after.
+     * @param array $currency Transaction currency, as an array with keys symbol and decimal_places.
+     * @param array $foreign Foreign currency, as an array with keys id, symbol and decimal_places; id is null when there is none.
+     * @param string $type Transaction type name, such as "Deposit" or "Withdrawal".
+     * @param Account|null $account Account whose page is showing the transaction, used to pick which balance to show; null outside an account page.
      */
     public function __construct(
         ?bool $balanceDirty,
@@ -71,7 +71,7 @@ final class TransactionRunningBalance extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/elements/transaction-running-balance.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

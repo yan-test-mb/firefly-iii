@@ -35,7 +35,7 @@ final class Deliveries extends Component
     /**
      * Create a new component instance.
      *
-     * @param string $value Value.
+     * @param string $value Name of the Alpine.js property the deliveries select is bound to with x-model.
      */
     public function __construct(string $value)
     {
@@ -45,7 +45,7 @@ final class Deliveries extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/form/alpine/deliveries.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

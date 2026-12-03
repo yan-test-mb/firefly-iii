@@ -52,12 +52,12 @@ use function Safe\json_encode;
 trait RecurringTransactionTrait
 {
     /**
-     * Update note.
+     * Sets the recurring transaction's notes, or deletes them when the note is empty.
      *
-     * @param Recurrence $recurrence Recurrence.
-     * @param string $note Note.
+     * @param Recurrence $recurrence The recurring transaction whose notes are changed.
+     * @param string $note The new note text; an empty string deletes the notes.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool Always true.
      */
     public function updateNote(Recurrence $recurrence, string $note): bool
     {

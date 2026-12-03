@@ -37,10 +37,10 @@ final class UserGroupAccount implements BinderInterface
     /**
      * @throws NotFoundHttpException
      *
-     * @param string $value Value.
-     * @param Route $route Route.
+     * @param string $value Route segment from the URL: the account ID.
+     * @param Route $route The matched route; not used.
      *
-     * @return Account The resulting Account.
+     * @return Account The account with that ID in the logged-in user's financial administration; a 404 is thrown when there is none.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Account

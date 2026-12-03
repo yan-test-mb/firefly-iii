@@ -42,9 +42,9 @@ final class Navigation
     private readonly Calculator $calculator;
 
     /**
-     * Create a new Navigation instance.
+     * Creates the navigation helper with a calculator for recurring dates.
      *
-     * @param Calculator|null $calculator Calculator.
+     * @param Calculator|null $calculator The calculator used to find the next date of a period, or null to create a new one.
      */
     public function __construct(?Calculator $calculator = null)
     {
@@ -52,13 +52,13 @@ final class Navigation
     }
 
     /**
-     * Add period.
+     * Moves a date forward by one or more periods.
      *
-     * @param Carbon $theDate The date.
-     * @param string $repeatFreq Repeat freq.
-     * @param int $skip Skip.
+     * @param Carbon $theDate The date to start from; it is not changed.
+     * @param string $repeatFreq The period length, such as "daily", "weekly", "monthly", "quarterly", "half-year", "yearly" or a view range like "1D", "1W", "1M", "3M", "6M", "1Y".
+     * @param int $skip The number of extra periods to skip; 0 moves exactly one period.
      *
-     * @return Carbon The resulting Carbon.
+     * @return Carbon A new date one period (plus the skipped periods) after the given date.
      */
     public function addPeriod(Carbon $theDate, string $repeatFreq, int $skip = 0): Carbon
     {
@@ -101,13 +101,13 @@ final class Navigation
     }
 
     /**
-     * Block periods.
+     * Splits a date range into the periods shown in the sidebar: up to 13 periods of the view range, counting back from the end, followed by whole years.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param string $range Range.
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range; start and end are swapped when they are in the wrong order.
+     * @param string $range The view range, such as "1M" or "1Y".
      *
-     * @return array The resulting array.
+     * @return array<int, array{start: Carbon, end: Carbon, period: string >} The periods, newest first, each with its start, end and period length.
      */
     public function blockPeriods(Carbon $start, Carbon $end, string $range): array
     {
@@ -155,11 +155,11 @@ final class Navigation
     }
 
     /**
-     * Days until end of month.
+     * Counts the days left in the month of a date.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date The date to count from.
      *
-     * @return int The resulting int.
+     * @return int The number of days until the last day of that month.
      */
     public function daysUntilEndOfMonth(Carbon $date): int
     {
@@ -169,14 +169,14 @@ final class Navigation
     }
 
     /**
-     * Diff in periods.
+     * Counts how many periods fit between two dates, rounded up.
      *
-     * @param string $period Period.
-     * @param int $skip Skip.
-     * @param Carbon $beginning Beginning.
-     * @param Carbon $end End.
+     * @param string $period The period length: "daily", "weekly", "monthly", "quarterly", "half-year" or "yearly".
+     * @param int $skip The number of periods skipped between repetitions; the result is rounded up to a multiple of skip + 1.
+     * @param Carbon $beginning One end of the range.
+     * @param Carbon $end The other end of the range.
      *
-     * @return int The resulting int.
+     * @return int The number of periods, rounded up; 1 for an unknown period.
      */
     public function diffInPeriods(string $period, int $skip, Carbon $beginning, Carbon $end): int
     {
@@ -224,12 +224,12 @@ final class Navigation
     }
 
     /**
-     * End of period.
+     * Moves a date to the end of the period it is in.
      *
-     * @param Carbon $end End.
-     * @param string $repeatFreq Repeat freq.
+     * @param Carbon $end The date to move; it is not changed.
+     * @param string $repeatFreq The period length, such as "daily", "weekly", "monthly", "quarterly", "half-year", "yearly" or a view range like "1D", "1W", "1M", "3M", "6M", "1Y".
      *
-     * @return Carbon The resulting Carbon.
+     * @return Carbon A new date at the end of that period.
      */
     public function endOfPeriod(Carbon $end, string $repeatFreq): Carbon
     {
@@ -434,13 +434,13 @@ final class Navigation
     }
 
     /**
-     * End of x.
+     * Moves a date to the end of its period, but not past a maximum date.
      *
-     * @param Carbon $theCurrentEnd The current end.
-     * @param string $repeatFreq Repeat freq.
-     * @param Carbon|null $maxDate Max date.
+     * @param Carbon $theCurrentEnd The date to move; it is not changed.
+     * @param string $repeatFreq The period length, such as "daily", "weekly", "monthly", "quarterly", "half-year", "yearly" or a view range like "1D", "1W", "1M", "3M", "6M", "1Y".
+     * @param Carbon|null $maxDate The latest date that may be returned, or null for no limit.
      *
-     * @return Carbon The resulting Carbon.
+     * @return Carbon A new date at the end of the period, or the maximum date when that is earlier.
      */
     public function endOfX(Carbon $theCurrentEnd, string $repeatFreq, ?Carbon $maxDate): Carbon
     {
@@ -479,9 +479,9 @@ final class Navigation
      * Returns the user's view range and if necessary, corrects the dynamic view
      * range to a normal range.
      *
-     * @param bool $correct Correct.
+     * @param bool $correct True to turn ranges such as "last7", "MTD" or "YTD" into the matching fixed range ("1W", "1M", "3M" or "1Y").
      *
-     * @return string The view range.
+     * @return string The user's view range preference, such as "1M"; "1M" when none is set.
      */
     public function getViewRange(bool $correct): string
     {
@@ -506,10 +506,10 @@ final class Navigation
     /**
      * @throws FireflyException
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
      *
-     * @return array The array of periods.
+     * @return array<string, string> Labels for each day, month or year in the range (depending on its length), keyed by the date in the matching format.
      */
     public function listOfPeriods(Carbon $start, Carbon $end): array
     {
@@ -546,13 +546,13 @@ final class Navigation
     }
 
     /**
-     * Next date by interval.
+     * Calculates the next date of a repeating period.
      *
-     * @param Carbon $epoch Epoch.
-     * @param Periodicity $periodicity Periodicity.
-     * @param int $skipInterval Skip interval.
+     * @param Carbon $epoch The date to start from.
+     * @param Periodicity $periodicity The repeat period, such as monthly or yearly.
+     * @param int $skipInterval The number of periods to skip.
      *
-     * @return Carbon The resulting Carbon.
+     * @return Carbon The next date in the series.
      */
     public function nextDateByInterval(Carbon $epoch, Periodicity $periodicity, int $skipInterval = 0): Carbon
     {
@@ -574,12 +574,12 @@ final class Navigation
     }
 
     /**
-     * Period show.
+     * Formats a date as a label for the period it is in.
      *
-     * @param Carbon $theDate The date.
-     * @param string $repeatFrequency Repeat frequency.
+     * @param Carbon $theDate The date to format.
+     * @param string $repeatFrequency The period length, which decides the format (day, week, month, quarter, half year or year).
      *
-     * @return string The resulting string.
+     * @return string The localized label, such as "March 2026" or "Week 12, 2026".
      */
     public function periodShow(Carbon $theDate, string $repeatFrequency): string
     {
@@ -626,10 +626,10 @@ final class Navigation
      * If the date difference between start and end is less than a month, method returns "Y-m-d". If the difference is
      * less than a year, method returns "Y-m". If the date difference is larger, method returns "Y".
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
      *
-     * @return string The resulting string.
+     * @return string The Carbon date format that fits the length of the range: "Y-m-d" up to a month, "Y-m" up to a year and "Y" for longer.
      */
     public function preferredCarbonFormat(Carbon $start, Carbon $end): string
     {
@@ -652,9 +652,9 @@ final class Navigation
     /**
      * Same as preferredCarbonFormat but by string
      *
-     * @param string $period Period.
+     * @param string $period The period length, such as "1W", "1M", "3M", "6M" or "1Y".
      *
-     * @return string The resulting string.
+     * @return string The Carbon date format for that period, such as "Y-m" for months; "Y-m-d" for other periods.
      */
     public function preferredCarbonFormatByPeriod(string $period): string
     {
@@ -673,10 +673,10 @@ final class Navigation
      * If the difference is less than a year, method returns "config.month". If the date difference is larger, method
      * returns "config.year".
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
      *
-     * @return string The resulting string.
+     * @return string The localized display format that fits the length of the range: month and day up to a month, month up to a year and year for longer.
      */
     public function preferredCarbonLocalizedFormat(Carbon $start, Carbon $end): string
     {
@@ -697,10 +697,10 @@ final class Navigation
      * If the date difference between start and end is less than a month, method returns "endOfDay". If the difference
      * is less than a year, method returns "endOfMonth". If the date difference is larger, method returns "endOfYear".
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
      *
-     * @return string The resulting string.
+     * @return string The name of the Carbon method that ends a period of the fitting length: "endOfDay", "endOfMonth" or "endOfYear".
      */
     public function preferredEndOfPeriod(Carbon $start, Carbon $end): string
     {
@@ -720,10 +720,10 @@ final class Navigation
      * If the date difference between start and end is less than a month, method returns "1D". If the difference is
      * less than a year, method returns "1M". If the date difference is larger, method returns "1Y".
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
      *
-     * @return string The resulting string.
+     * @return string The period length that fits the range: "1D" up to a month, "1M" up to a year and "1Y" for longer.
      */
     public function preferredRangeFormat(Carbon $start, Carbon $end): string
     {
@@ -743,10 +743,10 @@ final class Navigation
      * If the date difference between start and end is less than a month, method returns "%Y-%m-%d". If the difference
      * is less than a year, method returns "%Y-%m". If the date difference is larger, method returns "%Y".
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
      *
-     * @return string The resulting string.
+     * @return string The SQL date format that fits the range: "%Y-%m-%d" up to a month, "%Y-%m" up to a year and "%Y" for longer.
      */
     public function preferredSqlFormat(Carbon $start, Carbon $end): string
     {
@@ -763,12 +763,12 @@ final class Navigation
     }
 
     /**
-     * Start of period.
+     * Moves a date to the start of the period it is in.
      *
-     * @param Carbon $theDate The date.
-     * @param string $repeatFreq Repeat freq.
+     * @param Carbon $theDate The date to move; it is not changed.
+     * @param string $repeatFreq The period length, such as "daily", "weekly", "monthly", "quarterly", "half-year", "yearly" or a view range like "1D", "1W", "1M", "3M", "6M", "1Y".
      *
-     * @return Carbon The resulting Carbon.
+     * @return Carbon A new date at the start of that period.
      */
     public function startOfPeriod(Carbon $theDate, string $repeatFreq): Carbon
     {
@@ -848,11 +848,11 @@ final class Navigation
     /**
      * @throws FireflyException
      *
-     * @param Carbon $theDate The date.
-     * @param string $repeatFreq Repeat freq.
-     * @param int|null $subtract Subtract.
+     * @param Carbon $theDate The date to start from; it is not changed.
+     * @param string $repeatFreq The period length, such as "daily", "weekly", "monthly", "quarterly", "half-year", "yearly" or a view range like "1D", "1W", "1M", "3M", "6M", "1Y".
+     * @param int|null $subtract The number of periods to go back; null means 1.
      *
-     * @return Carbon The resulting Carbon.
+     * @return Carbon A new date the given number of periods before the date.
      */
     public function subtractPeriod(Carbon $theDate, string $repeatFreq, ?int $subtract = null): Carbon
     {
@@ -946,10 +946,10 @@ final class Navigation
     /**
      * @throws FireflyException
      *
-     * @param string $range Range.
-     * @param Carbon $start Start.
+     * @param string $range The view range, such as "1M", "6M", "1Y", "custom" or "last30".
+     * @param Carbon $start The start of the current view period.
      *
-     * @return Carbon The resulting Carbon.
+     * @return Carbon The end of the view period that starts on that date; for "1Y" the end of the fiscal year, and for ranges such as "last30" or "YTD" the end of today.
      */
     public function updateEndDate(string $range, Carbon $start): Carbon
     {
@@ -998,10 +998,10 @@ final class Navigation
     /**
      * @throws FireflyException
      *
-     * @param string $range Range.
-     * @param Carbon $start Start.
+     * @param string $range The view range, such as "1M", "6M", "1Y", "custom" or "last30".
+     * @param Carbon $start A date in the view period; it is changed in place.
      *
-     * @return Carbon The resulting Carbon.
+     * @return Carbon The start of the view period that holds that date; for "1Y" the start of the fiscal year, and for ranges such as "last30" or "YTD" the date moved back by those days or to the start of that month, quarter or year.
      */
     public function updateStartDate(string $range, Carbon $start): Carbon
     {

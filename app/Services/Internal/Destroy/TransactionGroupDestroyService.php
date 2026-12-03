@@ -37,9 +37,9 @@ use Illuminate\Support\Facades\Log;
 final class TransactionGroupDestroyService
 {
     /**
-     * Destroy.
+     * Deletes a transaction group with all its journals and fires the events that announce the deletion and send webhooks.
      *
-     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param TransactionGroup $transactionGroup The transaction group to delete.
      *
      * @return void Nothing is returned.
      */

@@ -51,10 +51,10 @@ final class DynamicConfigKey
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param string $value Value.
-     * @param Route $route Route.
+     * @param string $value Route segment from the URL: the name of a configuration value that can be changed at runtime.
+     * @param Route $route The matched route; not used.
      *
-     * @return string The resulting string.
+     * @return string The same key when it is one of the accepted dynamic configuration keys; otherwise a 404 is thrown.
      */
     public static function routeBinder(string $value, Route $route): string
     {

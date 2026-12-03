@@ -41,10 +41,10 @@ final class GroupsLarge extends Component
     /**
      * Create a new component instance.
      *
-     * @param Collection|LengthAwarePaginator $groups Groups.
-     * @param bool|null $showCategory Show category.
-     * @param bool|null $showBudget Show budget.
-     * @param Account|null $account Account.
+     * @param Collection|LengthAwarePaginator $groups Transaction groups to list, as arrays from the group collector.
+     * @param bool|null $showCategory True to show the category column; null is treated as false.
+     * @param bool|null $showBudget True to show the budget column; null is treated as false.
+     * @param Account|null $account Account whose page shows the list, used to pick amount signs and balances; null outside an account page.
      */
     public function __construct(Collection|LengthAwarePaginator $groups, ?bool $showCategory, ?bool $showBudget, ?Account $account = null)
     {
@@ -57,7 +57,7 @@ final class GroupsLarge extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/lists/groups-large.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

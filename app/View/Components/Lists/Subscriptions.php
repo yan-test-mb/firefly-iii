@@ -39,10 +39,10 @@ final class Subscriptions extends Component
     /**
      * Create a new component instance.
      *
-     * @param array $bills Bills.
-     * @param array $sums Sums.
-     * @param array $totals Totals.
-     * @param Carbon $today Today.
+     * @param array $bills Subscriptions grouped by object group order; each group has a bills list with pay dates, paid dates and rules.
+     * @param array $sums Per-currency amount sums keyed by object group order.
+     * @param array $totals Per-currency amount totals over all subscriptions.
+     * @param Carbon $today Current date, used to show which payments are due.
      */
     public function __construct(array $bills, array $sums, array $totals, Carbon $today)
     {
@@ -55,7 +55,7 @@ final class Subscriptions extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/lists/subscriptions.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

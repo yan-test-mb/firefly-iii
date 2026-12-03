@@ -35,7 +35,7 @@ final class Periods extends Component
     /**
      * Create a new component instance.
      *
-     * @param array $periods Periods.
+     * @param array $periods Periods to list, each an array with the period title and dates, total_transactions and per-currency spent, earned and transferred sums.
      */
     public function __construct(array $periods)
     {
@@ -45,7 +45,7 @@ final class Periods extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/lists/periods.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

@@ -37,9 +37,9 @@ final class UserTransformer extends AbstractTransformer
     /**
      * Transform user.
      *
-     * @param User $user User.
+     * @param User $user The user to convert into its API representation.
      *
-     * @return array The resulting array.
+     * @return array The user as an API array with the keys id, created_at, updated_at, email, blocked, blocked_code, role, links.
      */
     public function transform(User $user): array
     {

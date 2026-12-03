@@ -30,11 +30,11 @@ namespace FireflyIII\Support\Search\QueryParser;
 final class FieldNode extends Node
 {
     /**
-     * Create a new FieldNode instance.
+     * Creates a node for an operator with its value, such as amount_more:10.
      *
-     * @param string $operator Operator.
-     * @param string $value Value.
-     * @param bool $prohibited Prohibited.
+     * @param string $operator The operator name, without a leading "-".
+     * @param string $value The value given to the operator.
+     * @param bool $prohibited True when the operator was negated with "-".
      */
     public function __construct(
         private readonly string $operator,
@@ -45,9 +45,9 @@ final class FieldNode extends Node
     }
 
     /**
-     * Get operator.
+     * Returns the operator name of this node.
      *
-     * @return string The operator.
+     * @return string The operator name, such as "amount_more" or "tag".
      */
     public function getOperator(): string
     {
@@ -55,9 +55,9 @@ final class FieldNode extends Node
     }
 
     /**
-     * Get value.
+     * Returns the value given to the operator.
      *
-     * @return string The value.
+     * @return string The operator value, such as "10" or "holiday".
      */
     public function getValue(): string
     {

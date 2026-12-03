@@ -46,11 +46,11 @@ use Illuminate\Support\Facades\Log;
 final class GroupCloneService
 {
     /**
-     * Clone group.
+     * Creates a copy of a transaction group with all its journals and fires the event for a newly created group.
      *
-     * @param TransactionGroup $group Group.
+     * @param TransactionGroup $group The transaction group to copy.
      *
-     * @return TransactionGroup The resulting TransactionGroup.
+     * @return TransactionGroup The new transaction group.
      */
     public function cloneGroup(TransactionGroup $group): TransactionGroup
     {

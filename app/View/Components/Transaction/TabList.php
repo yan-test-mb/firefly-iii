@@ -38,7 +38,7 @@ final class TabList extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/transaction/tab-list.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

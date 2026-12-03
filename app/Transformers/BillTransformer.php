@@ -46,9 +46,9 @@ final class BillTransformer extends AbstractTransformer
     /**
      * Transform the bill.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill The bill to convert into its API representation.
      *
-     * @return array The resulting array.
+     * @return array The bill as an API array with the keys id, created_at, updated_at, name, object_has_currency_setting, currency_*, primary_currency_*, amount_min, pc_amount_min, amount_max, pc_amount_max, amount_avg, pc_amount_avg, date, end_date, extension_date, repeat_freq, skip, active, order, notes, object_group_id, object_group_order, object_group_title, paid_dates, pay_dates, next_expected_match, next_expected_match_diff, links.
      */
     public function transform(Bill $bill): array
     {

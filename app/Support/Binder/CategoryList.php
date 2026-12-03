@@ -38,10 +38,10 @@ final class CategoryList implements BinderInterface
     /**
      * @throws NotFoundHttpException
      *
-     * @param string $value Value.
-     * @param Route $route Route.
+     * @param string $value Route segment from the URL: comma-separated category IDs, or "allCategories" for every category.
+     * @param Route $route The matched route; not used.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Category> The user's categories with those IDs (or all of them); a 404 is thrown when none match or nobody is logged in.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Collection

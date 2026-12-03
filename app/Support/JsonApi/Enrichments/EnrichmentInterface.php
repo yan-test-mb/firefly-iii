@@ -32,36 +32,36 @@ use Illuminate\Support\Collection;
 interface EnrichmentInterface
 {
     /**
-     * Enrich.
+     * Adds extra data, such as notes, meta data and related objects, to each model in the collection.
      *
-     * @param Collection $collection Collection.
+     * @param Collection $collection The models (or arrays) to enrich.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection The same models, with the collected data added.
      */
     public function enrich(Collection $collection): Collection;
 
     /**
-     * Enrich single.
+     * Adds extra data, such as notes, meta data and related objects, to a single model.
      *
-     * @param array|Model $model Model.
+     * @param array|Model $model The model, or array, to enrich.
      *
-     * @return array|Model The resulting array|Model.
+     * @return array|Model The same model or array, with the collected data added.
      */
     public function enrichSingle(array|Model $model): array|Model;
 
     /**
-     * Set user.
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the models being enriched.
      *
      * @return void Nothing is returned.
      */
     public function setUser(User $user): void;
 
     /**
-     * Set user group.
+     * Sets the financial administration whose data is used for the enrichment.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration that holds the models being enriched.
      *
      * @return void Nothing is returned.
      */

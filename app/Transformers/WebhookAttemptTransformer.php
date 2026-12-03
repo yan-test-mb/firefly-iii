@@ -34,9 +34,9 @@ final class WebhookAttemptTransformer extends AbstractTransformer
     /**
      * Transform the preference
      *
-     * @param WebhookAttempt $attempt Attempt.
+     * @param WebhookAttempt $attempt The webhook attempt to convert into its API representation.
      *
-     * @return array The resulting array.
+     * @return array The webhook attempt as an API array with the keys id, created_at, updated_at, webhook_message_id, status_code, logs, response.
      */
     public function transform(WebhookAttempt $attempt): array
     {

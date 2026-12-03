@@ -34,8 +34,8 @@ final class Amount extends Component
     /**
      * Create a new component instance.
      *
-     * @param Account $account Account.
-     * @param array $transaction Transaction.
+     * @param Account $account Account whose list shows the transaction.
+     * @param array $transaction Transaction from the group collector, with keys such as transaction_type_type, amount, currency_symbol, foreign_amount and pc_amount.
      */
     public function __construct(
         public Account $account,
@@ -45,7 +45,7 @@ final class Amount extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/generic/amount.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

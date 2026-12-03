@@ -36,9 +36,9 @@ final class PiggyBanks extends Component
     public array $piggyBanks;
 
     /**
-     * Create a new PiggyBanks instance.
+     * Creates the piggy bank list component.
      *
-     * @param array $piggyBanks Piggy banks.
+     * @param array $piggyBanks Piggy banks grouped by object group order; each group has a piggy_banks list and per-currency sums.
      */
     public function __construct(array $piggyBanks)
     {
@@ -48,7 +48,7 @@ final class PiggyBanks extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/lists/piggy-banks.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

@@ -39,9 +39,9 @@ use SensitiveParameter;
 final class CLIToken implements BinderInterface
 {
     /**
-     * Find user by token.
+     * Finds the user whose stored access_token preference equals the given token.
      *
-     * @return mixed The result of this call.
+     * @return User|null The user with that access token, or null when no user has it.
      */
     public static function findUserByToken(#[SensitiveParameter] string $token): ?User
     {
@@ -63,9 +63,9 @@ final class CLIToken implements BinderInterface
     }
 
     /**
-     * Route binder.
+     * Checks that the route's command-line token is the static cron token or a user's access token.
      *
-     * @return mixed The result of this call.
+     * @return string The same token when it is valid; an AuthenticationException is thrown otherwise.
      */
     #[Override]
     public static function routeBinder(#[SensitiveParameter] string $value, Route $route): string

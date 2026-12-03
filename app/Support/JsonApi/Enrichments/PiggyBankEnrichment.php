@@ -58,7 +58,7 @@ final class PiggyBankEnrichment implements EnrichmentInterface
     private ?Carbon $date;
 
     /**
-     * Create a new PiggyBankEnrichment instance.
+     * Stores the primary currency and uses today as the date for suggested monthly amounts.
      *
      */
     public function __construct()
@@ -68,11 +68,11 @@ final class PiggyBankEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich.
+     * Adds object group, notes, accounts, saved and target amounts and suggested monthly amount to each of the given piggy banks.
      *
-     * @param Collection $collection Collection.
+     * @param Collection<int, PiggyBank> $collection The piggy banks to enrich.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, PiggyBank> The same piggy banks, with the collected data added.
      */
     #[Override]
     public function enrich(Collection $collection): Collection
@@ -88,11 +88,11 @@ final class PiggyBankEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich single.
+     * Adds object group, notes, accounts, saved and target amounts and suggested monthly amount to a single piggy bank.
      *
-     * @param array|Model $model Model.
+     * @param array|Model $model The piggy bank to enrich, as a model or array.
      *
-     * @return array|Model The resulting array|Model.
+     * @return array|Model The same piggy bank, with the collected data added.
      */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
@@ -105,9 +105,9 @@ final class PiggyBankEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set date.
+     * Sets the date from which the suggested monthly saving amount is calculated.
      *
-     * @param Carbon|null $date Date.
+     * @param Carbon|null $date The date to calculate from; defaults to today.
      *
      * @return void Nothing is returned.
      */
@@ -117,9 +117,9 @@ final class PiggyBankEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user.
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the piggy banks.
      *
      * @return void Nothing is returned.
      */
@@ -130,9 +130,9 @@ final class PiggyBankEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user group.
+     * Sets the financial administration whose data is used for the enrichment.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration that holds the piggy banks.
      *
      * @return void Nothing is returned.
      */

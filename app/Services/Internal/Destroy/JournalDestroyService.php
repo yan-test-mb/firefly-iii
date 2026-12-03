@@ -33,9 +33,9 @@ use Illuminate\Support\Facades\Log;
 final class JournalDestroyService
 {
     /**
-     * Destroy.
+     * Deletes a transaction journal with its transactions, meta data, links and notes, and deletes its group when the group becomes empty.
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal The transaction journal to delete.
      *
      * @return void Nothing is returned.
      */

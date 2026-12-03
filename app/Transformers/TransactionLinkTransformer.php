@@ -44,11 +44,11 @@ final class TransactionLinkTransformer extends AbstractTransformer
     }
 
     /**
-     * Transform.
+     * Converts a link between two transaction journals into its API representation.
      *
-     * @param TransactionJournalLink $link Link.
+     * @param TransactionJournalLink $link The transaction journal link to convert into its API representation.
      *
-     * @return array The resulting array.
+     * @return array The transaction journal link as an API array with the keys id, created_at, updated_at, inward_id, outward_id, link_type_id, notes, links.
      */
     public function transform(TransactionJournalLink $link): array
     {

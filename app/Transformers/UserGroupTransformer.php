@@ -41,11 +41,11 @@ final class UserGroupTransformer extends AbstractTransformer
     private array $membershipsVisible = [];
 
     /**
-     * Collect meta data.
+     * Records for each user group whether it is the logged-in user's current group and, when the user may see them, its members.
      *
-     * @param Collection $objects Objects.
+     * @param Collection $objects The user groups about to be transformed.
      *
-     * @return Collection The meta data.
+     * @return Collection The same user groups, unchanged; the membership data is stored on the transformer.
      */
     public function collectMetaData(Collection $objects): Collection
     {
@@ -83,9 +83,9 @@ final class UserGroupTransformer extends AbstractTransformer
     /**
      * Transform the user group.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The user group to convert into its API representation.
      *
-     * @return array The resulting array.
+     * @return array The user group as an API array with the keys id, created_at, updated_at, in_use, can_see_members, title, primary_currency_*, members.
      */
     public function transform(UserGroup $userGroup): array
     {

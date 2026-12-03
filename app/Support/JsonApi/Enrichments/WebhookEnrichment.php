@@ -52,11 +52,11 @@ final class WebhookEnrichment implements EnrichmentInterface
     private array $webhookTriggers   = [];
 
     /**
-     * Enrich.
+     * Adds triggers, responses and deliveries to each of the given webhooks.
      *
-     * @param Collection $collection Collection.
+     * @param Collection<int, Webhook> $collection The webhooks to enrich.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Webhook> The same webhooks, with the collected data added.
      */
     #[Override]
     public function enrich(Collection $collection): Collection
@@ -73,11 +73,11 @@ final class WebhookEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich single.
+     * Adds triggers, responses and deliveries to a single webhook.
      *
-     * @param array|Model $model Model.
+     * @param array|Model $model The webhook to enrich, as a model or array.
      *
-     * @return array|Model The resulting array|Model.
+     * @return array|Model The same webhook, with the collected data added.
      */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
@@ -90,9 +90,9 @@ final class WebhookEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user.
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the webhooks.
      *
      * @return void Nothing is returned.
      */
@@ -100,9 +100,9 @@ final class WebhookEnrichment implements EnrichmentInterface
     public function setUser(User $user): void {}
 
     /**
-     * Set user group.
+     * Sets the financial administration whose data is used for the enrichment.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration that holds the webhooks.
      *
      * @return void Nothing is returned.
      */

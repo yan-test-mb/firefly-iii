@@ -33,9 +33,9 @@ use Illuminate\Support\Facades\DB;
 final class CategoryDestroyService
 {
     /**
-     * Destroy.
+     * Deletes a category and removes it from transactions, journals and recurring transactions.
      *
-     * @param Category $category Category.
+     * @param Category $category The category to delete.
      *
      * @return void Nothing is returned.
      */

@@ -29,9 +29,9 @@ use FireflyIII\Models\RuleTrigger;
 final class GenericDestroyService
 {
     /**
-     * Delete rule trigger.
+     * Permanently deletes a rule trigger, bypassing soft deletes.
      *
-     * @param RuleTrigger $ruleTrigger Rule trigger.
+     * @param RuleTrigger $ruleTrigger The rule trigger to delete.
      *
      * @return void Nothing is returned.
      */

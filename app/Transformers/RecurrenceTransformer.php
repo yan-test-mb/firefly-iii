@@ -35,9 +35,9 @@ final class RecurrenceTransformer extends AbstractTransformer
     /**
      * Transform the recurring transaction.
      *
-     * @param Recurrence $recurrence Recurrence.
+     * @param Recurrence $recurrence The recurrence to convert into its API representation.
      *
-     * @return array The resulting array.
+     * @return array The recurrence as an API array with the keys id, created_at, updated_at, type, title, description, first_date, latest_date, repeat_until, apply_rules, active, nr_of_repetitions, notes, repetitions, transactions, links.
      */
     public function transform(Recurrence $recurrence): array
     {

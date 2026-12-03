@@ -49,7 +49,7 @@ final class ConvertToTransfer implements ActionInterface
     /**
      * TriggerInterface constructor.
      *
-     * @param RuleAction $action Action.
+     * @param RuleAction $action The rule action being executed; its value (for example a tag, budget or account name) is what gets applied to the journal.
      */
     public function __construct(
         private readonly RuleAction $action
@@ -59,9 +59,9 @@ final class ConvertToTransfer implements ActionInterface
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      * @SuppressWarnings("PHPMD.NPathComplexity")
      *
-     * @param array $journal Journal.
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when the journal was converted; false when it cannot be found, has multiple splits, is already a transfer, has an unsupported type, the asset account named in the action value is not valid or already on that side, or the conversion fails.
      */
     #[Override]
     public function actOnArray(array $journal): bool

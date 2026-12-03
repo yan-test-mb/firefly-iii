@@ -37,9 +37,9 @@ final class Checkbox extends Component
     /**
      * Create a new component instance.
      *
-     * @param string $id ID.
-     * @param string $value Value.
-     * @param string $title Title.
+     * @param string $id HTML id and name of the checkbox.
+     * @param string $value Name of the Alpine.js property the checkbox is bound to with x-model.
+     * @param string $title Translated label text of the checkbox.
      */
     public function __construct(string $id, string $value, string $title)
     {
@@ -51,7 +51,7 @@ final class Checkbox extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/form/alpine/checkbox.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

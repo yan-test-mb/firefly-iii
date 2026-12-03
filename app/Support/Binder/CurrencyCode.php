@@ -38,10 +38,10 @@ final class CurrencyCode implements BinderInterface
     /**
      * @throws NotFoundHttpException
      *
-     * @param string $value Value.
-     * @param Route $route Route.
+     * @param string $value Route segment from the URL: an ISO currency code such as "EUR".
+     * @param Route $route The matched route; not used.
      *
-     * @return TransactionCurrency The resulting TransactionCurrency.
+     * @return TransactionCurrency The currency with that code; a 404 is thrown when it does not exist or nobody is logged in.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): TransactionCurrency

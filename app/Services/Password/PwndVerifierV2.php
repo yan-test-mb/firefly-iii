@@ -38,7 +38,7 @@ final class PwndVerifierV2 implements Verifier
     /**
      * Verify the given password against (some) service.
      *
-     * @return mixed The result of this call.
+     * @return bool False when the password appears in the Have I Been Pwned breach list; true when it does not or when the service cannot be reached.
      */
     #[Override]
     public function validPassword(#[SensitiveParameter] string $password): bool

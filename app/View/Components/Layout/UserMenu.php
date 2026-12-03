@@ -38,7 +38,7 @@ final class UserMenu extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/layout/user-menu.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

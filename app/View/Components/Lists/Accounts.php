@@ -38,9 +38,9 @@ final class Accounts extends Component
     /**
      * Create a new component instance.
      *
-     * @param LengthAwarePaginator $accounts Accounts.
-     * @param string $objectType Object type.
-     * @param int $page Page.
+     * @param LengthAwarePaginator $accounts Paginated accounts to list on this page.
+     * @param string $objectType Account type shown, such as "asset", "expense", "revenue" or "liabilities"; selects the columns.
+     * @param int $page Current page number of the list.
      */
     public function __construct(LengthAwarePaginator $accounts, string $objectType, int $page)
     {
@@ -52,7 +52,7 @@ final class Accounts extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/lists/accounts.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

@@ -54,7 +54,7 @@ final class BudgetLimitEnrichment implements EnrichmentInterface
     private User $user;
 
     /**
-     * Create a new BudgetLimitEnrichment instance.
+     * Stores the primary currency and whether amounts are converted to it.
      *
      */
     public function __construct()
@@ -64,11 +64,11 @@ final class BudgetLimitEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich.
+     * Adds currency, notes and the amount spent of its budget to each of the given budget limits.
      *
-     * @param Collection $collection Collection.
+     * @param Collection<int, BudgetLimit> $collection The budget limits to enrich.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, BudgetLimit> The same budget limits, with the collected data added.
      */
     #[Override]
     public function enrich(Collection $collection): Collection
@@ -85,11 +85,11 @@ final class BudgetLimitEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich single.
+     * Adds currency, notes and the amount spent of its budget to a single budget limit.
      *
-     * @param array|Model $model Model.
+     * @param array|Model $model The budget limit to enrich, as a model or array.
      *
-     * @return array|Model The resulting array|Model.
+     * @return array|Model The same budget limit, with the collected data added.
      */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
@@ -102,9 +102,9 @@ final class BudgetLimitEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user.
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the budget limits.
      *
      * @return void Nothing is returned.
      */
@@ -115,9 +115,9 @@ final class BudgetLimitEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user group.
+     * Sets the financial administration whose data is used for the enrichment.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration that holds the budget limits.
      *
      * @return void Nothing is returned.
      */

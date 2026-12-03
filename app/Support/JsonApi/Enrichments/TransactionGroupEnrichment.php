@@ -56,7 +56,7 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
     private array $tags            = [];
 
     /**
-     * Create a new TransactionGroupEnrichment instance.
+     * Stores the primary currency and the list of journal meta fields that hold dates.
      *
      */
     public function __construct()
@@ -66,11 +66,11 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich.
+     * Adds notes, tags, meta data, locations and attachment counts of their journals to each of the given transaction groups.
      *
-     * @param Collection $collection Collection.
+     * @param Collection<int, array> $collection The transaction groups as arrays from the group collector to enrich.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, array> The same transaction groups, with the collected data added.
      */
     #[Override]
     public function enrich(Collection $collection): Collection
@@ -92,11 +92,11 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich single.
+     * Adds notes, tags, meta data, locations and attachment counts of their journals to a single transaction group.
      *
-     * @param array|Model $model Model.
+     * @param array|Model $model The transaction group to enrich, as a model or array.
      *
-     * @return array|TransactionGroup The resulting array|TransactionGroup.
+     * @return array|TransactionGroup The same transaction group, with the collected data added.
      */
     #[Override]
     public function enrichSingle(array|Model $model): array|TransactionGroup
@@ -113,9 +113,9 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user.
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the transaction groups.
      *
      * @return void Nothing is returned.
      */
@@ -123,9 +123,9 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
     public function setUser(User $user): void {}
 
     /**
-     * Set user group.
+     * Sets the financial administration whose data is used for the enrichment.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration that holds the transaction groups.
      *
      * @return void Nothing is returned.
      */

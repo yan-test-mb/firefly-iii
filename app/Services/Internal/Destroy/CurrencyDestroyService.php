@@ -32,9 +32,9 @@ use FireflyIII\Models\TransactionCurrency;
 final class CurrencyDestroyService
 {
     /**
-     * Destroy.
+     * Deletes a currency.
      *
-     * @param TransactionCurrency $currency Currency.
+     * @param TransactionCurrency $currency The currency to delete.
      *
      * @return void Nothing is returned.
      */

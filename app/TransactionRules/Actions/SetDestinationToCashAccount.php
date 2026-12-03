@@ -44,18 +44,18 @@ final class SetDestinationToCashAccount implements ActionInterface
     /**
      * TriggerInterface constructor.
      *
-     * @param RuleAction $action Action.
+     * @param RuleAction $action The rule action being executed; its value (for example a tag, budget or account name) is what gets applied to the journal.
      */
     public function __construct(
         private readonly RuleAction $action
     ) {}
 
     /**
-     * Act on array.
+     * Sets the withdrawal's destination account to the user's cash account.
      *
-     * @param array $journal Journal.
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when the destination was changed; false when the journal cannot be found, is not a withdrawal, its source transaction or account cannot be found, or it already uses the cash account.
      */
     #[Override]
     public function actOnArray(array $journal): bool

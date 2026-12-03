@@ -36,8 +36,8 @@ final class CardFooterWithMenu extends Component
     /**
      * Create a new component instance.
      *
-     * @param string $route Route.
-     * @param string $linkTitle Link title.
+     * @param string $route URL of the "create" link in the card footer.
+     * @param string $linkTitle Translated text of the "create" link.
      */
     public function __construct(string $route, string $linkTitle)
     {
@@ -48,7 +48,7 @@ final class CardFooterWithMenu extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/elements/card-footer-with-menu.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

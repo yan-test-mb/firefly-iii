@@ -32,12 +32,12 @@ use FireflyIII\Models\TransactionCurrency;
 final class CurrencyUpdateService
 {
     /**
-     * Update.
+     * Updates a currency's code, symbol, name and number of decimal places.
      *
-     * @param TransactionCurrency $currency Currency.
-     * @param array $data Data.
+     * @param TransactionCurrency $currency The currency to update.
+     * @param array $data The new values under code, symbol, name and decimal_places; empty values are ignored.
      *
-     * @return TransactionCurrency The resulting TransactionCurrency.
+     * @return TransactionCurrency The updated currency.
      */
     public function update(TransactionCurrency $currency, array $data): TransactionCurrency
     {

@@ -55,9 +55,9 @@ final class AccountTransformer extends AbstractTransformer
      *
      * @throws FireflyException
      *
-     * @param Account $account Account.
+     * @param Account $account The account to convert into its API representation.
      *
-     * @return array The resulting array.
+     * @return array The account as an API array with the keys id, created_at, updated_at, active, order, name, type, account_role, object_group_id, object_group_order, object_group_title, object_has_currency_setting, currency_*, primary_currency_*, current_balance, pc_current_balance, opening_balance, pc_opening_balance, virtual_balance, pc_virtual_balance, debt_amount, pc_debt_amount, balance_difference, pc_balance_difference, current_balance_date, notes, monthly_payment_date, credit_card_type, account_number, iban, bic, opening_balance_date, liability_type, liability_direction, interest, interest_period, include_net_worth, longitude, latitude, zoom_level, last_activity, links.
      */
     public function transform(Account $account): array
     {

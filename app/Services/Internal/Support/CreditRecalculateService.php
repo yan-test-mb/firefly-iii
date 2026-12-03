@@ -49,7 +49,7 @@ final class CreditRecalculateService
     private array $work                = [];
 
     /**
-     * Create a new CreditRecalculateService instance.
+     * Starts with empty lists of journals and accounts to recalculate.
      *
      */
     public function __construct()
@@ -59,7 +59,7 @@ final class CreditRecalculateService
     }
 
     /**
-     * Recalculate.
+     * Recalculates the amount still owed on the liability accounts of the set group, account or accounts; does nothing when debt handling is disabled.
      *
      * @return void Nothing is returned.
      */
@@ -90,9 +90,9 @@ final class CreditRecalculateService
     }
 
     /**
-     * Set account.
+     * Sets the single account whose remaining debt should be recalculated.
      *
-     * @param Account|null $account Account.
+     * @param Account|null $account The account to recalculate; it is only used when it is a liability, and null clears it.
      *
      * @return void Nothing is returned.
      */
@@ -102,9 +102,9 @@ final class CreditRecalculateService
     }
 
     /**
-     * Set accounts.
+     * Sets the accounts whose remaining debt should be recalculated.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection<int, Account> $accounts The accounts to recalculate; only liabilities are used.
      *
      * @return void Nothing is returned.
      */
@@ -114,9 +114,9 @@ final class CreditRecalculateService
     }
 
     /**
-     * Set group.
+     * Sets the transaction group whose liability accounts should be recalculated.
      *
-     * @param TransactionGroup $group Group.
+     * @param TransactionGroup $group The transaction group whose journals point to the liability accounts to recalculate.
      *
      * @return void Nothing is returned.
      */
@@ -126,9 +126,9 @@ final class CreditRecalculateService
     }
 
     /**
-     * Set journals.
+     * Sets the transaction journals whose liability accounts should be recalculated.
      *
-     * @param Collection $journals Journals.
+     * @param Collection<int, TransactionJournal> $journals The journals whose liability accounts are recalculated.
      *
      * @return void Nothing is returned.
      */

@@ -54,7 +54,7 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
     private array $spentOutsideBudgets   = [];
 
     /**
-     * Create a new AvailableBudgetEnrichment instance.
+     * Reads whether amounts are converted to the primary currency and loads the budget repositories used to collect spent amounts.
      *
      */
     public function __construct()
@@ -67,11 +67,11 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich.
+     * Adds currency and amounts spent in and outside budgets to each of the given available budgets.
      *
-     * @param Collection $collection Collection.
+     * @param Collection<int, AvailableBudget> $collection The available budgets to enrich.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, AvailableBudget> The same available budgets, with the collected data added.
      */
     #[Override]
     public function enrich(Collection $collection): Collection
@@ -88,11 +88,11 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich single.
+     * Adds currency and amounts spent in and outside budgets to a single available budget.
      *
-     * @param array|Model $model Model.
+     * @param array|Model $model The available budget to enrich, as a model or array.
      *
-     * @return array|Model The resulting array|Model.
+     * @return array|Model The same available budget, with the collected data added.
      */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
@@ -105,9 +105,9 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user.
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the available budgets.
      *
      * @return void Nothing is returned.
      */
@@ -118,9 +118,9 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user group.
+     * Sets the financial administration whose data is used for the enrichment.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration that holds the available budgets.
      *
      * @return void Nothing is returned.
      */

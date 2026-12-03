@@ -56,7 +56,7 @@ final class PrimaryAmountRecalculationService
     private Carbon $date;
 
     /**
-     * Create a new PrimaryAmountRecalculationService instance.
+     * Sets the start date for recalculating transactions to 1 January 1970, so all transactions are included.
      *
      */
     public function __construct()
@@ -65,7 +65,7 @@ final class PrimaryAmountRecalculationService
     }
 
     /**
-     * Recalculate.
+     * Clears and recalculates the primary-currency amounts of accounts, piggy banks, budgets, subscriptions and transactions in every financial administration; does nothing when exchange rates are disabled.
      *
      * @return void Nothing is returned.
      */
@@ -91,9 +91,9 @@ final class PrimaryAmountRecalculationService
     }
 
     /**
-     * Recalculate for group.
+     * Recalculates the primary-currency amounts of accounts, piggy banks, budgets, available budgets, subscriptions and transactions in one financial administration.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration whose amounts are recalculated in its primary currency.
      *
      * @return void Nothing is returned.
      */
@@ -113,10 +113,10 @@ final class PrimaryAmountRecalculationService
     }
 
     /**
-     * Recalculate for group and currency.
+     * Recalculates primary-currency amounts in one financial administration for objects in the given currency; does nothing when that currency is the primary currency.
      *
-     * @param UserGroup $userGroup User group.
-     * @param TransactionCurrency $limitCurrency Limit currency.
+     * @param UserGroup $userGroup The financial administration whose amounts are recalculated.
+     * @param TransactionCurrency $limitCurrency The currency whose objects are recalculated, for example after its exchange rates changed.
      *
      * @return void Nothing is returned.
      */
@@ -139,9 +139,9 @@ final class PrimaryAmountRecalculationService
     }
 
     /**
-     * Set date.
+     * Sets the date from which transactions and budget limits are recalculated.
      *
-     * @param Carbon|null $date Date.
+     * @param Carbon|null $date The earliest transaction or budget limit date to recalculate.
      *
      * @return void Nothing is returned.
      */

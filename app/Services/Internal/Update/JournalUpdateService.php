@@ -113,9 +113,9 @@ final class JournalUpdateService
     }
 
     /**
-     * Get transaction journal.
+     * Returns the transaction journal being updated.
      *
-     * @return TransactionJournal|null The transaction journal, or null when there is none.
+     * @return TransactionJournal|null The transaction journal, or null when none has been set.
      */
     public function getTransactionJournal(): ?TransactionJournal
     {
@@ -123,9 +123,9 @@ final class JournalUpdateService
     }
 
     /**
-     * Is compare hash changed.
+     * Checks whether the update changed the transaction group, by comparing its hash before and after.
      *
-     * @return bool True if "is compare hash changed" applies, false otherwise.
+     * @return bool True when the group's hash differs from the one taken when the group was set; false when nothing changed.
      */
     public function isCompareHashChanged(): bool
     {
@@ -144,9 +144,9 @@ final class JournalUpdateService
     }
 
     /**
-     * Set data.
+     * Sets the new values for the transaction journal.
      *
-     * @param array $data Data.
+     * @param array $data The new journal values, such as type, date, description, amount, currency, foreign amount, source and destination account fields, budget, category, bill, tags, notes and reconciled.
      *
      * @return void Nothing is returned.
      */
@@ -156,9 +156,9 @@ final class JournalUpdateService
     }
 
     /**
-     * Set transaction group.
+     * Sets the transaction group of the journal to update and remembers its current hash.
      *
-     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param TransactionGroup $transactionGroup The transaction group that holds the journal; its owner is used for all lookups.
      *
      * @return void Nothing is returned.
      */
@@ -179,9 +179,9 @@ final class JournalUpdateService
     }
 
     /**
-     * Set transaction journal.
+     * Sets the transaction journal to update.
      *
-     * @param TransactionJournal $transactionJournal Transaction journal.
+     * @param TransactionJournal $transactionJournal The transaction journal to update.
      *
      * @return void Nothing is returned.
      */
@@ -191,7 +191,7 @@ final class JournalUpdateService
     }
 
     /**
-     * Update.
+     * Updates the transaction journal with the set data, including accounts, type, amounts, currencies, budget, category, bill, tags, notes and meta data.
      *
      * @return void Nothing is returned.
      */

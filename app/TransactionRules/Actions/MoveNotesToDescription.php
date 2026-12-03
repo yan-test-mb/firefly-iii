@@ -47,18 +47,18 @@ final class MoveNotesToDescription implements ActionInterface
     /**
      * TriggerInterface constructor.
      *
-     * @param RuleAction $action Action.
+     * @param RuleAction $action The rule action being executed; its value (for example a tag, budget or account name) is what gets applied to the journal.
      */
     public function __construct(
         private RuleAction $action
     ) {}
 
     /**
-     * Act on array.
+     * Replaces the journal's description with its notes and deletes the notes.
      *
-     * @param array $journal Journal.
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when the notes were moved; false when the journal does not belong to the user or has no notes.
      */
     #[Override]
     public function actOnArray(array $journal): bool
@@ -100,10 +100,10 @@ final class MoveNotesToDescription implements ActionInterface
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param string $key Key.
-     * @param mixed $default Default.
+     * @param string $key Name of the request field; ignored.
+     * @param mixed $default Fallback value; ignored.
      *
-     * @return mixed The resulting mixed.
+     * @return mixed Always null.
      */
     #[Override]
     public function get(string $key, mixed $default = null): mixed
@@ -114,9 +114,9 @@ final class MoveNotesToDescription implements ActionInterface
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param mixed $key Key.
+     * @param mixed $key Name of the request field; ignored.
      *
-     * @return mixed True if "has" applies, false otherwise.
+     * @return mixed Always null.
      */
     #[Override]
     public function has(mixed $key): mixed

@@ -49,9 +49,9 @@ final class AvailableBudgetTransformer extends AbstractTransformer
     /**
      * Transform the note.
      *
-     * @param AvailableBudget $availableBudget Available budget.
+     * @param AvailableBudget $availableBudget The available budget to convert into its API representation.
      *
-     * @return array The resulting array.
+     * @return array The available budget as an API array with the keys id, created_at, updated_at, object_has_currency_setting, currency_*, primary_currency_*, amount, pc_amount, start, end, spent_in_budgets, pc_spent_in_budgets, spent_outside_budgets, pc_spent_outside_budgets, links.
      */
     public function transform(AvailableBudget $availableBudget): array
     {

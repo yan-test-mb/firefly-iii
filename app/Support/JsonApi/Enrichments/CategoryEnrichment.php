@@ -59,11 +59,11 @@ final class CategoryEnrichment implements EnrichmentInterface
     private UserGroup $userGroup;
 
     /**
-     * Enrich.
+     * Adds notes, amounts spent, earned and transferred in the set period, last activity and object group to each of the given categories.
      *
-     * @param Collection $collection Collection.
+     * @param Collection<int, Category> $collection The categories to enrich.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Category> The same categories, with the collected data added.
      */
     #[Override]
     public function enrich(Collection $collection): Collection
@@ -82,11 +82,11 @@ final class CategoryEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich single.
+     * Adds notes, amounts spent, earned and transferred in the set period, last activity and object group to a single category.
      *
-     * @param array|Model $model Model.
+     * @param array|Model $model The category to enrich, as a model or array.
      *
-     * @return array|Model The resulting array|Model.
+     * @return array|Model The same category, with the collected data added.
      */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
@@ -99,9 +99,9 @@ final class CategoryEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set end.
+     * Sets the end of the period used for amounts in the enrichment.
      *
-     * @param Carbon|null $end End.
+     * @param Carbon|null $end The end date of the period, or null for no end date.
      *
      * @return void Nothing is returned.
      */
@@ -111,9 +111,9 @@ final class CategoryEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set sort.
+     * Sets how the enriched categories are sorted on fields that are not database columns.
      *
-     * @param array $sort Sort.
+     * @param array $sort List of [field, direction] pairs, where direction is "asc" or "desc".
      *
      * @return void Nothing is returned.
      */
@@ -123,9 +123,9 @@ final class CategoryEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set start.
+     * Sets the start of the period used for amounts in the enrichment.
      *
-     * @param Carbon|null $start Start.
+     * @param Carbon|null $start The start date of the period, or null for no start date.
      *
      * @return void Nothing is returned.
      */
@@ -135,9 +135,9 @@ final class CategoryEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user.
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the categories.
      *
      * @return void Nothing is returned.
      */
@@ -149,9 +149,9 @@ final class CategoryEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user group.
+     * Sets the financial administration whose data is used for the enrichment.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration that holds the categories.
      *
      * @return void Nothing is returned.
      */

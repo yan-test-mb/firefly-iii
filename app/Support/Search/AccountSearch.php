@@ -55,9 +55,9 @@ final class AccountSearch implements GenericSearchInterface
     private UserGroup $userGroup;
 
     /**
-     * Search.
+     * Finds the user's accounts of the set types whose ID, name, IBAN or account number matches the query in the set field.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Account> The distinct matching accounts.
      */
     #[Override]
     public function search(): Collection
@@ -120,9 +120,9 @@ final class AccountSearch implements GenericSearchInterface
     }
 
     /**
-     * Set field.
+     * Sets which account field the query is matched against.
      *
-     * @param string $field Field.
+     * @param string $field One of "all", "id", "name", "iban" or "number"; any other value searches all fields.
      *
      * @return void Nothing is returned.
      */
@@ -132,9 +132,9 @@ final class AccountSearch implements GenericSearchInterface
     }
 
     /**
-     * Set query.
+     * Sets the text to search for.
      *
-     * @param string $query Query.
+     * @param string $query The search text; matched with LIKE, except for the ID field, which must match exactly.
      *
      * @return void Nothing is returned.
      */
@@ -144,9 +144,9 @@ final class AccountSearch implements GenericSearchInterface
     }
 
     /**
-     * Set types.
+     * Sets which account types are searched.
      *
-     * @param array $types Types.
+     * @param string[] $types Account type names, such as "Asset account" or "Expense account".
      *
      * @return void Nothing is returned.
      */
@@ -156,9 +156,9 @@ final class AccountSearch implements GenericSearchInterface
     }
 
     /**
-     * Set user.
+     * Sets the user whose accounts are searched, together with that user's financial administration.
      *
-     * @param Authenticatable|User|null $user User.
+     * @param Authenticatable|User|null $user The user whose accounts are searched; anything that is not a User is ignored.
      *
      * @return void Nothing is returned.
      */
@@ -171,9 +171,9 @@ final class AccountSearch implements GenericSearchInterface
     }
 
     /**
-     * Set user group.
+     * Sets the financial administration whose accounts are searched.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration to search in.
      *
      * @return void Nothing is returned.
      */

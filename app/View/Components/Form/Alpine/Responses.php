@@ -35,7 +35,7 @@ final class Responses extends Component
     /**
      * Create a new component instance.
      *
-     * @param string $value Value.
+     * @param string $value Name of the Alpine.js property the responses select is bound to with x-model.
      */
     public function __construct(string $value)
     {
@@ -45,7 +45,7 @@ final class Responses extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/form/alpine/responses.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

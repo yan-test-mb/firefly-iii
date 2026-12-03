@@ -42,9 +42,9 @@ use Illuminate\Support\Facades\Session;
 final class Preferences
 {
     /**
-     * All.
+     * Returns all preferences of the logged-in user.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Preference> The user's preferences, or an empty collection when nobody is logged in.
      */
     public function all(): Collection
     {
@@ -65,9 +65,9 @@ final class Preferences
     }
 
     /**
-     * All api filtered.
+     * Returns the logged-in user's preferences that may be shown in the API.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Preference> The user's preferences without the hidden system ones, or an empty collection when nobody is logged in.
      */
     public function allApiFiltered(): Collection
     {
@@ -101,12 +101,12 @@ final class Preferences
     }
 
     /**
-     * Begins with.
+     * Finds a user's preferences whose name starts with the given text.
      *
-     * @param User $user User.
-     * @param string $search Search.
+     * @param User $user The user whose preferences are searched.
+     * @param string $search The start of the preference name.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Preference> The matching preferences.
      */
     public function beginsWith(User $user, string $search): Collection
     {
@@ -116,12 +116,12 @@ final class Preferences
     }
 
     /**
-     * Delete.
+     * Deletes a preference of the logged-in user and forgets its cached value.
      *
-     * @param string $name Name.
-     * @param bool $overrule Overrule.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param bool $overrule True to allow changing a system preference, which is otherwise refused with a FireflyException.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool Always true; a FireflyException is thrown for system preferences unless overruled.
      */
     public function delete(string $name, bool $overrule = false): bool
     {
@@ -142,13 +142,13 @@ final class Preferences
     }
 
     /**
-     * Delete for user.
+     * Deletes a preference of the given user and forgets its cached value.
      *
-     * @param User $user User.
-     * @param string $name Name.
-     * @param bool $overrule Overrule.
+     * @param User $user The user whose preference is deleted.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param bool $overrule True to allow changing a system preference, which is otherwise refused with a FireflyException.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool Always true; a FireflyException is thrown for system preferences unless overruled.
      */
     public function deleteForUser(User $user, string $name, bool $overrule = false): bool
     {
@@ -171,9 +171,9 @@ final class Preferences
     /**
      * Find by name, has no user ID in it, because the method is called from an unauthenticated route any way.
      *
-     * @param string $name Name.
+     * @param string $name The preference name.
      *
-     * @return Collection The Collection by name.
+     * @return Collection<int, Preference> The preferences with that name, of every user.
      */
     public function findByName(string $name): Collection
     {
@@ -181,10 +181,10 @@ final class Preferences
     }
 
     /**
-     * Forget.
+     * Removes a user's preference from the cache.
      *
-     * @param User $user User.
-     * @param string $name Name.
+     * @param User $user The user whose cached preference is removed.
+     * @param string $name The preference name, such as "language" or "viewRange".
      *
      * @return void Nothing is returned.
      */
@@ -196,13 +196,13 @@ final class Preferences
     }
 
     /**
-     * Get.
+     * Returns a preference of the logged-in user, storing the default when it does not exist yet.
      *
-     * @param string $name Name.
-     * @param array|bool|int|string|null $default Default.
-     * @param bool $overrule Overrule.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $default The value to store and return when the user has no such preference yet.
+     * @param bool $overrule True to allow storing a default for a system preference.
      *
-     * @return Preference|null The resulting Preference, or null when there is none.
+     * @return Preference|null The preference; when nobody is logged in, an unsaved preference holding the default; null when it does not exist and the default is null.
      */
     public function get(string $name, array|bool|int|string|null $default = null, bool $overrule = false): ?Preference
     {
@@ -220,12 +220,12 @@ final class Preferences
     }
 
     /**
-     * Get array for user.
+     * Returns the values of several preferences of a user at once.
      *
-     * @param User $user User.
-     * @param array $list List.
+     * @param User $user The user whose preferences are read.
+     * @param string[] $list The preference names to read.
      *
-     * @return array The array for user.
+     * @return array<string, mixed> The preference values keyed by name; null for names the user has no preference for.
      */
     public function getArrayForUser(User $user, array $list): array
     {
@@ -254,12 +254,12 @@ final class Preferences
     }
 
     /**
-     * Get encrypted.
+     * Returns a preference of the logged-in user with its value decrypted.
      *
-     * @param string $name Name.
-     * @param mixed $default Default.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param mixed $default The value to store and return when the user has no such preference yet.
      *
-     * @return Preference|null The encrypted, or null when there is none.
+     * @return Preference|null The preference with its decrypted value (null when it cannot be decrypted), or null when there is no preference.
      */
     public function getEncrypted(string $name, mixed $default = null): ?Preference
     {
@@ -289,13 +289,13 @@ final class Preferences
     }
 
     /**
-     * Get encrypted for user.
+     * Returns a preference of the given user with its value decrypted.
      *
-     * @param User $user User.
-     * @param string $name Name.
-     * @param array|bool|int|string|null $default Default.
+     * @param User $user The user whose preference is read.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $default The value to store and return when the user has no such preference yet.
      *
-     * @return Preference|null The encrypted for user, or null when there is none.
+     * @return Preference|null The preference with its decrypted value (null when it cannot be decrypted), or null when there is no preference.
      */
     public function getEncryptedForUser(User $user, string $name, array|bool|int|string|null $default = null): ?Preference
     {
@@ -322,14 +322,14 @@ final class Preferences
     }
 
     /**
-     * Get for user.
+     * Returns a preference of the given user, for the user's financial administration when the preference is stored per administration, and stores the default when it does not exist yet.
      *
-     * @param User $user User.
-     * @param string $name Name.
-     * @param array|bool|int|string|null $default Default.
-     * @param bool $overrule Overrule.
+     * @param User $user The user whose preference is read.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $default The value to store and return when the user has no such preference yet.
+     * @param bool $overrule True to allow storing a default for a system preference.
      *
-     * @return Preference|null The Preference for user, or null when there is none.
+     * @return Preference|null The preference, or null when it does not exist and the default is null.
      */
     public function getForUser(User $user, string $name, array|bool|int|string|null $default = null, bool $overrule = false): ?Preference
     {
@@ -367,12 +367,12 @@ final class Preferences
     }
 
     /**
-     * Get fresh.
+     * Returns a preference of the logged-in user, read from the database instead of the cache.
      *
-     * @param string $name Name.
-     * @param array|bool|int|string|null $default Default.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $default The value to store and return when the user has no such preference yet.
      *
-     * @return Preference|null The fresh, or null when there is none.
+     * @return Preference|null The preference; when nobody is logged in, an unsaved preference holding the default; null when it does not exist and the default is null.
      */
     public function getFresh(string $name, array|bool|int|string|null $default = null): ?Preference
     {
@@ -389,9 +389,9 @@ final class Preferences
     }
 
     /**
-     * Last activity.
+     * Returns a hash of the moment the user last changed data, used as a cache key.
      *
-     * @return string The resulting string.
+     * @return string A SHA-256 hash of the last-activity time stored for the user.
      */
     public function lastActivity(): string
     {
@@ -417,7 +417,7 @@ final class Preferences
     }
 
     /**
-     * Mark.
+     * Records that the user changed data now, so cached pages are refreshed.
      *
      * @return void Nothing is returned.
      */
@@ -430,13 +430,13 @@ final class Preferences
     }
 
     /**
-     * Set.
+     * Stores a preference value for the logged-in user.
      *
-     * @param string $name Name.
-     * @param array|bool|int|string|null $value Value.
-     * @param bool $overrule Overrule.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $value The value to store.
+     * @param bool $overrule True to allow changing a system preference, which is otherwise refused with a FireflyException.
      *
-     * @return Preference The resulting Preference.
+     * @return Preference The stored preference; when nobody is logged in, an unsaved preference holding the value.
      */
     public function set(string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
@@ -463,13 +463,13 @@ final class Preferences
     }
 
     /**
-     * Set encrypted.
+     * Stores an encrypted preference value for the logged-in user.
      *
-     * @param string $name Name.
-     * @param mixed $value Value.
-     * @param bool $overrule Overrule.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param mixed $value The value to encrypt and store.
+     * @param bool $overrule True to allow changing a system preference, which is otherwise refused with a FireflyException.
      *
-     * @return Preference The resulting Preference.
+     * @return Preference The stored preference with the encrypted value.
      */
     public function setEncrypted(string $name, mixed $value, bool $overrule = false): Preference
     {
@@ -493,14 +493,14 @@ final class Preferences
     }
 
     /**
-     * Set for user.
+     * Stores a preference value for the given user, for the user's financial administration when the preference is stored per administration.
      *
-     * @param User $user User.
-     * @param string $name Name.
-     * @param array|bool|int|string|null $value Value.
-     * @param bool $overrule Overrule.
+     * @param User $user The user whose preference is stored.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $value The value to store; null deletes the stored preference.
+     * @param bool $overrule True to allow changing a system preference, which is otherwise refused with a FireflyException.
      *
-     * @return Preference The resulting Preference.
+     * @return Preference The stored preference, or an unsaved preference with a null value when the value was null.
      */
     public function setForUser(User $user, string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {

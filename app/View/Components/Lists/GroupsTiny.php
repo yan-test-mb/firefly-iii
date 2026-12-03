@@ -34,8 +34,8 @@ final class GroupsTiny extends Component
     /**
      * Create a new component instance.
      *
-     * @param Account $account Account.
-     * @param array $transactions Transactions.
+     * @param Account $account Asset account the dashboard box is for.
+     * @param array $transactions Recent transactions of that account, as arrays from the group collector.
      */
     public function __construct(
         public Account $account,
@@ -45,7 +45,7 @@ final class GroupsTiny extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/lists/groups-tiny.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

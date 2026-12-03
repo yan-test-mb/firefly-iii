@@ -30,10 +30,10 @@ namespace FireflyIII\Support\Search\QueryParser;
 final class StringNode extends Node
 {
     /**
-     * Create a new StringNode instance.
+     * Creates a node for a plain search word or quoted phrase.
      *
-     * @param string $value Value.
-     * @param bool $prohibited Prohibited.
+     * @param string $value The word or phrase.
+     * @param bool $prohibited True when the word was negated with "-".
      */
     public function __construct(
         private readonly string $value,
@@ -43,9 +43,9 @@ final class StringNode extends Node
     }
 
     /**
-     * Get value.
+     * Returns the word or phrase of this node.
      *
-     * @return string The value.
+     * @return string The word or phrase, without the quotes.
      */
     public function getValue(): string
     {

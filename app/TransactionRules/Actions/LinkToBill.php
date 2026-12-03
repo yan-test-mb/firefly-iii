@@ -42,18 +42,18 @@ final class LinkToBill implements ActionInterface
     /**
      * TriggerInterface constructor.
      *
-     * @param RuleAction $action Action.
+     * @param RuleAction $action The rule action being executed; its value (for example a tag, budget or account name) is what gets applied to the journal.
      */
     public function __construct(
         private readonly RuleAction $action
     ) {}
 
     /**
-     * Act on array.
+     * Links the journal to the subscription (bill) named in the action value.
      *
-     * @param array $journal Journal.
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when the journal was linked; false when the subscription cannot be found or the journal is already linked to it.
      */
     #[Override]
     public function actOnArray(array $journal): bool

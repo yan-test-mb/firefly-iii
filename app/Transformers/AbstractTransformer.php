@@ -38,7 +38,7 @@ abstract class AbstractTransformer extends TransformerAbstract
     /**
      * @deprecated
      *
-     * @return ParameterBag The parameters.
+     * @return ParameterBag The request parameters (such as start and end dates) the transformer uses while transforming.
      */
     #[Deprecated]
     final public function getParameters(): ParameterBag
@@ -49,7 +49,7 @@ abstract class AbstractTransformer extends TransformerAbstract
     /**
      * @deprecated
      *
-     * @param ParameterBag $parameters Parameters.
+     * @param ParameterBag $parameters The request parameters (such as start and end dates) the transformer should use.
      *
      * @return void Nothing is returned.
      */

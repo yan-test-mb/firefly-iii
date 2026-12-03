@@ -39,9 +39,9 @@ use Illuminate\Support\Facades\DB;
 final class BudgetDestroyService
 {
     /**
-     * Destroy.
+     * Deletes a budget with its attachments, budget limits and links to transactions and recurring transactions.
      *
-     * @param Budget $budget Budget.
+     * @param Budget $budget The budget to delete.
      *
      * @return void Nothing is returned.
      */

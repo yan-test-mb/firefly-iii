@@ -51,7 +51,7 @@ final class PiggyBankEventEnrichment implements EnrichmentInterface
     // private TransactionCurrency $primaryCurrency;
 
     /**
-     * Create a new PiggyBankEventEnrichment instance.
+     * Creates the enrichment; nothing is set up.
      *
      */
     public function __construct()
@@ -61,11 +61,11 @@ final class PiggyBankEventEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich.
+     * Adds currency and the IDs of the linked transaction group and journal to each of the given piggy bank events.
      *
-     * @param Collection $collection Collection.
+     * @param Collection<int, PiggyBankEvent> $collection The piggy bank events to enrich.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, PiggyBankEvent> The same piggy bank events, with the collected data added.
      */
     #[Override]
     public function enrich(Collection $collection): Collection
@@ -78,11 +78,11 @@ final class PiggyBankEventEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich single.
+     * Adds currency and the IDs of the linked transaction group and journal to a single piggy bank event.
      *
-     * @param array|Model $model Model.
+     * @param array|Model $model The piggy bank event to enrich, as a model or array.
      *
-     * @return array|Model The resulting array|Model.
+     * @return array|Model The same piggy bank event, with the collected data added.
      */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
@@ -95,9 +95,9 @@ final class PiggyBankEventEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user.
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the piggy bank events.
      *
      * @return void Nothing is returned.
      */
@@ -108,9 +108,9 @@ final class PiggyBankEventEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user group.
+     * Sets the financial administration whose data is used for the enrichment.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration that holds the piggy bank events.
      *
      * @return void Nothing is returned.
      */

@@ -56,13 +56,13 @@ final class Steam
      * Calls accountsBalancesOptimized for the given accounts and makes sure that inclusive is set to false, so it
      * properly gets the balance of a range.
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param TransactionCurrency|null $primary Primary.
-     * @param bool|null $convertToPrimary Convert to primary.
+     * @param Collection<int, Account> $accounts The accounts whose balances are calculated.
+     * @param Carbon $start The start of the range; balances are taken just before this moment.
+     * @param Carbon $end The end of the range; balances include this moment.
+     * @param TransactionCurrency|null $primary The primary currency used for converted balances, or null to use the user's primary currency.
+     * @param bool|null $convertToPrimary Whether converted balances (pc_balance) are added, or null to use the user's preference.
      *
-     * @return array The resulting array.
+     * @return array{0: array<int, array<string, string>>, 1: array<int, array<string, string>> } Two arrays keyed by account ID, holding the balances at the start and at the end of the range per currency code, plus "balance" and "pc_balance".
      */
     public function accountsBalancesInRange(
         Collection $accounts,
@@ -78,15 +78,15 @@ final class Steam
     }
 
     /**
-     * Accounts balances optimized.
+     * Calculates the balances of several accounts on one date, per currency, with one query.
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $date Date.
-     * @param TransactionCurrency|null $primary Primary.
-     * @param bool|null $convertToPrimary Convert to primary.
-     * @param bool $inclusive Inclusive.
+     * @param Collection<int, Account> $accounts The accounts whose balances are calculated.
+     * @param Carbon $date The date for which the balances are calculated.
+     * @param TransactionCurrency|null $primary The primary currency used for converted balances, or null to use the user's primary currency.
+     * @param bool|null $convertToPrimary Whether a converted balance (pc_balance) is added, or null to use the user's preference.
+     * @param bool $inclusive True to include transactions on the date itself; false to stop just before it.
      *
-     * @return array The resulting array.
+     * @return array<int, array<string, string>> Per account ID, the balance per currency code plus "balance" in the account's currency and, when converting, "pc_balance" in the primary currency; virtual balances are included.
      */
     public function accountsBalancesOptimized(
         Collection $accounts,
@@ -198,9 +198,9 @@ final class Steam
     }
 
     /**
-     * Anonymous.
+     * Tells whether the user wants amounts hidden (the "anonymous" preference), using a cached value when available.
      *
-     * @return bool // get preference The resulting bool // get preference.
+     * @return bool True when amounts should be hidden; false otherwise.
      */
     public function anonymous(): bool // get preference
     {
@@ -218,10 +218,10 @@ final class Steam
     /**
      * https://stackoverflow.com/questions/1642614/how-to-ceil-floor-and-round-bcmath-numbers
      *
-     * @param string|null $number Number.
-     * @param int $precision Precision.
+     * @param string|null $number The number to round as a string; null or an empty string gives "0", and scientific notation is expanded first.
+     * @param int $precision The number of decimal places to keep.
      *
-     * @return string The resulting string.
+     * @return string The number rounded half away from zero to the given number of decimal places.
      */
     public function bcround(?string $number, int $precision = 0): string
     {
@@ -249,14 +249,14 @@ final class Steam
     }
 
     /**
-     * Filter account balance.
+     * Removes the balance entries that are not needed for display, depending on the account currency and whether amounts are converted.
      *
-     * @param array $set Set.
-     * @param Account $account Account.
-     * @param bool $convertToPrimary Convert to primary.
-     * @param TransactionCurrency|null $currency Currency.
+     * @param array $set The balances of one account, keyed by currency code plus "balance" and "pc_balance".
+     * @param Account $account The account the balances belong to.
+     * @param bool $convertToPrimary Whether amounts are shown converted to the primary currency.
+     * @param TransactionCurrency|null $currency The account's currency, or null when it has none.
      *
-     * @return array The resulting array.
+     * @return array The remaining balances with "balance" and "pc_balance" first; an empty array when the set is empty.
      */
     public function filterAccountBalance(array $set, Account $account, bool $convertToPrimary, ?TransactionCurrency $currency = null): array
     {
@@ -310,14 +310,14 @@ final class Steam
     }
 
     /**
-     * Filter account balances.
+     * Applies filterAccountBalance() to each set of balances in a list.
      *
-     * @param array $total Total.
-     * @param Account $account Account.
-     * @param bool $convertToPrimary Convert to primary.
-     * @param TransactionCurrency|null $currency Currency.
+     * @param array $total Sets of balances of one account, for example keyed by date.
+     * @param Account $account The account the balances belong to.
+     * @param bool $convertToPrimary Whether amounts are shown converted to the primary currency.
+     * @param TransactionCurrency|null $currency The account's currency, or null when it has none.
      *
-     * @return array The resulting array.
+     * @return array The filtered sets of balances, with the same keys as the input.
      */
     public function filterAccountBalances(array $total, Account $account, bool $convertToPrimary, ?TransactionCurrency $currency = null): array
     {
@@ -332,11 +332,11 @@ final class Steam
     }
 
     /**
-     * Filter spaces.
+     * Removes control characters and Unicode whitespace from a string, such as an IBAN.
      *
-     * @param string $string String.
+     * @param string $string The text to clean.
      *
-     * @return string The resulting string.
+     * @return string The text without those characters.
      */
     public function filterSpaces(string $string): string
     {
@@ -398,15 +398,15 @@ final class Steam
     }
 
     /**
-     * Final account balance.
+     * Calculates the balance of an account on a date, per currency, and caches the result.
      *
-     * @param Account $account Account.
-     * @param Carbon $date Date.
-     * @param TransactionCurrency|null $primary Primary.
-     * @param bool|null $convertToPrimary Convert to primary.
-     * @param bool $inclusive Inclusive.
+     * @param Account $account The account whose balance is calculated.
+     * @param Carbon $date The date for which the balance is calculated.
+     * @param TransactionCurrency|null $primary The primary currency used for the converted balance, or null to use the user's primary currency.
+     * @param bool|null $convertToPrimary Whether a converted balance (pc_balance) is added, or null to use the user's preference.
+     * @param bool $inclusive True to include transactions on the date itself; false to stop just before it.
      *
-     * @return array The resulting array.
+     * @return array<string, string> The balance per currency code plus "balance" in the account's currency and, when converting, "pc_balance" in the primary currency; the virtual balance is included.
      */
     #[Deprecated(message: <<<'TXT'
 
@@ -508,12 +508,12 @@ final class Steam
     /**
      * Returns the balance for the given account in the range, with daily precision.
      *
-     * @param Account $account Account.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param bool $convertToPrimary Convert to primary.
+     * @param Account $account The account whose daily balances are calculated.
+     * @param Carbon $start The first day of the range.
+     * @param Carbon $end The last day of the range.
+     * @param bool $convertToPrimary Whether converted balances (pc_balance) are added.
      *
-     * @return array The resulting array.
+     * @return array<string, array<string, string>> Balances keyed by date (Y-m-d) for the start date and each day with transactions, each holding the balance per currency code plus "balance" and, when converting, "pc_balance".
      */
     public function finalAccountBalanceInRange(Account $account, Carbon $start, Carbon $end, bool $convertToPrimary): array
     {
@@ -655,9 +655,9 @@ final class Steam
      * Convert a scientific notation to float
      * Additionally fixed a problem with PHP <= 5.2.x with big integers
      *
-     * @param string $value Value.
+     * @param string $value A number as a string, possibly in scientific notation such as "1.5E-5".
      *
-     * @return string The resulting string.
+     * @return string The same number written out in plain decimal notation; unchanged when it has no exponent.
      */
     public function floatalize(string $value): string
     {
@@ -684,13 +684,13 @@ final class Steam
     }
 
     /**
-     * Format amount by code.
+     * Formats an amount in the currency with the given code.
      *
-     * @param string $amount Amount.
-     * @param string $code Code.
-     * @param bool|null $coloured Coloured.
+     * @param string $amount The amount to format.
+     * @param string $code The currency code, such as "EUR"; the primary currency is used when the code is unknown.
+     * @param bool|null $coloured Whether to colour the amount red or green as HTML; null means true.
      *
-     * @return string The amount by code.
+     * @return string The formatted amount, as HTML when coloured.
      */
     public function formatAmountByCode(string $amount, string $code, ?bool $coloured = null): string
     {
@@ -710,12 +710,12 @@ final class Steam
     /**
      * Will format the amount by the currency related to the given account.
      *
-     * @param string $amount Amount.
-     * @param string|null $symbol Symbol.
-     * @param int|null $decimalPlaces Decimal places.
-     * @param bool|null $coloured Coloured.
+     * @param string $amount The amount to format.
+     * @param string|null $symbol The currency symbol to show, or null to use the primary currency.
+     * @param int|null $decimalPlaces The number of decimal places to show; null means 2.
+     * @param bool|null $coloured Whether to colour the amount red or green as HTML; null means true.
      *
-     * @return string The amount by symbol.
+     * @return string The formatted amount, as HTML when coloured.
      */
     public function formatAmountBySymbol(string $amount, ?string $symbol = null, ?int $decimalPlaces = null, ?bool $coloured = null): string
     {
@@ -742,11 +742,11 @@ final class Steam
     }
 
     /**
-     * Get account currency.
+     * Returns the currency stored in an account's currency_id meta field.
      *
-     * @param Account $account Account.
+     * @param Account $account The account whose currency is looked up.
      *
-     * @return TransactionCurrency|null The account currency, or null when there is none.
+     * @return TransactionCurrency|null The account's currency, or null when the account type has no currency or no currency is set.
      */
     public function getAccountCurrency(Account $account): ?TransactionCurrency
     {
@@ -766,11 +766,11 @@ final class Steam
     }
 
     /**
-     * Get host name.
+     * Looks up the host name of an IP address.
      *
-     * @param string $ipAddress Ip address.
+     * @param string $ipAddress The IP address to look up.
      *
-     * @return string The host name.
+     * @return string The host name, or an empty string when none is found.
      */
     public function getHostName(string $ipAddress): string
     {
@@ -797,7 +797,7 @@ final class Steam
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      *
-     * @return string // get preference The language.
+     * @return string The user's language preference with underscores, such as "en_US"; a FireflyException is thrown when it is not a string.
      */
     public function getLanguage(): string // get preference
     {
@@ -810,11 +810,11 @@ final class Steam
     }
 
     /**
-     * Get last activities.
+     * Finds the date of the most recent transaction of each account.
      *
-     * @param array $accounts Accounts.
+     * @param int[] $accounts The account IDs to look up.
      *
-     * @return array The last activities.
+     * @return array<int, Carbon> The date of the last transaction, keyed by account ID; accounts without transactions are left out.
      */
     public function getLastActivities(array $accounts): array
     {
@@ -841,7 +841,7 @@ final class Steam
     /**
      * Get user's locale.
      *
-     * @return string // get preference The locale.
+     * @return string The user's locale preference, or the language when it is set to "equal"; on Windows underscores become dashes.
      */
     public function getLocale(): string // get preference
     {
@@ -869,11 +869,11 @@ final class Steam
     }
 
     /**
-     * Get locale array.
+     * Returns the names of a locale with a UTF-8 suffix, for use with setlocale().
      *
-     * @param string $locale Locale.
+     * @param string $locale The locale, such as "en_US".
      *
-     * @return array The locale array.
+     * @return string[] The locale with ".utf8" and with ".UTF-8" appended.
      */
     public function getLocaleArray(string $locale): array
     {
@@ -890,7 +890,7 @@ final class Steam
      *
      *  session()->previousUrl() uses getSafeUrl() so we can safely return it:
      *
-     * @return string The safe previous url.
+     * @return string The previous URL in the session when it is safe to redirect to; otherwise the URL of the index page.
      */
     public function getSafePreviousUrl(): string
     {
@@ -902,10 +902,10 @@ final class Steam
     /**
      * Make sure URL is safe.
      *
-     * @param string $unknownUrl Unknown url.
-     * @param string $safeUrl Safe url.
+     * @param string $unknownUrl The URL to check, such as the previous page.
+     * @param string $safeUrl The fallback URL, which is known to be safe.
      *
-     * @return string The safe url.
+     * @return string The unknown URL when it has the same host as the safe URL and does not contain a forbidden part such as "json", "debug", "delete" or "/login"; otherwise the safe URL.
      */
     public function getSafeUrl(string $unknownUrl, string $safeUrl): string
     {
@@ -943,11 +943,11 @@ final class Steam
     }
 
     /**
-     * Negative.
+     * Makes an amount negative.
      *
-     * @param string $amount Amount.
+     * @param string $amount The amount as a string; scientific notation is expanded first.
      *
-     * @return string The resulting string.
+     * @return string The amount as a negative number, unchanged when it is already zero or negative; "0" for an empty string.
      */
     public function negative(string $amount): string
     {
@@ -964,11 +964,11 @@ final class Steam
     }
 
     /**
-     * Opposite.
+     * Flips the sign of an amount.
      *
-     * @param string|null $amount Amount.
+     * @param string|null $amount The amount as a string, or null.
      *
-     * @return string|null The resulting string, or null when there is none.
+     * @return string|null The amount multiplied by -1, or null when the amount is null.
      */
     public function opposite(?string $amount = null): ?string
     {
@@ -980,11 +980,11 @@ final class Steam
     }
 
     /**
-     * Php bytes.
+     * Converts a size from php.ini, such as "8M" or "2gb", to bytes.
      *
-     * @param string $string String.
+     * @param string $string The size with an optional k, m or g suffix.
      *
-     * @return int The resulting int.
+     * @return int The size in bytes.
      */
     public function phpBytes(string $string): int
     {
@@ -1015,11 +1015,11 @@ final class Steam
     }
 
     /**
-     * Positive.
+     * Makes an amount positive.
      *
-     * @param string $amount Amount.
+     * @param string $amount The amount as a string.
      *
-     * @return string The resulting string.
+     * @return string The absolute value of the amount; "0" for an empty string or an invalid number.
      */
     public function positive(string $amount): string
     {
@@ -1042,11 +1042,11 @@ final class Steam
     }
 
     /**
-     * Seconds as time.
+     * Writes a number of seconds as a short duration.
      *
-     * @param int $seconds Seconds.
+     * @param int $seconds The number of seconds; negative values are treated as positive.
      *
-     * @return string The resulting string.
+     * @return string The duration such as "1w2d3h4m5s"; weeks and days are only included when non-zero.
      */
     public function secondsAsTime(int $seconds): string
     {

@@ -34,11 +34,11 @@ abstract class Node
     protected bool $prohibited;
 
     /**
-     * Equals.
+     * Checks whether two nodes have the same negation and, when both are groups, equal child nodes in the same order; node values are not compared.
      *
-     * @param self $compare Compare.
+     * @param self $compare The node to compare with.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when both nodes match; false otherwise.
      */
     public function equals(self $compare): bool
     {

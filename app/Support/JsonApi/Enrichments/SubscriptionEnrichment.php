@@ -61,7 +61,7 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     private User $user;
 
     /**
-     * Create a new SubscriptionEnrichment instance.
+     * Stores the primary currency and whether amounts are converted to it.
      *
      */
     public function __construct()
@@ -71,11 +71,11 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich.
+     * Adds notes, object group, paid dates and expected pay dates in the set period to each of the given subscriptions.
      *
-     * @param Collection $collection Collection.
+     * @param Collection<int, Bill> $collection The subscriptions to enrich.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Bill> The same subscriptions, with the collected data added.
      */
     #[Override]
     public function enrich(Collection $collection): Collection
@@ -157,11 +157,11 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Enrich single.
+     * Adds notes, object group, paid dates and expected pay dates in the set period to a single subscription.
      *
-     * @param array|Model $model Model.
+     * @param array|Model $model The subscription to enrich, as a model or array.
      *
-     * @return array|Model The resulting array|Model.
+     * @return array|Model The same subscription, with the collected data added.
      */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
@@ -174,9 +174,9 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set end.
+     * Sets the end of the period for which paid and expected pay dates are collected.
      *
-     * @param Carbon|null $end End.
+     * @param Carbon|null $end The end date of the period, or null for no end date.
      *
      * @return void Nothing is returned.
      */
@@ -186,9 +186,9 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set start.
+     * Sets the start of the period for which paid and expected pay dates are collected.
      *
-     * @param Carbon|null $start Start.
+     * @param Carbon|null $start The start date of the period, or null for no start date.
      *
      * @return void Nothing is returned.
      */
@@ -198,9 +198,9 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user.
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the subscriptions.
      *
      * @return void Nothing is returned.
      */
@@ -211,9 +211,9 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     }
 
     /**
-     * Set user group.
+     * Sets the financial administration whose data is used for the enrichment.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration that holds the subscriptions.
      *
      * @return void Nothing is returned.
      */

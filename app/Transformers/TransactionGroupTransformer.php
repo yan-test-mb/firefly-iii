@@ -79,11 +79,11 @@ final class TransactionGroupTransformer extends AbstractTransformer
     }
 
     /**
-     * Transform.
+     * Converts a transaction group array from the group collector into its API representation.
      *
-     * @param array $group Group.
+     * @param array $group The transaction group as an array from the group collector, with its journals under 'transactions'.
      *
-     * @return array The resulting array.
+     * @return array The transaction group as an API array with the keys id, created_at, updated_at, user, user_group, group_title, transactions, links.
      */
     public function transform(array $group): array
     {
@@ -105,9 +105,9 @@ final class TransactionGroupTransformer extends AbstractTransformer
     /**
      * @throws FireflyException
      *
-     * @param TransactionGroup $group Group.
+     * @param TransactionGroup $group The transaction group model with its transaction journals.
      *
-     * @return array The object.
+     * @return array The transaction group as an API array with the keys id, created_at, updated_at, user, group_title, transactions and links; a FireflyException is thrown when a journal is broken.
      */
     public function transformObject(TransactionGroup $group): array
     {

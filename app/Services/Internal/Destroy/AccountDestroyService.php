@@ -41,10 +41,10 @@ use stdClass;
 final class AccountDestroyService
 {
     /**
-     * Destroy.
+     * Deletes an account with its opening balance and piggy banks, either moving its transactions and recurrences to another account or deleting them.
      *
-     * @param Account $account Account.
-     * @param Account|null $moveTo Move to.
+     * @param Account $account The account to delete.
+     * @param Account|null $moveTo The account that takes over the deleted account's transactions and recurring transactions, or null to delete those as well.
      *
      * @return void Nothing is returned.
      */
@@ -73,10 +73,10 @@ final class AccountDestroyService
     }
 
     /**
-     * Move transactions.
+     * Moves every transaction of one account to another account and deletes journals that end up with both sides on the same account.
      *
-     * @param Account $account Account.
-     * @param Account $moveTo Move to.
+     * @param Account $account The account whose transactions are moved away.
+     * @param Account $moveTo The account that receives the transactions.
      *
      * @return void Nothing is returned.
      */

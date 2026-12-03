@@ -37,9 +37,9 @@ final class TagTransformer extends AbstractTransformer
      *
      * TODO add spent, earned, transferred, etc.
      *
-     * @param Tag $tag Tag.
+     * @param Tag $tag The tag to convert into its API representation.
      *
-     * @return array The resulting array.
+     * @return array The tag as an API array with the keys id, created_at, updated_at, tag, date, description, longitude, latitude, zoom_level, links.
      */
     public function transform(Tag $tag): array
     {

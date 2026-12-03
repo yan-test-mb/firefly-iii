@@ -105,9 +105,9 @@ final class OperatorQuerySearch implements SearchInterface
     /**
      * @throws FireflyException
      *
-     * @param string $operator Operator.
+     * @param string $operator The operator name from the query, optionally prefixed with "-" to negate it.
      *
-     * @return string The root operator.
+     * @return string The operator that an alias stands for, keeping a leading "-"; the operator itself when it is not an alias. A FireflyException is thrown for unknown operators.
      */
     public static function getRootOperator(string $operator): string
     {
@@ -137,9 +137,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Get excluded words.
+     * Returns the search words the results must not contain.
      *
-     * @return array The excluded words.
+     * @return string[] The plain search words that were prefixed with a minus sign, which results must not contain.
      */
     #[Override]
     public function getExcludedWords(): array
@@ -148,9 +148,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Get invalid operators.
+     * Returns the operators in the query that could not be used.
      *
-     * @return array The invalid operators.
+     * @return array<int, array{type: string, value: string >} The operators in the query that are unknown or could not be applied, each with its type and value.
      */
     #[Override]
     public function getInvalidOperators(): array
@@ -159,9 +159,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Get modifiers.
+     * Returns the search operators of the parsed query.
      *
-     * @return Collection The modifiers.
+     * @return Collection<int, array{type: string, value: string, prohibited?: bool >} The operators found in the query; the same list getOperators() returns.
      */
     #[Override]
     public function getModifiers(): Collection
@@ -170,9 +170,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Get operators.
+     * Returns the search operators of the parsed query.
      *
-     * @return Collection The operators.
+     * @return Collection<int, array{type: string, value: string, prohibited?: bool >} The search operators that were applied, each with its root operator type, value and whether it was negated.
      */
     #[Override]
     public function getOperators(): Collection
@@ -181,9 +181,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Get words.
+     * Returns the plain search words of the parsed query.
      *
-     * @return array The words.
+     * @return string[] The plain search words (not operators) that results must contain in their description.
      */
     #[Override]
     public function getWords(): array
@@ -192,9 +192,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Get words as string.
+     * Returns the plain search words of the parsed query as one string.
      *
-     * @return string The words as string.
+     * @return string The plain search words joined by spaces.
      */
     #[Override]
     public function getWordsAsString(): string
@@ -205,7 +205,7 @@ final class OperatorQuerySearch implements SearchInterface
     /**
      * @throws FireflyException
      *
-     * @return bool True if "has modifiers" applies, false otherwise.
+     * @return bool Never returns; this method is not implemented and always throws a FireflyException.
      */
     #[Override]
     public function hasModifiers(): bool
@@ -216,7 +216,7 @@ final class OperatorQuerySearch implements SearchInterface
     /**
      * @throws FireflyException
      *
-     * @param string $query Query.
+     * @param string $query The search query typed by the user, such as "groceries amount_more:10 -tag:holiday".
      *
      * @return void Nothing is returned.
      */
@@ -249,9 +249,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Search time.
+     * Returns how long the search has taken so far.
      *
-     * @return float The time.
+     * @return float The number of seconds since the search object was created.
      */
     #[Override]
     public function searchTime(): float
@@ -260,9 +260,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Search transactions.
+     * Runs the search and returns the matching transactions.
      *
-     * @return LengthAwarePaginator The transactions.
+     * @return LengthAwarePaginator The transaction groups that match the parsed query, one page at a time; an empty page when the query has no words, operators or tags.
      */
     #[Override]
     public function searchTransactions(): LengthAwarePaginator
@@ -286,9 +286,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Set date.
+     * Accepts a reference date for date operators; the date is currently ignored.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date The reference date; not used.
      *
      * @return void Nothing is returned.
      */
@@ -299,9 +299,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Set limit.
+     * Sets how many transaction groups are returned per page.
      *
-     * @param int $limit Limit.
+     * @param int $limit The number of results per page.
      *
      * @return void Nothing is returned.
      */
@@ -313,9 +313,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Set page.
+     * Sets which page of results is returned.
      *
-     * @param int $page Page.
+     * @param int $page The page number, starting at 1.
      *
      * @return void Nothing is returned.
      */
@@ -327,9 +327,9 @@ final class OperatorQuerySearch implements SearchInterface
     }
 
     /**
-     * Set user.
+     * Sets the user whose transactions, accounts, budgets, categories, bills and tags are searched.
      *
-     * @param User $user User.
+     * @param User $user The user whose data is searched.
      *
      * @return void Nothing is returned.
      */

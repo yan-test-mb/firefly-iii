@@ -33,7 +33,7 @@ interface Verifier
     /**
      * Verify the given password against (some) service.
      *
-     * @return mixed The result of this call.
+     * @return bool True when the password may be used; false when it is known to be unsafe.
      */
     public function validPassword(#[SensitiveParameter] string $password): bool;
 }

@@ -37,8 +37,8 @@ final class PiggyBankEvents extends Component
     /**
      * Create a new component instance.
      *
-     * @param Collection $events Events.
-     * @param bool $showPiggyBank Show piggy bank.
+     * @param Collection $events Piggy bank events (money added or removed) to list.
+     * @param bool $showPiggyBank True to show the piggy bank name column.
      */
     public function __construct(Collection $events, bool $showPiggyBank)
     {
@@ -49,7 +49,7 @@ final class PiggyBankEvents extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/lists/piggy-bank-events.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

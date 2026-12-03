@@ -33,10 +33,10 @@ namespace FireflyIII\Support\Search\QueryParser;
 final class NodeResult
 {
     /**
-     * Create a new NodeResult instance.
+     * Holds a parsed node and whether the parser reached the end of a subquery.
      *
-     * @param Node|null $node Node.
-     * @param bool $isSubqueryEnd Is subquery end.
+     * @param Node|null $node The parsed node, or null when nothing was parsed.
+     * @param bool $isSubqueryEnd True when a closing parenthesis ended the current subquery.
      */
     public function __construct(
         public readonly ?Node $node,

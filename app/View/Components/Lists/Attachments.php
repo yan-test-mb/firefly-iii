@@ -36,7 +36,7 @@ final class Attachments extends Component
     /**
      * Create a new component instance.
      *
-     * @param array|Collection $attachments Attachments.
+     * @param array|Collection $attachments Attachments to list, as models or arrays.
      */
     public function __construct(array|Collection $attachments)
     {
@@ -46,7 +46,7 @@ final class Attachments extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return View The resulting View.
+     * @return View The components/lists/attachments.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

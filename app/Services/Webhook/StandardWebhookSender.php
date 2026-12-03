@@ -49,9 +49,9 @@ final class StandardWebhookSender implements WebhookSenderInterface
     private int $version = 1;
 
     /**
-     * Get version.
+     * Returns the version of this webhook sender.
      *
-     * @return int The version.
+     * @return int The webhook sender version number.
      */
     #[Override]
     public function getVersion(): int
@@ -172,9 +172,9 @@ final class StandardWebhookSender implements WebhookSenderInterface
     }
 
     /**
-     * Set message.
+     * Sets the webhook message that send() delivers.
      *
-     * @param WebhookMessage $message Message.
+     * @param WebhookMessage $message The webhook message to deliver.
      *
      * @return void Nothing is returned.
      */

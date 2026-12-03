@@ -34,9 +34,9 @@ use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
 final class BillDestroyService
 {
     /**
-     * Destroy.
+     * Deletes a subscription (bill) together with its attachments and notes.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill The subscription to delete.
      *
      * @return void Nothing is returned.
      */

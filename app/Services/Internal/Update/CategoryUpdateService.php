@@ -57,9 +57,9 @@ final class CategoryUpdateService
     }
 
     /**
-     * Set user.
+     * Sets the user whose categories are updated.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the categories.
      *
      * @return void Nothing is returned.
      */
@@ -71,10 +71,10 @@ final class CategoryUpdateService
     /**
      * @throws Exception
      *
-     * @param Category $category Category.
-     * @param array $data Data.
+     * @param Category $category The category to update.
+     * @param array $data The new category values: name, color, notes and object group; a new name is also changed in rules and recurring transactions.
      *
-     * @return Category The resulting Category.
+     * @return Category The updated category.
      */
     public function update(Category $category, array $data): Category
     {
