@@ -51,6 +51,10 @@ final class PiggyBankEventTransformer extends AbstractTransformer
      * Convert piggy bank event.
      *
      * @throws FireflyException
+     *
+     * @param PiggyBankEvent $event The piggy bank event to convert into its API representation.
+     *
+     * @return array The piggy bank event as an API array with the keys id, created_at, updated_at, amount, pc_amount, has_currency_setting, currency_*, primary_currency_*, transaction_journal_id, transaction_group_id, links.
      */
     public function transform(PiggyBankEvent $event): array
     {

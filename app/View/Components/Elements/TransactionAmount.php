@@ -40,6 +40,13 @@ final class TransactionAmount extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $type Transaction type name, such as "Deposit", "Transfer" or "Opening balance"; decides the sign and colour of the amount.
+     * @param array $amount Amount with its currency, as an array with keys amount, currency_symbol, currency_decimal_places and currency_id.
+     * @param array $foreign Foreign amount with its currency, as an array with keys amount, currency_symbol and currency_decimal_places; amount is null when there is none.
+     * @param array $sourceAccount Source account of the transaction, as an array with at least its id; used to show transfers as negative or positive.
+     * @param string|null $pcAmount Amount converted to the primary currency, or null when it is not converted.
+     * @param Account|null $account Account whose page is showing the transaction, used to pick the transfer direction; null outside an account page.
      */
     public function __construct(string $type, array $amount, array $foreign, array $sourceAccount, ?string $pcAmount, ?Account $account)
     {
@@ -53,6 +60,8 @@ final class TransactionAmount extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/elements/transaction-amount.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

@@ -43,6 +43,15 @@ final class NavigationEndOfPeriodTest extends TestCase
 {
     private Navigation $navigation;
 
+    /**
+     * Checks that endOfPeriod() returns the expected date for each frequency.
+     *
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('provideDates')]
     public function testGivenADateAndFrequencyWhenCalculateTheDateThenReturnsTheExpectedDateSuccessful(string $frequency, Carbon $from, Carbon $expected): void
     {
@@ -50,6 +59,11 @@ final class NavigationEndOfPeriodTest extends TestCase
         $this->assertSame($expected->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Provides frequencies and dates with the expected end of the period.
+     *
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
+     */
     public static function provideDates(): iterable
     {
         yield '1D' => ['1D', Carbon::now(), Carbon::now()->endOfDay()];
@@ -149,6 +163,15 @@ final class NavigationEndOfPeriodTest extends TestCase
         yield 'week 2023-08-05 to 2023-08-11' => ['1W', Carbon::parse('2023-08-05'), Carbon::parse('2023-08-11')->endOfDay()];
     }
 
+    /**
+     * Checks that endOfPeriod() with an unknown frequency returns the date (or its start of day) unchanged.
+     *
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('provideUnknownFrequencies')]
     public function testGivenADateAndUnknownFrequencyWhenCalculateTheDateThenReturnsTheSameDateSuccessful(
         string $frequency,
@@ -164,6 +187,11 @@ final class NavigationEndOfPeriodTest extends TestCase
         Log::shouldHaveReceived('error', [$expectedMessage]);
     }
 
+    /**
+     * Provides unknown frequencies with the date that is expected back.
+     *
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
+     */
     public static function provideUnknownFrequencies(): iterable
     {
         yield '1day' => ['1day', Carbon::now(), Carbon::now()];

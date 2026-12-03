@@ -43,6 +43,11 @@ final class ObjectGroupControllerTest extends TestCase
      */
     use RefreshDatabase;
 
+    /**
+     * Checks that the object groups autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAnUnauthenticatedRequestWhenCallingTheObjectGroupEndpointThenReturn401HttpCode(): void
     {
         $response = $this->get(route('api.v1.autocomplete.object-groups'), ['Accept' => 'application/json']);
@@ -51,6 +56,11 @@ final class ObjectGroupControllerTest extends TestCase
         $response->assertContent('{"message":"Unauthenticated.","exception":"AuthenticationException"}');
     }
 
+    /**
+     * Checks that the object groups autocomplete endpoint returns HTTP 200 for a logged-in user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheObjectGroupsEndpointThenReturns200HttpCode(): void
     {
         // act as a user
@@ -63,6 +73,11 @@ final class ObjectGroupControllerTest extends TestCase
         $response->assertHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Checks that the endpoint returns all five object groups created for the user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheObjectGroupsEndpointThenReturnsObjectGroups(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -77,6 +92,11 @@ final class ObjectGroupControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name', 'title']]);
     }
 
+    /**
+     * Checks that searching 20 object groups for "Object group 1" returns the 11 whose names start with it.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheObjectGroupsEndpointWithQueryThenReturnsObjectGroupsThatMatchQuery(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -92,6 +112,11 @@ final class ObjectGroupControllerTest extends TestCase
         $response->assertJsonMissing(['name' => 'Object Group 2']);
     }
 
+    /**
+     * Checks that a limit of 3 returns only three of five object groups.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheObjectGroupsEndpointWithQueryThenReturnsObjectGroupsWithLimit(): void
     {
         $user     = $this->createAuthenticatedUser();

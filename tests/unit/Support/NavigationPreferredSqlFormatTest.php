@@ -43,6 +43,15 @@ final class NavigationPreferredSqlFormatTest extends TestCase
 {
     private Navigation $navigation;
 
+    /**
+     * Checks that preferredSqlFormat() returns the expected SQL date format for a date range.
+     *
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
+     * @param string $expected The expected SQL date format, such as "%Y-%m".
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('provideDates')]
     public function testGivenStartAndEndDatesWhenCallPreferredSqlFormatThenReturnsTheExpectedFormatSuccessful(
         Carbon $start,
@@ -53,6 +62,11 @@ final class NavigationPreferredSqlFormatTest extends TestCase
         $this->assertSame($expected, $formatPeriod);
     }
 
+    /**
+     * Provides date ranges with the SQL date format expected for each, such as "%Y-%m".
+     *
+     * @return iterable<string, array{Carbon, Carbon, string >} The start, end and expected value, keyed by range length.
+     */
     public static function provideDates(): iterable
     {
         yield '1 week' => [Carbon::now(), Carbon::now()->addWeek(), '%Y-%m-%d'];

@@ -40,6 +40,13 @@ trait UserGroupTrait
     protected ?User      $user      = null;
     protected ?UserGroup $userGroup = null;
 
+    /**
+     * Checks that the repository user has a role in the current financial administration.
+     *
+     * @param UserRoleEnum $role The role required, such as read-only or full access.
+     *
+     * @return bool True when the user has that role, or the owner or full role, in the administration; false otherwise.
+     */
     public function checkUserGroupAccess(UserRoleEnum $role): bool
     {
         $result = $this->user->hasRoleInGroupOrOwner($this->userGroup, $role);
@@ -53,11 +60,21 @@ trait UserGroupTrait
         return false;
     }
 
+    /**
+     * Returns the user the repository works for.
+     *
+     * @return User|null The user, or null when none is set.
+     */
     public function getUser(): ?User
     {
         return $this->user;
     }
 
+    /**
+     * Returns the financial administration the repository works in.
+     *
+     * @return UserGroup|null The administration, or null when none is set.
+     */
     public function getUserGroup(): ?UserGroup
     {
         return $this->userGroup;
@@ -65,6 +82,10 @@ trait UserGroupTrait
 
     /**
      * @throws FireflyException
+     *
+     * @param Authenticatable|User|null $user The user; a FireflyException is thrown when it is not a User or has no administration.
+     *
+     * @return void Nothing is returned.
      */
     public function setUser(Authenticatable|User|null $user): void
     {
@@ -84,6 +105,10 @@ trait UserGroupTrait
 
     /**
      * TODO This method does not check if the user has access to this particular user group.
+     *
+     * @param UserGroup $userGroup The financial administration.
+     *
+     * @return void Nothing is returned.
      */
     public function setUserGroup(UserGroup $userGroup): void
     {
@@ -95,6 +120,10 @@ trait UserGroupTrait
 
     /**
      * @throws FireflyException
+     *
+     * @param int $userGroupId The ID of the administration; a FireflyException is thrown when the user is not a member or it does not exist.
+     *
+     * @return void Nothing is returned.
      */
     public function setUserGroupById(int $userGroupId): void
     {

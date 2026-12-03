@@ -30,12 +30,24 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 final class AccountFactory extends Factory
 {
+    /**
+     * Returns the default fields of a test account.
+     *
+     * @return array{name: string, active: bool } A random name and active set to true.
+     */
     #[\Override]
     public function definition(): array
     {
         return ['name' => fake()->name(), 'active' => true];
     }
 
+    /**
+     * Gives the test account the account type of the given kind.
+     *
+     * @param AccountTypeEnum $type The account type, such as asset or expense.
+     *
+     * @return static The factory, for chaining.
+     */
     public function withType(AccountTypeEnum $type): static
     {
         return $this->for(AccountType::query()->where('type', $type->value)->first());

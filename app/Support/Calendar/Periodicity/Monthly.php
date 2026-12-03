@@ -32,6 +32,14 @@ use Override;
  */
 class Monthly extends Interval
 {
+    /**
+     * Moves a date forward by a number of periods of months.
+     *
+     * @param Carbon $date The date to start from; it is not changed.
+     * @param int $interval The number of periods to move forward.
+     *
+     * @return Carbon A new date the given number of months, without overflowing into the next month later.
+     */
     #[Override]
     public function nextDate(Carbon $date, int $interval = 1): Carbon
     {

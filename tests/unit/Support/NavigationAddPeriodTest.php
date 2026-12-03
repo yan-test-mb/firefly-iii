@@ -44,6 +44,16 @@ final class NavigationAddPeriodTest extends TestCase
 {
     private Navigation $navigation;
 
+    /**
+     * Checks that addPeriod() skips the given number of periods.
+     *
+     * @param int $skip The number of periods to skip.
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('providePeriodsWithSkippingParam')]
     public function testGivenAFrequencyAndSkipIntervalWhenCalculateTheDateThenReturnsTheSkippedDateSuccessful(
         int $skip,
@@ -55,6 +65,11 @@ final class NavigationAddPeriodTest extends TestCase
         $this->assertSame($expected->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Provides frequencies, skip counts and start dates with the expected date after skipping.
+     *
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
+     */
     public static function providePeriodsWithSkippingParam(): iterable
     {
         $intervals = [
@@ -225,6 +240,15 @@ final class NavigationAddPeriodTest extends TestCase
         }
     }
 
+    /**
+     * Checks that addPeriod() adds one period for each frequency.
+     *
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('providePeriods')]
     public function testGivenAFrequencyWhenCalculateTheDateThenReturnsTheExpectedDateSuccessful(string $frequency, Carbon $from, Carbon $expected): void
     {
@@ -232,6 +256,11 @@ final class NavigationAddPeriodTest extends TestCase
         $this->assertSame($expected->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Provides period identifiers and start dates with the date one period later.
+     *
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
+     */
     public static function providePeriods(): iterable
     {
         yield '1D' => ['1D', Carbon::now(), Carbon::tomorrow()];
@@ -275,6 +304,15 @@ final class NavigationAddPeriodTest extends TestCase
         yield 'YTD' => ['YTD', Carbon::now(), Carbon::now()->addYears(1)];
     }
 
+    /**
+     * Checks that nextDateByInterval() returns the next date for each periodicity.
+     *
+     * @param Periodicity $periodicity The periodicity to calculate the next date with.
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('provideFrequencies')]
     public function testGivenAIntervalWhenCallTheNextDateByIntervalMethodThenReturnsTheExpectedDateSuccessful(
         Periodicity $periodicity,
@@ -285,6 +323,11 @@ final class NavigationAddPeriodTest extends TestCase
         $this->assertSame($expected->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Provides periodicities and start dates with the expected next date.
+     *
+     * @return iterable<string, array{Periodicity, Carbon, Carbon >} The periodicity, start date and expected date, keyed by periodicity or case name.
+     */
     public static function provideFrequencies(): iterable
     {
         yield Periodicity::Daily->name => [Periodicity::Daily, Carbon::now(), Carbon::tomorrow()];
@@ -332,6 +375,15 @@ final class NavigationAddPeriodTest extends TestCase
         yield '2020-02-29 to 2021-02-28' => [Periodicity::Yearly, Carbon::parse('2020-02-29'), Carbon::parse('2021-02-28')];
     }
 
+    /**
+     * Checks that adding a month to a date late in the month stops at the last day of the next month.
+     *
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('provideMonthPeriods')]
     public function testGivenAMonthFrequencyWhenCalculateTheDateThenReturnsTheLastDayOfMonthSuccessful(string $frequency, Carbon $from, Carbon $expected): void
     {
@@ -339,6 +391,11 @@ final class NavigationAddPeriodTest extends TestCase
         $this->assertSame($expected->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Provides monthly frequencies and start dates late in the month with the expected date a month later, capped at the month end.
+     *
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
+     */
     public static function provideMonthPeriods(): iterable
     {
         yield '1M' => ['1M', Carbon::parse('2023-06-25'), Carbon::parse('2023-06-25')->addMonthsNoOverflow(1)];

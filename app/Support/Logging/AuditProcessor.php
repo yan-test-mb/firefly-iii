@@ -31,6 +31,13 @@ use Monolog\LogRecord;
  */
 final class AuditProcessor
 {
+    /**
+     * Adds the IP address, user e-mail address, HTTP method and URL of the request to an audit log message when someone is logged in.
+     *
+     * @param LogRecord $record The log record to change.
+     *
+     * @return LogRecord The record with the extended message, or unchanged when nobody is logged in.
+     */
     public function __invoke(LogRecord $record): LogRecord
     {
         if (auth()->check()) {

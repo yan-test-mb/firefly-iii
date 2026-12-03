@@ -35,6 +35,14 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class TagOrId implements BinderInterface
 {
+    /**
+     * Finds the logged-in user's tag by its name or, failing that, by its ID.
+     *
+     * @param string $value Route segment from the URL: a tag name or a tag ID.
+     * @param Route $route The matched route; not used.
+     *
+     * @return Tag The user's tag with that name, or else with that ID; a 404 is thrown when there is none or nobody is logged in.
+     */
     #[Override]
     public static function routeBinder(string $value, Route $route): Tag
     {

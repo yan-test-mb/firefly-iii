@@ -43,6 +43,11 @@ final class RecurrenceControllerTest extends TestCase
      */
     use RefreshDatabase;
 
+    /**
+     * Checks that the recurring transactions autocomplete endpoint returns HTTP 200 for a logged-in user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testAuthenticatedCall(): void
     {
         // act as a user
@@ -54,6 +59,11 @@ final class RecurrenceControllerTest extends TestCase
         $response->assertHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Checks that the endpoint returns all five recurring transactions created for the user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItems(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -68,6 +78,11 @@ final class RecurrenceControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name', 'active']]);
     }
 
+    /**
+     * Checks that a limit of 3 returns only three of five recurring transactions.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItemsLimited(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -83,6 +98,11 @@ final class RecurrenceControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name', 'active']]);
     }
 
+    /**
+     * Checks that searching 20 recurring transactions for "Recurrence 1" returns the 11 whose names start with it.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItemsLots(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -98,6 +118,11 @@ final class RecurrenceControllerTest extends TestCase
         $response->assertJsonMissing(['name' => 'Recurrence 2']);
     }
 
+    /**
+     * Checks that the recurring transactions autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
+     *
+     * @return void Nothing is returned.
+     */
     public function testUnAuthenticatedCall(): void
     {
         // test API

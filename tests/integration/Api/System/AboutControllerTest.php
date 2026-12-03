@@ -43,6 +43,11 @@ final class AboutControllerTest extends TestCase
 
     private ?User $user = null;
 
+    /**
+     * Checks that the about endpoint returns the Firefly III version, API version, PHP version, OS and database driver.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestReturnsSystemInformation(): void
     {
         $response = $this->getJson(route('api.v1.about.index'));
@@ -51,6 +56,11 @@ final class AboutControllerTest extends TestCase
         $response->assertJsonStructure(['data' => ['version', 'api_version', 'php_version', 'os', 'driver']]);
     }
 
+    /**
+     * Checks that the about/user endpoint returns the e-mail address and role of the logged-in user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestReturnsUserInformation(): void
     {
         $response = $this->getJson(route('api.v1.about.user'));

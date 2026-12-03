@@ -32,6 +32,14 @@ use Override;
  */
 final class Daily extends Interval
 {
+    /**
+     * Moves a date forward by a number of periods of days.
+     *
+     * @param Carbon $date The date to start from; it is not changed.
+     * @param int $interval The number of periods to move forward.
+     *
+     * @return Carbon A new date the given number of days later.
+     */
     #[Override]
     public function nextDate(Carbon $date, int $interval = 1): Carbon
     {

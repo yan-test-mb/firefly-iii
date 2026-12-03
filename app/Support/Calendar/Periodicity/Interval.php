@@ -31,6 +31,13 @@ abstract class Interval implements Interspacable
 {
     public const int INTERVAL = 1;
 
+    /**
+     * Converts a number of periods to the number of base units (days, weeks, months or years) to add.
+     *
+     * @param int $skip The number of periods.
+     *
+     * @return int The number of periods multiplied by the length of one period, such as 3 months for a quarter.
+     */
     final public function skip(int $skip): int
     {
         return static::INTERVAL * $skip;

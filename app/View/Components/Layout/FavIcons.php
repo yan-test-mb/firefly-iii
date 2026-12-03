@@ -37,6 +37,8 @@ final class FavIcons extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/layout/fav-icons.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

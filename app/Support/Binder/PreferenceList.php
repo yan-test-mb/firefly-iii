@@ -37,6 +37,11 @@ final class PreferenceList implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Route segment from the URL: comma-separated preference names.
+     * @param Route $route The matched route; not used.
+     *
+     * @return Collection<int, Preference> The user's preferences with those names (created empty when missing), leaving out hidden preferences; a 404 is thrown when the value is empty or nobody is logged in.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Collection

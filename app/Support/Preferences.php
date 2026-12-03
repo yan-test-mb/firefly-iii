@@ -41,6 +41,11 @@ use Illuminate\Support\Facades\Session;
  */
 final class Preferences
 {
+    /**
+     * Returns all preferences of the logged-in user.
+     *
+     * @return Collection<int, Preference> The user's preferences, or an empty collection when nobody is logged in.
+     */
     public function all(): Collection
     {
         $user = auth()->user();
@@ -59,6 +64,11 @@ final class Preferences
         ;
     }
 
+    /**
+     * Returns the logged-in user's preferences that may be shown in the API.
+     *
+     * @return Collection<int, Preference> The user's preferences without the hidden system ones, or an empty collection when nobody is logged in.
+     */
     public function allApiFiltered(): Collection
     {
         $user              = auth()->user();
@@ -90,6 +100,14 @@ final class Preferences
         });
     }
 
+    /**
+     * Finds a user's preferences whose name starts with the given text.
+     *
+     * @param User $user The user whose preferences are searched.
+     * @param string $search The start of the preference name.
+     *
+     * @return Collection<int, Preference> The matching preferences.
+     */
     public function beginsWith(User $user, string $search): Collection
     {
         $value = sprintf('%s%%', $search);
@@ -97,6 +115,14 @@ final class Preferences
         return Preference::query()->where('user_id', $user->id)->whereLike('name', $value)->get();
     }
 
+    /**
+     * Deletes a preference of the logged-in user and forgets its cached value.
+     *
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param bool $overrule True to allow changing a system preference, which is otherwise refused with a FireflyException.
+     *
+     * @return bool Always true; a FireflyException is thrown for system preferences unless overruled.
+     */
     public function delete(string $name, bool $overrule = false): bool
     {
         $systemPreferences = config('firefly.system_preference_keys');
@@ -115,6 +141,15 @@ final class Preferences
         return true;
     }
 
+    /**
+     * Deletes a preference of the given user and forgets its cached value.
+     *
+     * @param User $user The user whose preference is deleted.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param bool $overrule True to allow changing a system preference, which is otherwise refused with a FireflyException.
+     *
+     * @return bool Always true; a FireflyException is thrown for system preferences unless overruled.
+     */
     public function deleteForUser(User $user, string $name, bool $overrule = false): bool
     {
         $systemPreferences = config('firefly.system_preference_keys');
@@ -135,12 +170,24 @@ final class Preferences
 
     /**
      * Find by name, has no user ID in it, because the method is called from an unauthenticated route any way.
+     *
+     * @param string $name The preference name.
+     *
+     * @return Collection<int, Preference> The preferences with that name, of every user.
      */
     public function findByName(string $name): Collection
     {
         return Preference::query()->where('name', $name)->get();
     }
 
+    /**
+     * Removes a user's preference from the cache.
+     *
+     * @param User $user The user whose cached preference is removed.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     *
+     * @return void Nothing is returned.
+     */
     public function forget(User $user, string $name): void
     {
         $key = sprintf('preference%s%s', $user->id, $name);
@@ -148,6 +195,15 @@ final class Preferences
         Cache::put($key, '', 5);
     }
 
+    /**
+     * Returns a preference of the logged-in user, storing the default when it does not exist yet.
+     *
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $default The value to store and return when the user has no such preference yet.
+     * @param bool $overrule True to allow storing a default for a system preference.
+     *
+     * @return Preference|null The preference; when nobody is logged in, an unsaved preference holding the default; null when it does not exist and the default is null.
+     */
     public function get(string $name, array|bool|int|string|null $default = null, bool $overrule = false): ?Preference
     {
         /** @var null|User $user */
@@ -163,6 +219,14 @@ final class Preferences
         return $this->getForUser($user, $name, $default, $overrule);
     }
 
+    /**
+     * Returns the values of several preferences of a user at once.
+     *
+     * @param User $user The user whose preferences are read.
+     * @param string[] $list The preference names to read.
+     *
+     * @return array<string, mixed> The preference values keyed by name; null for names the user has no preference for.
+     */
     public function getArrayForUser(User $user, array $list): array
     {
         $result      = [];
@@ -189,6 +253,14 @@ final class Preferences
         return $result;
     }
 
+    /**
+     * Returns a preference of the logged-in user with its value decrypted.
+     *
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param mixed $default The value to store and return when the user has no such preference yet.
+     *
+     * @return Preference|null The preference with its decrypted value (null when it cannot be decrypted), or null when there is no preference.
+     */
     public function getEncrypted(string $name, mixed $default = null): ?Preference
     {
         $result = $this->get($name, $default);
@@ -216,6 +288,15 @@ final class Preferences
         return $result;
     }
 
+    /**
+     * Returns a preference of the given user with its value decrypted.
+     *
+     * @param User $user The user whose preference is read.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $default The value to store and return when the user has no such preference yet.
+     *
+     * @return Preference|null The preference with its decrypted value (null when it cannot be decrypted), or null when there is no preference.
+     */
     public function getEncryptedForUser(User $user, string $name, array|bool|int|string|null $default = null): ?Preference
     {
         $result = $this->getForUser($user, $name, $default);
@@ -240,6 +321,16 @@ final class Preferences
         return $result;
     }
 
+    /**
+     * Returns a preference of the given user, for the user's financial administration when the preference is stored per administration, and stores the default when it does not exist yet.
+     *
+     * @param User $user The user whose preference is read.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $default The value to store and return when the user has no such preference yet.
+     * @param bool $overrule True to allow storing a default for a system preference.
+     *
+     * @return Preference|null The preference, or null when it does not exist and the default is null.
+     */
     public function getForUser(User $user, string $name, array|bool|int|string|null $default = null, bool $overrule = false): ?Preference
     {
         // Log::debug(sprintf('getForUser(#%d, "%s")', $user->id, $name));
@@ -275,6 +366,14 @@ final class Preferences
         return $this->setForUser($user, $name, $default, $overrule);
     }
 
+    /**
+     * Returns a preference of the logged-in user, read from the database instead of the cache.
+     *
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $default The value to store and return when the user has no such preference yet.
+     *
+     * @return Preference|null The preference; when nobody is logged in, an unsaved preference holding the default; null when it does not exist and the default is null.
+     */
     public function getFresh(string $name, array|bool|int|string|null $default = null): ?Preference
     {
         /** @var null|User $user */
@@ -289,6 +388,11 @@ final class Preferences
         return $this->getForUser($user, $name, $default, false);
     }
 
+    /**
+     * Returns a hash of the moment the user last changed data, used as a cache key.
+     *
+     * @return string A SHA-256 hash of the last-activity time stored for the user.
+     */
     public function lastActivity(): string
     {
         $instance     = PreferencesSingleton::getInstance();
@@ -312,6 +416,11 @@ final class Preferences
         return $setting;
     }
 
+    /**
+     * Records that the user changed data now, so cached pages are refreshed.
+     *
+     * @return void Nothing is returned.
+     */
     public function mark(): void
     {
         $this->set('lastActivity', microtime());
@@ -320,6 +429,15 @@ final class Preferences
         Session::forget('first');
     }
 
+    /**
+     * Stores a preference value for the logged-in user.
+     *
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $value The value to store.
+     * @param bool $overrule True to allow changing a system preference, which is otherwise refused with a FireflyException.
+     *
+     * @return Preference The stored preference; when nobody is logged in, an unsaved preference holding the value.
+     */
     public function set(string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
         $systemPreferences = config('firefly.system_preference_keys');
@@ -344,6 +462,15 @@ final class Preferences
         return $this->setForUser($user, $name, $value, $overrule);
     }
 
+    /**
+     * Stores an encrypted preference value for the logged-in user.
+     *
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param mixed $value The value to encrypt and store.
+     * @param bool $overrule True to allow changing a system preference, which is otherwise refused with a FireflyException.
+     *
+     * @return Preference The stored preference with the encrypted value.
+     */
     public function setEncrypted(string $name, mixed $value, bool $overrule = false): Preference
     {
         $systemPreferences = config('firefly.system_preference_keys');
@@ -365,6 +492,16 @@ final class Preferences
         return $this->set($name, $encrypted, $overrule);
     }
 
+    /**
+     * Stores a preference value for the given user, for the user's financial administration when the preference is stored per administration.
+     *
+     * @param User $user The user whose preference is stored.
+     * @param string $name The preference name, such as "language" or "viewRange".
+     * @param array|bool|int|string|null $value The value to store; null deletes the stored preference.
+     * @param bool $overrule True to allow changing a system preference, which is otherwise refused with a FireflyException.
+     *
+     * @return Preference The stored preference, or an unsaved preference with a null value when the value was null.
+     */
     public function setForUser(User $user, string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
         $systemPreferences = config('firefly.system_preference_keys');

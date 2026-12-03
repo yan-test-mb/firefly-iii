@@ -35,6 +35,11 @@ final class PreferencesSingleton
         // Private constructor to prevent direct instantiation.
     }
 
+    /**
+     * Returns the shared preference cache for this request, creating it the first time.
+     *
+     * @return self The single PreferencesSingleton instance.
+     */
     public static function getInstance(): self
     {
         if (!self::$instance instanceof self) {
@@ -44,16 +49,36 @@ final class PreferencesSingleton
         return self::$instance;
     }
 
+    /**
+     * Returns a value cached during this request.
+     *
+     * @param string $key The cache key, such as "locale".
+     *
+     * @return mixed The cached value, or null when nothing is cached under the key.
+     */
     public function getPreference(string $key): mixed
     {
         return $this->preferences[$key] ?? null;
     }
 
+    /**
+     * Removes all values cached during this request.
+     *
+     * @return void Nothing is returned.
+     */
     public function resetPreferences(): void
     {
         $this->preferences = [];
     }
 
+    /**
+     * Caches a value for the rest of this request.
+     *
+     * @param string $key The cache key, such as "locale".
+     * @param mixed $value The value to cache.
+     *
+     * @return void Nothing is returned.
+     */
     public function setPreference(string $key, mixed $value): void
     {
         $this->preferences[$key] = $value;

@@ -45,6 +45,8 @@ final class RemoteUserGuard implements Guard
 
     /**
      * Create a new authentication guard.
+     *
+     * @param UserProvider $provider The user provider that finds or creates the user named in the header.
      */
     public function __construct(
         private UserProvider $provider
@@ -52,6 +54,11 @@ final class RemoteUserGuard implements Guard
         Log::debug(sprintf('Created RemoteUserGuard for %s "%s"', app()->get('request')?->getMethod(), app()->get('request')?->getRequestUri()));
     }
 
+    /**
+     * Logs in the user named in the remote-user header (REMOTE_USER by default) and stores the e-mail header as an alternative address; does nothing on the console or when no header is set.
+     *
+     * @return void Nothing is returned.
+     */
     public function authenticate(): void
     {
         $this->tried   = true;
@@ -110,6 +117,11 @@ final class RemoteUserGuard implements Guard
         $this->user    = $retrievedUser;
     }
 
+    /**
+     * Tells whether a remote user is logged in.
+     *
+     * @return bool True when the header named a user; false otherwise.
+     */
     #[Override]
     public function check(): bool
     {
@@ -118,6 +130,11 @@ final class RemoteUserGuard implements Guard
         return $this->user() instanceof User;
     }
 
+    /**
+     * Tells whether nobody is logged in.
+     *
+     * @return bool True when no remote user is logged in; false otherwise.
+     */
     #[Override]
     public function guest(): bool
     {
@@ -126,6 +143,11 @@ final class RemoteUserGuard implements Guard
         return !$this->check();
     }
 
+    /**
+     * Not implemented; always throws a FireflyException.
+     *
+     * @return bool Never returns.
+     */
     #[Override]
     public function hasUser(): bool
     {
@@ -136,6 +158,8 @@ final class RemoteUserGuard implements Guard
 
     /**
      * @SuppressWarnings("PHPMD.ShortMethodName")
+     *
+     * @return int|string|null The ID of the logged-in user, or null when nobody is logged in.
      */
     #[Override]
     public function id(): int|string|null
@@ -145,6 +169,13 @@ final class RemoteUserGuard implements Guard
         return $this->user?->id;
     }
 
+    /**
+     * Sets the logged-in user.
+     *
+     * @param Authenticatable|User|null $user The user to log in; anything that is not a User is ignored.
+     *
+     * @return Guard This guard.
+     */
     #[Override]
     public function setUser(Authenticatable|User|null $user): Guard
     {
@@ -159,6 +190,11 @@ final class RemoteUserGuard implements Guard
         return $this;
     }
 
+    /**
+     * Returns the logged-in remote user, authenticating first if that has not been tried yet.
+     *
+     * @return User|null The logged-in user, or null on the console or when the header named no user.
+     */
     #[Override]
     public function user(): ?User
     {
@@ -187,6 +223,10 @@ final class RemoteUserGuard implements Guard
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param array $credentials The credentials to check; not used.
+     *
+     * @return bool Never returns; a FireflyException is always thrown.
      */
     #[Override]
     public function validate(array $credentials = []): bool
@@ -196,6 +236,11 @@ final class RemoteUserGuard implements Guard
         throw new FireflyException('Did not implement RemoteUserGuard::validate()');
     }
 
+    /**
+     * Tells whether the user was logged in with a remember-me cookie.
+     *
+     * @return bool Always false.
+     */
     public function viaRemember(): bool
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));

@@ -44,6 +44,15 @@ final class NavigationStartOfPeriodTest extends TestCase
 {
     private Navigation $navigation;
 
+    /**
+     * Checks that startOfPeriod() returns the expected date for each frequency.
+     *
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('provideDates')]
     public function testGivenADateAndFrequencyWhenCalculateTheDateThenReturnsTheExpectedDateSuccessful(string $frequency, Carbon $from, Carbon $expected): void
     {
@@ -51,6 +60,11 @@ final class NavigationStartOfPeriodTest extends TestCase
         $this->assertSame($expected->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Provides frequencies and dates with the expected start of the period.
+     *
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
+     */
     public static function provideDates(): iterable
     {
         yield 'custom' => ['custom', Carbon::now(), Carbon::now()];
@@ -102,6 +116,15 @@ final class NavigationStartOfPeriodTest extends TestCase
         yield 'YTD' => ['YTD', Carbon::now(), Carbon::now()->startOfYear()->startOfDay()];
     }
 
+    /**
+     * Checks that startOfPeriod() with an unknown frequency returns the date (or its start of day) unchanged.
+     *
+     * @param string $frequency The period identifier, such as "1M" or "weekly".
+     * @param Carbon $from The date to start from.
+     * @param Carbon $expected The date the method should return.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('provideUnknownFrequencies')]
     public function testGivenADateAndUnknownFrequencyWhenCalculateTheDateThenReturnsTheSameDateSuccessful(
         string $frequency,
@@ -116,6 +139,11 @@ final class NavigationStartOfPeriodTest extends TestCase
         $this->assertSame($expected->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Provides unknown frequencies with the date that is expected back.
+     *
+     * @return iterable<string, array<int|string, mixed>> The frequency (and skip count), start date and expected date, keyed by case name.
+     */
     public static function provideUnknownFrequencies(): iterable
     {
         yield '1day' => ['1day', Carbon::now(), Carbon::now()];

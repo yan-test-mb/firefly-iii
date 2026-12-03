@@ -39,6 +39,11 @@ use Override;
  */
 final class ExchangeRatesCronjob extends AbstractCronjob
 {
+    /**
+     * Downloads exchange rates for each user, unless that ran less than 12 hours ago and the job is not forced by an owner.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function fire(): void
     {

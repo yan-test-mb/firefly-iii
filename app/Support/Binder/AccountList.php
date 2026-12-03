@@ -37,6 +37,11 @@ final class AccountList implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Route segment from the URL: comma-separated account IDs, or "allAssetAccounts" for every active asset and liability account.
+     * @param Route $route The matched route; not used.
+     *
+     * @return Collection<int, Account> The user's accounts with those IDs, sorted by name; a 404 is thrown when none match or nobody is logged in.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Collection

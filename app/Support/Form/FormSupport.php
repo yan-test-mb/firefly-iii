@@ -35,6 +35,16 @@ use Throwable;
  */
 trait FormSupport
 {
+    /**
+     * Renders a select field in which several choices can be selected.
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $list The choices to show, keyed by the value that is submitted.
+     * @param mixed $selected The value or values that are selected, or null for none.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
+     */
     public function multiSelect(string $name, ?array $list = null, mixed $selected = null, ?array $options = null): string
     {
         $list ??= [];
@@ -64,6 +74,12 @@ trait FormSupport
 
     /**
      * @param mixed $selected
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $list The choices to show, keyed by the value that is submitted.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function select(string $name, ?array $list = null, $selected = null, ?array $options = null): string
     {

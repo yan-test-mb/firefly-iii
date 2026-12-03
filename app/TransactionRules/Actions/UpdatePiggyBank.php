@@ -42,11 +42,20 @@ final class UpdatePiggyBank implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
+     *
+     * @param RuleAction $action The rule action being executed; its value (for example a tag, budget or account name) is what gets applied to the journal.
      */
     public function __construct(
         private readonly RuleAction $action
     ) {}
 
+    /**
+     * Adds the transfer's amount to the piggy bank named in the action value when the piggy bank is linked to the destination account, or removes it when linked to the source account.
+     *
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
+     *
+     * @return bool True when the piggy bank is linked to exactly one of the transfer's accounts and the add or remove was attempted (a zero or over-limit amount is reported as a failure event); false when the piggy bank cannot be found or is linked to neither or both accounts.
+     */
     #[Override]
     public function actOnArray(array $journal): bool
     {

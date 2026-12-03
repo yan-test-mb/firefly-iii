@@ -51,6 +51,13 @@ final class ChartColour
         [194, 24, 91],
     ];
 
+    /**
+     * Returns a chart colour from the fixed list.
+     *
+     * @param int $index The position of the series; it wraps around the list of colours.
+     *
+     * @return string The colour as a CSS "rgba(r, g, b, 0.7)" string.
+     */
     public static function getColour(int $index): string
     {
         $index %= count(self::$colours);

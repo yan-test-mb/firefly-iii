@@ -33,6 +33,11 @@ use PDOException;
  */
 final class PermissionSeeder extends Seeder
 {
+    /**
+     * Creates the "owner" and "demo" roles when they do not exist yet.
+     *
+     * @return void Nothing is returned.
+     */
     public function run(): void
     {
         $roles = [

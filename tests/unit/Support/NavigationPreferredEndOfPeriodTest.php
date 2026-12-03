@@ -43,6 +43,15 @@ final class NavigationPreferredEndOfPeriodTest extends TestCase
 {
     private Navigation $navigation;
 
+    /**
+     * Checks that preferredEndOfPeriod() returns the expected end-of-period method name for a date range.
+     *
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
+     * @param string $expected The expected method name, such as "endOfMonth".
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('providePeriods')]
     public function testGivenStartAndEndDatesWhenCallPreferredEndOfPeriodThenReturnsTheExpectedFormatSuccessful(
         Carbon $start,
@@ -53,6 +62,11 @@ final class NavigationPreferredEndOfPeriodTest extends TestCase
         $this->assertSame($expected, $formatPeriod);
     }
 
+    /**
+     * Provides date ranges with the Carbon end-of-period method name expected for each, such as "endOfMonth".
+     *
+     * @return iterable<string, array{Carbon, Carbon, string >} The start, end and expected value, keyed by range length.
+     */
     public static function providePeriods(): iterable
     {
         yield '1 week' => [Carbon::now(), Carbon::now()->addWeek(), 'endOfDay'];

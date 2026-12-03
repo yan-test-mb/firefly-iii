@@ -34,6 +34,11 @@ use Illuminate\Database\Seeder;
  */
 final class ExchangeRateSeeder extends Seeder
 {
+    /**
+     * Stores the default exchange rates from EUR for every user who has none for that date; does nothing when there are no users or EUR does not exist.
+     *
+     * @return void Nothing is returned.
+     */
     public function run(): void
     {
         $count = User::count();

@@ -57,12 +57,22 @@ final class SearchRuleEngine implements RuleEngineInterface
     private readonly Collection $rules;
     private User $user;
 
+    /**
+     * Creates the engine with no rules, rule groups or operators.
+     */
     public function __construct()
     {
         $this->rules  = new Collection();
         $this->groups = new Collection();
     }
 
+    /**
+     * Adds a search operator that every rule's triggers are combined with.
+     *
+     * @param array{type: string, value: string $operator } The operator, such as a date range.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function addOperator(array $operator): void
     {
@@ -70,6 +80,11 @@ final class SearchRuleEngine implements RuleEngineInterface
         $this->operators[] = $operator;
     }
 
+    /**
+     * Finds the transactions that match the rules and rule groups without changing them.
+     *
+     * @return Collection<int, array> The matching journals as arrays from the group collector, without duplicates.
+     */
     #[Override]
     public function find(): Collection
     {
@@ -93,6 +108,8 @@ final class SearchRuleEngine implements RuleEngineInterface
 
     /**
      * @throws FireflyException
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function fire(): void
@@ -135,6 +152,8 @@ final class SearchRuleEngine implements RuleEngineInterface
 
     /**
      * Return the number of changed transactions from the previous "fire" action.
+     *
+     * @return int The number of different journals the rules were applied to.
      */
     #[Override]
     public function getResults(): int
@@ -142,6 +161,13 @@ final class SearchRuleEngine implements RuleEngineInterface
         return count($this->resultCount);
     }
 
+    /**
+     * Removes all search operators of one type.
+     *
+     * @param string $type The operator type to remove, such as "date_after".
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function removeOperator(string $type): void
     {
@@ -157,12 +183,26 @@ final class SearchRuleEngine implements RuleEngineInterface
         $this->operators = $new;
     }
 
+    /**
+     * Sets whether the rules' triggers are reloaded from the database before they are used.
+     *
+     * @param bool $refreshTriggers True to reload the triggers.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setRefreshTriggers(bool $refreshTriggers): void
     {
         $this->refreshTriggers = $refreshTriggers;
     }
 
+    /**
+     * Adds rule groups whose active rules are used.
+     *
+     * @param Collection<int, RuleGroup> $ruleGroups The rule groups; other objects are ignored.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setRuleGroups(Collection $ruleGroups): void
     {
@@ -175,6 +215,13 @@ final class SearchRuleEngine implements RuleEngineInterface
         }
     }
 
+    /**
+     * Adds the rules to use.
+     *
+     * @param Collection<int, Rule> $rules The rules; other objects are ignored.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setRules(Collection $rules): void
     {
@@ -187,6 +234,13 @@ final class SearchRuleEngine implements RuleEngineInterface
         }
     }
 
+    /**
+     * Sets the user whose transactions are searched, and clears the operators.
+     *
+     * @param User $user The owner of the rules and transactions.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {

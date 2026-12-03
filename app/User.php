@@ -94,6 +94,10 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value The user, or the user ID from the route.
+     *
+     * @return self The user with that ID; a NotFoundHttpException is thrown when it does not exist or nobody is logged in.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -113,6 +117,11 @@ final class User extends Authenticatable implements OAuthenticatable
         throw new NotFoundHttpException();
     }
 
+    /**
+     * Gets the relation to the user's accounts.
+     *
+     * @return HasMany The relation to the accounts owned by the user.
+     */
     public function accounts(): HasMany
     {
         return $this->hasMany(Account::class);
@@ -120,6 +129,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to attachments
+     *
+     * @return HasMany The relation to the attachments owned by the user.
      */
     public function attachments(): HasMany
     {
@@ -128,6 +139,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to available budgets
+     *
+     * @return HasMany The relation to the available budgets owned by the user.
      */
     public function availableBudgets(): HasMany
     {
@@ -136,6 +149,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to bills.
+     *
+     * @return HasMany The relation to the subscriptions (bills) owned by the user.
      */
     public function bills(): HasMany
     {
@@ -144,6 +159,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to budgets.
+     *
+     * @return HasMany The relation to the budgets owned by the user.
      */
     public function budgets(): HasMany
     {
@@ -152,6 +169,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to categories
+     *
+     * @return HasMany The relation to the categories owned by the user.
      */
     public function categories(): HasMany
     {
@@ -160,6 +179,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to currencies
+     *
+     * @return BelongsToMany The relation to the currencies the user has enabled, with a user_default pivot flag.
      */
     public function currencies(): BelongsToMany
     {
@@ -168,6 +189,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to currency exchange rates
+     *
+     * @return HasMany The relation to the currency exchange rates owned by the user.
      */
     public function currencyExchangeRates(): HasMany
     {
@@ -178,6 +201,8 @@ final class User extends Authenticatable implements OAuthenticatable
      * Generates access token.
      *
      * @throws Exception
+     *
+     * @return string A random 32-character hexadecimal token.
      */
     public function generateAccessToken(): string
     {
@@ -190,6 +215,8 @@ final class User extends Authenticatable implements OAuthenticatable
      * A safe method that returns the user's current administration ID (group ID).
      *
      * @throws FireflyException
+     *
+     * @return int The ID of the user's current financial administration; a FireflyException is thrown when the user has none.
      */
     public function getAdministrationId(): int
     {
@@ -214,6 +241,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Get the database column name of the domain.
+     *
+     * @return string The column that holds the LDAP domain: "domain".
      */
     #[Deprecated]
     public function getLdapDomainColumn(): string
@@ -234,6 +263,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Get the models LDAP GUID database column name.
+     *
+     * @return string The column that holds the LDAP GUID: "objectguid".
      */
     #[Deprecated]
     public function getLdapGuidColumn(): string
@@ -241,6 +272,11 @@ final class User extends Authenticatable implements OAuthenticatable
         return 'objectguid';
     }
 
+    /**
+     * Gets the relation to the user's memberships of financial administrations, each with a role.
+     *
+     * @return HasMany The relation to the memberships of financial administrations, each with a role owned by the user.
+     */
     public function groupMemberships(): HasMany
     {
         return $this->hasMany(GroupMembership::class)->with(['userGroup', 'userRole']);
@@ -248,6 +284,10 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * This method refers to the "global" role a user can have, outside of any group they may be part of.
+     *
+     * @param string $role The name of a system role, such as "owner" or "demo".
+     *
+     * @return bool True when the user has that system role; false otherwise.
      */
     public function hasRole(string $role): bool
     {
@@ -259,6 +299,11 @@ final class User extends Authenticatable implements OAuthenticatable
      *
      * If $allowOverride is set to true, then the roles FULL or OWNER will also be checked,
      * which means that in most cases the user DOES have access, regardless of the original role submitted in $role.
+     *
+     * @param UserGroup $userGroup The financial administration to check.
+     * @param UserRoleEnum $role The role required in that administration.
+     *
+     * @return bool True when the user has that role, or the owner or full role, in the administration; false otherwise.
      */
     public function hasRoleInGroupOrOwner(UserGroup $userGroup, UserRoleEnum $role): bool
     {
@@ -269,6 +314,11 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Does the user have role X in group Y?
+     *
+     * @param UserGroup $userGroup The financial administration to check.
+     * @param UserRoleEnum $role The role required in that administration.
+     *
+     * @return bool True when the user has exactly that role in the administration; false otherwise.
      */
     public function hasSpecificRoleInGroup(UserGroup $userGroup, UserRoleEnum $role): bool
     {
@@ -277,6 +327,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to object groups.
+     *
+     * @return HasMany The relation to the object groups owned by the user.
      */
     public function objectGroups(): HasMany
     {
@@ -285,6 +337,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to piggy banks.
+     *
+     * @return HasManyThrough The relation to the piggy banks on the user's accounts.
      */
     public function piggyBanks(): HasManyThrough
     {
@@ -293,6 +347,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to preferences.
+     *
+     * @return HasMany The relation to the preferences owned by the user.
      */
     public function preferences(): HasMany
     {
@@ -301,6 +357,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to recurring transactions.
+     *
+     * @return HasMany The relation to the recurring transactions owned by the user.
      */
     public function recurrences(): HasMany
     {
@@ -309,6 +367,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to roles.
+     *
+     * @return BelongsToMany The relation to the user's system roles, such as "owner".
      */
     public function roles(): BelongsToMany
     {
@@ -346,6 +406,11 @@ final class User extends Authenticatable implements OAuthenticatable
         };
     }
 
+    /**
+     * Returns where Pushover notifications for the user are sent.
+     *
+     * @return PushoverReceiver The Pushover receiver built from the user's encrypted Pushover user and application tokens.
+     */
     public function routeNotificationForPushover(): PushoverReceiver
     {
         $appToken  = (string) Preferences::getEncrypted('pushover_app_token', '')->data;
@@ -356,6 +421,10 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Route notifications for the Slack channel.
+     *
+     * @param Notification $notification The notification being sent.
+     *
+     * @return string The Slack or Discord webhook URL to use: the site-wide one for owner, registration and version-check notifications, otherwise the user's own; an empty string when none is set.
      */
     public function routeNotificationForSlack(Notification $notification): string
     {
@@ -387,6 +456,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to rule groups.
+     *
+     * @return HasMany The relation to the rule groups owned by the user.
      */
     public function ruleGroups(): HasMany
     {
@@ -397,6 +468,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to rules.
+     *
+     * @return HasMany The relation to the rules owned by the user.
      */
     public function rules(): HasMany
     {
@@ -406,7 +479,7 @@ final class User extends Authenticatable implements OAuthenticatable
     /**
      * Send the password reset notification.
      *
-     * @param string $token
+     * @param string $token The password reset token to put in the reset link.
      */
     #[Override]
     public function sendPasswordResetNotification(#[SensitiveParameter] $token): void
@@ -420,6 +493,8 @@ final class User extends Authenticatable implements OAuthenticatable
      * Set the models LDAP domain.
      *
      * @param string $domain
+     *
+     * @return void Nothing is returned.
      */
     #[Deprecated]
     public function setLdapDomain($domain): void
@@ -431,6 +506,8 @@ final class User extends Authenticatable implements OAuthenticatable
      * Set the models LDAP GUID.
      *
      * @param string $guid
+     *
+     * @return void Nothing is returned.
      */
     #[Deprecated]
     public function setLdapGuid($guid): void
@@ -440,6 +517,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to tags.
+     *
+     * @return HasMany The relation to the tags owned by the user.
      */
     public function tags(): HasMany
     {
@@ -448,6 +527,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to transaction groups.
+     *
+     * @return HasMany The relation to the transaction groups owned by the user.
      */
     public function transactionGroups(): HasMany
     {
@@ -456,6 +537,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to transaction journals.
+     *
+     * @return HasMany The relation to the transaction journals owned by the user.
      */
     public function transactionJournals(): HasMany
     {
@@ -464,12 +547,19 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to transactions.
+     *
+     * @return HasManyThrough The relation to the transactions in the user's journals.
      */
     public function transactions(): HasManyThrough
     {
         return $this->hasManyThrough(Transaction::class, TransactionJournal::class);
     }
 
+    /**
+     * Gets the relation to the user's current financial administration.
+     *
+     * @return BelongsTo The relation to the administration the user currently works in.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);
@@ -477,6 +567,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to webhooks
+     *
+     * @return HasMany The relation to the webhooks owned by the user.
      */
     public function webhooks(): HasMany
     {

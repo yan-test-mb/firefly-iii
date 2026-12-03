@@ -43,6 +43,11 @@ final class BillControllerTest extends TestCase
      */
     use RefreshDatabase;
 
+    /**
+     * Checks that the bills autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAnUnauthenticatedRequestWhenCallingTheBillsEndpointThenReturns401HttpCode(): void
     {
         // test API
@@ -52,6 +57,11 @@ final class BillControllerTest extends TestCase
         $response->assertContent('{"message":"Unauthenticated.","exception":"AuthenticationException"}');
     }
 
+    /**
+     * Checks that the bills autocomplete endpoint returns HTTP 200 for a logged-in user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBillsEndpointThenReturns200HttpCode(): void
     {
         // act as a user
@@ -63,6 +73,11 @@ final class BillControllerTest extends TestCase
         $response->assertHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Checks that the endpoint returns all five bills created for the user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBillsEndpointThenReturnsBills(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -77,6 +92,11 @@ final class BillControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name', 'active']]);
     }
 
+    /**
+     * Checks that searching 20 bills for "Bill 1" returns the 11 whose names start with it.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBillsEndpointWithQueryThenReturnsBillsThatMatchQuery(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -92,6 +112,11 @@ final class BillControllerTest extends TestCase
         $response->assertJsonMissing(['name' => 'Bill 2']);
     }
 
+    /**
+     * Checks that a limit of 3 returns only three of five bills.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBillsEndpointWithQueryThenReturnsBillsWithLimit(): void
     {
         $user     = $this->createAuthenticatedUser();

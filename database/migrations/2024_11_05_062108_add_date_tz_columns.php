@@ -30,6 +30,9 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     private array $tables;
 
+    /**
+     * Lists the tables and date columns that get a matching time zone column.
+     */
     public function __construct()
     {
         $this->tables = [
@@ -50,12 +53,16 @@ return new class extends Migration {
 
     /**
      * Reverse the migrations.
+     *
+     * @return void Nothing is returned.
      */
     public function down(): void {}
 
     /**
      * Run the migrations.
      * TODO journal_meta, all date fields?
+     *
+     * @return void Nothing is returned.
      */
     public function up(): void
     {

@@ -40,11 +40,20 @@ final class SetAmount implements ActionInterface
 
     /**
      * TriggerInterface constructor.
+     *
+     * @param RuleAction $action The rule action being executed; its value (for example a tag, budget or account name) is what gets applied to the journal.
      */
     public function __construct(
         private RuleAction $action
     ) {}
 
+    /**
+     * Sets the journal's amount (and foreign amount, when present) to the number in the action value.
+     *
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
+     *
+     * @return bool True when the amount was changed; false when the journal has multiple splits or the action value is not a non-zero number.
+     */
     #[Override]
     public function actOnArray(array $journal): bool
     {

@@ -42,6 +42,11 @@ final class CurrencyControllerTest extends TestCase
      */
     use RefreshDatabase;
 
+    /**
+     * Checks that the currencies autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAnUnauthenticatedRequestWhenCallingTheCurrenciesEndpointThenReturns401HttpCode(): void
     {
         // test API
@@ -51,6 +56,11 @@ final class CurrencyControllerTest extends TestCase
         $response->assertContent('{"message":"Unauthenticated.","exception":"AuthenticationException"}');
     }
 
+    /**
+     * Checks that disabled currencies are left out, so only the default EUR currency is returned.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheCurrenciesEndpointDoesNotReturnDisabledCurrencies(): void
     {
         // act as a user
@@ -67,6 +77,11 @@ final class CurrencyControllerTest extends TestCase
         $response->assertJsonCount(1); // always connects to EUR.
     }
 
+    /**
+     * Checks that the currencies autocomplete endpoint returns HTTP 200 for a logged-in user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheCurrenciesEndpointThenReturns200HttpCode(): void
     {
         // act as a user
@@ -79,6 +94,11 @@ final class CurrencyControllerTest extends TestCase
         $response->assertHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Checks that the endpoint returns the nine enabled test currencies plus EUR, each with id, name, code, symbol and decimal places.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheCurrenciesEndpointThenReturnsACollectionOfEnabledCurrencies(): void
     {
         // act as a user
@@ -99,6 +119,11 @@ final class CurrencyControllerTest extends TestCase
         $response->assertJsonCount(10);
     }
 
+    /**
+     * Checks that searching 20 currencies for "Currency 1" returns the 11 whose names start with it.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheCurrenciesEndpointWithQueryThenReturnsCurrenciesThatMatchQuery(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -112,6 +137,11 @@ final class CurrencyControllerTest extends TestCase
         $response->assertJsonCount(11);
     }
 
+    /**
+     * Checks that searching five test currencies for "Currency 1" returns only that currency.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheCurrenciesEndpointWithQueryThenReturnsCurrenciesWithLimit(): void
     {
         // act as a user

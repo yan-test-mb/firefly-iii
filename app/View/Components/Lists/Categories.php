@@ -35,6 +35,8 @@ final class Categories extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param LengthAwarePaginator $categories Paginated categories to list on this page.
      */
     public function __construct(LengthAwarePaginator $categories)
     {
@@ -43,6 +45,8 @@ final class Categories extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/lists/categories.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

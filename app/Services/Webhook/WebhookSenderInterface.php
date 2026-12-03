@@ -31,9 +31,26 @@ use FireflyIII\Models\WebhookMessage;
  */
 interface WebhookSenderInterface
 {
+    /**
+     * Returns the version of this webhook sender.
+     *
+     * @return int The webhook sender version number.
+     */
     public function getVersion(): int;
 
+    /**
+     * Delivers the webhook message to its webhook URL and records the attempt.
+     *
+     * @return void Nothing is returned.
+     */
     public function send(): void;
 
+    /**
+     * Sets the webhook message that send() delivers.
+     *
+     * @param WebhookMessage $message The webhook message to deliver.
+     *
+     * @return void Nothing is returned.
+     */
     public function setMessage(WebhookMessage $message): void;
 }

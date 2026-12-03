@@ -36,6 +36,11 @@ final class UserGroupBill implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Route segment from the URL: the subscription (bill) ID.
+     * @param Route $route The matched route; not used.
+     *
+     * @return Bill The subscription with that ID in the logged-in user's financial administration; a 404 is thrown when there is none.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Bill

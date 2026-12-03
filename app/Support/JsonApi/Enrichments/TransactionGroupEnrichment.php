@@ -55,12 +55,22 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
     private readonly TransactionCurrency $primaryCurrency;
     private array $tags            = [];
 
+    /**
+     * Stores the primary currency and the list of journal meta fields that hold dates.
+     */
     public function __construct()
     {
         $this->dateFields      = ['interest_date', 'book_date', 'process_date', 'due_date', 'payment_date', 'invoice_date'];
         $this->primaryCurrency = Amount::getPrimaryCurrency();
     }
 
+    /**
+     * Adds notes, tags, meta data, locations and attachment counts of their journals to each of the given transaction groups.
+     *
+     * @param Collection<int, array> $collection The transaction groups as arrays from the group collector to enrich.
+     *
+     * @return Collection<int, array> The same transaction groups, with the collected data added.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -80,6 +90,13 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Adds notes, tags, meta data, locations and attachment counts of their journals to a single transaction group.
+     *
+     * @param array|Model $model The transaction group to enrich, as a model or array.
+     *
+     * @return array|TransactionGroup The same transaction group, with the collected data added.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|TransactionGroup
     {
@@ -94,9 +111,23 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
         throw new FireflyException('Cannot enrich single model.');
     }
 
+    /**
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
+     *
+     * @param User $user The user who owns the transaction groups.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void {}
 
+    /**
+     * Sets the financial administration whose data is used for the enrichment.
+     *
+     * @param UserGroup $userGroup The financial administration that holds the transaction groups.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void {}
 

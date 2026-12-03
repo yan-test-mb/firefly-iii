@@ -33,6 +33,10 @@ final class LinkTypeTransformer extends AbstractTransformer
 {
     /**
      * Transform the currency.
+     *
+     * @param LinkType $linkType The link type to convert into its API representation.
+     *
+     * @return array The link type as an API array with the keys id, created_at, updated_at, name, inward, outward, editable, links.
      */
     public function transform(LinkType $linkType): array
     {

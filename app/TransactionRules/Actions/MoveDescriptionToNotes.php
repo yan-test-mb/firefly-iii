@@ -40,11 +40,20 @@ final class MoveDescriptionToNotes implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
+     *
+     * @param RuleAction $action The rule action being executed; its value (for example a tag, budget or account name) is what gets applied to the journal.
      */
     public function __construct(
         private readonly RuleAction $action
     ) {}
 
+    /**
+     * Moves the journal's description into its notes (appending it to existing notes) and clears the description.
+     *
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
+     *
+     * @return bool True when the description was moved; false when the journal does not belong to the user.
+     */
     #[Override]
     public function actOnArray(array $journal): bool
     {

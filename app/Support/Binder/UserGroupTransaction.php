@@ -34,6 +34,14 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class UserGroupTransaction implements BinderInterface
 {
+    /**
+     * Finds the transaction group with the given ID in the logged-in user's financial administration.
+     *
+     * @param string $value Route segment from the URL: the transaction group ID.
+     * @param Route $route The matched route; not used.
+     *
+     * @return TransactionGroup The transaction group with that ID in the logged-in user's financial administration; a 404 is thrown when there is none.
+     */
     #[Override]
     public static function routeBinder(string $value, Route $route): TransactionGroup
     {

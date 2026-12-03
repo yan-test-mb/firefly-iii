@@ -36,6 +36,10 @@ final class Flash extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param bool $invalidMonetaryLocale True when the server locale cannot format money, so a warning is shown.
+     * @param string $upgradeSecurityMessage Text of the security-upgrade alert; empty when there is none.
+     * @param string $upgradeSecurityLevel Alert level of the security-upgrade message (for example "warning"); empty when there is none.
      */
     public function __construct(bool $invalidMonetaryLocale, string $upgradeSecurityMessage, string $upgradeSecurityLevel)
     {
@@ -46,6 +50,8 @@ final class Flash extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/layout/flash.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

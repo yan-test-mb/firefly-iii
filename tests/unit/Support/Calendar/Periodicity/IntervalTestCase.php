@@ -30,10 +30,27 @@ use Tests\integration\TestCase;
 
 abstract class IntervalTestCase extends TestCase
 {
+    /**
+     * Returns the periodicity under test.
+     *
+     * @return Interval A new instance of the periodicity.
+     */
     abstract public static function factory(): Interval;
 
+    /**
+     * Provides start dates with the date one period later.
+     *
+     * @return IntervalProvider[] The start dates with their expected next dates.
+     */
     abstract public static function provideIntervals(): array;
 
+    /**
+     * Checks that nextDate() returns the expected date for a start date.
+     *
+     * @param IntervalProvider $provider The test case with the start date and expected date.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('provider')]
     public function testGivenAnEpochWhenCallTheNextDateThenReturnsTheExpectedDateSuccessful(IntervalProvider $provider): void
     {
@@ -41,6 +58,11 @@ abstract class IntervalTestCase extends TestCase
         $this->assertSame($provider->expected->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Turns the intervals of the periodicity into data-provider cases keyed by their label.
+     *
+     * @return iterable<string, array{IntervalProvider >} One case per interval, keyed by its label.
+     */
     public static function provider(): iterable
     {
         $intervals = static::provideIntervals();

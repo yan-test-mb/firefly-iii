@@ -33,6 +33,10 @@ final class WebhookTransformer extends AbstractTransformer
 {
     /**
      * Transform webhook.
+     *
+     * @param Webhook $webhook The webhook to convert into its API representation.
+     *
+     * @return array The webhook as an API array with the keys id, created_at, updated_at, active, title, secret, triggers, deliveries, responses, url, links.
      */
     public function transform(Webhook $webhook): array
     {

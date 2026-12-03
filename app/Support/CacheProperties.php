@@ -40,6 +40,9 @@ final class CacheProperties
     private string $hash = '';
     private Collection $properties;
 
+    /**
+     * Creates the cache key builder, starting with the logged-in user's ID, last activity and anonymous setting.
+     */
     public function __construct()
     {
         $this->properties = new Collection();
@@ -52,6 +55,8 @@ final class CacheProperties
 
     /**
      * @param mixed $property
+     *
+     * @return void Nothing is returned.
      */
     public function addProperty($property): void
     {
@@ -66,11 +71,21 @@ final class CacheProperties
         return Cache::get($this->hash);
     }
 
+    /**
+     * Returns the cache key built from the added properties.
+     *
+     * @return string The SHA-256 hash used as cache key; empty until has() or store() calculated it.
+     */
     public function getHash(): string
     {
         return $this->hash;
     }
 
+    /**
+     * Tells whether a value is cached for the added properties.
+     *
+     * @return bool True when the cache holds a value for them; always false in the testing environment.
+     */
     public function has(): bool
     {
         if ('testing' === config('app.env')) {
@@ -83,6 +98,8 @@ final class CacheProperties
 
     /**
      * @param mixed $data
+     *
+     * @return void Nothing is returned.
      */
     public function store($data): void
     {

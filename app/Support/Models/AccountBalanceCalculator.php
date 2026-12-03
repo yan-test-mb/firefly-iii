@@ -49,6 +49,15 @@ final class AccountBalanceCalculator
         // no-op
     }
 
+    /**
+     * Finds the running balance of an account in one currency just before a moment.
+     *
+     * @param int $accountId The ID of the account.
+     * @param int $currencyId The ID of the currency.
+     * @param Carbon|null $notBefore The moment before which the last transaction is taken, or null.
+     *
+     * @return string The balance_after of the last transaction before that moment; "0" when there is none or the moment is null.
+     */
     public static function getLatestBalance(int $accountId, int $currencyId, ?Carbon $notBefore): string
     {
         if (!$notBefore instanceof Carbon) {
@@ -101,6 +110,14 @@ final class AccountBalanceCalculator
         return $balance;
     }
 
+    /**
+     * Recalculates the running balance (balance_after) of transactions with dirty balances, oldest first, and saves them.
+     *
+     * @param Collection<int, Account> $accounts The accounts to recalculate; empty for all accounts.
+     * @param Carbon|null $notBefore The day from which balances are recalculated, or null for all transactions.
+     *
+     * @return void Nothing is returned.
+     */
     public static function optimizedCalculation(Collection $accounts, ?Carbon $notBefore = null): void
     {
         if ($notBefore instanceof Carbon) {
@@ -200,6 +217,10 @@ final class AccountBalanceCalculator
 
     /**
      * Recalculate all account and transaction balances.
+     *
+     * @param bool $forced True to mark every transaction as dirty first, so all balances are recalculated.
+     *
+     * @return void Nothing is returned.
      */
     public static function recalculateAll(bool $forced): void
     {
@@ -213,6 +234,13 @@ final class AccountBalanceCalculator
         self::optimizedCalculation(new Collection());
     }
 
+    /**
+     * Recalculates the running balances of the accounts in a journal, from the journal date (or its previous date when the date changed); does nothing when running balances are disabled.
+     *
+     * @param TransactionJournal $transactionJournal The journal that was created, changed or deleted.
+     *
+     * @return void Nothing is returned.
+     */
     public static function recalculateForJournal(TransactionJournal $transactionJournal): void
     {
         if (false === AppConfiguration::get('use_running_balance', config('firefly.feature_flags.running_balance_column'))->data) {

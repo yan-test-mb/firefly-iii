@@ -39,6 +39,11 @@ final class Date implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Route segment from the URL: a date string Carbon can parse, or a keyword such as "currentMonthStart" or "previousFiscalYearEnd".
+     * @param Route $route The matched route; not used.
+     *
+     * @return Carbon The parsed date, or the date the keyword stands for; a 404 is thrown when the value cannot be parsed.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Carbon

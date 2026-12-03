@@ -53,6 +53,9 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
     private array $spentInBudgets        = [];
     private array $spentOutsideBudgets   = [];
 
+    /**
+     * Reads whether amounts are converted to the primary currency and loads the budget repositories used to collect spent amounts.
+     */
     public function __construct()
     {
         // $this->primaryCurrency    = Amount::getPrimaryCurrency();
@@ -62,6 +65,13 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
         $this->repository         = app(BudgetRepositoryInterface::class);
     }
 
+    /**
+     * Adds currency and amounts spent in and outside budgets to each of the given available budgets.
+     *
+     * @param Collection<int, AvailableBudget> $collection The available budgets to enrich.
+     *
+     * @return Collection<int, AvailableBudget> The same available budgets, with the collected data added.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -76,6 +86,13 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Adds currency and amounts spent in and outside budgets to a single available budget.
+     *
+     * @param array|Model $model The available budget to enrich, as a model or array.
+     *
+     * @return array|Model The same available budget, with the collected data added.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -86,12 +103,26 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
+     *
+     * @param User $user The user who owns the available budgets.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
         $this->setUserGroup($user->userGroup);
     }
 
+    /**
+     * Sets the financial administration whose data is used for the enrichment.
+     *
+     * @param UserGroup $userGroup The financial administration that holds the available budgets.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {

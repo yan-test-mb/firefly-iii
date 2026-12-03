@@ -32,6 +32,10 @@ interface QueryParserInterface
     /**
      * @throws LogicException
      * @throws TypeError
+     *
+     * @param string $query The search query to parse.
+     *
+     * @return NodeGroup The parsed query as a group of nodes.
      */
     public function parse(string $query): NodeGroup;
 }

@@ -44,6 +44,10 @@ final class AttachmentTransformer extends AbstractTransformer
 
     /**
      * Transform attachment.
+     *
+     * @param Attachment $attachment The attachment to convert into its API representation.
+     *
+     * @return array The attachment as an API array with the keys id, created_at, updated_at, attachable_id, attachable_type, hash, filename, download_url, upload_url, title, notes, mime, size, links.
      */
     public function transform(Attachment $attachment): array
     {

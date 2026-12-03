@@ -33,6 +33,10 @@ final class RuleGroupTransformer extends AbstractTransformer
 {
     /**
      * Transform the rule group
+     *
+     * @param RuleGroup $ruleGroup The rule group to convert into its API representation.
+     *
+     * @return array The rule group as an API array with the keys id, created_at, updated_at, title, description, order, active, links.
      */
     public function transform(RuleGroup $ruleGroup): array
     {

@@ -58,6 +58,13 @@ final class CategoryEnrichment implements EnrichmentInterface
     private User $user;
     private UserGroup $userGroup;
 
+    /**
+     * Adds notes, amounts spent, earned and transferred in the set period, last activity and object group to each of the given categories.
+     *
+     * @param Collection<int, Category> $collection The categories to enrich.
+     *
+     * @return Collection<int, Category> The same categories, with the collected data added.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -74,6 +81,13 @@ final class CategoryEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Adds notes, amounts spent, earned and transferred in the set period, last activity and object group to a single category.
+     *
+     * @param array|Model $model The category to enrich, as a model or array.
+     *
+     * @return array|Model The same category, with the collected data added.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -84,21 +98,49 @@ final class CategoryEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Sets the end of the period used for amounts in the enrichment.
+     *
+     * @param Carbon|null $end The end date of the period, or null for no end date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(?Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Sets how the enriched categories are sorted on fields that are not database columns.
+     *
+     * @param array $sort List of [field, direction] pairs, where direction is "asc" or "desc".
+     *
+     * @return void Nothing is returned.
+     */
     public function setSort(array $sort): void
     {
         $this->sort = $sort;
     }
 
+    /**
+     * Sets the start of the period used for amounts in the enrichment.
+     *
+     * @param Carbon|null $start The start date of the period, or null for no start date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(?Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
+     *
+     * @param User $user The user who owns the categories.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
@@ -106,6 +148,13 @@ final class CategoryEnrichment implements EnrichmentInterface
         $this->setUserGroup($user->userGroup);
     }
 
+    /**
+     * Sets the financial administration whose data is used for the enrichment.
+     *
+     * @param UserGroup $userGroup The financial administration that holds the categories.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {

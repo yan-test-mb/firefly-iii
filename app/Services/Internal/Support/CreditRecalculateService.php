@@ -48,12 +48,20 @@ final class CreditRecalculateService
     private AccountRepositoryInterface $repository;
     private array $work                = [];
 
+    /**
+     * Starts with empty lists of journals and accounts to recalculate.
+     */
     public function __construct()
     {
         $this->journals = new Collection();
         $this->accounts = new Collection();
     }
 
+    /**
+     * Recalculates the amount still owed on the liability accounts of the set group, account or accounts; does nothing when debt handling is disabled.
+     *
+     * @return void Nothing is returned.
+     */
     public function recalculate(): void
     {
         if (true !== config('firefly.feature_flags.handle_debts')) {
@@ -80,21 +88,49 @@ final class CreditRecalculateService
         $this->processWork();
     }
 
+    /**
+     * Sets the single account whose remaining debt should be recalculated.
+     *
+     * @param Account|null $account The account to recalculate; it is only used when it is a liability, and null clears it.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccount(?Account $account): void
     {
         $this->account = $account;
     }
 
+    /**
+     * Sets the accounts whose remaining debt should be recalculated.
+     *
+     * @param Collection<int, Account> $accounts The accounts to recalculate; only liabilities are used.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccounts(Collection $accounts): void
     {
         $this->accounts = $accounts;
     }
 
+    /**
+     * Sets the transaction group whose liability accounts should be recalculated.
+     *
+     * @param TransactionGroup $group The transaction group whose journals point to the liability accounts to recalculate.
+     *
+     * @return void Nothing is returned.
+     */
     public function setGroup(TransactionGroup $group): void
     {
         $this->group = $group;
     }
 
+    /**
+     * Sets the transaction journals whose liability accounts should be recalculated.
+     *
+     * @param Collection<int, TransactionJournal> $journals The journals whose liability accounts are recalculated.
+     *
+     * @return void Nothing is returned.
+     */
     public function setJournals(Collection $journals): void
     {
         $this->journals = $journals;

@@ -43,6 +43,11 @@ final class BudgetControllerTest extends TestCase
      */
     use RefreshDatabase;
 
+    /**
+     * Checks that the budgets autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAnUnauthenticatedRequestWhenCallingTheBudgetsEndpointThenReturns401HttpCode(): void
     {
         // test API
@@ -52,6 +57,11 @@ final class BudgetControllerTest extends TestCase
         $response->assertContent('{"message":"Unauthenticated.","exception":"AuthenticationException"}');
     }
 
+    /**
+     * Checks that the budgets autocomplete endpoint returns HTTP 200 for a logged-in user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBudgetsEndpointThenReturns200HttpCode(): void
     {
         // act as a user
@@ -63,6 +73,11 @@ final class BudgetControllerTest extends TestCase
         $response->assertHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Checks that the endpoint returns all five budgets created for the user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBudgetsEndpointThenReturnsBudgets(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -77,6 +92,11 @@ final class BudgetControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name']]);
     }
 
+    /**
+     * Checks that searching 20 budgets for "Budget 1" returns the 11 whose names start with it.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBudgetsEndpointWithQueryThenReturnsBudgetsThatMatchQuery(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -92,6 +112,11 @@ final class BudgetControllerTest extends TestCase
         $response->assertJsonMissing(['name' => 'Budget 2']);
     }
 
+    /**
+     * Checks that a limit of 3 returns only three of five budgets.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBudgetsEndpointWithQueryThenReturnsBudgetsWithLimit(): void
     {
         $user     = $this->createAuthenticatedUser();

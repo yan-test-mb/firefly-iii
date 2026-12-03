@@ -47,11 +47,20 @@ final class ConvertToDeposit implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
+     *
+     * @param RuleAction $action The rule action being executed; its value (for example a tag, budget or account name) is what gets applied to the journal.
      */
     public function __construct(
         private readonly RuleAction $action
     ) {}
 
+    /**
+     * Converts the withdrawal or transfer into a deposit, using the action value as the name of the revenue account.
+     *
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
+     *
+     * @return bool True when the journal was converted; false when it cannot be found, has multiple splits, is already a deposit, has an unsupported type or the conversion fails.
+     */
     #[Override]
     public function actOnArray(array $journal): bool
     {

@@ -34,6 +34,10 @@ final class RecurrenceDestroyService
 {
     /**
      * Delete recurrence.
+     *
+     * @param Recurrence $recurrence The recurring transaction to delete, with its meta data, transactions and repetitions.
+     *
+     * @return void Nothing is returned.
      */
     public function destroy(Recurrence $recurrence): void
     {
@@ -55,6 +59,10 @@ final class RecurrenceDestroyService
 
     /**
      * Delete recurrence by ID
+     *
+     * @param int $recurrenceId The ID of the recurring transaction to delete; nothing happens when no recurrence has this ID.
+     *
+     * @return void Nothing is returned.
      */
     public function destroyById(int $recurrenceId): void
     {

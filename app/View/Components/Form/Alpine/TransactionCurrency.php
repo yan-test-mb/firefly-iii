@@ -14,6 +14,8 @@ final class TransactionCurrency extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $value Name of the Alpine.js property the currency select is bound to with x-model, such as "administration.currency_id".
      */
     public function __construct(string $value)
     {
@@ -22,6 +24,8 @@ final class TransactionCurrency extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/form/alpine/transaction-currency.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

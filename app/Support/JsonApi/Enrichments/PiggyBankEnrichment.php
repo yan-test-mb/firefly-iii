@@ -57,12 +57,22 @@ final class PiggyBankEnrichment implements EnrichmentInterface
     private readonly TransactionCurrency $primaryCurrency;
     private ?Carbon $date;
 
+    /**
+     * Stores the primary currency and uses today as the date for suggested monthly amounts.
+     */
     public function __construct()
     {
         $this->primaryCurrency = Amount::getPrimaryCurrency();
         $this->date            = now(config('app.timezone'));
     }
 
+    /**
+     * Adds object group, notes, accounts, saved and target amounts and suggested monthly amount to each of the given piggy banks.
+     *
+     * @param Collection<int, PiggyBank> $collection The piggy banks to enrich.
+     *
+     * @return Collection<int, PiggyBank> The same piggy banks, with the collected data added.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -76,6 +86,13 @@ final class PiggyBankEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Adds object group, notes, accounts, saved and target amounts and suggested monthly amount to a single piggy bank.
+     *
+     * @param array|Model $model The piggy bank to enrich, as a model or array.
+     *
+     * @return array|Model The same piggy bank, with the collected data added.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -86,17 +103,38 @@ final class PiggyBankEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Sets the date from which the suggested monthly saving amount is calculated.
+     *
+     * @param Carbon|null $date The date to calculate from; defaults to today.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDate(?Carbon $date): void
     {
         $this->date = $date;
     }
 
+    /**
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
+     *
+     * @param User $user The user who owns the piggy banks.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
         $this->setUserGroup($user->userGroup);
     }
 
+    /**
+     * Sets the financial administration whose data is used for the enrichment.
+     *
+     * @param UserGroup $userGroup The financial administration that holds the piggy banks.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void {}
 

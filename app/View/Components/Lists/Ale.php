@@ -35,6 +35,8 @@ final class Ale extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param array|Collection $logEntries Audit log entries to list for a transaction group or journal.
      */
     public function __construct(array|Collection $logEntries)
     {
@@ -43,6 +45,8 @@ final class Ale extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/lists/ale.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

@@ -37,6 +37,11 @@ final class BudgetList implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Route segment from the URL: comma-separated budget IDs, or "allBudgets" for every active budget.
+     * @param Route $route The matched route; not used.
+     *
+     * @return Collection<int, Budget> The user's active budgets with those IDs (or all of them); a 404 is thrown when none match or nobody is logged in.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Collection

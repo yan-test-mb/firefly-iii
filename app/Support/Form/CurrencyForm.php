@@ -46,6 +46,11 @@ final class CurrencyForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function amount(string $name, $value = null, ?array $options = null): string
     {
@@ -58,6 +63,11 @@ final class CurrencyForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function balanceAll(string $name, $value = null, ?array $options = null): string
     {
@@ -68,6 +78,11 @@ final class CurrencyForm
      * TODO cleanup and describe
      *
      * @param mixed $value
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function currencyList(string $name, $value = null, ?array $options = null): string
     {
@@ -90,6 +105,11 @@ final class CurrencyForm
      * TODO cleanup and describe
      *
      * @param mixed $value
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function currencyListEmpty(string $name, $value = null, ?array $options = null): string
     {

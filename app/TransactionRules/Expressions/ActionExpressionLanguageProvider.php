@@ -33,6 +33,11 @@ use Symfony\Component\ExpressionLanguage\ExpressionFunctionProviderInterface;
  */
 final class ActionExpressionLanguageProvider implements ExpressionFunctionProviderInterface
 {
+    /**
+     * Returns the extra functions available in rule action expressions.
+     *
+     * @return ExpressionFunction[] The functions "constant" and "constant2".
+     */
     #[Override]
     public function getFunctions(): array
     {

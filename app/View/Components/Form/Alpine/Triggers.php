@@ -35,6 +35,9 @@ final class Triggers extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $value Name of the Alpine.js property the triggers select is bound to with x-model.
+     * @param string $multiple "multiple" to allow several triggers to be selected, or an empty string for a single choice.
      */
     public function __construct(string $value, string $multiple = '')
     {
@@ -44,6 +47,8 @@ final class Triggers extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/form/alpine/triggers.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

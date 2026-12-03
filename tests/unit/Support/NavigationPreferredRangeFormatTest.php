@@ -43,6 +43,15 @@ final class NavigationPreferredRangeFormatTest extends TestCase
 {
     private Navigation $navigation;
 
+    /**
+     * Checks that preferredRangeFormat() returns the expected period identifier for a date range.
+     *
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
+     * @param string $expected The expected period identifier, such as "1M".
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('providePeriods')]
     public function testGivenStartAndEndDatesWhenCallPreferredRangeFormatThenReturnsTheExpectedFormatSuccessful(
         Carbon $start,
@@ -53,6 +62,11 @@ final class NavigationPreferredRangeFormatTest extends TestCase
         $this->assertSame($expected, $formatPeriod);
     }
 
+    /**
+     * Provides date ranges with the period identifier expected for each, such as "1D" or "1M".
+     *
+     * @return iterable<string, array{Carbon, Carbon, string >} The start, end and expected value, keyed by range length.
+     */
     public static function providePeriods(): iterable
     {
         yield '1 week' => [Carbon::now(), Carbon::now()->addWeek(), '1D'];

@@ -33,6 +33,8 @@ final class NodeGroup extends Node
 {
     /**
      * @param Node[] $nodes
+     *
+     * @param bool $prohibited True when the whole group was negated with "-".
      */
     public function __construct(
         private readonly array $nodes,

@@ -36,6 +36,8 @@ trait ChecksLogin
 {
     /**
      * Verify the request.
+     *
+     * @return bool True when the user is logged in and, if the request needs roles, has one of them (or the owner or full role) in the financial administration; false otherwise.
      */
     public function authorize(): bool
     {
@@ -76,6 +78,8 @@ trait ChecksLogin
      * Return the user group or NULL if none is set.
      * Will throw exception if invalid.
      * TODO duplicated in JSONAPI code.
+     *
+     * @return UserGroup|null The financial administration from the route, the user_group_id field or the user's current administration; null when it does not exist.
      */
     public function getUserGroup(): ?UserGroup
     {

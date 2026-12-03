@@ -45,11 +45,19 @@ final class AvailableBudgetCalculator
     private AvailableBudgetRepositoryInterface $abRepository;
     private BudgetLimitRepositoryInterface $blRepository;
 
+    /**
+     * Creates an empty calculator; set the user, currency and dates before use.
+     */
     public function __construct()
     {
         Log::debug('Created new AvailableBudgetCalculator');
     }
 
+    /**
+     * Creates or updates the available budgets for every view-range period between the start and end dates, for at most 40 years.
+     *
+     * @return void Nothing is returned.
+     */
     public function recalculateByRange(): void
     {
         Log::debug(sprintf('Now in recalculateByRange(%s, %s)', $this->start->format('Y-m-d'), $this->start->format('Y-m-d')));
@@ -85,26 +93,61 @@ final class AvailableBudgetCalculator
         }
     }
 
+    /**
+     * Sets whether missing available budgets are created.
+     *
+     * @param bool $create True to create available budgets that do not exist yet.
+     *
+     * @return void Nothing is returned.
+     */
     public function setCreate(bool $create): void
     {
         $this->create = $create;
     }
 
+    /**
+     * Sets the currency of the available budgets.
+     *
+     * @param TransactionCurrency $currency The currency to recalculate.
+     *
+     * @return void Nothing is returned.
+     */
     public function setCurrency(TransactionCurrency $currency): void
     {
         $this->currency = $currency;
     }
 
+    /**
+     * Sets the end of the date range.
+     *
+     * @param Carbon $end The last date to recalculate.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Sets the start of the date range.
+     *
+     * @param Carbon $start The first date to recalculate.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Sets the user whose available budgets are recalculated.
+     *
+     * @param User $user The owner of the available budgets.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user         = $user;

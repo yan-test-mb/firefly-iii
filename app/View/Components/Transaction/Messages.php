@@ -37,6 +37,8 @@ final class Messages extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/transaction/messages.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

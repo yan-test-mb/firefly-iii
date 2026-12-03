@@ -76,12 +76,22 @@ final class RecurringEnrichment implements EnrichmentInterface
     private User $user;
     private UserGroup $userGroup;
 
+    /**
+     * Stores the primary currency and whether amounts are converted to it.
+     */
     public function __construct()
     {
         $this->primaryCurrency  = Amount::getPrimaryCurrency();
         $this->convertToPrimary = Amount::convertToPrimary();
     }
 
+    /**
+     * Adds repetitions, transactions, currencies, notes, accounts and transaction meta data to each of the given recurring transactions.
+     *
+     * @param Collection<int, Recurrence> $collection The recurring transactions to enrich.
+     *
+     * @return Collection<int, Recurrence> The same recurring transactions, with the collected data added.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -100,6 +110,13 @@ final class RecurringEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Adds repetitions, transactions, currencies, notes, accounts and transaction meta data to a single recurring transaction.
+     *
+     * @param array|Model $model The recurring transaction to enrich, as a model or array.
+     *
+     * @return array|Model The same recurring transaction, with the collected data added.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -113,6 +130,10 @@ final class RecurringEnrichment implements EnrichmentInterface
     /**
      * Parse the repetition in a string that is user readable.
      * TODO duplicate with repository.
+     *
+     * @param RecurrenceRepetition $repetition The repetition to describe, with its type (daily, weekly, ndom, monthly or yearly), moment and skip.
+     *
+     * @return string A translated sentence such as "Every day" or "Every week on Monday".
      */
     public function getRepetitionDescription(RecurrenceRepetition $repetition): string
     {
@@ -172,6 +193,13 @@ final class RecurringEnrichment implements EnrichmentInterface
         return '';
     }
 
+    /**
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
+     *
+     * @param User $user The user who owns the recurring transactions.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
@@ -180,6 +208,13 @@ final class RecurringEnrichment implements EnrichmentInterface
         $this->getLanguage();
     }
 
+    /**
+     * Sets the financial administration whose data is used for the enrichment.
+     *
+     * @param UserGroup $userGroup The financial administration that holds the recurring transactions.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {

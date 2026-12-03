@@ -57,6 +57,10 @@ final class BudgetTransformer extends AbstractTransformer
 
     /**
      * Transform a budget.
+     *
+     * @param Budget $budget The budget to convert into its API representation.
+     *
+     * @return array The budget as an API array with the keys id, created_at, updated_at, active, name, order, notes, auto_budget_type, auto_budget_period, object_group_id, object_group_order, object_group_title, object_has_currency_setting, currency_*, primary_currency_*, auto_budget_amount, pc_auto_budget_amount, spent, pc_spent, links.
      */
     public function transform(Budget $budget): array
     {

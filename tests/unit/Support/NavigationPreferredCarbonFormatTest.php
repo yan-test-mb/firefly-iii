@@ -43,6 +43,15 @@ final class NavigationPreferredCarbonFormatTest extends TestCase
 {
     private Navigation $navigation;
 
+    /**
+     * Checks that preferredCarbonFormat() returns the expected Carbon date format for a date range.
+     *
+     * @param Carbon $start The start of the range.
+     * @param Carbon $end The end of the range.
+     * @param string $expected The expected Carbon date format, such as "Y-m".
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('providePeriods')]
     public function testGivenStartAndEndDatesWhenCallPreferredCarbonFormatThenReturnsTheExpectedFormatSuccessful(
         Carbon $start,
@@ -53,6 +62,11 @@ final class NavigationPreferredCarbonFormatTest extends TestCase
         $this->assertSame($expected, $carbonFormat);
     }
 
+    /**
+     * Provides date ranges of a week to years with the Carbon date format expected for each.
+     *
+     * @return iterable<string, array{Carbon, Carbon, string >} The start, end and expected value, keyed by range length.
+     */
     public static function providePeriods(): iterable
     {
         yield '1 week' => [Carbon::now(), Carbon::now()->addWeek(), 'Y-m-d'];

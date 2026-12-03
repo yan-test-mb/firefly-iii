@@ -41,11 +41,25 @@ readonly class CalculatorProvider
         $this->label = "{$this->periodicity->name} {$this->intervalProvider->label}";
     }
 
+    /**
+     * Creates a test case for a periodicity, interval and skip count.
+     *
+     * @param Periodicity $periodicity The periodicity to calculate with.
+     * @param IntervalProvider $interval The start date and expected date.
+     * @param int $skip The number of periods to skip.
+     *
+     * @return self The new test case.
+     */
     public static function from(Periodicity $periodicity, IntervalProvider $interval, int $skip = 0): self
     {
         return new self($interval, $periodicity, $skip);
     }
 
+    /**
+     * Provides test cases with a start date, a periodicity, a skip count and the expected next date.
+     *
+     * @return iterable<string, array{CalculatorProvider >} One calculator case per entry, keyed by its label.
+     */
     public static function providePeriodicityWithSkippedIntervals(): Generator
     {
         $intervals = [
@@ -120,11 +134,21 @@ readonly class CalculatorProvider
         }
     }
 
+    /**
+     * Returns the start date of the test case.
+     *
+     * @return Carbon The date the calculation starts from.
+     */
     public function epoch(): Carbon
     {
         return $this->intervalProvider->epoch;
     }
 
+    /**
+     * Returns the expected next date of the test case.
+     *
+     * @return Carbon The date the calculation should return.
+     */
     public function expected(): Carbon
     {
         return $this->intervalProvider->expected;

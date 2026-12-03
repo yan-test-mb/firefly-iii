@@ -44,6 +44,11 @@ final class GroupUpdateService
      *
      * @throws DuplicateTransactionException
      * @throws FireflyException
+     *
+     * @param TransactionGroup $transactionGroup The transaction group to update.
+     * @param array $data The new group values: group_title and a transactions list of journal data, where each entry with a transaction_journal_id updates that journal and one without it creates a new split.
+     *
+     * @return TransactionGroup The updated transaction group.
      */
     public function update(TransactionGroup $transactionGroup, array $data): TransactionGroup
     {

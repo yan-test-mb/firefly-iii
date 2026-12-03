@@ -36,6 +36,10 @@ final class CardHeaderWithMenu extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $cardTitle Translated title shown in the card header.
+     * @param string $route URL of the "create" link in the header menu; an empty string hides the menu.
+     * @param string $linkTitle Translated text of the "create" link; empty when there is no menu.
      */
     public function __construct(string $cardTitle, string $route, string $linkTitle)
     {
@@ -46,6 +50,8 @@ final class CardHeaderWithMenu extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/elements/card-header-with-menu.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

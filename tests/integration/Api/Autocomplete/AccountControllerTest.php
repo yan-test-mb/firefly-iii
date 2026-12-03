@@ -37,6 +37,8 @@ final class AccountControllerTest extends TestCase
 {
     /**
      * @covers \FireflyIII\Api\V1\Controllers\Autocomplete\AccountController
+     *
+     * @return void Nothing is returned.
      */
     public function testGivenAnUnauthenticatedRequestWhenCallingTheAccountsEndpointThenReturns401HttpCode(): void
     {

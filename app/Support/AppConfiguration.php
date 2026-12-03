@@ -39,6 +39,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class AppConfiguration
 {
+    /**
+     * Deletes a site-wide configuration value and forgets its cached value.
+     *
+     * @param string $name The configuration name, such as "single_user_mode".
+     *
+     * @return void Nothing is returned.
+     */
     public function delete(string $name): void
     {
         $fullName = 'ff3-config-'.$name;
@@ -52,6 +59,10 @@ final class AppConfiguration
      * @param null|bool|int|string $default
      *
      * @throws FireflyException
+     *
+     * @param string $name The configuration name, such as "single_user_mode".
+     *
+     * @return Configuration|null The configuration, stored with the default when it did not exist; null when it does not exist and the default is null. A FireflyException is thrown when the database cannot be read.
      */
     public function get(string $name, mixed $default = null): ?Configuration
     {
@@ -80,6 +91,13 @@ final class AppConfiguration
         return $this->set($name, $default);
     }
 
+    /**
+     * Finds the site-wide configuration values whose name starts with the given text.
+     *
+     * @param string $name The start of the configuration name.
+     *
+     * @return Collection<int, Configuration> The matching configuration values.
+     */
     public function getByPrefix(string $name): Collection
     {
         try {
@@ -92,6 +110,14 @@ final class AppConfiguration
         return $collection;
     }
 
+    /**
+     * Returns a site-wide configuration value with its value decrypted.
+     *
+     * @param string $name The configuration name, such as "single_user_mode".
+     * @param mixed $default The value to store and return when the configuration does not exist yet.
+     *
+     * @return Configuration|null The configuration with its decrypted value (left as is when it cannot be decrypted), or null when it does not exist and the default is null.
+     */
     public function getEncrypted(string $name, mixed $default = null): ?Configuration
     {
         $result = $this->get($name, $default);
@@ -115,6 +141,14 @@ final class AppConfiguration
         return $result;
     }
 
+    /**
+     * Returns a site-wide configuration value read from the database instead of the cache.
+     *
+     * @param string $name The configuration name, such as "single_user_mode".
+     * @param mixed $default The value to store and return when the configuration does not exist yet.
+     *
+     * @return Configuration|null The configuration, stored with the default when it did not exist; null when it does not exist and the default is null.
+     */
     public function getFresh(string $name, mixed $default = null): ?Configuration
     {
         $config = Configuration::query()->where('name', $name)->first(['id', 'name', 'data']);
@@ -129,6 +163,13 @@ final class AppConfiguration
         return $this->set($name, $default);
     }
 
+    /**
+     * Tells whether a site-wide configuration value exists.
+     *
+     * @param string $name The configuration name, such as "single_user_mode".
+     *
+     * @return bool True when exactly one configuration value has that name; false otherwise.
+     */
     public function hasSetting(string $name): bool
     {
         return 1 === Configuration::query()->where('name', $name)->count();
@@ -136,6 +177,10 @@ final class AppConfiguration
 
     /**
      * @param mixed $value
+     *
+     * @param string $name The configuration name, such as "single_user_mode".
+     *
+     * @return Configuration The stored configuration.
      */
     public function put(string $name, $value): Configuration
     {
@@ -144,6 +189,11 @@ final class AppConfiguration
 
     /**
      * @throws FireflyException
+     *
+     * @param string $name The configuration name, such as "single_user_mode".
+     * @param mixed $value The value to store.
+     *
+     * @return Configuration The stored configuration; an unsaved configuration holding the value when the database cannot be read.
      */
     public function set(string $name, mixed $value): Configuration
     {
@@ -174,6 +224,14 @@ final class AppConfiguration
         return $config;
     }
 
+    /**
+     * Encrypts and stores a site-wide configuration value.
+     *
+     * @param string $name The configuration name, such as "single_user_mode".
+     * @param mixed $value The value to encrypt and store.
+     *
+     * @return Configuration The stored configuration with the encrypted value; a FireflyException is thrown when encryption fails.
+     */
     public function setEncrypted(string $name, mixed $value): Configuration
     {
         try {

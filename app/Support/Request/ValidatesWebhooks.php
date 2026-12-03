@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
 
 trait ValidatesWebhooks
 {
+    /**
+     * Adds a check that runs after the other rules and rejects webhook triggers, responses and deliveries that do not fit together.
+     *
+     * @param Validator $validator The validator of the webhook request.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(static function (Validator $validator): void {

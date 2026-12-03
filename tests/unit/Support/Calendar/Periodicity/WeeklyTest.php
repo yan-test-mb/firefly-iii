@@ -40,11 +40,21 @@ use FireflyIII\Support\Calendar\Periodicity\Weekly;
  */
 final class WeeklyTest extends IntervalTestCase
 {
+    /**
+     * Returns the Weekly periodicity under test.
+     *
+     * @return Weekly A new instance of the periodicity.
+     */
     public static function factory(): Weekly
     {
         return new Weekly();
     }
 
+    /**
+     * Provides start dates with the expected next date, one week later.
+     *
+     * @return IntervalProvider[] The start dates with their expected next dates.
+     */
     public static function provideIntervals(): array
     {
         return [new IntervalProvider(Carbon::now(), Carbon::now()->addWeek()), new IntervalProvider(Carbon::parse('2023-01-31'), Carbon::parse('2023-02-07'))];

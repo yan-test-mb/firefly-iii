@@ -48,6 +48,11 @@ final class OAuthKeys
     private const string PRIVATE_KEY = 'oauth_private_key';
     private const string PUBLIC_KEY  = 'oauth_public_key';
 
+    /**
+     * Generates new OAuth (Passport) key files.
+     *
+     * @return void Nothing is returned.
+     */
     public static function generateKeys(): void
     {
         Log::debug('Will now run generateKeys()');
@@ -56,6 +61,11 @@ final class OAuthKeys
         Log::debug('Done with generateKeys()');
     }
 
+    /**
+     * Tells whether both OAuth key files exist on disk.
+     *
+     * @return bool True when the private and public key files exist; false otherwise.
+     */
     public static function hasKeyFiles(): bool
     {
         Log::debug('hasKeyFiles()');
@@ -73,6 +83,11 @@ final class OAuthKeys
         return $result;
     }
 
+    /**
+     * Tells whether both OAuth keys are stored in the database.
+     *
+     * @return bool True when both stored keys can be read and are not empty; false otherwise.
+     */
     public static function keysInDatabase(): bool
     {
         $privateKey = '';
@@ -115,6 +130,8 @@ final class OAuthKeys
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
      * @throws FilesystemException
+     *
+     * @return bool True when both keys were decrypted and written to the key files; false when a key is missing or cannot be decrypted.
      */
     public static function restoreKeysFromDB(): bool
     {
@@ -161,6 +178,11 @@ final class OAuthKeys
         return true;
     }
 
+    /**
+     * Stores the OAuth key files in the database, encrypted.
+     *
+     * @return void Nothing is returned.
+     */
     public static function storeKeysInDB(): void
     {
         $private        = Passport::keyPath('oauth-private.key');
@@ -184,6 +206,11 @@ final class OAuthKeys
         ));
     }
 
+    /**
+     * Makes sure OAuth keys exist: creates and stores them when there are none, or restores the key files from the database when only those are missing.
+     *
+     * @return void Nothing is returned.
+     */
     public static function verifyKeysRoutine(): void
     {
         if (!self::keysInDatabase() && !self::hasKeyFiles()) {

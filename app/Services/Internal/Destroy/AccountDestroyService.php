@@ -40,6 +40,14 @@ use stdClass;
  */
 final class AccountDestroyService
 {
+    /**
+     * Deletes an account with its opening balance and piggy banks, either moving its transactions and recurrences to another account or deleting them.
+     *
+     * @param Account $account The account to delete.
+     * @param Account|null $moveTo The account that takes over the deleted account's transactions and recurring transactions, or null to delete those as well.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(Account $account, ?Account $moveTo): void
     {
         // find and delete opening balance journal + opposing account
@@ -64,6 +72,14 @@ final class AccountDestroyService
         $account->delete();
     }
 
+    /**
+     * Moves every transaction of one account to another account and deletes journals that end up with both sides on the same account.
+     *
+     * @param Account $account The account whose transactions are moved away.
+     * @param Account $moveTo The account that receives the transactions.
+     *
+     * @return void Nothing is returned.
+     */
     public function moveTransactions(Account $account, Account $moveTo): void
     {
         Log::debug(sprintf('Move from account #%d to #%d', $account->id, $moveTo->id));

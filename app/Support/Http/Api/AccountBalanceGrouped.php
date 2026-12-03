@@ -50,6 +50,9 @@ final class AccountBalanceGrouped
     private TransactionCurrency $primary;
     private Carbon $start;
 
+    /**
+     * Creates the grouper with an exchange-rate converter for amounts in other currencies.
+     */
     public function __construct()
     {
         $this->converter = app(ExchangeRateConverter::class);
@@ -57,6 +60,8 @@ final class AccountBalanceGrouped
 
     /**
      * Convert the given input to a chart compatible array.
+     *
+     * @return array<int, array<string, mixed>> Two chart series per currency, "earned" and "spent", each with currency fields, period, start and end dates and entries keyed by period in the currency and in the primary currency.
      */
     public function convertToChartData(): array
     {
@@ -131,6 +136,8 @@ final class AccountBalanceGrouped
     /**
      * Group the given journals by currency and then by period.
      * If they are part of a set of accounts this basically means it's balance chart.
+     *
+     * @return void Nothing is returned.
      */
     public function groupByCurrencyAndPeriod(): void
     {
@@ -145,27 +152,62 @@ final class AccountBalanceGrouped
         $converter->summarize();
     }
 
+    /**
+     * Sets the accounts whose income and expenses are grouped.
+     *
+     * @param Collection<int, Account> $accounts The accounts to show in the chart.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccounts(Collection $accounts): void
     {
         $this->accountIds = $accounts->pluck('id')->toArray();
     }
 
+    /**
+     * Sets the end date of the chart.
+     *
+     * @param Carbon $end The last day of the chart.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Sets the transactions to group.
+     *
+     * @param array<int, array<string, mixed>> $journals Journal arrays from the group collector.
+     *
+     * @return void Nothing is returned.
+     */
     public function setJournals(array $journals): void
     {
         $this->journals = $journals;
     }
 
+    /**
+     * Sets the period length used to group the transactions.
+     *
+     * @param string $preferredRange The period, such as "1D", "1M" or "1Y".
+     *
+     * @return void Nothing is returned.
+     */
     public function setPreferredRange(string $preferredRange): void
     {
         $this->preferredRange = $preferredRange;
         $this->carbonFormat   = Navigation::preferredCarbonFormatByPeriod($preferredRange);
     }
 
+    /**
+     * Sets the primary currency that amounts are converted to.
+     *
+     * @param TransactionCurrency $primary The user's primary currency.
+     *
+     * @return void Nothing is returned.
+     */
     public function setPrimary(TransactionCurrency $primary): void
     {
         $this->primary                  = $primary;
@@ -185,6 +227,13 @@ final class AccountBalanceGrouped
         ];
     }
 
+    /**
+     * Sets the start date of the chart.
+     *
+     * @param Carbon $start The first day of the chart.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(Carbon $start): void
     {
         $this->start = $start;

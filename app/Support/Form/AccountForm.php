@@ -45,6 +45,12 @@ final class AccountForm
 
     /**
      * Grouped dropdown list of all accounts that are valid as the destination of a withdrawal.
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param mixed $value The value that is selected or filled in, or null to use old input.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function activeDepositDestinations(string $name, mixed $value = null, ?array $options = null): string
     {
@@ -66,6 +72,12 @@ final class AccountForm
 
     /**
      * Grouped dropdown list of all accounts that are valid as the destination of a withdrawal.
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param mixed $value The value that is selected or filled in, or null to use old input.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function activeWithdrawalDestinations(string $name, mixed $value = null, ?array $options = null): string
     {
@@ -90,6 +102,11 @@ final class AccountForm
      * Check list of asset accounts.
      *
      * @throws FireflyException
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function assetAccountCheckList(string $name, ?array $options = null): string
     {
@@ -134,6 +151,11 @@ final class AccountForm
      * Basic list of asset accounts.
      *
      * @param mixed $value
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function assetAccountList(string $name, $value = null, ?array $options = null): string
     {
@@ -147,6 +169,11 @@ final class AccountForm
      * Basic list of asset accounts.
      *
      * @param mixed $value
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function assetLiabilityMultiAccountList(string $name, $value = null, ?array $options = null): string
     {
@@ -166,6 +193,11 @@ final class AccountForm
      * Same list but all liabilities as well.
      *
      * @param mixed $value
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
      */
     public function longAccountList(string $name, $value = null, ?array $options = null): string
     {

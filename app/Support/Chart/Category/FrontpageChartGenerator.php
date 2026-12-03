@@ -52,6 +52,9 @@ final class FrontpageChartGenerator
 
     /**
      * FrontpageChartGenerator constructor.
+     *
+     * @param Carbon $start The first day of the chart.
+     * @param Carbon $end The last day of the chart.
      */
     public function __construct(
         private Carbon $start,
@@ -63,6 +66,11 @@ final class FrontpageChartGenerator
         $this->noCatRepos   = app(NoCategoryRepositoryInterface::class);
     }
 
+    /**
+     * Builds the front-page chart of expenses per category, including transactions without a category, sorted by amount.
+     *
+     * @return array<string, array<string, mixed>> One chart series per currency with the amount spent per category name.
+     */
     public function generate(): array
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

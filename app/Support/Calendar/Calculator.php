@@ -38,6 +38,13 @@ final class Calculator
     private static ?SplObjectStorage $intervalMap   = null;
     private static array                 $intervals = [];
 
+    /**
+     * Tells whether the calculator can work with a periodicity.
+     *
+     * @param Periodicity $periodicity The periodicity, such as monthly or yearly.
+     *
+     * @return bool True when the periodicity is supported; false otherwise.
+     */
     public function isAvailablePeriodicity(Periodicity $periodicity): bool
     {
         return $this->containsInterval($periodicity);
@@ -45,6 +52,12 @@ final class Calculator
 
     /**
      * @throws IntervalException
+     *
+     * @param Carbon $epoch The date to start from; it is not changed.
+     * @param Periodicity $periodicity The repeat period, such as monthly or yearly.
+     * @param int $skipInterval The number of periods to skip between repetitions; 0 moves one period.
+     *
+     * @return Carbon The next date in the series; an IntervalException is thrown for an unsupported periodicity.
      */
     public function nextDateByInterval(Carbon $epoch, Periodicity $periodicity, int $skipInterval = 0): Carbon
     {

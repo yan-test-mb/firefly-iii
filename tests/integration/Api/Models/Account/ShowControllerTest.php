@@ -42,6 +42,11 @@ final class ShowControllerTest extends TestCase
 
     private User $user;
 
+    /**
+     * Checks that the account list returns all five accounts.
+     *
+     * @return void Nothing is returned.
+     */
     public function testIndex(): void
     {
         $this->actingAs($this->user);
@@ -50,6 +55,11 @@ final class ShowControllerTest extends TestCase
         $response->assertJson(['meta' => ['pagination' => ['total' => 5]]]);
     }
 
+    /**
+     * Checks that filtering on type "asset" returns only the two asset accounts.
+     *
+     * @return void Nothing is returned.
+     */
     public function testIndexCanFilterOnAccountType(): void
     {
         $this->actingAs($this->user);
@@ -61,6 +71,11 @@ final class ShowControllerTest extends TestCase
         ]);
     }
 
+    /**
+     * Checks that an unknown account type is rejected with HTTP 422 and a validation error on type.
+     *
+     * @return void Nothing is returned.
+     */
     public function testIndexFailsOnUnknownAccountType(): void
     {
         $this->actingAs($this->user);

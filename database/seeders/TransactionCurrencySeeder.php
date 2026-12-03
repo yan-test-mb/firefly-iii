@@ -33,6 +33,11 @@ use PDOException;
  */
 final class TransactionCurrencySeeder extends Seeder
 {
+    /**
+     * Creates the default currencies, with EUR enabled, that do not exist yet.
+     *
+     * @return void Nothing is returned.
+     */
     public function run(): void
     {
         $currencies = [];

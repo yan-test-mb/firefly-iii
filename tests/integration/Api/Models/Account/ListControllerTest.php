@@ -44,6 +44,11 @@ final class ListControllerTest extends TestCase
     private User $user;
     private Account $account;
 
+    /**
+     * Checks that listing the attachments of an account returns both of its attachments on one page.
+     *
+     * @return void Nothing is returned.
+     */
     public function testIndex(): void
     {
         $this->actingAs($this->user);
@@ -52,6 +57,11 @@ final class ListControllerTest extends TestCase
         $response->assertJson(['meta' => ['pagination' => ['total' => 2, 'total_pages' => 1]]]);
     }
 
+    /**
+     * Checks that a limit of 1 spreads the two attachments of the account over two pages.
+     *
+     * @return void Nothing is returned.
+     */
     public function testIndexCanChangePageSize(): void
     {
         $this->actingAs($this->user);

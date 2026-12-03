@@ -48,6 +48,9 @@ final class ExchangeRateConverter
 
     private UserGroup $userGroup;
 
+    /**
+     * Creates the converter for the logged-in user's financial administration, if anyone is logged in.
+     */
     public function __construct()
     {
         if (auth()->check()) {
@@ -57,6 +60,13 @@ final class ExchangeRateConverter
 
     /**
      * @throws FireflyException
+     *
+     * @param TransactionCurrency $from The currency of the amount.
+     * @param TransactionCurrency $to The currency to convert to.
+     * @param Carbon $date The date whose exchange rate is used.
+     * @param string $amount The amount to convert.
+     *
+     * @return string The converted amount rounded to the decimal places of the target currency; the amount unchanged when exchange rates are disabled.
      */
     public function convert(TransactionCurrency $from, TransactionCurrency $to, Carbon $date, string $amount): string
     {
@@ -70,6 +80,11 @@ final class ExchangeRateConverter
         return Steam::bcround(bcmul($amount, $rate), $to->decimal_places);
     }
 
+    /**
+     * Tells whether exchange rates are used, by the enable_exchange_rates setting or because settings are ignored.
+     *
+     * @return bool True when amounts are converted; false otherwise.
+     */
     public function enabled(): bool
     {
         return false !== AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data || $this->ignoreSettings;
@@ -77,6 +92,12 @@ final class ExchangeRateConverter
 
     /**
      * @throws FireflyException
+     *
+     * @param TransactionCurrency $from The currency to convert from.
+     * @param TransactionCurrency $to The currency to convert to.
+     * @param Carbon $date The date whose exchange rate is used.
+     *
+     * @return string The exchange rate as a string; "1" when exchange rates are disabled, the currencies are the same or no rate is known.
      */
     public function getCurrencyRate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): string
     {
@@ -95,16 +116,35 @@ final class ExchangeRateConverter
         return '0' === $rate ? '1' : $rate;
     }
 
+    /**
+     * Makes the converter work even when exchange rates are disabled in the settings.
+     *
+     * @param bool $ignoreSettings True to convert regardless of the enable_exchange_rates setting.
+     *
+     * @return void Nothing is returned.
+     */
     public function setIgnoreSettings(bool $ignoreSettings): void
     {
         $this->ignoreSettings = $ignoreSettings;
     }
 
+    /**
+     * Sets the financial administration whose exchange rates are used.
+     *
+     * @param UserGroup $userGroup The financial administration.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;
     }
 
+    /**
+     * Logs how many database queries the converter ran; does nothing when exchange rates are disabled.
+     *
+     * @return void Nothing is returned.
+     */
     public function summarize(): void
     {
         if (false === $this->enabled()) {

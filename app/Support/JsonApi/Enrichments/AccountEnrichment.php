@@ -89,6 +89,10 @@ final class AccountEnrichment implements EnrichmentInterface
     #[Override]
     /**
      * Do the actual enrichment.
+     *
+     * @param Collection<int, Account> $collection The accounts to enrich.
+     *
+     * @return Collection<int, Account> The same accounts, with the collected data added.
      */
     public function enrich(Collection $collection): Collection
     {
@@ -111,6 +115,13 @@ final class AccountEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Adds account types, meta data, notes, last activity, location, opening balance, object group and balances to a single account.
+     *
+     * @param array|Model $model The account to enrich, as a model or array.
+     *
+     * @return Account|array The same account, with the collected data added.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): Account|array
     {
@@ -121,6 +132,11 @@ final class AccountEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Returns the date for which the accounts' current balances are reported.
+     *
+     * @return Carbon The set balance date, or the current time when none was set.
+     */
     public function getDate(): Carbon
     {
         if (!$this->date instanceof Carbon) {
@@ -130,6 +146,13 @@ final class AccountEnrichment implements EnrichmentInterface
         return $this->date;
     }
 
+    /**
+     * Sets the date for which the accounts' current balances are reported; the time is moved to the end of that day.
+     *
+     * @param Carbon|null $date The balance date, or null to use the current time.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDate(?Carbon $date): void
     {
         if ($date instanceof Carbon) {
@@ -139,21 +162,49 @@ final class AccountEnrichment implements EnrichmentInterface
         $this->date = $date;
     }
 
+    /**
+     * Sets the end of the period used for amounts in the enrichment.
+     *
+     * @param Carbon|null $end The end date of the period, or null for no end date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(?Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Sets how the enriched accounts are sorted on fields that are not database columns.
+     *
+     * @param array $sort List of [field, direction] pairs, where direction is "asc" or "desc".
+     *
+     * @return void Nothing is returned.
+     */
     public function setSort(array $sort): void
     {
         $this->sort = $sort;
     }
 
+    /**
+     * Sets the start of the period used for amounts in the enrichment.
+     *
+     * @param Carbon|null $start The start date of the period, or null for no start date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(?Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
+     *
+     * @param User $user The user who owns the accounts.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
@@ -161,6 +212,13 @@ final class AccountEnrichment implements EnrichmentInterface
         $this->userGroup = $user->userGroup;
     }
 
+    /**
+     * Sets the financial administration whose data is used for the enrichment.
+     *
+     * @param UserGroup $userGroup The financial administration that holds the accounts.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {

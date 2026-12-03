@@ -34,6 +34,15 @@ use Illuminate\Support\Facades\Log;
  */
 trait BillServiceTrait
 {
+    /**
+     * Renames the subscription in every "link to bill" rule action of the subscription's owner after the subscription is renamed.
+     *
+     * @param Bill $bill The subscription that was renamed.
+     * @param string $oldName The subscription's previous name, as used in the rule actions.
+     * @param string $newName The subscription's new name to store in those rule actions.
+     *
+     * @return void Nothing is returned.
+     */
     public function updateBillActions(Bill $bill, string $oldName, string $newName): void
     {
         if ($oldName === $newName) {
@@ -50,6 +59,14 @@ trait BillServiceTrait
         }
     }
 
+    /**
+     * Sets the subscription's notes, or deletes them when the note is empty.
+     *
+     * @param Bill $bill The subscription whose notes are changed.
+     * @param string $note The new note text; an empty string deletes the notes.
+     *
+     * @return bool Always true.
+     */
     public function updateNote(Bill $bill, string $note): bool
     {
         if ('' === $note) {

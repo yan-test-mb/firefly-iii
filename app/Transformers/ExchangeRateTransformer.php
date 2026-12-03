@@ -31,6 +31,10 @@ final class ExchangeRateTransformer extends AbstractTransformer
 {
     /**
      * This method collects meta-data for one or all accounts in the transformer's collection.
+     *
+     * @param Collection $objects The exchange rates about to be transformed.
+     *
+     * @return Collection The same exchange rates, unchanged; no extra data is collected.
      */
     public function collectMetaData(Collection $objects): Collection
     {
@@ -39,6 +43,10 @@ final class ExchangeRateTransformer extends AbstractTransformer
 
     /**
      * Transform the account.
+     *
+     * @param CurrencyExchangeRate $rate The currency exchange rate to convert into its API representation.
+     *
+     * @return array The currency exchange rate as an API array with the keys id, created_at, updated_at, from_currency_*, to_currency_*, rate, date, links.
      */
     public function transform(CurrencyExchangeRate $rate): array
     {

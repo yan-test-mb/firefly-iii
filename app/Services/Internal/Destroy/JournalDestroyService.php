@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class JournalDestroyService
 {
+    /**
+     * Deletes a transaction journal with its transactions, meta data, links and notes, and deletes its group when the group becomes empty.
+     *
+     * @param TransactionJournal $journal The transaction journal to delete.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(TransactionJournal $journal): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

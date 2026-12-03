@@ -87,6 +87,11 @@ final class ActionExpression
     private readonly bool $isExpression;
     private readonly ?SyntaxError $validationError;
 
+    /**
+     * Parses and validates a rule action value, which is an expression when it starts with "=".
+     *
+     * @param string $expr The action value as entered in the rule.
+     */
     public function __construct(
         private readonly string $expr
     ) {
@@ -96,6 +101,13 @@ final class ActionExpression
         $this->validationError    = $this->validate();
     }
 
+    /**
+     * Calculates the value of the rule action for a journal.
+     *
+     * @param array<string, mixed> $journal The journal array from the group collector, whose fields can be used in the expression.
+     *
+     * @return string The result of the expression, or the action value unchanged when it is not an expression.
+     */
     public function evaluate(array $journal): string
     {
         if (!$this->isExpression) {
@@ -105,11 +117,21 @@ final class ActionExpression
         return $this->evaluateExpression(substr($this->expr, 1), $journal);
     }
 
+    /**
+     * Returns the syntax error found when the expression was parsed.
+     *
+     * @return SyntaxError|null The syntax error, or null when the expression is valid or no expression was used.
+     */
     public function getValidationError(): ?SyntaxError
     {
         return $this->validationError;
     }
 
+    /**
+     * Tells whether the action value parsed without errors.
+     *
+     * @return bool True when there is no syntax error; false otherwise.
+     */
     public function isValid(): bool
     {
         return !$this->validationError instanceof SyntaxError;

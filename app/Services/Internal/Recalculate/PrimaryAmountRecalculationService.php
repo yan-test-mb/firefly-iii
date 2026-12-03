@@ -55,11 +55,19 @@ final class PrimaryAmountRecalculationService
 {
     private Carbon $date;
 
+    /**
+     * Sets the start date for recalculating transactions to 1 January 1970, so all transactions are included.
+     */
     public function __construct()
     {
         $this->date = Carbon::createFromDate(1970, 1, 1);
     }
 
+    /**
+     * Clears and recalculates the primary-currency amounts of accounts, piggy banks, budgets, subscriptions and transactions in every financial administration; does nothing when exchange rates are disabled.
+     *
+     * @return void Nothing is returned.
+     */
     public function recalculate(): void
     {
         if (false === AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data) {
@@ -81,6 +89,13 @@ final class PrimaryAmountRecalculationService
         }
     }
 
+    /**
+     * Recalculates the primary-currency amounts of accounts, piggy banks, budgets, available budgets, subscriptions and transactions in one financial administration.
+     *
+     * @param UserGroup $userGroup The financial administration whose amounts are recalculated in its primary currency.
+     *
+     * @return void Nothing is returned.
+     */
     public function recalculateForGroup(UserGroup $userGroup): void
     {
         Log::debug(sprintf('Now recalculating primary amounts for user group #%d', $userGroup->id));
@@ -96,6 +111,14 @@ final class PrimaryAmountRecalculationService
         $this->calculateTransactions($userGroup, $currency);
     }
 
+    /**
+     * Recalculates primary-currency amounts in one financial administration for objects in the given currency; does nothing when that currency is the primary currency.
+     *
+     * @param UserGroup $userGroup The financial administration whose amounts are recalculated.
+     * @param TransactionCurrency $limitCurrency The currency whose objects are recalculated, for example after its exchange rates changed.
+     *
+     * @return void Nothing is returned.
+     */
     public function recalculateForGroupAndCurrency(UserGroup $userGroup, TransactionCurrency $limitCurrency): void
     {
         // do a check with the group's currency so we can skip some stuff.
@@ -114,6 +137,13 @@ final class PrimaryAmountRecalculationService
         $this->calculateTransactionsForCurrency($userGroup, $currency, $limitCurrency);
     }
 
+    /**
+     * Sets the date from which transactions and budget limits are recalculated.
+     *
+     * @param Carbon|null $date The earliest transaction or budget limit date to recalculate.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDate(?Carbon $date): void
     {
         $this->date = $date;

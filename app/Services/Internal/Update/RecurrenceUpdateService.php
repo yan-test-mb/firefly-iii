@@ -52,6 +52,11 @@ final class RecurrenceUpdateService
      * TODO if the user updates the type, the accounts must be validated again.
      *
      * @throws FireflyException
+     *
+     * @param Recurrence $recurrence The recurring transaction to update.
+     * @param array $data The new values: a recurrence array (title, description, first_date, repeat_until, nr_of_repetitions, apply_rules, active, notes), a repetitions list and a transactions list.
+     *
+     * @return Recurrence The updated recurring transaction.
      */
     public function update(Recurrence $recurrence, array $data): Recurrence
     {

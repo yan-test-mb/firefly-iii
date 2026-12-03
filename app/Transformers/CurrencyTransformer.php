@@ -33,6 +33,10 @@ final class CurrencyTransformer extends AbstractTransformer
 {
     /**
      * Transform the currency.
+     *
+     * @param TransactionCurrency $currency The transaction currency to convert into its API representation.
+     *
+     * @return array The transaction currency as an API array with the keys id, created_at, updated_at, native, default, primary, enabled, name, code, symbol, decimal_places, links.
      */
     public function transform(TransactionCurrency $currency): array
     {

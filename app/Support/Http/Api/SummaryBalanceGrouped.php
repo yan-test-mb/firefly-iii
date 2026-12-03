@@ -39,11 +39,19 @@ final class SummaryBalanceGrouped
     private TransactionCurrency $default;
     private array $keys       = [self::SUM];
 
+    /**
+     * Creates the grouper with a currency repository to look up currencies.
+     */
     public function __construct()
     {
         $this->currencyRepository = app(CurrencyRepositoryInterface::class);
     }
 
+    /**
+     * Returns the grouped amounts, per key and per currency, for the summary API.
+     *
+     * @return array<int, array<string, string>> Entries with key (such as "spent-in-pc" or "earned-in-EUR"), value and currency fields: first the totals in the primary currency, then per currency.
+     */
     public function groupData(): array
     {
         Log::debug('Now going to group data.');
@@ -97,6 +105,14 @@ final class SummaryBalanceGrouped
         return $return;
     }
 
+    /**
+     * Adds the amounts of a set of transactions to the totals for one key, per currency and converted to the primary currency.
+     *
+     * @param string $key The kind of amounts: "income", "expense" or "sum"; income amounts are made positive.
+     * @param array<int, array<string, mixed>> $journals Journal arrays from the group collector with amount, currency_id and date.
+     *
+     * @return void Nothing is returned.
+     */
     public function groupTransactions(string $key, array $journals): void
     {
         Log::debug(sprintf('Created new ExchangeRateConverter in %s', __METHOD__));
@@ -133,6 +149,13 @@ final class SummaryBalanceGrouped
         $converter->summarize();
     }
 
+    /**
+     * Sets the primary currency that amounts are converted to.
+     *
+     * @param TransactionCurrency $default The user's primary currency.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDefault(TransactionCurrency $default): void
     {
         $this->default = $default;

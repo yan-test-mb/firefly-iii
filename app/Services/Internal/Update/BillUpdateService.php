@@ -43,6 +43,14 @@ final class BillUpdateService
 
     protected User $user;
 
+    /**
+     * Updates a subscription (bill), including its currency, order, notes and object group.
+     *
+     * @param Bill $bill The subscription to update.
+     * @param array $data The new subscription values, such as name, amount_min, amount_max, date, end_date, extension_date, repeat_freq, skip, active, currency_id or currency_code, notes and object group; missing keys keep their current value.
+     *
+     * @return Bill The updated subscription.
+     */
     public function update(Bill $bill, array $data): Bill
     {
         $this->user = $bill->user;

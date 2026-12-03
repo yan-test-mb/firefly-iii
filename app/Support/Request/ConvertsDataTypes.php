@@ -98,6 +98,11 @@ trait ConvertsDataTypes
     /**
      * Abstract method that always exists in the Request classes that use this
      * trait, OR a stub needs to be added by any other class that uses this train.
+     *
+     * @param string $key The name of the request field.
+     * @param mixed $default The value returned when the field is missing.
+     *
+     * @return mixed The value of the request field, or the default.
      */
     abstract public function get(string $key, mixed $default = null): mixed;
 
@@ -111,6 +116,13 @@ trait ConvertsDataTypes
      */
     abstract public function has($key);
 
+    /**
+     * Cleans an IBAN like clearString() and removes all spaces.
+     *
+     * @param string|null $string The IBAN as submitted, or null.
+     *
+     * @return string|null The IBAN without whitespace or control characters, or null for null.
+     */
     public function clearIban(?string $string): ?string
     {
         $string = $this->clearString($string);
@@ -118,6 +130,13 @@ trait ConvertsDataTypes
         return Steam::filterSpaces($string);
     }
 
+    /**
+     * Cleans a single-line text value: removes control characters, tabs and line breaks and trims it.
+     *
+     * @param string|null $string The text as submitted, or null.
+     *
+     * @return string|null The cleaned text, an empty string for an empty string, or null for null.
+     */
     public function clearString(?string $string): ?string
     {
         $string = $this->clearStringKeepNewlines($string);
@@ -135,6 +154,13 @@ trait ConvertsDataTypes
         return trim($string);
     }
 
+    /**
+     * Cleans a text value: replaces control and invisible characters with spaces, removes stacked diacritics and trims it, keeping line breaks.
+     *
+     * @param string|null $string The text as submitted, or null.
+     *
+     * @return string|null The cleaned text, an empty string for an empty string, or null for null.
+     */
     public function clearStringKeepNewlines(?string $string): ?string
     {
         if (null === $string) {
@@ -151,6 +177,14 @@ trait ConvertsDataTypes
         return trim($string);
     }
 
+    /**
+     * Reads the filter query parameters that are allowed for a model.
+     *
+     * @param string $field The name of the query parameter, such as "filter".
+     * @param string $class The model class, used to look up the allowed filter fields.
+     *
+     * @return array<string, string> Allowed filter fields with their trimmed values of up to 50 characters; empty when there are none.
+     */
     public function convertFilterParameters(string $field, string $class): array
     {
         $parameter       = request()->query->all($field);
@@ -170,6 +204,13 @@ trait ConvertsDataTypes
         return $return;
     }
 
+    /**
+     * Reads a request field as an IBAN without spaces.
+     *
+     * @param string $field The name of the request field.
+     *
+     * @return string The cleaned IBAN, or an empty string when the field is missing.
+     */
     public function convertIban(string $field): string
     {
         return Steam::filterSpaces($this->convertString($field));
@@ -177,12 +218,24 @@ trait ConvertsDataTypes
 
     /**
      * Return integer value.
+     *
+     * @param string $field The name of the request field.
+     *
+     * @return int The field value cast to an integer; 0 when it is missing.
      */
     public function convertInteger(string $field): int
     {
         return (int) $this->get($field);
     }
 
+    /**
+     * Reads a comma-separated sort query parameter, where a leading "-" means descending.
+     *
+     * @param string $field The name of the query parameter, such as "sort".
+     * @param string $class The model class the sorting is for.
+     *
+     * @return array<int, array{0: string, 1: string >} Pairs of field name and direction ("asc" or "desc"); empty when the parameter is missing.
+     */
     public function convertSortParameters(string $field, string $class): array
     {
         // assume this all works, because the validator would have caught any errors.
@@ -207,6 +260,11 @@ trait ConvertsDataTypes
 
     /**
      * Return string value.
+     *
+     * @param string $field The name of the request field.
+     * @param string $default The value returned when the field is not a single value.
+     *
+     * @return string The cleaned single-line text; "true" for a boolean true.
      */
     public function convertString(string $field, string $default = ''): string
     {
@@ -225,6 +283,8 @@ trait ConvertsDataTypes
      * TODO duplicate, see SelectTransactionsRequest
      *
      * Validate list of accounts. This one is for V2 endpoints, so it searches for groups, not users.
+     *
+     * @return Collection<int, Account> The accounts of the user's financial administration whose IDs are in the "accounts" field; unknown IDs are skipped.
      */
     public function getAccountList(): Collection
     {
@@ -254,6 +314,10 @@ trait ConvertsDataTypes
 
     /**
      * Return string value with newlines.
+     *
+     * @param string $field The name of the request field.
+     *
+     * @return string The cleaned text with line breaks kept, or an empty string when the field is not a single value.
      */
     public function stringWithNewlines(string $field): string
     {

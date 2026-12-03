@@ -43,6 +43,16 @@ final class BillDateCalculatorTest extends TestCase
 
     /**
      * Stupid long method names I'm not going to do that.
+     *
+     * @param Carbon $earliest The first date of the range.
+     * @param Carbon $latest The last date of the range.
+     * @param Carbon $billStart The date the subscription started.
+     * @param string $period The repeat frequency, such as "monthly".
+     * @param int $skip The number of periods skipped between payments.
+     * @param Carbon|null $lastPaid The date the subscription was last paid, or null.
+     * @param string[] $expected The expected pay dates as "Y-m-d" strings.
+     *
+     * @return void Nothing is returned.
      */
     #[DataProvider('provideDates')]
     public function testGivenSomeDataItWorks(
@@ -58,6 +68,11 @@ final class BillDateCalculatorTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
+    /**
+     * Provides date ranges, subscription start dates, frequencies and skip counts with the expected pay dates.
+     *
+     * @return iterable<string, array> The getPayDates() arguments followed by the expected "Y-m-d" dates, keyed by case name.
+     */
     public static function provideDates(): iterable
     {
         // Carbon $earliest, Carbon $latest, Carbon $billStart, string $period, int $skip, ?Carbon $lastPaid

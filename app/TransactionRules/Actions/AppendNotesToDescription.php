@@ -45,11 +45,20 @@ final class AppendNotesToDescription implements ActionInterface
 
     /**
      * TriggerInterface constructor.
+     *
+     * @param RuleAction $action The rule action being executed; its value (for example a tag, budget or account name) is what gets applied to the journal.
      */
     public function __construct(
         private RuleAction $action
     ) {}
 
+    /**
+     * Appends the journal's notes, after a space, to its description.
+     *
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
+     *
+     * @return bool True when the description was updated; false when the journal does not belong to the user or its notes are empty.
+     */
     #[Override]
     public function actOnArray(array $journal): bool
     {
@@ -89,6 +98,11 @@ final class AppendNotesToDescription implements ActionInterface
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $key Name of the request field; ignored.
+     * @param mixed $default Fallback value; ignored.
+     *
+     * @return mixed Always null.
      */
     #[Override]
     public function get(string $key, mixed $default = null): mixed
@@ -98,6 +112,10 @@ final class AppendNotesToDescription implements ActionInterface
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param mixed $key Name of the request field; ignored.
+     *
+     * @return mixed Always null.
      */
     #[Override]
     public function has(mixed $key): mixed

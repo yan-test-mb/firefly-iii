@@ -60,12 +60,22 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     private array       $subscriptionIds = [];
     private User $user;
 
+    /**
+     * Stores the primary currency and whether amounts are converted to it.
+     */
     public function __construct()
     {
         $this->convertToPrimary = Amount::convertToPrimary();
         $this->primaryCurrency  = Amount::getPrimaryCurrency();
     }
 
+    /**
+     * Adds notes, object group, paid dates and expected pay dates in the set period to each of the given subscriptions.
+     *
+     * @param Collection<int, Bill> $collection The subscriptions to enrich.
+     *
+     * @return Collection<int, Bill> The same subscriptions, with the collected data added.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -145,6 +155,13 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         return $collection;
     }
 
+    /**
+     * Adds notes, object group, paid dates and expected pay dates in the set period to a single subscription.
+     *
+     * @param array|Model $model The subscription to enrich, as a model or array.
+     *
+     * @return array|Model The same subscription, with the collected data added.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -155,22 +172,50 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Sets the end of the period for which paid and expected pay dates are collected.
+     *
+     * @param Carbon|null $end The end date of the period, or null for no end date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(?Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Sets the start of the period for which paid and expected pay dates are collected.
+     *
+     * @param Carbon|null $start The start date of the period, or null for no start date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(?Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Sets the user, and that user's financial administration, whose data is used for the enrichment.
+     *
+     * @param User $user The user who owns the subscriptions.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
         $this->user = $user;
     }
 
+    /**
+     * Sets the financial administration whose data is used for the enrichment.
+     *
+     * @param UserGroup $userGroup The financial administration that holds the subscriptions.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void {}
 

@@ -36,6 +36,10 @@ final class PreferenceTransformer extends AbstractTransformer
 {
     /**
      * Transform the preference
+     *
+     * @param Preference $preference The preference to convert into its API representation.
+     *
+     * @return array The preference as an API array with the keys id, created_at, updated_at, user_group_id, name, data.
      */
     public function transform(Preference $preference): array
     {

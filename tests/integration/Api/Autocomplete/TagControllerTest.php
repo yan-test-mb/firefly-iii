@@ -41,6 +41,11 @@ final class TagControllerTest extends TestCase
      */
     use RefreshDatabase;
 
+    /**
+     * Checks that the tags autocomplete endpoint returns HTTP 200 for a logged-in user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testAuthenticatedCall(): void
     {
         // act as a user
@@ -52,6 +57,11 @@ final class TagControllerTest extends TestCase
         $response->assertHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Checks that the endpoint returns all five tags created for the user.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItems(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -66,6 +76,11 @@ final class TagControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name', 'tag']]);
     }
 
+    /**
+     * Checks that a limit of 3 returns only three of five tags.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItemsLimited(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -81,6 +96,11 @@ final class TagControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name', 'tag']]);
     }
 
+    /**
+     * Checks that searching 20 tags for "Tag 1" returns the 11 whose names start with it.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItemsLots(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -96,6 +116,11 @@ final class TagControllerTest extends TestCase
         $response->assertJsonMissing(['name' => 'Tag 2']);
     }
 
+    /**
+     * Checks that the tags autocomplete endpoint returns HTTP 401 with an "Unauthenticated." JSON message when nobody is logged in.
+     *
+     * @return void Nothing is returned.
+     */
     public function testUnauthenticatedCall(): void
     {
         // test API

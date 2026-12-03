@@ -31,6 +31,13 @@ use FireflyIII\Models\TransactionCurrency;
  */
 final class CurrencyDestroyService
 {
+    /**
+     * Deletes a currency.
+     *
+     * @param TransactionCurrency $currency The currency to delete.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(TransactionCurrency $currency): void
     {
         $currency->delete();

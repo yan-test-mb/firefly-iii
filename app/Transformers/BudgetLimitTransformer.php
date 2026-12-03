@@ -42,6 +42,9 @@ final class BudgetLimitTransformer extends AbstractTransformer
     protected bool $convertToPrimary;
     protected TransactionCurrency $primaryCurrency;
 
+    /**
+     * Stores the user's primary currency and whether amounts should be converted to it.
+     */
     public function __construct()
     {
         $this->primaryCurrency  = Amount::getPrimaryCurrency();
@@ -50,6 +53,10 @@ final class BudgetLimitTransformer extends AbstractTransformer
 
     /**
      * Include Budget
+     *
+     * @param BudgetLimit $limit The budget limit whose budget should be included.
+     *
+     * @return Item The budget of the limit, enriched for the requested start and end dates, as a JSON:API "budgets" resource item.
      */
     public function includeBudget(BudgetLimit $limit): Item
     {
@@ -66,6 +73,10 @@ final class BudgetLimitTransformer extends AbstractTransformer
 
     /**
      * Transform the note.
+     *
+     * @param BudgetLimit $budgetLimit The budget limit to convert into its API representation.
+     *
+     * @return array The budget limit as an API array with the keys id, created_at, updated_at, start, end, budget_id, object_has_currency_setting, currency_*, primary_currency_*, amount, pc_amount, period, spent, pc_spent, notes, links.
      */
     public function transform(BudgetLimit $budgetLimit): array
     {

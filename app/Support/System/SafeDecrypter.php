@@ -42,6 +42,10 @@ final class SafeDecrypter
 {
     /**
      * @throws DecryptException
+     *
+     * @param mixed $payload The encrypted value; a DecryptException is thrown when it is not a string.
+     *
+     * @return mixed The decrypted value, unserialized when it was serialized; false for a serialized false.
      */
     public static function decrypt(mixed $payload): mixed
     {
@@ -67,6 +71,10 @@ final class SafeDecrypter
 
     /**
      * @throws DecryptException
+     *
+     * @param mixed $payload The encrypted value.
+     *
+     * @return string The decrypted text; a DecryptException is thrown when the decrypted value is not a string.
      */
     public static function decryptString(mixed $payload): string
     {
@@ -80,6 +88,10 @@ final class SafeDecrypter
 
     /**
      * @throws DecryptException
+     *
+     * @param mixed $payload The encrypted value.
+     *
+     * @return mixed The decrypted value, of any type.
      */
     public static function decryptValue(mixed $payload): mixed
     {

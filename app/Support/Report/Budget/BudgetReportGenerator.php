@@ -67,6 +67,8 @@ final class BudgetReportGenerator
 
     /**
      * Returns the data necessary for the "account per budget" block on the budget report.
+     *
+     * @return void Nothing is returned.
      */
     public function accountPerBudget(): void
     {
@@ -88,6 +90,8 @@ final class BudgetReportGenerator
     /**
      * Generates the data necessary to create the card that displays
      * the budget overview in the general report.
+     *
+     * @return void Nothing is returned.
      */
     public function general(): void
     {
@@ -98,31 +102,71 @@ final class BudgetReportGenerator
         $this->percentageReport();
     }
 
+    /**
+     * Returns the budget report built by the other methods of this class.
+     *
+     * @return array<int|string, mixed> Spending per account and currency keyed by account ID, "budgets" with each budget's limits and spent and budgeted percentages, and "sums" with totals per currency.
+     */
     public function getReport(): array
     {
         return $this->report;
     }
 
+    /**
+     * Sets the accounts the report covers.
+     *
+     * @param Collection<int, Account> $accounts The asset accounts to report on.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccounts(Collection $accounts): void
     {
         $this->accounts = $accounts;
     }
 
+    /**
+     * Sets the budgets the report covers.
+     *
+     * @param Collection<int, Budget> $budgets The budgets to report on.
+     *
+     * @return void Nothing is returned.
+     */
     public function setBudgets(Collection $budgets): void
     {
         $this->budgets = $budgets;
     }
 
+    /**
+     * Sets the last day of the report.
+     *
+     * @param Carbon $end The end date of the report.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Sets the first day of the report.
+     *
+     * @param Carbon $start The start date of the report.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Sets the user whose budgets are reported, and passes the user to the repositories.
+     *
+     * @param User $user The user who owns the budgets.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->repository->setUser($user);

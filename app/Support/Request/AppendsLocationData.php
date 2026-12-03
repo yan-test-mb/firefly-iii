@@ -68,6 +68,14 @@ trait AppendsLocationData
      */
     abstract public function routeIs(...$patterns);
 
+    /**
+     * Copies the location of a stored transaction into the data array when it should be stored and is valid.
+     *
+     * @param array $information The submitted transaction data with store_location, longitude, latitude and zoom_level.
+     * @param array $return The data array that the location fields are added to.
+     *
+     * @return array The data array with store_location and, when the location is valid, longitude, latitude and zoom_level.
+     */
     public function addFromromTransactionStore(array $information, array $return): array
     {
         $return['store_location'] = false;

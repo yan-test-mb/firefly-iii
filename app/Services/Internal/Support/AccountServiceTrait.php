@@ -57,6 +57,13 @@ trait AccountServiceTrait
 {
     protected AccountRepositoryInterface $accountRepository;
 
+    /**
+     * Normalises an IBAN and checks that it is valid.
+     *
+     * @param string|null $iban The IBAN to check, possibly with spaces, or null.
+     *
+     * @return string|null The IBAN without spaces when it is valid; null when it is null or not a valid IBAN.
+     */
     public function filterIban(?string $iban): ?string
     {
         if (null === $iban) {
@@ -76,6 +83,10 @@ trait AccountServiceTrait
 
     /**
      * Returns true if the data in the array is submitted but empty.
+     *
+     * @param array $data Account data that may hold the opening_balance and opening_balance_date keys.
+     *
+     * @return bool True when either the opening balance or its date is present but empty, meaning the opening balance should be removed; false when neither key is present or both are filled in.
      */
     public function isEmptyOBData(array $data): bool
     {
@@ -98,6 +109,11 @@ trait AccountServiceTrait
      * @SuppressWarnings("PHPMD.NPathComplexity")
      *
      * TODO this method treats expense accounts and liabilities the same way (tries to save interest)
+     *
+     * @param Account $account The account whose meta data is stored.
+     * @param array $data Account data keyed by meta field name (such as account_role, account_number, BIC, cc_type and include_net_worth); fields that are missing or null are skipped, and only asset accounts keep a role.
+     *
+     * @return void Nothing is returned.
      */
     public function updateMetaData(Account $account, array $data): void
     {
@@ -155,6 +171,14 @@ trait AccountServiceTrait
         }
     }
 
+    /**
+     * Sets the account's notes, or deletes them when the note is empty.
+     *
+     * @param Account $account The account whose notes are changed.
+     * @param string $note The new note text; an empty string deletes the notes.
+     *
+     * @return bool Always true.
+     */
     public function updateNote(Account $account, string $note): bool
     {
         $dbNote       = $account->notes()->first();
@@ -175,6 +199,10 @@ trait AccountServiceTrait
 
     /**
      * Verify if array contains valid data to possibly store or update the opening balance.
+     *
+     * @param array $data Account data with the opening_balance amount and the opening_balance_date as a Carbon date.
+     *
+     * @return bool True when a non-zero opening balance and a date are both given; false otherwise.
      */
     public function validOBData(array $data): bool
     {

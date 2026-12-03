@@ -33,6 +33,9 @@ final class Boxes extends Component
 {
     /**
      * Create a new component instance.
+     *
+     * @param Carbon $start First day of the dashboard period the summary boxes cover.
+     * @param Carbon $end Last day of the dashboard period the summary boxes cover.
      */
     public function __construct(
         public Carbon $start,
@@ -41,6 +44,8 @@ final class Boxes extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/dashboard/boxes.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

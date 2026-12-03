@@ -34,6 +34,8 @@ final class TransactionTypeIcon extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $type Transaction type name (for example "Withdrawal" or "Deposit") that selects the icon.
      */
     public function __construct(string $type)
     {
@@ -42,6 +44,8 @@ final class TransactionTypeIcon extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/elements/transaction-type-icon.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

@@ -44,6 +44,10 @@ final class ActionFactory
      * to "Groceries". Any transaction journal then fed to this object will have its category changed.
      *
      * @throws FireflyException
+     *
+     * @param RuleAction $action The rule action to run.
+     *
+     * @return ActionInterface The action object for the rule action's type, created with the rule action.
      */
     public static function getAction(RuleAction $action): ActionInterface
     {
@@ -59,6 +63,10 @@ final class ActionFactory
      * (SetCategory) using the configuration (firefly.php).
      *
      * @throws FireflyException
+     *
+     * @param string $actionType The rule action type, such as "set_category".
+     *
+     * @return string The class name of that action; a FireflyException is thrown when the type or class does not exist.
      */
     public static function getActionClass(string $actionType): string
     {

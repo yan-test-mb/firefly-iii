@@ -35,6 +35,15 @@ final class RuleForm
 {
     use FormSupport;
 
+    /**
+     * Renders a select field with all of the user's rule groups.
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param mixed $value The value that is selected or filled in, or null to use old input.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
+     */
     public function ruleGroupList(string $name, mixed $value = null, ?array $options = null): string
     {
         /** @var RuleGroupRepositoryInterface $groupRepos */
@@ -52,6 +61,15 @@ final class RuleForm
         return $this->select($name, $array, $value, $options);
     }
 
+    /**
+     * Renders a select field with a "(none)" choice and the user's rule groups, leaving out the rule group set as "hidden" in the options.
+     *
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param mixed $value The value that is selected or filled in, or null to use old input.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
+     *
+     * @return string The HTML of the form field.
+     */
     public function ruleGroupListWithEmpty(string $name, mixed $value = null, ?array $options = null): string
     {
         $options ??= [];

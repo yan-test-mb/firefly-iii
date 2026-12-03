@@ -51,6 +51,11 @@ final class CategoryReportGenerator
         $this->noCatRepository = app(NoCategoryRepositoryInterface::class);
     }
 
+    /**
+     * Returns the category report built by operations().
+     *
+     * @return array<string, array> "categories" with the sum, spent and earned amounts per category and currency, and "sums" with those totals per currency.
+     */
     public function getReport(): array
     {
         return $this->report;
@@ -59,6 +64,8 @@ final class CategoryReportGenerator
     /**
      * Generate the array required to show the overview of categories on the
      * default report.
+     *
+     * @return void Nothing is returned.
      */
     public function operations(): void
     {
@@ -80,21 +87,49 @@ final class CategoryReportGenerator
         }
     }
 
+    /**
+     * Sets the accounts the report covers.
+     *
+     * @param Collection<int, Account> $accounts The asset accounts to report on.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccounts(Collection $accounts): void
     {
         $this->accounts = $accounts;
     }
 
+    /**
+     * Sets the last day of the report.
+     *
+     * @param Carbon $end The end date of the report.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Sets the first day of the report.
+     *
+     * @param Carbon $start The start date of the report.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Sets the user whose categories are reported, and passes the user to the repository.
+     *
+     * @param User $user The user who owns the categories.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->noCatRepository->setUser($user);

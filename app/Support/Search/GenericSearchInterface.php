@@ -31,5 +31,10 @@ use Illuminate\Support\Collection;
  */
 interface GenericSearchInterface
 {
+    /**
+     * Runs the search with the parameters set before.
+     *
+     * @return Collection The objects that match the search.
+     */
     public function search(): Collection;
 }

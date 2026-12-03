@@ -29,6 +29,9 @@ use Override;
 
 final class Preferences extends Facade
 {
+    /**
+     * Creates the facade for the Preferences service.
+     */
     public function __construct()
     {
         Log::warning('Hi there');

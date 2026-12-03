@@ -34,6 +34,11 @@ use PDOException;
  */
 final class TransactionTypeSeeder extends Seeder
 {
+    /**
+     * Creates every transaction type that does not exist yet.
+     *
+     * @return void Nothing is returned.
+     */
     public function run(): void
     {
         /** @var TransactionTypeEnum $type */

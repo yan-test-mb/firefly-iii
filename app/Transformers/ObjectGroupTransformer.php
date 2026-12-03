@@ -44,6 +44,10 @@ final class ObjectGroupTransformer extends AbstractTransformer
 
     /**
      * Transform the account.
+     *
+     * @param ObjectGroup $objectGroup The object group to convert into its API representation.
+     *
+     * @return array The object group as an API array with the keys id, created_at, updated_at, title, order, links.
      */
     public function transform(ObjectGroup $objectGroup): array
     {

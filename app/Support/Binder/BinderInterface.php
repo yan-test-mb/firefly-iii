@@ -32,6 +32,9 @@ interface BinderInterface
 {
     /**
      * @return mixed
+     *
+     * @param string $value Route segment from the URL that the binder turns into an object.
+     * @param Route $route The matched route; not used.
      */
     public static function routeBinder(string $value, Route $route);
 }

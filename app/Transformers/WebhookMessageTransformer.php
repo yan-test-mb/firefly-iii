@@ -37,6 +37,10 @@ final class WebhookMessageTransformer extends AbstractTransformer
 {
     /**
      * Transform the preference
+     *
+     * @param WebhookMessage $message The webhook message to convert into its API representation.
+     *
+     * @return array The webhook message as an API array with the keys id, created_at, updated_at, sent, errored, webhook_id, uuid, message.
      */
     public function transform(WebhookMessage $message): array
     {

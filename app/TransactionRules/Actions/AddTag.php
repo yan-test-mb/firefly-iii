@@ -41,11 +41,20 @@ final class AddTag implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
+     *
+     * @param RuleAction $action The rule action being executed; its value (for example a tag, budget or account name) is what gets applied to the journal.
      */
     public function __construct(
         private readonly RuleAction $action
     ) {}
 
+    /**
+     * Adds the tag named in the action value to the journal, creating the tag when it does not exist yet.
+     *
+     * @param array $journal The transaction journal to change, as an array from the group collector (keys such as transaction_journal_id, transaction_group_id, user_id and description).
+     *
+     * @return bool True when the tag was linked to the journal; false for opening balances, liability credits and invalid types, when the tag cannot be found or created, or when the journal already has the tag.
+     */
     #[Override]
     public function actOnArray(array $journal): bool
     {

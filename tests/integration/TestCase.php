@@ -44,6 +44,11 @@ abstract class TestCase extends BaseTestCase
 
     protected $seed                = true;
 
+    /**
+     * Provides the view-range identifiers to test with.
+     *
+     * @return array<string, array{string >} Identifiers such as "1D", "1W" and "1Y", keyed by a readable name.
+     */
     public function dateRangeProvider(): array
     {
         return [

@@ -36,6 +36,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class TransactionGroupDestroyService
 {
+    /**
+     * Deletes a transaction group with all its journals and fires the events that announce the deletion and send webhooks.
+     *
+     * @param TransactionGroup $transactionGroup The transaction group to delete.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(TransactionGroup $transactionGroup): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

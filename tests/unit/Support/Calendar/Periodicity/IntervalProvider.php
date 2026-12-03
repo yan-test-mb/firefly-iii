@@ -30,6 +30,12 @@ readonly class IntervalProvider
 {
     public string $label;
 
+    /**
+     * Holds a start date and the expected next date, with a label for the test name.
+     *
+     * @param Carbon $epoch The date the calculation starts from.
+     * @param Carbon $expected The date the calculation should return.
+     */
     public function __construct(
         public Carbon $epoch,
         public Carbon $expected

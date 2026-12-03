@@ -78,6 +78,13 @@ final class TransactionGroupTransformer extends AbstractTransformer
         $this->metaDateFields = ['interest_date', 'book_date', 'process_date', 'due_date', 'payment_date', 'invoice_date', '_internal_previous_date'];
     }
 
+    /**
+     * Converts a transaction group array from the group collector into its API representation.
+     *
+     * @param array $group The transaction group as an array from the group collector, with its journals under 'transactions'.
+     *
+     * @return array The transaction group as an API array with the keys id, created_at, updated_at, user, user_group, group_title, transactions, links.
+     */
     public function transform(array $group): array
     {
         $data  = new NullArrayObject($group);
@@ -97,6 +104,10 @@ final class TransactionGroupTransformer extends AbstractTransformer
 
     /**
      * @throws FireflyException
+     *
+     * @param TransactionGroup $group The transaction group model with its transaction journals.
+     *
+     * @return array The transaction group as an API array with the keys id, created_at, updated_at, user, group_title, transactions and links; a FireflyException is thrown when a journal is broken.
      */
     public function transformObject(TransactionGroup $group): array
     {

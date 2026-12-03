@@ -40,6 +40,11 @@ final class AccountControllerTest extends TestCase
 
     private ?User $user = null;
 
+    /**
+     * Checks that the account overview chart returns HTTP 200 for January 2024.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGetOverviewChart(): void
     {
         $this->actingAs($this->user);
@@ -48,6 +53,11 @@ final class AccountControllerTest extends TestCase
         $response->assertOk();
     }
 
+    /**
+     * Checks that the account overview chart returns HTTP 422 when the start and end dates are missing.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGetOverviewChartFails(): void
     {
         $this->actingAs($this->user);

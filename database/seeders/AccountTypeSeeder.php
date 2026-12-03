@@ -34,6 +34,11 @@ use PDOException;
  */
 final class AccountTypeSeeder extends Seeder
 {
+    /**
+     * Creates every account type that does not exist yet.
+     *
+     * @return void Nothing is returned.
+     */
     public function run(): void
     {
         foreach (AccountTypeEnum::cases() as $type) {

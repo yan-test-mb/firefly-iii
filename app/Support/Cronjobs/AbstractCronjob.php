@@ -50,19 +50,45 @@ abstract class AbstractCronjob
         $this->date  = today(config('app.timezone'));
     }
 
+    /**
+     * Runs the job and records whether it fired, succeeded or failed, with a message.
+     *
+     * @return void Nothing is returned.
+     */
     abstract public function fire(): void;
 
+    /**
+     * Sets the date the job runs for.
+     *
+     * @param Carbon $date The date to use; it is copied.
+     *
+     * @return void Nothing is returned.
+     */
     final public function setDate(Carbon $date): void
     {
         $newDate    = clone $date;
         $this->date = $newDate;
     }
 
+    /**
+     * Sets whether the job runs even when it ran less than 12 hours ago.
+     *
+     * @param bool $force True to run the job anyway.
+     *
+     * @return void Nothing is returned.
+     */
     final public function setForce(bool $force): void
     {
         $this->force = $force;
     }
 
+    /**
+     * Sets the users the job runs for.
+     *
+     * @param Collection<int, User> $users The users whose data is processed.
+     *
+     * @return void Nothing is returned.
+     */
     final public function setUsers(Collection $users): void
     {
         $this->users = $users;

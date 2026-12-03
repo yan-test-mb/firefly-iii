@@ -45,6 +45,10 @@ final class PiggyBankTransformer extends AbstractTransformer
 
     /**
      * Transform the piggy bank.
+     *
+     * @param PiggyBank $piggyBank The piggy bank to convert into its API representation.
+     *
+     * @return array The piggy bank as an API array with the keys id, created_at, updated_at, name, percentage, start_date, target_date, order, active, notes, object_group_id, object_group_order, object_group_title, accounts, object_has_currency_setting, currency_*, primary_currency_*, target_amount, pc_target_amount, current_amount, pc_current_amount, left_to_save, pc_left_to_save, save_per_month, pc_save_per_month, links.
      */
     public function transform(PiggyBank $piggyBank): array
     {

@@ -37,6 +37,9 @@ final class PwndVerifierV2 implements Verifier
 {
     /**
      * Verify the given password against (some) service.
+     *
+     * @param string $password The password to check; only the first five characters of its SHA-1 hash are sent.
+     * @return bool False when the password appears in the Have I Been Pwned breach list; true when it does not or when the service cannot be reached.
      */
     #[Override]
     public function validPassword(#[SensitiveParameter] string $password): bool

@@ -69,11 +69,23 @@ final class AccountValidator
         $this->accountRepository = app(AccountRepositoryInterface::class);
     }
 
+    /**
+     * Returns the source account found by validateSource().
+     *
+     * @return Account|null The source account, or null when none was found.
+     */
     public function getSource(): ?Account
     {
         return $this->source;
     }
 
+    /**
+     * Sets the destination account found during validation.
+     *
+     * @param Account|null $account The destination account, or null.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDestination(?Account $account): void
     {
         if (!$account instanceof Account) {
@@ -85,6 +97,13 @@ final class AccountValidator
         $this->destination = $account;
     }
 
+    /**
+     * Sets the source account found during validation.
+     *
+     * @param Account|null $account The source account, or null.
+     *
+     * @return void Nothing is returned.
+     */
     public function setSource(?Account $account): void
     {
         if (!$account instanceof Account) {
@@ -96,22 +115,50 @@ final class AccountValidator
         $this->source = $account;
     }
 
+    /**
+     * Sets the transaction type that decides which accounts are valid.
+     *
+     * @param string $transactionType The type, such as "withdrawal" or "transfer"; the first letter is capitalised.
+     *
+     * @return void Nothing is returned.
+     */
     public function setTransactionType(string $transactionType): void
     {
         Log::debug(sprintf('Transaction type for validator is now "%s".', ucfirst($transactionType)));
         $this->transactionType = ucfirst($transactionType);
     }
 
+    /**
+     * Sets the user whose accounts are searched.
+     *
+     * @param User $user The owner of the accounts.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->accountRepository->setUser($user);
     }
 
+    /**
+     * Sets the financial administration whose accounts are searched.
+     *
+     * @param UserGroup $userGroup The financial administration.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->accountRepository->setUserGroup($userGroup);
     }
 
+    /**
+     * Checks the destination account of a transaction for the transaction type.
+     *
+     * @param array<string, mixed> $array The submitted account fields, such as id, name, iban and number.
+     *
+     * @return bool True when the destination is valid; false otherwise, with the reason in destError (also when no source was validated first).
+     */
     public function validateDestination(array $array): bool
     {
         Log::debug('Now in AccountValidator::validateDestination()', $array);
@@ -165,6 +212,13 @@ final class AccountValidator
         return $result;
     }
 
+    /**
+     * Checks the source account of a transaction for the transaction type.
+     *
+     * @param array<string, mixed> $array The submitted account fields, such as id, name, iban and number.
+     *
+     * @return bool True when the source is valid; false otherwise, with the reason in sourceError.
+     */
     public function validateSource(array $array): bool
     {
         Log::debug('Now in AccountValidator::validateSource()', $array);

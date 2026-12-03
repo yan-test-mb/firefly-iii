@@ -38,6 +38,11 @@ final class TagList implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Route segment from the URL: comma-separated tag names or tag IDs, or "allTags" for every tag.
+     * @param Route $route The matched route; not used.
+     *
+     * @return Collection<int, Tag> The user's tags matching those names or IDs (or all of them); a 404 is thrown when none match or nobody is logged in.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Collection

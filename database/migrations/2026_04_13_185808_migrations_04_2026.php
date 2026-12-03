@@ -30,11 +30,15 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     /**
      * Reverse the migrations.
+     *
+     * @return void Nothing is returned.
      */
     public function down(): void {}
 
     /**
      * Run the migrations.
+     *
+     * @return void Nothing is returned.
      */
     public function up(): void
     {

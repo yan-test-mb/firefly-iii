@@ -49,6 +49,13 @@ final class QueryParser implements QueryParserInterface
     private array $chrArray     = [];
     private int   $count        = 0;
 
+    /**
+     * Parses a search query into words, operators and bracketed subqueries.
+     *
+     * @param string $query The search query to parse; it is first converted to valid UTF-8.
+     *
+     * @return NodeGroup The parsed query as a group of nodes.
+     */
     #[Override]
     public function parse(string $query): NodeGroup
     {

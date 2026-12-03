@@ -36,6 +36,10 @@ final class EmptyPage extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $route URL of the "create" button; an empty string hides the button.
+     * @param string $objectType Object subtype used in the translation keys (for example "asset" or "default").
+     * @param string $type Object kind used in the translation keys, such as "budgets", "tags" or "accounts".
      */
     public function __construct(string $route, string $objectType, string $type)
     {
@@ -46,6 +50,8 @@ final class EmptyPage extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/empty-page.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

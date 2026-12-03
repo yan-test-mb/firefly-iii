@@ -72,6 +72,11 @@ final class EitherConfigKey
      * @throws NotFoundHttpException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $value Route segment from the URL: the name of a static or dynamic configuration value.
+     * @param Route $route The matched route; not used.
+     *
+     * @return string The same key when it is an accepted static or dynamic configuration key; otherwise a 404 is thrown.
      */
     public static function routeBinder(string $value, Route $route): string
     {

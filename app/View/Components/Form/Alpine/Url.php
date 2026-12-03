@@ -34,6 +34,8 @@ final class Url extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $value Name of the Alpine.js property the URL input is bound to with x-model.
      */
     public function __construct(string $value)
     {
@@ -42,6 +44,8 @@ final class Url extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/form/alpine/url.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

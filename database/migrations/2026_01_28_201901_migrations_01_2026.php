@@ -34,9 +34,16 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     /**
      * Reverse the migrations.
+     *
+     * @return void Nothing is returned.
      */
     public function down(): void {}
 
+    /**
+     * Adds indexes to the transactions, tag_transaction_journal and transaction_journals tables, skipping indexes that cannot be created.
+     *
+     * @return void Nothing is returned.
+     */
     public function up(): void
     {
         try {

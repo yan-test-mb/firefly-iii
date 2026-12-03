@@ -37,6 +37,8 @@ final class Split extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/transaction/split.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

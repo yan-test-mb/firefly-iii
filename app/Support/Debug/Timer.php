@@ -36,6 +36,11 @@ final class Timer
         // Private constructor to prevent direct instantiation.
     }
 
+    /**
+     * Returns the shared timer, creating it the first time.
+     *
+     * @return self The single Timer instance.
+     */
     public static function getInstance(): self
     {
         if (!self::$instance instanceof self) {
@@ -45,11 +50,25 @@ final class Timer
         return self::$instance;
     }
 
+    /**
+     * Starts measuring time under a title.
+     *
+     * @param string $title The name of the measurement.
+     *
+     * @return void Nothing is returned.
+     */
     public function start(string $title): void
     {
         $this->times[$title] = microtime(true);
     }
 
+    /**
+     * Stops a measurement and logs how long it took.
+     *
+     * @param string $title The name used when the measurement was started.
+     *
+     * @return void Nothing is returned.
+     */
     public function stop(string $title): void
     {
         $start = $this->times[$title] ?? 0;

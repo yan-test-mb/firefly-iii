@@ -37,6 +37,10 @@ final class JournalsAudit extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param array $journals Journals of the account in the audit period, as arrays with amounts, dates and linked budget, category and bill IDs.
+     * @param array $auditData Audit report data keyed by account ID; each entry holds the currency and the journals.
+     * @param Account $account Account the audit table is for.
      */
     public function __construct(array $journals, array $auditData, Account $account)
     {
@@ -47,6 +51,8 @@ final class JournalsAudit extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The components/report/partial/journals-audit.blade.php view that renders this component.
      */
     #[Override]
     public function render(): View

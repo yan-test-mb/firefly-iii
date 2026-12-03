@@ -46,6 +46,10 @@ final class CategoryTransformer extends AbstractTransformer
 
     /**
      * Convert category.
+     *
+     * @param Category $category The category to convert into its API representation.
+     *
+     * @return array The category as an API array with the keys id, created_at, updated_at, name, color, notes, last_activity, object_group_id, object_group_title, object_group_order, object_has_currency_setting, primary_currency_*, spent, pc_spent, earned, pc_earned, transferred, pc_transferred, links.
      */
     public function transform(Category $category): array
     {

@@ -29,6 +29,12 @@ namespace FireflyIII\Support\Search\QueryParser;
  */
 final class StringNode extends Node
 {
+    /**
+     * Creates a node for a plain search word or quoted phrase.
+     *
+     * @param string $value The word or phrase.
+     * @param bool $prohibited True when the word was negated with "-".
+     */
     public function __construct(
         private readonly string $value,
         bool $prohibited = false
@@ -36,6 +42,11 @@ final class StringNode extends Node
         $this->prohibited = $prohibited;
     }
 
+    /**
+     * Returns the word or phrase of this node.
+     *
+     * @return string The word or phrase, without the quotes.
+     */
     public function getValue(): string
     {
         return $this->value;
