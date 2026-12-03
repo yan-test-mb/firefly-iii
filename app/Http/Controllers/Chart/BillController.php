@@ -51,6 +51,10 @@ final class BillController extends Controller
 
     /**
      * Shows all bills and whether or not they've been paid this month (pie chart).
+     *
+     * @param BillRepositoryInterface $repository Bill repository used to fetch active bills and paid/unpaid totals.
+     *
+     * @return JsonResponse JSON pie chart dataset showing paid versus unpaid bill totals for the current session period.
      */
     public function frontpage(BillRepositoryInterface $repository): JsonResponse
     {
@@ -96,6 +100,10 @@ final class BillController extends Controller
      * Shows overview for a single bill.
      *
      * @throws FireflyException
+     *
+     * @param Bill $bill Bill model whose matched transaction amounts are plotted over time.
+     *
+     * @return JsonResponse JSON bar/line chart dataset of matched transactions and min/max bounds for the bill.
      */
     public function single(Bill $bill): JsonResponse
     {

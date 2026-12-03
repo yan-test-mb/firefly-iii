@@ -54,6 +54,13 @@ final class EditController extends Controller
         });
     }
 
+    /**
+     * Display the edit form for an existing webhook.
+     *
+     * @param Webhook $webhook Webhook model to edit.
+     *
+     * @return Factory|View Rendered webhooks.edit view.
+     */
     public function index(Webhook $webhook): Factory|View
     {
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {

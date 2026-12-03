@@ -64,6 +64,8 @@ final class DeleteController extends Controller
      * Delete account screen.
      *
      * @return Factory|RedirectResponse|View
+     *
+     * @param Account $account Account model to display the delete confirmation page for.
      */
     public function delete(Account $account): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -85,6 +87,11 @@ final class DeleteController extends Controller
 
     /**
      * Delete the account.
+     *
+     * @param Request $request Incoming HTTP request optionally containing a moveAccountBeforeDelete target account ID.
+     * @param Account $account Account model to delete.
+     *
+     * @return RedirectResponse Redirect back to the previous account index URL after deleting the account.
      */
     public function destroy(Request $request, Account $account): RedirectResponse
     {

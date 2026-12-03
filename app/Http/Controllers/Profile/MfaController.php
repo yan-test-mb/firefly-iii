@@ -81,6 +81,13 @@ final class MfaController extends Controller
         $this->middleware(IsDemoUser::class)->except(['index']);
     }
 
+    /**
+     * Display the MFA backup codes introduction page.
+     *
+     * @param Request $request Incoming HTTP request.
+     *
+     * @return Factory|RedirectResponse|View Rendered profile.mfa.backup-codes-intro view, or redirect to profile.index when MFA is unavailable.
+     */
     public function backupCodes(Request $request): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
@@ -98,6 +105,13 @@ final class MfaController extends Controller
         return view('profile.mfa.backup-codes-intro');
     }
 
+    /**
+     * Generate and display a new set of MFA recovery backup codes.
+     *
+     * @param ExistingTokenFormRequest $request Validated request confirming the current password and MFA code.
+     *
+     * @return RedirectResponse|View Rendered backup codes view with newly generated recovery codes, or redirect to profile.index.
+     */
     public function backupCodesPost(ExistingTokenFormRequest $request): RedirectResponse|View
     {
         if (!$this->internalAuth) {
@@ -127,6 +141,13 @@ final class MfaController extends Controller
         return view('profile.mfa.backup-codes-post')->with(['codes' => $codes]);
     }
 
+    /**
+     * Display the form to disable multi-factor authentication.
+     *
+     * @param Request $request Incoming HTTP request.
+     *
+     * @return Factory|RedirectResponse|View Rendered profile.mfa.disable-mfa view, or redirect to profile.index if MFA is not enabled.
+     */
     public function disableMFA(Request $request): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {
@@ -148,6 +169,10 @@ final class MfaController extends Controller
 
     /**
      * Delete 2FA routine.
+     *
+     * @param ExistingTokenFormRequest $request Validated request confirming the current password and existing MFA code.
+     *
+     * @return RedirectResponse Redirect to profile.index after clearing the user's MFA secret.
      */
     public function disableMFAPost(ExistingTokenFormRequest $request): RedirectResponse
     {
@@ -184,6 +209,10 @@ final class MfaController extends Controller
 
     /**
      * Enable 2FA screen.
+     *
+     * @param Request $request Incoming HTTP request.
+     *
+     * @return RedirectResponse|View Rendered profile.mfa.enable-mfa view with QR code and secret, or redirect to profile.index.
      */
     public function enableMFA(Request $request): RedirectResponse|View
     {
@@ -219,6 +248,10 @@ final class MfaController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param TokenFormRequest $request Validated request confirming the password and initial MFA verification code.
+     *
+     * @return RedirectResponse Redirect to backup codes on success, or back to profile/MFA index on error.
      */
     public function enableMFAPost(TokenFormRequest $request): RedirectResponse
     {
@@ -273,6 +306,11 @@ final class MfaController extends Controller
         return redirect(route('profile.mfa.backup-codes'));
     }
 
+    /**
+     * Display the user's multi-factor authentication management page.
+     *
+     * @return Factory|RedirectResponse|View Rendered profile.mfa.index view, or redirect to profile.index if MFA is not allowed.
+     */
     public function index(): Factory|RedirectResponse|View
     {
         if (!$this->internalAuth) {

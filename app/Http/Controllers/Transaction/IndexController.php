@@ -74,6 +74,11 @@ final class IndexController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request carrying pagination parameters.
+     * @param string $objectType Transaction type slug ("withdrawal", "deposit", "transfers", or "all").
+     * @param Carbon|null $start Inclusive period start date, or null to use the session range.
+     * @param Carbon|null $end Inclusive period end date, or null to use the session range.
      */
     public function index(Request $request, string $objectType, ?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -148,6 +153,9 @@ final class IndexController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request carrying pagination parameters.
+     * @param string $objectType Transaction type slug ("withdrawal", "deposit", "transfers", or "all").
      */
     public function indexAll(Request $request, string $objectType): Factory|\Illuminate\Contracts\View\View
     {

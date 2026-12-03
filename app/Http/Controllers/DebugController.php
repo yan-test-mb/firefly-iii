@@ -78,6 +78,11 @@ final class DebugController extends Controller
         $this->middleware(IsDemoUser::class)->except(['displayError']);
     }
 
+    /**
+     * Render the internal API testing page.
+     *
+     * @return View Rendered test.api-test view.
+     */
     public function apiTest(): View
     {
         return view('test.api-test');
@@ -87,6 +92,8 @@ final class DebugController extends Controller
      * Show all possible errors.
      *
      * @throws FireflyException
+     *
+     * @return void
      */
     public function displayError(): void
     {
@@ -106,6 +113,10 @@ final class DebugController extends Controller
      * Clear log and session.
      *
      * @throws FireflyException
+     *
+     * @param Request $request Incoming HTTP request triggering a cache and session flush.
+     *
+     * @return View Rendered flush view confirming caches were cleared.
      */
     public function flush(Request $request): View
     {
@@ -172,6 +183,13 @@ final class DebugController extends Controller
         return view('debug', ['table' => $table, 'now' => $now, 'logContent' => $logContent]);
     }
 
+    /**
+     * Dump all registered application routes to stdout and terminate.
+     *
+     * @param Request $request Incoming HTTP request.
+     *
+     * @return never Never returns; terminates execution after printing routes.
+     */
     public function routes(Request $request): never
     {
         if (!auth()->user()->hasRole('owner')) {
@@ -271,6 +289,10 @@ final class DebugController extends Controller
 
     /**
      * Flash all types of messages.
+     *
+     * @param Request $request Incoming HTTP request triggering sample session flash messages.
+     *
+     * @return RedirectResponse Redirect to the home page with test flash notifications attached.
      */
     public function testFlash(Request $request): RedirectResponse
     {

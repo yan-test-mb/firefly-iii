@@ -48,6 +48,8 @@ final class TwoFactorController extends Controller
 {
     /**
      * What to do if 2FA lost?
+     *
+     * @return Factory|View Rendered auth.lost-two-factor view with instructions for recovering a lost 2FA device.
      */
     public function lostTwoFactor(): Factory|View
     {
@@ -62,6 +64,10 @@ final class TwoFactorController extends Controller
     /**
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request containing the submitted 2FA verification code.
+     *
+     * @return RedirectResponse Redirect to the home route after validating the MFA token or flashing an error.
      */
     public function submitMFA(Request $request): RedirectResponse
     {

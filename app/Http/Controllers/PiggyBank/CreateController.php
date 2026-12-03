@@ -66,6 +66,8 @@ final class CreateController extends Controller
      * Create a piggy bank.
      *
      * @return Factory|View
+     *
+     * @param Request $request Incoming HTTP request used to store the return URL and prefill defaults.
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -92,6 +94,8 @@ final class CreateController extends Controller
      * @return RedirectResponse
      *
      * @throws FireflyException
+     *
+     * @param PiggyBankStoreRequest $request Validated piggy bank creation request containing name, target, accounts, and dates.
      */
     public function store(PiggyBankStoreRequest $request)
     {

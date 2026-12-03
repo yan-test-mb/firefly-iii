@@ -65,6 +65,9 @@ final class EditController extends Controller
      * Edit a category.
      *
      * @return Factory|View
+     *
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param Category $category Category model to edit.
      */
     public function edit(Request $request, Category $category): Factory|\Illuminate\Contracts\View\View
     {
@@ -87,6 +90,11 @@ final class EditController extends Controller
 
     /**
      * Update category.
+     *
+     * @param CategoryFormRequest $request Validated category update request containing updated name, notes, and object group.
+     * @param Category $category Category model to update.
+     *
+     * @return RedirectResponse Redirect back to the edit page or previous URL after updating the category.
      */
     public function update(CategoryFormRequest $request, Category $category): RedirectResponse
     {

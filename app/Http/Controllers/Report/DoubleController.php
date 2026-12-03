@@ -66,6 +66,11 @@ final class DoubleController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $doubles Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function avgExpenses(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {
@@ -117,6 +122,11 @@ final class DoubleController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $doubles Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function avgIncome(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {
@@ -168,6 +178,11 @@ final class DoubleController extends Controller
      * @return Factory|View
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $double Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function operations(Collection $accounts, Collection $double, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -282,6 +297,11 @@ final class DoubleController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $double Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function operationsPerAsset(Collection $accounts, Collection $double, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -379,6 +399,11 @@ final class DoubleController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $doubles Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function topExpenses(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {
@@ -429,6 +454,11 @@ final class DoubleController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $doubles Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function topIncome(Collection $accounts, Collection $doubles, Carbon $start, Carbon $end)
     {

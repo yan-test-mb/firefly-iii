@@ -70,6 +70,11 @@ final class InstallController extends Controller
         'firefly-iii:verify-security-alerts' => [],
     ];
 
+    /**
+     * Display the web installer/upgrade page or redirect home when already installed.
+     *
+     * @return Factory|RedirectResponse|View Rendered install.index view when installation/upgrade is needed, otherwise redirect to home.
+     */
     public function index(): Factory|RedirectResponse|View
     {
         Log::debug('Now in installer index.');
@@ -83,6 +88,13 @@ final class InstallController extends Controller
         return response()->redirectToRoute('home');
     }
 
+    /**
+     * Execute an allowed Artisan installation or upgrade step via AJAX.
+     *
+     * @param Request $request Incoming HTTP request naming the installation command to run.
+     *
+     * @return JsonResponse JSON response containing command output and status, or HTTP 403 when disallowed.
+     */
     public function runCommand(Request $request): JsonResponse
     {
         // return response()->json([], 403);

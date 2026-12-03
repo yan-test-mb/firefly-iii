@@ -66,6 +66,11 @@ final class SelectController extends Controller
 
     /**
      * Execute the given rule on a set of existing transactions.
+     *
+     * @param SelectTransactionsRequest $request Validated request specifying accounts and date range to run the rule against.
+     * @param Rule $rule Rule model to execute on matching transactions.
+     *
+     * @return RedirectResponse Redirect to the rules index page after executing the rule.
      */
     public function execute(SelectTransactionsRequest $request, Rule $rule): RedirectResponse
     {
@@ -102,6 +107,10 @@ final class SelectController extends Controller
 
     /**
      * View to select transactions by a rule.
+     *
+     * @param Rule $rule Rule model to select transactions for.
+     *
+     * @return Factory|RedirectResponse|View Rendered rules.rule.select-transactions view, or redirect to rules.index if the rule cannot run.
      */
     public function selectTransactions(Rule $rule): Factory|RedirectResponse|View
     {
@@ -121,6 +130,10 @@ final class SelectController extends Controller
      * using the URL parameters (GET), and are usually put there using a Javascript thing.
      *
      * @throws FireflyException
+     *
+     * @param TestRuleFormRequest $request Validated request containing draft rule trigger types and values to test.
+     *
+     * @return JsonResponse JSON response containing rendered matching-transactions HTML and any warning message.
      */
     public function testTriggers(TestRuleFormRequest $request): JsonResponse
     {
@@ -193,6 +206,10 @@ final class SelectController extends Controller
      * the rule itself.
      *
      * @throws FireflyException
+     *
+     * @param Rule $rule Rule model whose configured triggers are tested against existing transactions.
+     *
+     * @return JsonResponse JSON response containing rendered matching-transactions HTML and any warning message.
      */
     public function testTriggersByRule(Rule $rule): JsonResponse
     {

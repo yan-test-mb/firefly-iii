@@ -42,6 +42,8 @@ final class JournalLinkRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array Parsed journal link data containing the link type ID, direction, and opposing journal ID.
      */
     public function getLinkInfo(): array
     {
@@ -58,6 +60,8 @@ final class JournalLinkRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules for linking two transaction journals.
      */
     public function rules(): array
     {
@@ -76,6 +80,13 @@ final class JournalLinkRequest extends FormRequest
         return ['link_type' => sprintf('required|in:%s', $string), 'opposing' => 'belongsToUser:transaction_journals'];
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

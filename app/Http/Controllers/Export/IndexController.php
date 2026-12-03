@@ -64,6 +64,8 @@ final class IndexController extends Controller
 
     /**
      * @throws FireflyException
+     *
+     * @return LaravelResponse|RedirectResponse Download response containing the exported data archive, or redirect back to export.index on error.
      */
     public function export(): LaravelResponse|RedirectResponse
     {

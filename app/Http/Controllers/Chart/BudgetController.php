@@ -80,6 +80,10 @@ final class BudgetController extends Controller
 
     /**
      * Shows overview of a single budget.
+     *
+     * @param Budget $budget Budget model whose periodic spending is charted.
+     *
+     * @return JsonResponse JSON chart dataset of spending history for the budget across periods.
      */
     public function budget(Budget $budget): JsonResponse
     {
@@ -145,6 +149,11 @@ final class BudgetController extends Controller
      * Shows the amount left in a specific budget limit.
      *
      * @throws FireflyException
+     *
+     * @param Budget $budget Budget model owning the limit.
+     * @param BudgetLimit $budgetLimit BudgetLimit model defining the period and currency to chart.
+     *
+     * @return JsonResponse JSON chart dataset comparing daily spending against the budget limit amount.
      */
     public function budgetLimit(Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {
@@ -204,6 +213,11 @@ final class BudgetController extends Controller
 
     /**
      * Shows how much is spent per asset account.
+     *
+     * @param Budget $budget Budget model whose withdrawals are grouped by source asset account.
+     * @param BudgetLimit|null $budgetLimit Optional BudgetLimit restricting the date range and currency, or null for all time.
+     *
+     * @return JsonResponse JSON pie chart dataset of budget spending broken down by source asset account.
      */
     public function expenseAsset(Budget $budget, ?BudgetLimit $budgetLimit = null): JsonResponse
     {
@@ -281,6 +295,11 @@ final class BudgetController extends Controller
 
     /**
      * Shows how much is spent per category.
+     *
+     * @param Budget $budget Budget model whose withdrawals are grouped by category.
+     * @param BudgetLimit|null $budgetLimit Optional BudgetLimit restricting the date range and currency, or null for all time.
+     *
+     * @return JsonResponse JSON pie chart dataset of budget spending broken down by category.
      */
     public function expenseCategory(Budget $budget, ?BudgetLimit $budgetLimit = null): JsonResponse
     {
@@ -364,6 +383,11 @@ final class BudgetController extends Controller
 
     /**
      * Shows how much is spent per expense account.
+     *
+     * @param Budget $budget Budget model whose withdrawals are grouped by destination expense account.
+     * @param BudgetLimit|null $budgetLimit Optional BudgetLimit restricting the date range and currency, or null for all time.
+     *
+     * @return JsonResponse JSON pie chart dataset of budget spending broken down by destination expense account.
      */
     public function expenseExpense(Budget $budget, ?BudgetLimit $budgetLimit = null): JsonResponse
     {
@@ -452,6 +476,8 @@ final class BudgetController extends Controller
 
     /**
      * Shows a budget list with spent/left/overspent.
+     *
+     * @return JsonResponse JSON bar chart dataset of spent, left, and overspent amounts per budget for the session period.
      */
     public function frontpage(): JsonResponse
     {
@@ -487,6 +513,14 @@ final class BudgetController extends Controller
      * Suppress warning because this method will be replaced by API calls.
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Budget $budget Budget model to chart.
+     * @param TransactionCurrency $currency TransactionCurrency filtering the budget spending series.
+     * @param Collection $accounts Collection of Account models restricting included transactions.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
+     *
+     * @return JsonResponse JSON chart dataset of periodic spending and limits for the budget in the given currency.
      */
     public function period(Budget $budget, TransactionCurrency $currency, Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {
@@ -555,6 +589,13 @@ final class BudgetController extends Controller
 
     /**
      * Shows a chart for transactions without a budget.
+     *
+     * @param TransactionCurrency $currency TransactionCurrency filtering unbudgeted spending.
+     * @param Collection $accounts Collection of Account models restricting included transactions.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
+     *
+     * @return JsonResponse JSON chart dataset of periodic unbudgeted spending in the given currency.
      */
     public function periodNoBudget(TransactionCurrency $currency, Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {

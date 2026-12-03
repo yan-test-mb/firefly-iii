@@ -160,6 +160,13 @@ final class GroupCollector implements GroupCollectorInterface
         ];
     }
 
+    /**
+     * Exclude transactions whose journal description or group title ends with any of the given suffixes.
+     *
+     * @param array $array List of suffix strings that neither the journal description nor group title may end with.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function descriptionDoesNotEnd(array $array): GroupCollectorInterface
     {
@@ -182,6 +189,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Exclude transactions whose journal description or group title starts with any of the given prefixes.
+     *
+     * @param array $array List of prefix strings that neither the journal description nor group title may start with.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function descriptionDoesNotStart(array $array): GroupCollectorInterface
     {
@@ -204,6 +218,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Filter transactions to those whose journal description or group title ends with all given suffixes.
+     *
+     * @param array $array List of suffix strings to match against journal descriptions and group titles.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function descriptionEnds(array $array): GroupCollectorInterface
     {
@@ -225,6 +246,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Filter transactions to those whose journal description or group title matches the given string exactly.
+     *
+     * @param string $value Exact description or transaction group title to match.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function descriptionIs(string $value): GroupCollectorInterface
     {
@@ -236,6 +264,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Exclude transactions whose journal description or group title equals the given string.
+     *
+     * @param string $value Exact description or transaction group title to exclude.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function descriptionIsNot(string $value): GroupCollectorInterface
     {
@@ -250,6 +285,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Filter transactions to those whose journal description or group title starts with all given prefixes.
+     *
+     * @param array $array List of prefix strings to match against journal descriptions and group titles.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function descriptionStarts(array $array): GroupCollectorInterface
     {
@@ -271,6 +313,11 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Echo the interpolated SQL query string for debugging and terminate execution.
+     *
+     * @return void
+     */
     public function dumpQuery(): void
     {
         $query  = $this->query->select($this->fields)->toSql();
@@ -294,6 +341,11 @@ final class GroupCollector implements GroupCollectorInterface
         //        echo '</pre>';
     }
 
+    /**
+     * Write the current SQL query and its parameter bindings to the debug log.
+     *
+     * @return void
+     */
     public function dumpQueryInLogs(): void
     {
         Log::debug($this->query->select($this->fields)->toSql());
@@ -302,6 +354,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit results to NOT a specific currency, either foreign or normal one.
+     *
+     * @param TransactionCurrency $currency Currency model excluded from both primary and foreign currency columns.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function excludeCurrency(TransactionCurrency $currency): GroupCollectorInterface
@@ -317,6 +373,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Exclude transactions whose foreign currency matches the given currency (null foreign currency remains included).
+     *
+     * @param TransactionCurrency $currency Foreign currency model to exclude.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function excludeForeignCurrency(TransactionCurrency $currency): GroupCollectorInterface
     {
@@ -330,6 +393,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the result to NOT a set of specific transaction groups.
+     *
+     * @param array $groupIds List of transaction group IDs to exclude from results.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function excludeIds(array $groupIds): GroupCollectorInterface
@@ -341,6 +408,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the result to NOT a set of specific journals.
+     *
+     * @param array $journalIds List of transaction journal IDs (cast to integers) to exclude from results.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function excludeJournalIds(array $journalIds): GroupCollectorInterface
@@ -357,6 +428,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Search for words in descriptions.
+     *
+     * @param array $array List of search terms that must not appear in journal descriptions or group titles.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function excludeSearchWords(array $array): GroupCollectorInterface
@@ -386,6 +461,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Exclude transactions whose transaction type is in the given list.
+     *
+     * @param array $types List of transaction type names (TransactionTypeEnum values) to exclude.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function excludeTypes(array $types): GroupCollectorInterface
     {
@@ -394,6 +476,11 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Limit results to non-deleted transaction groups excluding system types (opening balance, reconciliation, liability credit).
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function exists(): GroupCollectorInterface
     {
@@ -407,6 +494,11 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Force the query to return no results by filtering on an impossible group ID (-1).
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function findNothing(): GroupCollectorInterface
     {
@@ -416,6 +508,11 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Check whether matching a single split expands results to include the entire transaction group.
+     *
+     * @return bool True when group expansion is enabled, false otherwise.
+     */
     #[Override]
     public function getExpandGroupSearch(): bool
     {
@@ -424,6 +521,8 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Return the transaction journals without group information. Is useful in some instances.
+     *
+     * @return array Associative array of extracted transaction journal arrays keyed by journal ID, each with group_title and journals_in_group.
      */
     #[Override]
     public function getExtractedJournals(): array
@@ -446,6 +545,8 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Return the groups.
+     *
+     * @return Collection Collection of parsed transaction group arrays after post-filtering, sorting, and pagination.
      */
     #[Override]
     public function getGroups(): Collection
@@ -492,6 +593,8 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Same as getGroups but everything is in a paginator.
+     *
+     * @return LengthAwarePaginator Paginator wrapping the collected transaction group arrays with total count, page size, and current page.
      */
     #[Override]
     public function getPaginatedGroups(): LengthAwarePaginator
@@ -506,6 +609,11 @@ final class GroupCollector implements GroupCollectorInterface
         return new LengthAwarePaginator($set, $this->total, $limit, $this->page);
     }
 
+    /**
+     * Limit results to transactions where neither source nor destination leg is reconciled.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function isNotReconciled(): GroupCollectorInterface
     {
@@ -514,6 +622,11 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Limit results to transactions where both source and destination legs are marked reconciled.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function isReconciled(): GroupCollectorInterface
     {
@@ -524,6 +637,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit results to a specific currency, either foreign or normal one.
+     *
+     * @param TransactionCurrency $currency Currency model matched against either primary or foreign currency.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setCurrency(TransactionCurrency $currency): GroupCollectorInterface
@@ -536,6 +653,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Configure whether matching a journal expands results to include all sibling journals in its transaction group.
+     *
+     * @param bool $expandGroupSearch True to include full transaction groups when any split matches, false for matched splits only.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function setExpandGroupSearch(bool $expandGroupSearch): GroupCollectorInterface
     {
@@ -544,6 +668,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Limit results to transactions with the given foreign currency.
+     *
+     * @param TransactionCurrency $currency Foreign currency model to match.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function setForeignCurrency(TransactionCurrency $currency): GroupCollectorInterface
     {
@@ -554,6 +685,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the result to a set of specific transaction groups.
+     *
+     * @param array $groupIds List of transaction group IDs to restrict results to.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setIds(array $groupIds): GroupCollectorInterface
@@ -565,6 +700,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the result to a set of specific journals.
+     *
+     * @param array $journalIds List of transaction journal IDs (cast to integers) to restrict results to.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setJournalIds(array $journalIds): GroupCollectorInterface
@@ -582,6 +721,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the number of returned entries.
+     *
+     * @param int $limit Maximum number of transaction groups to return per page.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setLimit(int $limit): GroupCollectorInterface
@@ -594,6 +737,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit results to a specific currency, only normal one.
+     *
+     * @param TransactionCurrency $currency Primary (non-foreign) currency model to match.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setNormalCurrency(TransactionCurrency $currency): GroupCollectorInterface
@@ -605,6 +752,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Set the page to get.
+     *
+     * @param int $page 1-based page number to fetch (0 is normalized to 1).
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setPage(int $page): GroupCollectorInterface
@@ -618,6 +769,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Search for words in descriptions.
+     *
+     * @param array $array List of substrings that must all appear in either the journal description or group title.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setSearchWords(array $array): GroupCollectorInterface
@@ -646,6 +801,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Set post-query sorting instructions applied to collected transaction groups.
+     *
+     * @param array $instructions Associative array mapping field name (e.g., "description") to sort direction ("ASC" or "DESC").
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     #[Override]
     public function setSorting(array $instructions): GroupCollectorInterface
     {
@@ -656,6 +818,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the search to one specific transaction group.
+     *
+     * @param TransactionGroup $transactionGroup TransactionGroup model whose ID results are restricted to.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setTransactionGroup(TransactionGroup $transactionGroup): GroupCollectorInterface
@@ -667,6 +833,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Limit the included transaction types.
+     *
+     * @param array $types List of transaction type names (TransactionTypeEnum values) to include.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setTypes(array $types): GroupCollectorInterface
@@ -678,6 +848,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Set the user object and start the query.
+     *
+     * @param User $user User whose transactions are queried; initializes the base query if not yet started.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setUser(User $user): GroupCollectorInterface
@@ -692,6 +866,10 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Set the user object and start the query.
+     *
+     * @param UserGroup $userGroup UserGroup whose transactions are queried; initializes the base group query if not yet started.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): GroupCollectorInterface
@@ -704,6 +882,13 @@ final class GroupCollector implements GroupCollectorInterface
         return $this;
     }
 
+    /**
+     * Sort a collected set of transaction group arrays according to configured sorting instructions.
+     *
+     * @param Collection $collection Collection of parsed transaction group arrays to sort.
+     *
+     * @return Collection Sorted collection of transaction group arrays (unchanged if no sorting instructions are set).
+     */
     #[Override]
     public function sortCollection(Collection $collection): Collection
     {
@@ -739,6 +924,8 @@ final class GroupCollector implements GroupCollectorInterface
 
     /**
      * Automatically include all stuff required to make API calls work.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     #[Override]
     public function withAPIInformation(): GroupCollectorInterface

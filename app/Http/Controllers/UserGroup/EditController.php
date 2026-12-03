@@ -34,6 +34,10 @@ use Illuminate\Support\Facades\Log;
 
 final class EditController extends Controller
 {
+    /**
+     * Initialize the user group edit controller and shared view title metadata.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -48,6 +52,8 @@ final class EditController extends Controller
 
     /**
      * @return Application|Factory|\Illuminate\Contracts\Foundation\Application|View
+     *
+     * @param UserGroup $userGroup UserGroup model to edit.
      */
     public function edit(UserGroup $userGroup)
     {

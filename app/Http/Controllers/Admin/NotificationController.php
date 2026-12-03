@@ -36,6 +36,11 @@ use Illuminate\View\View;
 
 final class NotificationController extends Controller
 {
+    /**
+     * Display the administration notification settings page.
+     *
+     * @return View Rendered settings.notifications.index view with configured channels and toggles.
+     */
     public function index(): View
     {
         Log::channel('audit')->info('User visits notifications index.');
@@ -91,6 +96,13 @@ final class NotificationController extends Controller
         ]);
     }
 
+    /**
+     * Save administration notification channel credentials and toggle settings.
+     *
+     * @param NotificationRequest $request Validated notification settings request.
+     *
+     * @return RedirectResponse Redirect back to the notification settings page.
+     */
     public function postIndex(NotificationRequest $request): RedirectResponse
     {
         $all       = $request->getAll();
@@ -116,6 +128,13 @@ final class NotificationController extends Controller
         return redirect(route('settings.notification.index'));
     }
 
+    /**
+     * Send a test notification to the requested channel and flash the result.
+     *
+     * @param Request $request Incoming HTTP request specifying the notification channel to test.
+     *
+     * @return RedirectResponse Redirect back to the notification settings page with success or error feedback.
+     */
     public function testNotification(Request $request): RedirectResponse
     {
         if (true === auth()->user()->hasRole('demo')) {

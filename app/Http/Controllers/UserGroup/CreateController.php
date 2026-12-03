@@ -33,6 +33,10 @@ use Illuminate\Support\Facades\Log;
 
 final class CreateController extends Controller
 {
+    /**
+     * Initialize the user group creation controller and shared view title metadata.
+     *
+     */
     public function __construct()
     {
         parent::__construct();

@@ -44,6 +44,8 @@ final class ReconciliationStoreRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array Validated reconciliation data (start/end dates, start/end balances, difference, journals, and reconcile flag).
      */
     public function getAll(): array
     {
@@ -67,6 +69,8 @@ final class ReconciliationStoreRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules for storing an account reconciliation.
      */
     public function rules(): array
     {
@@ -81,6 +85,13 @@ final class ReconciliationStoreRequest extends FormRequest
         ];
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

@@ -68,6 +68,11 @@ final class ExecutionController extends Controller
      * Execute the given rulegroup on a set of existing transactions.
      *
      * @throws Exception
+     *
+     * @param SelectTransactionsRequest $request Validated request specifying accounts and date range to run the rule group against.
+     * @param RuleGroup $ruleGroup RuleGroup model whose active rules are executed.
+     *
+     * @return RedirectResponse Redirect to the rules index page after executing the rule group.
      */
     public function execute(SelectTransactionsRequest $request, RuleGroup $ruleGroup): RedirectResponse
     {
@@ -111,6 +116,8 @@ final class ExecutionController extends Controller
      * Select transactions to apply the group on.
      *
      * @return Factory|View
+     *
+     * @param RuleGroup $ruleGroup RuleGroup model to select transactions for.
      */
     public function selectTransactions(RuleGroup $ruleGroup): Factory|\Illuminate\Contracts\View\View
     {

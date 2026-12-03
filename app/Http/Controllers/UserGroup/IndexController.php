@@ -33,6 +33,10 @@ use Illuminate\View\View;
 
 final class IndexController extends Controller
 {
+    /**
+     * Initialize the user group index controller and shared view title metadata.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -49,6 +53,8 @@ final class IndexController extends Controller
      * Show all administrations.
      *
      * @return Factory|View
+     *
+     * @param Request $request Incoming HTTP request.
      */
     public function index(Request $request)
     {

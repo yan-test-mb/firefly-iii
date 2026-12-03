@@ -41,6 +41,12 @@ final class AccountController extends Controller
      * Show partial overview for account balances.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models included in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
+     *
+     * @return string Rendered HTML table of account starting balances, ending balances, and differences.
      */
     public function general(Collection $accounts, Carbon $start, Carbon $end): string
     {

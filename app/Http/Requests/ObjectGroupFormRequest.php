@@ -42,6 +42,8 @@ final class ObjectGroupFormRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array Validated object group attributes containing the title.
      */
     public function getObjectGroupData(): array
     {
@@ -50,6 +52,8 @@ final class ObjectGroupFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules for an object group title.
      */
     public function rules(): array
     {
@@ -64,6 +68,13 @@ final class ObjectGroupFormRequest extends FormRequest
         return ['title' => $titleRule];
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

@@ -62,6 +62,8 @@ final class AttachmentController extends Controller
      * Form to delete an attachment.
      *
      * @return Factory|View
+     *
+     * @param Attachment $attachment Attachment model to confirm deletion for.
      */
     public function delete(Attachment $attachment): Factory|\Illuminate\Contracts\View\View
     {
@@ -75,6 +77,11 @@ final class AttachmentController extends Controller
 
     /**
      * Destroy attachment.
+     *
+     * @param Request $request Incoming HTTP request used to resolve the post-delete redirect URL.
+     * @param Attachment $attachment Attachment model to delete.
+     *
+     * @return RedirectResponse Redirect back to the previous page after deleting the attachment.
      */
     public function destroy(Request $request, Attachment $attachment): RedirectResponse
     {
@@ -94,6 +101,8 @@ final class AttachmentController extends Controller
      * @return LaravelResponse|View
      *
      * @throws FireflyException
+     *
+     * @param Attachment $attachment Attachment model whose file contents are streamed as a download.
      */
     public function download(Attachment $attachment)
     {
@@ -126,6 +135,9 @@ final class AttachmentController extends Controller
      * Edit an attachment.
      *
      * @return Factory|View
+     *
+     * @param Request $request Incoming HTTP request used to remember the return URL.
+     * @param Attachment $attachment Attachment model to edit.
      */
     public function edit(Request $request, Attachment $attachment): Factory|\Illuminate\Contracts\View\View
     {
@@ -162,6 +174,11 @@ final class AttachmentController extends Controller
 
     /**
      * Update attachment.
+     *
+     * @param AttachmentFormRequest $request Validated attachment request containing updated title and notes.
+     * @param Attachment $attachment Attachment model to update.
+     *
+     * @return RedirectResponse Redirect back to the edit form or previous URL after updating the attachment.
      */
     public function update(AttachmentFormRequest $request, Attachment $attachment): RedirectResponse
     {
@@ -186,6 +203,10 @@ final class AttachmentController extends Controller
      * View attachment in browser.
      *
      * @throws FireflyException
+     *
+     * @param Attachment $attachment Attachment model whose file contents are rendered inline.
+     *
+     * @return LaravelResponse|View HTTP response streaming the attachment inline, or the errors.error view if the file cannot be read.
      */
     public function view(Attachment $attachment): LaravelResponse|View
     {

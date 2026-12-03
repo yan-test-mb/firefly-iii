@@ -76,6 +76,8 @@ final class PreferencesController extends Controller
      *
      * @throws FireflyException
      * @throws FilesystemException
+     *
+     * @param AccountRepositoryInterface $repository Account repository used to load asset accounts for dashboard preferences.
      */
     public function index(AccountRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
     {
@@ -235,6 +237,10 @@ final class PreferencesController extends Controller
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      * @SuppressWarnings("PHPMD.NPathComplexity")
+     *
+     * @param PreferencesRequest $request Validated preferences request containing updated display, language, and notification settings.
+     *
+     * @return RedirectResponse Redirect back to the user preferences page.
      */
     public function postIndex(PreferencesRequest $request): RedirectResponse
     {
@@ -374,6 +380,13 @@ final class PreferencesController extends Controller
         return redirect(route('preferences.index'));
     }
 
+    /**
+     * Send a test notification for the user's configured channel.
+     *
+     * @param Request $request Incoming HTTP request specifying the notification channel to test.
+     *
+     * @return mixed Redirect to the preferences index page, or an empty string when not applicable.
+     */
     public function testNotification(Request $request): mixed
     {
         $all     = $request->only(['channel']);

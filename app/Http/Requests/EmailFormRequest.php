@@ -41,6 +41,8 @@ final class EmailFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules for changing a user email address.
      */
     public function rules(): array
     {
@@ -48,6 +50,13 @@ final class EmailFormRequest extends FormRequest
         return ['email' => ['required', 'email']];
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

@@ -49,6 +49,13 @@ use function Safe\preg_match;
 use function Safe\preg_replace_callback;
 
 if (!function_exists('escape_for_js')) {
+    /**
+     * Escape all non-alphanumeric UTF-8 characters into JavaScript hex or Unicode escape sequences.
+     *
+     * @param string $string UTF-8 string to escape for safe embedding in JavaScript.
+     *
+     * @return string Escaped string using \xHH and \uHHHH sequences.
+     */
     function escape_for_js(string $string): string
     {
         // escape all non-alphanumeric characters
@@ -104,6 +111,9 @@ if (!function_exists('escape_for_js')) {
 if (!function_exists('env_default_when_empty')) {
     /**
      * @return null|mixed
+     *
+     * @param mixed $value Environment or config value to inspect.
+     * @param bool|int|string|null $default Fallback value returned when $value is null or an empty string.
      */
     function env_default_when_empty(mixed $value, bool|int|string|null $default = null): mixed
     {
@@ -119,6 +129,13 @@ if (!function_exists('env_default_when_empty')) {
 }
 
 if (!function_exists('steam_negative')) {
+    /**
+     * Convert a decimal amount string to its negative value via Steam.
+     *
+     * @param string $amount Decimal amount string.
+     *
+     * @return string Negative decimal amount string.
+     */
     function steam_negative(string $amount): string
     {
         return Steam::negative($amount);
@@ -126,6 +143,13 @@ if (!function_exists('steam_negative')) {
 }
 
 if (!function_exists('steam_positive')) {
+    /**
+     * Convert a decimal amount string to its positive (absolute) value via Steam.
+     *
+     * @param string $amount Decimal amount string.
+     *
+     * @return string Positive decimal amount string.
+     */
     function steam_positive(string $amount): string
     {
         return Steam::positive($amount);
@@ -133,6 +157,15 @@ if (!function_exists('steam_positive')) {
 }
 
 if (!function_exists('sign_amount')) {
+    /**
+     * Adjust the sign of a transaction amount based on transaction type and source account type.
+     *
+     * @param string $amount Raw decimal amount string from the negative leg of a journal.
+     * @param string $transactionType Transaction type name (e.g., withdrawal, deposit, opening balance, reconciliation).
+     * @param string $sourceType Source account type name used to determine direction for opening balances and reconciliations.
+     *
+     * @return string Signed decimal amount string for display.
+     */
     function sign_amount(string $amount, string $transactionType, string $sourceType): string
     {
         // withdrawals stay negative
@@ -154,6 +187,13 @@ if (!function_exists('sign_amount')) {
     }
 }
 if (!function_exists('normal_journal_object_amount')) {
+    /**
+     * Format a transaction journal's primary-currency amount as HTML.
+     *
+     * @param TransactionJournal $journal Transaction journal whose primary amount is formatted.
+     *
+     * @return string Formatted HTML amount string, wrapped in a transfer span for transfers.
+     */
     function normal_journal_object_amount(TransactionJournal $journal): string
     {
         $type       = $journal->transactionType->type;
@@ -180,6 +220,13 @@ if (!function_exists('normal_journal_object_amount')) {
 }
 
 if (!function_exists('journal_object_has_foreign')) {
+    /**
+     * Check whether a transaction journal has a non-empty foreign currency amount.
+     *
+     * @param TransactionJournal $journal Transaction journal to inspect.
+     *
+     * @return bool True when the journal's debit leg has a foreign amount, false otherwise.
+     */
     function journal_object_has_foreign(TransactionJournal $journal): bool
     {
         /** @var Transaction $first */
@@ -190,6 +237,13 @@ if (!function_exists('journal_object_has_foreign')) {
 }
 
 if (!function_exists('foreign_journal_object_amount')) {
+    /**
+     * Format a transaction journal's foreign-currency amount as HTML.
+     *
+     * @param TransactionJournal $journal Transaction journal whose foreign amount is formatted.
+     *
+     * @return string Formatted HTML foreign amount string, wrapped in a transfer span for transfers.
+     */
     function foreign_journal_object_amount(TransactionJournal $journal): string
     {
         $type       = $journal->transactionType->type;
@@ -216,6 +270,13 @@ if (!function_exists('foreign_journal_object_amount')) {
 }
 
 if (!function_exists('journal_object_amount')) {
+    /**
+     * Format a transaction journal's primary amount, appending the foreign amount in parentheses when present.
+     *
+     * @param TransactionJournal $journal Transaction journal to format.
+     *
+     * @return string Formatted HTML amount string, including foreign amount when available.
+     */
     function journal_object_amount(TransactionJournal $journal): string
     {
         $result = normal_journal_object_amount($journal);
@@ -231,6 +292,14 @@ if (!function_exists('journal_object_amount')) {
 }
 
 if (!function_exists('journal_link_translation')) {
+    /**
+     * Translate a journal link type label for a given direction, falling back to the original string.
+     *
+     * @param string $direction Link direction suffix ("inward" or "outward").
+     * @param string $original Base link type name used to build the translation key.
+     *
+     * @return string Translated link label, or $original if no translation exists.
+     */
     function journal_link_translation(string $direction, string $original): string
     {
         $key         = sprintf('firefly.%s_%s', $original, $direction);
@@ -244,6 +313,11 @@ if (!function_exists('journal_link_translation')) {
 }
 
 if (!function_exists('all_journal_triggers')) {
+    /**
+     * Return all available rule trigger moments mapped to their translated labels.
+     *
+     * @return array<string, string> Trigger keys ("store-journal", "update-journal", "manual-activation") mapped to labels.
+     */
     function all_journal_triggers(): array
     {
         return [
@@ -255,6 +329,11 @@ if (!function_exists('all_journal_triggers')) {
 }
 
 if (!function_exists('all_rule_actions')) {
+    /**
+     * Return all configured rule action types mapped to their translated labels, sorted alphabetically.
+     *
+     * @return array<string, string> Rule action keys mapped to localized display labels.
+     */
     function all_rule_actions(): array
     {
         // array of valid values for actions
@@ -271,6 +350,11 @@ if (!function_exists('all_rule_actions')) {
 }
 
 if (!function_exists('all_journal_triggers')) {
+    /**
+     * Return all available rule trigger moments mapped to their translated labels.
+     *
+     * @return array<string, string> Trigger keys ("store-journal", "update-journal", "manual-activation") mapped to labels.
+     */
     function all_journal_triggers(): array
     {
         return [
@@ -282,6 +366,13 @@ if (!function_exists('all_journal_triggers')) {
 }
 
 if (!function_exists('mime_icon')) {
+    /**
+     * Map an attachment MIME type to its Bootstrap Icons CSS class name.
+     *
+     * @param string $file MIME type string (e.g., "application/pdf", "image/png").
+     *
+     * @return string Bootstrap Icons class name (defaults to "bi-file-earmark").
+     */
     function mime_icon(string $file): string
     {
         return match ($file) {
@@ -339,6 +430,13 @@ if (!function_exists('mime_icon')) {
 }
 
 if (!function_exists('parse_markdown')) {
+    /**
+     * Render a GitHub-flavored Markdown string to sanitized HTML with unsafe links disallowed.
+     *
+     * @param string $string Raw Markdown text.
+     *
+     * @return string Rendered HTML string with raw HTML input escaped.
+     */
     function parse_markdown(string $string): string
     {
         $converter = new GithubFlavoredMarkdownConverter(['allow_unsafe_links' => false, 'max_nesting_level' => 5, 'html_input' => 'escape']);
@@ -348,6 +446,13 @@ if (!function_exists('parse_markdown')) {
 }
 
 if (!function_exists('get_root_search_operator')) {
+    /**
+     * Resolve a search operator alias to its canonical root name, replacing leading "-" negation with "not_".
+     *
+     * @param string $operator Raw search operator name from a user query.
+     *
+     * @return string Canonical root operator identifier safe for translation keys.
+     */
     function get_root_search_operator(string $operator): string
     {
         $result = OperatorQuerySearch::getRootOperator($operator);
@@ -357,6 +462,14 @@ if (!function_exists('get_root_search_operator')) {
 }
 
 if (!function_exists('get_app_configuration')) {
+    /**
+     * Fetch a Firefly III application configuration value, returning null if lookup fails.
+     *
+     * @param string $name Configuration key name.
+     * @param mixed $default Default value passed to AppConfiguration::get() when the key is unset.
+     *
+     * @return mixed Stored configuration value, $default if unset, or null on FireflyException.
+     */
     function get_app_configuration(string $name, mixed $default = null): mixed
     {
         try {
@@ -368,6 +481,16 @@ if (!function_exists('get_app_configuration')) {
 }
 
 if (!function_exists('format_amount_by_symbol')) {
+    /**
+     * Format a decimal amount using an explicit currency symbol and optional precision/coloring.
+     *
+     * @param string|null $amount Decimal amount string (treated as "0" when null).
+     * @param string|null $symbol Currency symbol to display (HTML-escaped before formatting).
+     * @param int|null $decimalPlaces Number of decimal places, or null to use the default.
+     * @param bool|null $coloured Whether to wrap the amount in color-coded HTML, or null for default.
+     *
+     * @return string Formatted amount string or HTML snippet.
+     */
     function format_amount_by_symbol(?string $amount, ?string $symbol = null, ?int $decimalPlaces = null, ?bool $coloured = null): string
     {
         $amount = null === $amount ? '0' : $amount;
@@ -377,6 +500,14 @@ if (!function_exists('format_amount_by_symbol')) {
 }
 
 if (!function_exists('account_get_meta_field')) {
+    /**
+     * Retrieve a single metadata value for an account, returning an empty string when absent.
+     *
+     * @param Account $account Account whose metadata is queried.
+     * @param string $field Metadata field name.
+     *
+     * @return string Stored metadata value, or an empty string if the field is not set.
+     */
     function account_get_meta_field(Account $account, string $field): string
     {
         /** @var AccountRepositoryInterface $repository */
@@ -390,6 +521,14 @@ if (!function_exists('account_get_meta_field')) {
     }
 }
 if (!function_exists('menu_sub_item_active')) {
+    /**
+     * Return the "active" CSS class if the current route name and its objectType parameter both match.
+     *
+     * @param string $route Expected route name.
+     * @param string $objectType Expected value of the route's "objectType" parameter.
+     *
+     * @return string "active" when both match, otherwise an empty string.
+     */
     function menu_sub_item_active(string $route, string $objectType): string
     {
         $name = Route::getCurrentRoute()->getName() ?? '';
@@ -403,6 +542,13 @@ if (!function_exists('menu_sub_item_active')) {
 }
 
 if (!function_exists('menu_item_active')) {
+    /**
+     * Return the "active" CSS class if the current route name matches exactly.
+     *
+     * @param string $route Expected route name.
+     *
+     * @return string "active" when the current route matches, otherwise an empty string.
+     */
     function menu_item_active(string $route): string
     {
         $name = Route::getCurrentRoute()->getName() ?? '';
@@ -415,6 +561,13 @@ if (!function_exists('menu_item_active')) {
 }
 
 if (!function_exists('menu_item_active_partial')) {
+    /**
+     * Return the "active" CSS class if the current route name starts with the given prefix.
+     *
+     * @param string $route Route name prefix to match.
+     *
+     * @return string "active" when the current route starts with $route, otherwise an empty string.
+     */
     function menu_item_active_partial(string $route): string
     {
         $name = Route::getCurrentRoute()->getName() ?? '';
@@ -428,6 +581,13 @@ if (!function_exists('menu_item_active_partial')) {
 }
 
 if (!function_exists('menu_open_partial')) {
+    /**
+     * Return the "menu-open" CSS class if the current route name starts with the given prefix.
+     *
+     * @param string $route Route name prefix to match.
+     *
+     * @return string "menu-open" when the current route starts with $route, otherwise an empty string.
+     */
     function menu_open_partial(string $route): string
     {
         $name = Route::getCurrentRoute()->getName() ?? '';
@@ -441,6 +601,13 @@ if (!function_exists('menu_open_partial')) {
 }
 
 if (!function_exists('carbonize')) {
+    /**
+     * Parse a date string into a Carbon instance in the application timezone.
+     *
+     * @param string $date Date or datetime string parseable by Carbon.
+     *
+     * @return Carbon Parsed Carbon instance in the configured app.timezone.
+     */
     function carbonize(string $date): Carbon
     {
         return new Carbon($date, config('app.timezone'));
@@ -448,6 +615,13 @@ if (!function_exists('carbonize')) {
 }
 
 if (!function_exists('account_balance')) {
+    /**
+     * Format an account's balance as of the earlier of now or the current session end date.
+     *
+     * @param Account $account Account whose balance is computed and formatted.
+     *
+     * @return string Comma-separated formatted balance string(s) across the account's currency or primary currency.
+     */
     function account_balance(Account $account): string
     {
         /** @var Carbon $date */
@@ -499,6 +673,14 @@ if (!function_exists('account_balance')) {
 }
 
 if (!function_exists('string_is_equal')) {
+    /**
+     * Strictly compare two strings for equality.
+     *
+     * @param string $left First string to compare.
+     * @param string $right Second string to compare.
+     *
+     * @return bool True when $left and $right are identical, false otherwise.
+     */
     function string_is_equal(string $left, string $right): bool
     {
         return $left === $right;
@@ -506,6 +688,15 @@ if (!function_exists('string_is_equal')) {
 }
 
 if (!function_exists('format_amount_by_code')) {
+    /**
+     * Format a decimal amount using the currency matching the given ISO code, falling back to primary currency.
+     *
+     * @param string $amount Decimal amount string.
+     * @param string $code Currency code (e.g., "EUR", "USD").
+     * @param bool|null $coloured Whether to wrap the output in color-coded HTML (defaults to true when null).
+     *
+     * @return string Formatted currency amount string or HTML snippet.
+     */
     function format_amount_by_code(string $amount, string $code, ?bool $coloured = null): string
     {
         $coloured ??= true;
@@ -523,6 +714,15 @@ if (!function_exists('format_amount_by_code')) {
 }
 
 if (!function_exists('format_amount_by_currency')) {
+    /**
+     * Format a decimal amount using the provided TransactionCurrency model.
+     *
+     * @param TransactionCurrency $currency Currency providing symbol and decimal precision.
+     * @param string $amount Decimal amount string.
+     * @param bool|null $coloured Whether to wrap the output in color-coded HTML (defaults to true when null).
+     *
+     * @return string Formatted currency amount string or HTML snippet.
+     */
     function format_amount_by_currency(TransactionCurrency $currency, string $amount, ?bool $coloured = null): string
     {
         $coloured ??= true;
@@ -532,6 +732,13 @@ if (!function_exists('format_amount_by_currency')) {
 }
 
 if (!function_exists('print_nice_filesize')) {
+    /**
+     * Format a byte count as a human-readable KB, MB, or bytes string.
+     *
+     * @param int $size File size in bytes.
+     *
+     * @return string Human-readable size string (e.g., "12.5 KB", "3.4 MB", or "<n> bytes").
+     */
     function print_nice_filesize(int $size): string
     {
         // less than one GB, more than one MB
@@ -549,6 +756,14 @@ if (!function_exists('print_nice_filesize')) {
 }
 
 if (!function_exists('journal_has_meta')) {
+    /**
+     * Check whether a transaction journal has an active metadata entry with the given name.
+     *
+     * @param int $journalId Transaction journal ID.
+     * @param string $metaField Metadata field name to look up.
+     *
+     * @return bool True when exactly one non-deleted metadata row exists for the field, false otherwise.
+     */
     function journal_has_meta(int $journalId, string $metaField): bool
     {
         $count = DB::table('journal_meta')->where('name', $metaField)->where('transaction_journal_id', $journalId)->whereNull('deleted_at')->count();
@@ -557,6 +772,14 @@ if (!function_exists('journal_has_meta')) {
     }
 }
 if (!function_exists('journal_get_meta_field')) {
+    /**
+     * Retrieve and JSON-decode a metadata field value for a transaction journal.
+     *
+     * @param int $journalId Transaction journal ID.
+     * @param string $metaField Metadata field name to look up.
+     *
+     * @return mixed Decoded JSON value (associative array or scalar), or an empty string if absent.
+     */
     function journal_get_meta_field(int $journalId, string $metaField): mixed
     {
         /** @var null|TransactionJournalMeta $entry */
@@ -569,6 +792,14 @@ if (!function_exists('journal_get_meta_field')) {
     }
 }
 if (!function_exists('journal_get_meta_date')) {
+    /**
+     * Retrieve a date metadata field for a transaction journal as a Carbon instance.
+     *
+     * @param int $journalId Transaction journal ID.
+     * @param string $metaField Metadata field name containing a JSON-encoded date string.
+     *
+     * @return Carbon|CarbonInterface Parsed metadata date, or today in app.timezone when absent.
+     */
     function journal_get_meta_date(int $journalId, string $metaField): Carbon|CarbonInterface
     {
         /** @var null|TransactionJournalMeta $entry */
@@ -582,6 +813,15 @@ if (!function_exists('journal_get_meta_date')) {
 }
 
 if (!function_exists('format_amount_by_account')) {
+    /**
+     * Format a decimal amount using the given account's currency, falling back to primary currency.
+     *
+     * @param Account $account Account whose currency determines formatting.
+     * @param string $amount Decimal amount string.
+     * @param bool|null $coloured Whether to wrap the output in color-coded HTML (defaults to true when null).
+     *
+     * @return string Formatted currency amount string or HTML snippet.
+     */
     function format_amount_by_account(Account $account, string $amount, ?bool $coloured = null): string
     {
         $coloured ??= true;
@@ -595,6 +835,13 @@ if (!function_exists('format_amount_by_account')) {
 }
 
 if (!function_exists('blade_escape_js')) {
+    /**
+     * Escape all non-alphanumeric UTF-8 characters into JavaScript hex or Unicode escape sequences for Blade templates.
+     *
+     * @param string $string UTF-8 string to escape for safe embedding in inline JavaScript.
+     *
+     * @return string Escaped string using \xHH and \uHHHH sequences.
+     */
     function blade_escape_js(string $string): string
     {
         // escape all non-alphanumeric characters

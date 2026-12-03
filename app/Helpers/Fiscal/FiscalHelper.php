@@ -46,6 +46,8 @@ final class FiscalHelper implements FiscalHelperInterface
 
     /**
      * @return Carbon date object
+     *
+     * @param Carbon $date Reference date within the fiscal year.
      */
     #[Override]
     public function endOfFiscalYear(Carbon $date): Carbon
@@ -70,6 +72,8 @@ final class FiscalHelper implements FiscalHelperInterface
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Carbon $date Reference date within the fiscal year.
      */
     #[Override]
     public function startOfFiscalYear(Carbon $date): Carbon

@@ -50,6 +50,8 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Validate list of accounts.
+     *
+     * @return Collection Collection of resolved Account models matching the submitted account IDs.
      */
     public function getAccountList(): Collection
     {
@@ -72,6 +74,8 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Validate list of budgets.
+     *
+     * @return Collection Collection of resolved Budget models matching the submitted budget IDs.
      */
     public function getBudgetList(): Collection
     {
@@ -93,6 +97,8 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Validate list of categories.
+     *
+     * @return Collection Collection of resolved Category models matching the submitted category IDs.
      */
     public function getCategoryList(): Collection
     {
@@ -114,6 +120,8 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Validate list of accounts which exist twice in system.
+     *
+     * @return Collection Collection of resolved Account models matching the submitted "double" account IDs.
      */
     public function getDoubleList(): Collection
     {
@@ -138,6 +146,8 @@ final class ReportFormRequest extends FormRequest
      *
      * @throws FireflyException
      * @throws PcreException
+     *
+     * @return Carbon Parsed Carbon end date from the "end" input, or today when absent or non-matching.
      */
     public function getEndDate(): Carbon
     {
@@ -169,6 +179,8 @@ final class ReportFormRequest extends FormRequest
      *
      * @throws FireflyException
      * @throws PcreException
+     *
+     * @return Carbon Parsed Carbon start date from the "start" input, or today when absent or non-matching.
      */
     public function getStartDate(): Carbon
     {
@@ -197,6 +209,8 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Validate list of tags.
+     *
+     * @return Collection Collection of resolved Tag models matched by tag name or ID from the "tag" input.
      */
     public function getTagList(): Collection
     {
@@ -231,12 +245,21 @@ final class ReportFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules restricting report_type to supported report types.
      */
     public function rules(): array
     {
         return ['report_type' => 'in:audit,default,category,budget,tag,double'];
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

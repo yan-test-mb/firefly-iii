@@ -65,6 +65,8 @@ final class AmountController extends Controller
      * Add money to piggy bank.
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank PiggyBank model to show the add-money modal for.
      */
     public function add(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
@@ -105,6 +107,8 @@ final class AmountController extends Controller
      * Add money to piggy bank (for mobile devices).
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank PiggyBank model to show the mobile add-money form for.
      */
     public function addMobile(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
@@ -132,6 +136,11 @@ final class AmountController extends Controller
 
     /**
      * Add money to piggy bank.
+     *
+     * @param Request $request Incoming HTTP request containing the amount and account to add to the piggy bank.
+     * @param PiggyBank $piggyBank PiggyBank model receiving the added funds.
+     *
+     * @return RedirectResponse Redirect to the piggy banks index page.
      */
     public function postAdd(Request $request, PiggyBank $piggyBank): RedirectResponse
     {
@@ -191,6 +200,11 @@ final class AmountController extends Controller
 
     /**
      * Remove money from piggy bank.
+     *
+     * @param Request $request Incoming HTTP request containing the amount and account to remove from the piggy bank.
+     * @param PiggyBank $piggyBank PiggyBank model from which funds are removed.
+     *
+     * @return RedirectResponse Redirect to the piggy banks index page.
      */
     public function postRemove(Request $request, PiggyBank $piggyBank): RedirectResponse
     {
@@ -242,6 +256,8 @@ final class AmountController extends Controller
      * Remove money from piggy bank form.
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank PiggyBank model to show the remove-money modal for.
      */
     public function remove(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
@@ -257,6 +273,8 @@ final class AmountController extends Controller
      * Remove money from piggy bank (for mobile devices).
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank PiggyBank model to show the mobile remove-money form for.
      */
     public function removeMobile(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {

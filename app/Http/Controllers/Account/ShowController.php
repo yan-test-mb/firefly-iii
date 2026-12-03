@@ -81,6 +81,11 @@ final class ShowController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request carrying pagination and filter query parameters.
+     * @param Account $account Account model whose transactions and overview are displayed.
+     * @param Carbon|null $start Inclusive period start date, or null to use the session range.
+     * @param Carbon|null $end Inclusive period end date, or null to use the session range.
      */
     public function show(
         Request $request,
@@ -187,6 +192,9 @@ final class ShowController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request carrying pagination query parameters.
+     * @param Account $account Account model whose full transaction history is displayed.
      */
     public function showAll(Request $request, Account $account): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {

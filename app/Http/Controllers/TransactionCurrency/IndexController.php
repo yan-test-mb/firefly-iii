@@ -66,6 +66,8 @@ final class IndexController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request carrying pagination query parameters.
      */
     public function index(Request $request): Factory|\Illuminate\Contracts\View\View
     {

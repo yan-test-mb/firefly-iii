@@ -35,6 +35,13 @@ use Illuminate\Support\Facades\Log;
  */
 trait AttachmentCollection
 {
+    /**
+     * Filter transactions to those with an attachment whose filename or title contains the given text (case-insensitive).
+     *
+     * @param string $name Substring to search for in attachment filenames and titles.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNameContains(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -66,6 +73,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose filename and title do not contain the given text (case-insensitive).
+     *
+     * @param string $name Substring that must not appear in the attachment filename or title.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNameDoesNotContain(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -99,6 +113,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose filename and title do not end with the given text (case-insensitive).
+     *
+     * @param string $name Suffix that the attachment filename and title must not end with.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNameDoesNotEnd(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -132,6 +153,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose filename and title do not start with the given text (case-insensitive).
+     *
+     * @param string $name Prefix that the attachment filename and title must not start with.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNameDoesNotStart(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -165,6 +193,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose filename or title ends with the given text (case-insensitive).
+     *
+     * @param string $name Suffix to match against attachment filenames and titles.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNameEnds(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -190,6 +225,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose filename or title matches the given string exactly.
+     *
+     * @param string $name Exact filename or title to match.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNameIs(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -213,6 +255,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose filename and title do not equal the given string.
+     *
+     * @param string $name Exact filename or title to exclude.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNameIsNot(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -236,6 +285,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose filename or title starts with the given text (case-insensitive).
+     *
+     * @param string $name Prefix to match against attachment filenames and titles.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNameStarts(string $name): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -261,6 +317,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose non-empty notes equal the given text.
+     *
+     * @param string $value Exact attachment note text to match.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNotesAre(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -286,6 +349,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose non-empty notes do not equal the given text.
+     *
+     * @param string $value Exact attachment note text to exclude.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNotesAreNot(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -311,6 +381,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose non-empty notes contain the given text (case-insensitive).
+     *
+     * @param string $value Substring to search for in attachment notes.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNotesContains(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -336,6 +413,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose non-empty notes do not contain the given text (case-insensitive).
+     *
+     * @param string $value Substring that must not appear in attachment notes.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNotesDoNotContain(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -361,6 +445,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose non-empty notes do not end with the given text (case-insensitive).
+     *
+     * @param string $value Suffix that attachment notes must not end with.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNotesDoNotEnd(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -387,6 +478,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose non-empty notes do not start with the given text (case-insensitive).
+     *
+     * @param string $value Prefix that attachment notes must not start with.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNotesDoNotStart(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -412,6 +510,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose non-empty notes end with the given text (case-insensitive).
+     *
+     * @param string $value Suffix to match at the end of attachment notes.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNotesEnds(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -437,6 +542,13 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Filter transactions to those with an attachment whose non-empty notes start with the given text (case-insensitive).
+     *
+     * @param string $value Prefix to match at the start of attachment notes.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function attachmentNotesStarts(string $value): GroupCollectorInterface
     {
         $this->hasAttachments();
@@ -464,6 +576,8 @@ trait AttachmentCollection
 
     /**
      * Has attachments
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function hasAttachments(): GroupCollectorInterface
     {
@@ -477,6 +591,8 @@ trait AttachmentCollection
 
     /**
      * Has attachments
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function hasNoAttachments(): GroupCollectorInterface
     {
@@ -495,6 +611,11 @@ trait AttachmentCollection
         return $this;
     }
 
+    /**
+     * Join the attachments table and include attachment metadata fields in query results.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function withAttachmentInformation(): GroupCollectorInterface
     {
         $this->fields[] = 'attachments.id as attachment_id';

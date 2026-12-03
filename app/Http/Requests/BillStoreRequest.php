@@ -42,6 +42,8 @@ final class BillStoreRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array Validated bill attributes (name, amount bounds, currency, schedule dates, repeat frequency, skip, notes, active, and object group).
      */
     public function getBillData(): array
     {
@@ -64,6 +66,8 @@ final class BillStoreRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules for storing a new bill.
      */
     public function rules(): array
     {
@@ -82,6 +86,13 @@ final class BillStoreRequest extends FormRequest
         ];
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

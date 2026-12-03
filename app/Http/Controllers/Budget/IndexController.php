@@ -91,6 +91,9 @@ final class IndexController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param Carbon|null $start Inclusive start date of the budget period, or null to use the session range.
+     * @param Carbon|null $end Inclusive end date of the budget period, or null to use the session range.
      *                                              */
     public function index(?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -151,6 +154,14 @@ final class IndexController extends Controller
         ]);
     }
 
+    /**
+     * Persist a new display order for budgets from drag-and-drop sorting.
+     *
+     * @param Request $request Incoming HTTP request containing the ordered list of budget IDs.
+     * @param BudgetRepositoryInterface $repository Budget repository used to update each budget order value.
+     *
+     * @return JsonResponse JSON response ["OK"] confirming the new order was saved.
+     */
     public function reorder(Request $request, BudgetRepositoryInterface $repository): JsonResponse
     {
         $this->abRepository->cleanup();

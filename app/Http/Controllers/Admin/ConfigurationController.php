@@ -100,6 +100,10 @@ final class ConfigurationController extends Controller
 
     /**
      * Store new configuration values.
+     *
+     * @param ConfigurationRequest $request Validated configuration request containing updated Firefly III system settings.
+     *
+     * @return RedirectResponse Redirect back to the administration configuration index page.
      */
     public function postIndex(ConfigurationRequest $request): RedirectResponse
     {

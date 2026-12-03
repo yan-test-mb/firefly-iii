@@ -75,6 +75,10 @@ final class NoCategoryController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request carrying pagination parameters.
+     * @param Carbon|null $start Inclusive period start date, or null to use the session range.
+     * @param Carbon|null $end Inclusive period end date, or null to use the session range.
      */
     public function show(Request $request, ?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -127,6 +131,8 @@ final class NoCategoryController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request carrying pagination parameters.
      */
     public function showAll(Request $request): Factory|\Illuminate\Contracts\View\View
     {

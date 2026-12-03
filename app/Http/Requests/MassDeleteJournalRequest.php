@@ -39,6 +39,8 @@ final class MassDeleteJournalRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules verifying each journal ID selected for mass deletion belongs to the user.
      */
     public function rules(): array
     {
@@ -46,6 +48,13 @@ final class MassDeleteJournalRequest extends FormRequest
         return ['confirm_mass_delete.*' => ['required', 'belongsToUser:transaction_journals,id']];
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

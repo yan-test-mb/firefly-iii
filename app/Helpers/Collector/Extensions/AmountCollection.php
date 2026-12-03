@@ -35,6 +35,10 @@ trait AmountCollection
 {
     /**
      * Get transactions with a specific amount.
+     *
+     * @param string $amount Decimal amount string matched against the transaction's primary amount.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function amountIs(string $amount): GroupCollectorInterface
     {
@@ -45,6 +49,13 @@ trait AmountCollection
         return $this;
     }
 
+    /**
+     * Exclude transactions whose primary amount equals the given amount.
+     *
+     * @param string $amount Decimal amount string to exclude.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function amountIsNot(string $amount): GroupCollectorInterface
     {
         $this->query->where(static function (EloquentBuilder $q) use ($amount): void {
@@ -56,6 +67,10 @@ trait AmountCollection
 
     /**
      * Get transactions where the amount is less than.
+     *
+     * @param string $amount Maximum decimal amount threshold (inclusive).
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function amountLess(string $amount): GroupCollectorInterface
     {
@@ -68,6 +83,10 @@ trait AmountCollection
 
     /**
      * Get transactions where the amount is more than.
+     *
+     * @param string $amount Minimum decimal amount threshold (inclusive).
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function amountMore(string $amount): GroupCollectorInterface
     {
@@ -80,6 +99,10 @@ trait AmountCollection
 
     /**
      * Get transactions with a specific foreign amount.
+     *
+     * @param string $amount Decimal foreign amount string that transactions must match.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function foreignAmountIs(string $amount): GroupCollectorInterface
     {
@@ -93,6 +116,10 @@ trait AmountCollection
 
     /**
      * Get transactions with a specific foreign amount.
+     *
+     * @param string $amount Decimal foreign amount string to exclude (null foreign amounts remain included).
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function foreignAmountIsNot(string $amount): GroupCollectorInterface
     {
@@ -106,6 +133,10 @@ trait AmountCollection
 
     /**
      * Get transactions where the amount is less than.
+     *
+     * @param string $amount Maximum decimal foreign amount threshold (inclusive).
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function foreignAmountLess(string $amount): GroupCollectorInterface
     {
@@ -119,6 +150,10 @@ trait AmountCollection
 
     /**
      * Get transactions where the amount is more than.
+     *
+     * @param string $amount Minimum decimal foreign amount threshold (inclusive).
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
      */
     public function foreignAmountMore(string $amount): GroupCollectorInterface
     {
@@ -130,6 +165,11 @@ trait AmountCollection
         return $this;
     }
 
+    /**
+     * Limit results to transactions that have a foreign currency assigned.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function hasForeignCurrencyId(): GroupCollectorInterface
     {
         $this->query->where(static function (EloquentBuilder $q): void {
@@ -139,6 +179,11 @@ trait AmountCollection
         return $this;
     }
 
+    /**
+     * Limit results to transactions that do not have a foreign currency assigned.
+     *
+     * @return GroupCollectorInterface This collector instance for method chaining.
+     */
     public function hasNoForeignCurrencyId(): GroupCollectorInterface
     {
         $this->query->where(static function (EloquentBuilder $q): void {

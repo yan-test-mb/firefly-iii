@@ -75,6 +75,9 @@ final class CreateController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param RuleGroup|null $ruleGroup Optional RuleGroup to preselect for the new rule.
      */
     public function create(Request $request, ?RuleGroup $ruleGroup = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -150,6 +153,9 @@ final class CreateController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param Bill $bill Bill model used to prefill rule triggers and link-to-bill action.
      */
     public function createFromBill(Request $request, Bill $bill): Factory|\Illuminate\Contracts\View\View
     {
@@ -204,6 +210,11 @@ final class CreateController extends Controller
 
     /**
      * @throws FireflyException
+     *
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param TransactionJournal $journal TransactionJournal used to prefill rule triggers and actions.
+     *
+     * @return Factory|\Illuminate\Contracts\View\View Rendered rules.rule.create view prefilled from the given transaction journal.
      */
     public function createFromJournal(Request $request, TransactionJournal $journal): Factory|\Illuminate\Contracts\View\View
     {
@@ -255,6 +266,13 @@ final class CreateController extends Controller
         ]);
     }
 
+    /**
+     * Duplicate an existing rule within its rule group.
+     *
+     * @param Request $request Incoming HTTP request containing the source rule ID to duplicate.
+     *
+     * @return JsonResponse JSON response ["OK"] confirming the rule was duplicated.
+     */
     public function duplicate(Request $request): JsonResponse
     {
         $ruleId = (int) $request->input('id');
@@ -270,6 +288,8 @@ final class CreateController extends Controller
      * Store the new rule.
      *
      * @return RedirectResponse
+     *
+     * @param RuleFormRequest $request Validated rule creation request containing triggers, actions, and rule group.
      */
     public function store(RuleFormRequest $request)
     {

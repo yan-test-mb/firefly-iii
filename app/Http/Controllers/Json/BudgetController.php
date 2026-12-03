@@ -66,6 +66,15 @@ final class BudgetController extends Controller
         });
     }
 
+    /**
+     * Return available, budgeted, and spent amounts for a currency and date range.
+     *
+     * @param TransactionCurrency $currency TransactionCurrency to compute budget summary figures in.
+     * @param Carbon $start Inclusive start date of the budget period.
+     * @param Carbon $end Inclusive end date of the budget period.
+     *
+     * @return JsonResponse JSON response containing available budget, total budgeted, spent, and unbudgeted amounts.
+     */
     public function getBudgetInformation(TransactionCurrency $currency, Carbon $start, Carbon $end): JsonResponse
     {
         $budgeted        = $this->blRepository->budgeted($start, $end, $currency);

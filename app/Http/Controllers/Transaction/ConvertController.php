@@ -87,6 +87,9 @@ final class ConvertController extends Controller
      * @return Factory|RedirectResponse|View
      *
      * @throws Exception
+     *
+     * @param TransactionType $destinationType Target TransactionType model to convert the transaction group into.
+     * @param TransactionGroup $group TransactionGroup model being converted.
      */
     public function index(TransactionType $destinationType, TransactionGroup $group): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -142,6 +145,10 @@ final class ConvertController extends Controller
      * Do the conversion.
      *
      * @return RedirectResponse
+     *
+     * @param Request $request Incoming HTTP request containing source/destination account mappings for the conversion.
+     * @param TransactionType $destinationType Target TransactionType model to convert the transaction group into.
+     * @param TransactionGroup $group TransactionGroup model to convert.
      */
     public function postIndex(Request $request, TransactionType $destinationType, TransactionGroup $group)
     {

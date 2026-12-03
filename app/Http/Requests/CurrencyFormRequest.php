@@ -42,6 +42,8 @@ final class CurrencyFormRequest extends FormRequest
 
     /**
      * Returns the data required by the controller.
+     *
+     * @return array Validated currency attributes (name, code, symbol, decimal_places, and enabled flag).
      */
     public function getCurrencyData(): array
     {
@@ -56,6 +58,8 @@ final class CurrencyFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules for creating or updating a transaction currency.
      */
     public function rules(): array
     {
@@ -84,6 +88,13 @@ final class CurrencyFormRequest extends FormRequest
         return $rules;
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

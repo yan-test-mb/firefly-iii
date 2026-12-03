@@ -33,6 +33,10 @@ use Illuminate\Contracts\View\View;
  */
 final class IndexController extends Controller
 {
+    /**
+     * Initialize the category index controller and configure shared view title metadata.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -45,6 +49,11 @@ final class IndexController extends Controller
         });
     }
 
+    /**
+     * Display the categories overview page.
+     *
+     * @return Factory|View Rendered categories.index view.
+     */
     public function index(): Factory|View
     {
         return view('categories.index');

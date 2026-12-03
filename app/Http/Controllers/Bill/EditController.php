@@ -64,6 +64,11 @@ final class EditController extends Controller
 
     /**
      * Edit a bill.
+     *
+     * @param Request $request Incoming HTTP request used to store the return URL.
+     * @param Bill $bill Bill model to edit.
+     *
+     * @return Factory|View Rendered bills.edit view populated with the bill attributes and linked rules.
      */
     public function edit(Request $request, Bill $bill): Factory|View
     {
@@ -107,6 +112,11 @@ final class EditController extends Controller
 
     /**
      * Update a bill.
+     *
+     * @param BillUpdateRequest $request Validated bill update request containing updated schedule and amount fields.
+     * @param Bill $bill Bill model to update.
+     *
+     * @return RedirectResponse Redirect back to the edit page or previous URL after updating the bill.
      */
     public function update(BillUpdateRequest $request, Bill $bill): RedirectResponse
     {

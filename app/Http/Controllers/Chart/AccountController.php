@@ -83,6 +83,8 @@ final class AccountController extends Controller
      * 2025-08-06 validated for multi (primary) currency
      *
      * This chart is (multi) currency aware.
+     *
+     * @return JsonResponse JSON chart dataset summarizing spending per expense account in the current session range.
      */
     public function expenseAccounts(): JsonResponse
     {
@@ -206,6 +208,12 @@ final class AccountController extends Controller
 
     /**
      * Expenses per budget, as shown on account overview.
+     *
+     * @param Account $account Account model whose withdrawal transactions are grouped by budget.
+     * @param Carbon $start Inclusive start date of the chart period.
+     * @param Carbon $end Inclusive end date of the chart period.
+     *
+     * @return JsonResponse JSON pie chart dataset of account withdrawals broken down by budget.
      */
     public function expenseBudget(Account $account, Carbon $start, Carbon $end): JsonResponse
     {
@@ -283,6 +291,11 @@ final class AccountController extends Controller
 
     /**
      * Expenses per budget for all time, as shown on account overview.
+     *
+     * @param AccountRepositoryInterface $repository Account repository used to find the earliest transaction date for the account.
+     * @param Account $account Account model whose full-history withdrawals are grouped by budget.
+     *
+     * @return JsonResponse JSON pie chart dataset of all-time account withdrawals broken down by budget.
      */
     public function expenseBudgetAll(AccountRepositoryInterface $repository, Account $account): JsonResponse
     {
@@ -294,6 +307,12 @@ final class AccountController extends Controller
 
     /**
      * Expenses per category for one single account.
+     *
+     * @param Account $account Account model whose withdrawal transactions are grouped by category.
+     * @param Carbon $start Inclusive start date of the chart period.
+     * @param Carbon $end Inclusive end date of the chart period.
+     *
+     * @return JsonResponse JSON pie chart dataset of account withdrawals broken down by category.
      */
     public function expenseCategory(Account $account, Carbon $start, Carbon $end): JsonResponse
     {
@@ -366,6 +385,11 @@ final class AccountController extends Controller
 
     /**
      * Expenses grouped by category for account.
+     *
+     * @param AccountRepositoryInterface $repository Account repository used to find the earliest transaction date for the account.
+     * @param Account $account Account model whose full-history withdrawals are grouped by category.
+     *
+     * @return JsonResponse JSON pie chart dataset of all-time account withdrawals broken down by category.
      */
     public function expenseCategoryAll(AccountRepositoryInterface $repository, Account $account): JsonResponse
     {
@@ -379,6 +403,10 @@ final class AccountController extends Controller
      * Shows the balances for all the user's frontpage accounts.
      *
      * @throws FireflyException
+     *
+     * @param AccountRepositoryInterface $repository Account repository used to load active asset accounts displayed on the dashboard.
+     *
+     * @return JsonResponse JSON multi-series line chart dataset of frontpage asset account balances over the session range.
      *                                              */
     public function frontpage(AccountRepositoryInterface $repository): JsonResponse
     {
@@ -403,6 +431,12 @@ final class AccountController extends Controller
 
     /**
      * Shows all income per account for each category.
+     *
+     * @param Account $account Account model whose deposit transactions are grouped by category.
+     * @param Carbon $start Inclusive start date of the chart period.
+     * @param Carbon $end Inclusive end date of the chart period.
+     *
+     * @return JsonResponse JSON pie chart dataset of account deposits broken down by category.
      */
     public function incomeCategory(Account $account, Carbon $start, Carbon $end): JsonResponse
     {
@@ -476,6 +510,11 @@ final class AccountController extends Controller
 
     /**
      * Shows the income grouped by category for an account, in all time.
+     *
+     * @param AccountRepositoryInterface $repository Account repository used to find the earliest transaction date for the account.
+     * @param Account $account Account model whose full-history deposits are grouped by category.
+     *
+     * @return JsonResponse JSON pie chart dataset of all-time account deposits broken down by category.
      */
     public function incomeCategoryAll(AccountRepositoryInterface $repository, Account $account): JsonResponse
     {
@@ -490,6 +529,12 @@ final class AccountController extends Controller
      *
      * @throws FireflyException
      * @throws JsonException
+     *
+     * @param Account $account Account model whose balances or earned/spent totals are charted.
+     * @param Carbon $start Inclusive start date of the chart period.
+     * @param Carbon $end Inclusive end date of the chart period.
+     *
+     * @return JsonResponse JSON chart dataset of the account balance or income/expense series over the given period.
      */
     public function period(Account $account, Carbon $start, Carbon $end): JsonResponse
     {
@@ -633,6 +678,12 @@ final class AccountController extends Controller
      * TODO this chart is not multi currency aware.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models included in the report balance chart.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
+     *
+     * @return JsonResponse JSON multi-series balance chart dataset for the selected report accounts.
      */
     public function report(Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {
@@ -643,6 +694,8 @@ final class AccountController extends Controller
      * Shows the balances for all the user's revenue accounts.
      *
      * This chart is multi-currency aware.
+     *
+     * @return JsonResponse JSON chart dataset summarizing income per revenue account in the current session range.
      */
     public function revenueAccounts(): JsonResponse
     {

@@ -55,6 +55,8 @@ final class IndexController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param string $objectType Short account type slug (e.g., "asset", "expense", "revenue", "liabilities") to filter inactive accounts.
      */
     public function inactive(string $objectType): Factory|\Illuminate\Contracts\View\View
     {
@@ -75,6 +77,8 @@ final class IndexController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param string $objectType Short account type slug (e.g., "asset", "expense", "revenue", "liabilities") to list active accounts.
      */
     public function index(string $objectType): Factory|\Illuminate\Contracts\View\View
     {

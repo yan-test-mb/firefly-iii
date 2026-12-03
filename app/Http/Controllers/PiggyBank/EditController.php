@@ -66,6 +66,8 @@ final class EditController extends Controller
      * Edit a piggy bank.
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank PiggyBank model to edit.
      */
     public function edit(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
@@ -108,6 +110,13 @@ final class EditController extends Controller
         ]);
     }
 
+    /**
+     * Delete all historical balance events for a piggy bank and recalculate its balance.
+     *
+     * @param PiggyBank $piggyBank PiggyBank model whose event history is reset.
+     *
+     * @return RedirectResponse Redirect back to the piggy bank detail page.
+     */
     public function resetHistory(PiggyBank $piggyBank): RedirectResponse
     {
         $this->piggyRepos->resetHistory($piggyBank);
@@ -118,6 +127,11 @@ final class EditController extends Controller
 
     /**
      * Update a piggy bank.
+     *
+     * @param PiggyBankUpdateRequest $request Validated piggy bank update request containing updated target, dates, and linked accounts.
+     * @param PiggyBank $piggyBank PiggyBank model to update.
+     *
+     * @return RedirectResponse Redirect back to the edit page or previous URL after updating the piggy bank.
      */
     public function update(PiggyBankUpdateRequest $request, PiggyBank $piggyBank): RedirectResponse
     {

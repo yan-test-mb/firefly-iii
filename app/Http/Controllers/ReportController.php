@@ -77,6 +77,10 @@ final class ReportController extends Controller
      * @return Factory|string|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models to audit.
+     * @param Carbon $start Inclusive start date of the audit report.
+     * @param Carbon $end Inclusive end date of the audit report.
      */
     public function auditReport(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -104,6 +108,11 @@ final class ReportController extends Controller
      * @return Factory|string|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $budgets Collection of Budget models to include.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function budgetReport(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end)
     {
@@ -132,6 +141,11 @@ final class ReportController extends Controller
      * @return Factory|string|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $categories Collection of Category models to include.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function categoryReport(Collection $accounts, Collection $categories, Carbon $start, Carbon $end)
     {
@@ -160,6 +174,10 @@ final class ReportController extends Controller
      * @return Factory|string|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models in the default financial report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function defaultReport(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -186,6 +204,13 @@ final class ReportController extends Controller
      * Show account report.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of asset Account models in the report.
+     * @param Collection $expense Collection of paired expense/revenue Account models.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
+     *
+     * @return string Rendered HTML of the double-account report.
      */
     public function doubleReport(Collection $accounts, Collection $expense, Carbon $start, Carbon $end): string
     {
@@ -216,6 +241,8 @@ final class ReportController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param AccountRepositoryInterface $repository Account repository used to populate selectable asset accounts.
      */
     public function index(AccountRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
     {
@@ -269,6 +296,8 @@ final class ReportController extends Controller
      * @return JsonResponse
      *
      * @throws FireflyException
+     *
+     * @param string $reportType Report type identifier (e.g., "default", "audit", "category", "budget", "tag", "double").
      */
     public function options(string $reportType)
     {
@@ -287,6 +316,10 @@ final class ReportController extends Controller
      * Process the submit of report.
      *
      * @throws FireflyException
+     *
+     * @param ReportFormRequest $request Validated report selection request specifying report type, date range, and filters.
+     *
+     * @return RedirectResponse|View Redirect to the selected report route, or back to reports.index / error view when selections are invalid.
      */
     public function postIndex(ReportFormRequest $request): RedirectResponse|View
     {
@@ -353,6 +386,11 @@ final class ReportController extends Controller
      * @return Factory|string|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $tags Collection of Tag models to include.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function tagReport(Collection $accounts, Collection $tags, Carbon $start, Carbon $end)
     {

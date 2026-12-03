@@ -33,6 +33,11 @@ use Illuminate\Support\Facades\Log;
  */
 final class CronController
 {
+    /**
+     * Return an HTTP 500 notice that the legacy web cron endpoint moved to the API.
+     *
+     * @return Response|ResponseFactory HTTP 500 text response pointing callers to GET /api/v1/cron/[token].
+     */
     public function cron(): Response|ResponseFactory
     {
         Log::error('The cron endpoint has moved to GET /api/v1/cron/[token]');

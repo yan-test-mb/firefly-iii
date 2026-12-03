@@ -39,12 +39,21 @@ final class SelectTransactionsRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules verifying submitted account IDs exist and belong to the user.
      */
     public function rules(): array
     {
         return ['accounts' => 'required', 'accounts.*' => ['required', 'exists:accounts,id', 'belongsToUser:accounts']];
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

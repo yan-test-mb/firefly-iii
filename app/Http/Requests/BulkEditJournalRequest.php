@@ -41,6 +41,8 @@ final class BulkEditJournalRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules for bulk-editing journal IDs and tag actions.
      */
     public function rules(): array
     {
@@ -51,6 +53,13 @@ final class BulkEditJournalRequest extends FormRequest
         ];
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

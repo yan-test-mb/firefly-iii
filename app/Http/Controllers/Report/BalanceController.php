@@ -63,6 +63,10 @@ final class BalanceController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of asset Account models included in the balance report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function general(Collection $accounts, Carbon $start, Carbon $end)
     {

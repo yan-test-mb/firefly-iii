@@ -67,6 +67,11 @@ final class BudgetController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $budgets Collection of Budget models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function accountPerBudget(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -87,6 +92,11 @@ final class BudgetController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $budgets Collection of Budget models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function accounts(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -136,6 +146,11 @@ final class BudgetController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $budgets Collection of Budget models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function avgExpenses(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end)
     {
@@ -186,6 +201,11 @@ final class BudgetController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $budgets Collection of Budget models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function budgets(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -253,6 +273,10 @@ final class BudgetController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function general(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -276,6 +300,10 @@ final class BudgetController extends Controller
      * @return mixed|string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function period(Collection $accounts, Carbon $start, Carbon $end)
     {
@@ -351,6 +379,11 @@ final class BudgetController extends Controller
      * @return string
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Collection of Account models in the report.
+     * @param Collection $budgets Collection of Budget models in the report.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
      */
     public function topExpenses(Collection $accounts, Collection $budgets, Carbon $start, Carbon $end)
     {

@@ -92,6 +92,10 @@ final class UpdateController extends Controller
 
     /**
      * Post new settings.
+     *
+     * @param Request $request Incoming HTTP request containing the selected update check frequency preference.
+     *
+     * @return RedirectResponse Redirect back to the update check settings page.
      */
     public function post(Request $request): RedirectResponse
     {
@@ -109,6 +113,8 @@ final class UpdateController extends Controller
 
     /**
      * Does a manual update check.
+     *
+     * @return RedirectResponse Redirect back to the update check page after querying the latest release status.
      */
     public function updateCheck(): RedirectResponse
     {

@@ -60,6 +60,8 @@ final class DeleteController extends Controller
      * Delete a piggy bank.
      *
      * @return Factory|View
+     *
+     * @param PiggyBank $piggyBank PiggyBank model to confirm deletion for.
      */
     public function delete(PiggyBank $piggyBank): Factory|\Illuminate\Contracts\View\View
     {
@@ -73,6 +75,10 @@ final class DeleteController extends Controller
 
     /**
      * Destroy the piggy bank.
+     *
+     * @param PiggyBank $piggyBank PiggyBank model to delete.
+     *
+     * @return RedirectResponse Redirect back to the previous piggy banks URL after deletion.
      */
     public function destroy(PiggyBank $piggyBank): RedirectResponse
     {

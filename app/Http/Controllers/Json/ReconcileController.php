@@ -69,6 +69,13 @@ final class ReconcileController extends Controller
      * Overview of reconciliation.
      *
      * @throws FireflyException
+     *
+     * @param Request $request Incoming HTTP request containing selected and cleared journal IDs and balances.
+     * @param Account|null $account Optional asset Account model being reconciled.
+     * @param Carbon|null $start Optional inclusive start date of the reconciliation period.
+     * @param Carbon|null $end Optional inclusive end date of the reconciliation period.
+     *
+     * @return JsonResponse JSON response containing the rendered reconciliation summary modal HTML.
      */
     public function overview(Request $request, ?Account $account = null, ?Carbon $start = null, ?Carbon $end = null): JsonResponse
     {
@@ -170,6 +177,11 @@ final class ReconcileController extends Controller
      * @return JsonResponse
      *
      * @throws FireflyException
+     *
+     * @param Request $request Incoming HTTP request carrying date and balance parameters.
+     * @param Account $account Asset Account model whose transactions are listed for reconciliation.
+     * @param Carbon|null $start Optional inclusive start date of the reconciliation period.
+     * @param Carbon|null $end Optional inclusive end date of the reconciliation period.
      */
     public function transactions(Request $request, Account $account, ?Carbon $start = null, ?Carbon $end = null)
     {

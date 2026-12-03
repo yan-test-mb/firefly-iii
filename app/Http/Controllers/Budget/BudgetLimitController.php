@@ -81,6 +81,10 @@ final class BudgetLimitController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param Budget $budget Budget model to create a new limit for.
+     * @param Carbon $start Inclusive start date of the budget limit period.
+     * @param Carbon $end Inclusive end date of the budget limit period.
      */
     public function create(Budget $budget, Carbon $start, Carbon $end): Factory|\Illuminate\Contracts\View\View
     {
@@ -102,6 +106,13 @@ final class BudgetLimitController extends Controller
         return view('budgets.budget-limits.create', ['start' => $start, 'end' => $end, 'currencies' => $currencies, 'budget' => $budget]);
     }
 
+    /**
+     * Delete a budget limit and redirect to the budgets overview.
+     *
+     * @param BudgetLimit $budgetLimit BudgetLimit model to delete.
+     *
+     * @return RedirectResponse Redirect to the budgets index page.
+     */
     public function delete(BudgetLimit $budgetLimit): RedirectResponse
     {
         $this->blRepository->destroyBudgetLimit($budgetLimit);
@@ -112,6 +123,8 @@ final class BudgetLimitController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param BudgetLimit $budgetLimit BudgetLimit model to edit.
      */
     public function edit(BudgetLimit $budgetLimit): Factory|\Illuminate\Contracts\View\View
     {
@@ -122,6 +135,8 @@ final class BudgetLimitController extends Controller
 
     /**
      * @return Factory|View
+     *
+     * @param BudgetLimit $budgetLimit BudgetLimit model whose details and notes are displayed.
      */
     public function show(BudgetLimit $budgetLimit): Factory|\Illuminate\Contracts\View\View
     {
@@ -134,6 +149,10 @@ final class BudgetLimitController extends Controller
      * TODO why redirect AND json response?
      *
      * @throws FireflyException
+     *
+     * @param Request $request Incoming HTTP request containing budget ID, currency, amount, and date range.
+     *
+     * @return JsonResponse|RedirectResponse JSON response with the updated limit data for AJAX calls, or redirect to the budgets index.
      */
     public function store(Request $request): JsonResponse|RedirectResponse
     {
@@ -220,6 +239,14 @@ final class BudgetLimitController extends Controller
         return redirect(route('budgets.index'));
     }
 
+    /**
+     * Update an existing budget limit amount, dates, or notes.
+     *
+     * @param Request $request Incoming HTTP request containing updated budget limit fields.
+     * @param BudgetLimit $budgetLimit BudgetLimit model to update.
+     *
+     * @return JsonResponse|RedirectResponse JSON response with updated budget totals for AJAX calls, or redirect to the budgets index.
+     */
     public function update(Request $request, BudgetLimit $budgetLimit): JsonResponse|RedirectResponse
     {
         $amount                          = (string) $request->input('amount');

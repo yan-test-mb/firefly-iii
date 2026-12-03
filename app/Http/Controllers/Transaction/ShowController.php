@@ -69,12 +69,21 @@ final class ShowController extends Controller
 
     /**
      * @return JsonResponse
+     *
+     * @param TransactionGroup $transactionGroup TransactionGroup model whose expanded JSON structure is returned for debugging.
      */
     public function debugShow(TransactionGroup $transactionGroup)
     {
         return response()->json($this->repository->expandGroup($transactionGroup));
     }
 
+    /**
+     * Redirect from a transaction journal URL to its parent transaction group page.
+     *
+     * @param TransactionJournal $journal TransactionJournal model whose parent group is shown.
+     *
+     * @return RedirectResponse Redirect to the transactions.show route for the journal's transaction group.
+     */
     public function redirectToGroup(TransactionJournal $journal): RedirectResponse
     {
         return redirect(route('transactions.show', [$journal->transaction_group_id]));
@@ -84,6 +93,8 @@ final class ShowController extends Controller
      * @return Factory|View
      *
      * @throws FireflyException
+     *
+     * @param TransactionGroup $transactionGroup TransactionGroup model whose splits, links, and attachments are displayed.
      */
     public function show(TransactionGroup $transactionGroup): Factory|\Illuminate\Contracts\View\View
     {

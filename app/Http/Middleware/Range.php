@@ -47,6 +47,9 @@ final class Range
      * Handle an incoming request.
      *
      * @return mixed
+     *
+     * @param Request $request Incoming HTTP request whose authenticated user triggers session date range and view setup.
+     * @param Closure $next Next middleware callback in the HTTP pipeline.
      */
     public function handle(Request $request, Closure $next)
     {

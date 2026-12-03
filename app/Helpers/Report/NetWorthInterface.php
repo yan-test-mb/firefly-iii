@@ -42,10 +42,29 @@ interface NetWorthInterface
      * of that amount in the primary currency.
      *
      * Includes extra array with the total(!) net worth in the primary currency.
+     *
+     * @param Collection $accounts Accounts whose balances (minus virtual balances) are summed into net worth.
+     * @param Carbon $date Date on which account balances are evaluated.
+     *
+     * @return array Net worth totals keyed by currency code, each with balance and currency metadata.
      */
     public function byAccounts(Collection $accounts, Carbon $date): array;
 
+    /**
+     * Scope account repository lookups to the user group of the given user.
+     *
+     * @param Authenticatable|User|null $user User to scope to; non-User values are ignored.
+     *
+     * @return void
+     */
     public function setUser(Authenticatable|User|null $user): void;
 
+    /**
+     * Initialize and scope the internal account repository to the given user group.
+     *
+     * @param UserGroup $userGroup User group used to scope account lookups.
+     *
+     * @return void
+     */
     public function setUserGroup(UserGroup $userGroup): void;
 }

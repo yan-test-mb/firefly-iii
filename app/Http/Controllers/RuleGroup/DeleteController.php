@@ -62,6 +62,8 @@ final class DeleteController extends Controller
      * Delete a rule group.
      *
      * @return Factory|View
+     *
+     * @param RuleGroup $ruleGroup RuleGroup model to confirm deletion for.
      */
     public function delete(RuleGroup $ruleGroup): Factory|\Illuminate\Contracts\View\View
     {
@@ -75,6 +77,11 @@ final class DeleteController extends Controller
 
     /**
      * Actually destroy the rule group.
+     *
+     * @param Request $request Incoming HTTP request optionally specifying a target rule group ID to move rules into.
+     * @param RuleGroup $ruleGroup RuleGroup model to delete.
+     *
+     * @return RedirectResponse Redirect back to the previous rule groups URL after deletion.
      */
     public function destroy(Request $request, RuleGroup $ruleGroup): RedirectResponse
     {

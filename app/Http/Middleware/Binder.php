@@ -52,6 +52,8 @@ final class Binder
      * @param Request $request
      *
      * @return mixed
+     *
+     * @param Closure $next Next middleware callback invoked after route parameters are bound to models.
      */
     public function handle($request, Closure $next)
     {

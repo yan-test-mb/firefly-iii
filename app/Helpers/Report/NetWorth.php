@@ -55,6 +55,11 @@ final class NetWorth implements NetWorthInterface
      * The set of accounts has to be fed to it.
      *
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts whose balances (minus virtual balances) are summed into net worth.
+     * @param Carbon $date Date on which account balances are evaluated.
+     *
+     * @return array Net worth totals keyed by currency code, each with balance and currency metadata.
      */
     #[Override]
     public function byAccounts(Collection $accounts, Carbon $date): array
@@ -114,6 +119,13 @@ final class NetWorth implements NetWorthInterface
         return $netWorth;
     }
 
+    /**
+     * Scope account repository lookups to the user group of the given user.
+     *
+     * @param Authenticatable|User|null $user User to scope to; non-User values are ignored.
+     *
+     * @return void
+     */
     #[Override]
     public function setUser(Authenticatable|User|null $user): void
     {
@@ -123,6 +135,13 @@ final class NetWorth implements NetWorthInterface
         $this->setUserGroup($user->userGroup);
     }
 
+    /**
+     * Initialize and scope the internal account repository to the given user group.
+     *
+     * @param UserGroup $userGroup User group used to scope account lookups.
+     *
+     * @return void
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {

@@ -55,6 +55,13 @@ final class DeleteController extends Controller
         });
     }
 
+    /**
+     * Display the confirmation page before deleting a webhook.
+     *
+     * @param Webhook $webhook Webhook model to confirm deletion for.
+     *
+     * @return Factory|View Rendered webhooks.delete view.
+     */
     public function index(Webhook $webhook): Factory|View
     {
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {

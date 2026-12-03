@@ -47,6 +47,9 @@ final class InterestingMessage
      * Flashes the user an interesting message if the URL parameters warrant it.
      *
      * @return mixed
+     *
+     * @param Request $request Incoming HTTP request inspected for query parameters that trigger flash messages.
+     * @param Closure $next Next middleware callback in the HTTP pipeline.
      */
     public function handle(Request $request, Closure $next)
     {

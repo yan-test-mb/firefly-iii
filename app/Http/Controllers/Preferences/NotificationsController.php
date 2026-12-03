@@ -30,6 +30,10 @@ use Illuminate\View\View;
 
 final class NotificationsController extends Controller
 {
+    /**
+     * Initialize the user notification preferences controller and shared view titles.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -43,6 +47,11 @@ final class NotificationsController extends Controller
         });
     }
 
+    /**
+     * Display the user notification preferences page.
+     *
+     * @return View Rendered preferences.notifications.index view.
+     */
     public function index(): View
     {
         return view('preferences.notifications.index');

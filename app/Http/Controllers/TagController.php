@@ -74,6 +74,8 @@ final class TagController extends Controller
      * Create a new tag.
      *
      * @return Factory|View
+     *
+     * @param Request $request Incoming HTTP request used to store the return URL.
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View
     {
@@ -104,6 +106,8 @@ final class TagController extends Controller
      * Delete a tag.
      *
      * @return Factory|View
+     *
+     * @param Tag $tag Tag model to confirm deletion for.
      */
     public function delete(Tag $tag): Factory|\Illuminate\Contracts\View\View
     {
@@ -117,6 +121,10 @@ final class TagController extends Controller
 
     /**
      * Destroy a tag.
+     *
+     * @param Tag $tag Tag model to delete.
+     *
+     * @return RedirectResponse Redirect back to the previous tags URL after deleting the tag.
      */
     public function destroy(Tag $tag): RedirectResponse
     {
@@ -133,6 +141,8 @@ final class TagController extends Controller
      * Edit a tag.
      *
      * @return Factory|View
+     *
+     * @param Tag $tag Tag model to edit.
      */
     public function edit(Tag $tag): Factory|\Illuminate\Contracts\View\View
     {
@@ -166,6 +176,8 @@ final class TagController extends Controller
      * Edit a tag.
      *
      * @return Factory|View
+     *
+     * @param TagRepositoryInterface $repository Tag repository used to fetch all tags and their usage counts.
      */
     public function index(TagRepositoryInterface $repository): Factory|\Illuminate\Contracts\View\View
     {
@@ -194,6 +206,13 @@ final class TagController extends Controller
         return view('tags.index', ['tags' => $tags, 'count' => $count]);
     }
 
+    /**
+     * Delete multiple selected tags at once.
+     *
+     * @param Request $request Incoming HTTP request containing the array of tag IDs to delete.
+     *
+     * @return RedirectResponse Redirect back to the tags index page.
+     */
     public function massDestroy(Request $request): RedirectResponse
     {
         $tags  = $request->input('tags');
@@ -224,6 +243,11 @@ final class TagController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request carrying pagination parameters.
+     * @param Tag $tag Tag model whose tagged transactions are displayed.
+     * @param Carbon|null $start Inclusive period start date, or null to use the session range.
+     * @param Carbon|null $end Inclusive period end date, or null to use the session range.
      */
     public function show(Request $request, Tag $tag, ?Carbon $start = null, ?Carbon $end = null): Factory|\Illuminate\Contracts\View\View
     {
@@ -292,6 +316,9 @@ final class TagController extends Controller
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request carrying pagination parameters.
+     * @param Tag $tag Tag model whose full transaction history is displayed.
      */
     public function showAll(Request $request, Tag $tag): Factory|\Illuminate\Contracts\View\View
     {
@@ -347,6 +374,10 @@ final class TagController extends Controller
 
     /**
      * Store a tag.
+     *
+     * @param TagFormRequest $request Validated tag creation request containing tag name, date, description, and location.
+     *
+     * @return RedirectResponse Redirect to the created tag, create form, or previous tags URL.
      */
     public function store(TagFormRequest $request): RedirectResponse
     {
@@ -388,6 +419,11 @@ final class TagController extends Controller
 
     /**
      * Update a tag.
+     *
+     * @param TagFormRequest $request Validated tag update request containing updated tag fields and location.
+     * @param Tag $tag Tag model to update.
+     *
+     * @return RedirectResponse Redirect back to the edit page or previous URL after updating the tag.
      */
     public function update(TagFormRequest $request, Tag $tag): RedirectResponse
     {

@@ -48,6 +48,10 @@ final class JavascriptController extends Controller
 
     /**
      * Show info about accounts.
+     *
+     * @param AccountRepositoryInterface $repository Account repository used to load active accounts exposed to frontend JavaScript.
+     *
+     * @return Response HTTP response with Content-Type text/javascript rendering the javascript.accounts view.
      */
     public function accounts(AccountRepositoryInterface $repository): Response
     {
@@ -75,6 +79,10 @@ final class JavascriptController extends Controller
 
     /**
      * Get info about currencies.
+     *
+     * @param CurrencyRepositoryInterface $repository Currency repository used to load enabled currencies exposed to frontend JavaScript.
+     *
+     * @return Response HTTP response with Content-Type text/javascript rendering the javascript.currencies view.
      */
     public function currencies(CurrencyRepositoryInterface $repository): Response
     {
@@ -97,6 +105,11 @@ final class JavascriptController extends Controller
      * @throws FireflyException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request providing current route/session context.
+     * @param AccountRepositoryInterface $repository Account repository used to populate account-related frontend variables.
+     *
+     * @return Response HTTP response with Content-Type text/javascript rendering the javascript.variables view.
      */
     public function variables(Request $request, AccountRepositoryInterface $repository): Response
     {
@@ -130,6 +143,8 @@ final class JavascriptController extends Controller
 
     /**
      * Bit of a hack but OK.
+     *
+     * @return Response HTTP response with Content-Type text/javascript rendering the v2.javascript.variables view.
      */
     public function variablesV2(): Response
     {

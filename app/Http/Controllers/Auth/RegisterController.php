@@ -72,6 +72,13 @@ final class RegisterController extends Controller
         }
     }
 
+    /**
+     * Validate and register a new user account, then log them in.
+     *
+     * @param Request $request Incoming HTTP request containing registration credentials and optional invite code.
+     *
+     * @return RedirectResponse Redirect to the post-registration destination path.
+     */
     public function register(Request $request): RedirectResponse
     {
         $allowRegistration = $this->allowedToRegister();
@@ -110,6 +117,9 @@ final class RegisterController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request $request Incoming HTTP request.
+     * @param string $code Invitation code string from the registration invite link.
      */
     public function showInviteForm(Request $request, string $code): Factory|\Illuminate\Contracts\View\View
     {
@@ -144,6 +154,8 @@ final class RegisterController extends Controller
      * @throws ContainerExceptionInterface
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @param Request|null $request Optional incoming HTTP request.
      */
     public function showRegistrationForm(?Request $request = null): Factory|\Illuminate\Contracts\View\View
     {

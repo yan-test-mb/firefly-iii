@@ -45,6 +45,8 @@ final class TagFormRequest extends FormRequest
 
     /**
      * Get all data for controller.
+     *
+     * @return array Validated tag attributes (tag name, date, description, and optional location coordinates).
      */
     public function collectTagData(): array
     {
@@ -59,6 +61,8 @@ final class TagFormRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array Laravel validation rules for creating or updating a tag and its location fields.
      */
     public function rules(): array
     {
@@ -82,6 +86,13 @@ final class TagFormRequest extends FormRequest
         return Location::requestRules($rules);
     }
 
+    /**
+     * Log validation errors to the audit channel when request validation fails.
+     *
+     * @param Validator $validator Laravel validator instance checked for validation failures.
+     *
+     * @return void
+     */
     public function withValidator(Validator $validator): void
     {
         if ($validator->fails()) {

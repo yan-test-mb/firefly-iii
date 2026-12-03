@@ -36,6 +36,10 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class CreateController extends Controller
 {
+    /**
+     * Initialize the webhook creation controller and shared view title metadata.
+     *
+     */
     public function __construct()
     {
         parent::__construct();

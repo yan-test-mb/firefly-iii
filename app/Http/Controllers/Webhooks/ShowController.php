@@ -54,6 +54,13 @@ final class ShowController extends Controller
         });
     }
 
+    /**
+     * Display the details and delivery log of a webhook.
+     *
+     * @param Webhook $webhook Webhook model to display.
+     *
+     * @return Factory|View Rendered webhooks.show view.
+     */
     public function index(Webhook $webhook): Factory|View
     {
         if (false === AppConfiguration::get('allow_webhooks', config('firefly.allow_webhooks'))->data) {

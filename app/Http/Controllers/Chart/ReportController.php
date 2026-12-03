@@ -65,6 +65,12 @@ final class ReportController extends Controller
     /**
      * This chart, by default, is shown on the multi-year and year report pages,
      * which means that giving it a 2 week "period" should be enough granularity.
+     *
+     * @param Collection $accounts Collection of Account models summed into net worth.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
+     *
+     * @return JsonResponse JSON chart dataset of net worth over time per currency.
      */
     public function netWorth(Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {
@@ -139,6 +145,12 @@ final class ReportController extends Controller
      * Shows income and expense, debit/credit: operations.
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param Collection $accounts Collection of Account models whose inflows and outflows are summed.
+     * @param Carbon $start Inclusive start date of the report period.
+     * @param Carbon $end Inclusive end date of the report period.
+     *
+     * @return JsonResponse JSON bar chart dataset of total income, expenses, and difference per period.
      */
     public function operations(Collection $accounts, Carbon $start, Carbon $end): JsonResponse
     {

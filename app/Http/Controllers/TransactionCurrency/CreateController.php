@@ -67,6 +67,8 @@ final class CreateController extends Controller
      * Create a currency.
      *
      * @return Factory|RedirectResponse|View
+     *
+     * @param Request $request Incoming HTTP request used to store the return URL.
      */
     public function create(Request $request): Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
     {
@@ -96,6 +98,8 @@ final class CreateController extends Controller
      * Store new currency.
      *
      * @return RedirectResponse
+     *
+     * @param CurrencyFormRequest $request Validated currency creation request containing code, name, symbol, and decimal places.
      */
     public function store(CurrencyFormRequest $request)
     {

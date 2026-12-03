@@ -70,6 +70,8 @@ final class BulkController extends Controller
      * TODO user wont be able to tell if the journal is part of a split.
      *
      * @return Factory|View
+     *
+     * @param array $journals Array of TransactionJournal models selected for bulk editing.
      */
     public function edit(array $journals): Factory|\Illuminate\Contracts\View\View
     {
@@ -89,6 +91,10 @@ final class BulkController extends Controller
 
     /**
      * Update all journals.
+     *
+     * @param BulkEditJournalRequest $request Validated bulk-edit request containing journal IDs and fields (budget, category, tags) to apply.
+     *
+     * @return RedirectResponse Redirect back to the previous transactions URL after applying bulk edits.
      */
     public function update(BulkEditJournalRequest $request): RedirectResponse
     {

@@ -44,6 +44,12 @@ final class OAuthController extends Controller
 {
     protected bool $internalAuth;
 
+    /**
+     * Initialize the OAuth controller with Passport client repository and validation factory.
+     *
+     * @param ClientRepository $clients Laravel Passport client repository.
+     * @param ValidationFactory $validation Laravel validation factory used to validate OAuth client inputs.
+     */
     public function __construct(
         protected ClientRepository $clients,
         protected ValidationFactory $validation
@@ -61,6 +67,14 @@ final class OAuthController extends Controller
         Log::debug(sprintf('ProfileController::__construct(). Authentication guard is "%s"', $authGuard));
     }
 
+    /**
+     * Revoke and delete an OAuth client belonging to the authenticated user.
+     *
+     * @param Request $request Incoming HTTP request with the authenticated user.
+     * @param string $clientId ID of the OAuth client to delete.
+     *
+     * @return Response HTTP 204 No Content response on success, or HTTP 404 when the client is not found.
+     */
     public function destroyClient(Request $request, string $clientId): Response
     {
         /** @var null|Client $client */
@@ -84,6 +98,14 @@ final class OAuthController extends Controller
         return new Response('', Response::HTTP_NO_CONTENT);
     }
 
+    /**
+     * Revoke a personal access token belonging to the authenticated user.
+     *
+     * @param Request $request Incoming HTTP request with the authenticated user.
+     * @param string $tokenId ID of the personal access token to revoke.
+     *
+     * @return Response HTTP 204 No Content response on success, or HTTP 404 when the token is not found.
+     */
     public function destroyPersonalAccessToken(Request $request, string $tokenId): Response
     {
         $token = auth()->user()->tokens()->where('revoked', false)->find($tokenId);
@@ -114,6 +136,11 @@ final class OAuthController extends Controller
         return view('profile.oauth.index', compact('link'));
     }
 
+    /**
+     * List all active OAuth clients belonging to the authenticated user.
+     *
+     * @return JsonResponse JSON array of the user's non-revoked OAuth clients.
+     */
     public function listClients(): JsonResponse
     {
         if (!auth()->check()) {
@@ -134,6 +161,11 @@ final class OAuthController extends Controller
         return response()->json($array);
     }
 
+    /**
+     * List all active personal access tokens belonging to the authenticated user.
+     *
+     * @return JsonResponse JSON array of the user's personal access tokens.
+     */
     public function listPersonalAccessTokens(): JsonResponse
     {
         // Retrieving all the OAuth app clients that belong to the user...
@@ -151,6 +183,14 @@ final class OAuthController extends Controller
         return response()->json($tokens);
     }
 
+    /**
+     * Regenerate the secret of an OAuth client owned by the authenticated user.
+     *
+     * @param Request $request Incoming HTTP request with the authenticated user.
+     * @param string $clientId ID of the OAuth client whose secret is regenerated.
+     *
+     * @return JsonResponse|Response JSON representation of the updated client including its new plain secret, or HTTP 404 if not found.
+     */
     public function regenerateClientSecret(Request $request, string $clientId): JsonResponse|Response
     {
         $client             = auth()->user()->oauthApps()->where('revoked', false)->find($clientId);
@@ -165,6 +205,13 @@ final class OAuthController extends Controller
         return response()->json($arr);
     }
 
+    /**
+     * Create a new OAuth client for the authenticated user.
+     *
+     * @param Request $request Incoming HTTP request containing client name, redirect URI, and confidential flag.
+     *
+     * @return JsonResponse JSON representation of the created OAuth client including its plain secret.
+     */
     public function storeClient(Request $request): JsonResponse
     {
         $validProtocols     = AppConfiguration::get('valid_url_protocols', config('firefly.valid_url_protocols'))->data;
@@ -187,6 +234,13 @@ final class OAuthController extends Controller
         return response()->json($arr);
     }
 
+    /**
+     * Create a new personal access token for the authenticated user.
+     *
+     * @param Request $request Incoming HTTP request containing the token name.
+     *
+     * @return JsonResponse JSON representation of the newly created personal access token.
+     */
     public function storePersonalAccessToken(Request $request): JsonResponse
     {
         $this->validation->make($request->only(['name']), [
@@ -196,6 +250,14 @@ final class OAuthController extends Controller
         return response()->json($request->user()->createToken($request->name));
     }
 
+    /**
+     * Update the name and redirect URIs of an existing OAuth client.
+     *
+     * @param Request $request Incoming HTTP request containing updated name and comma-separated redirect URIs.
+     * @param string $clientId ID of the OAuth client to update.
+     *
+     * @return Client|Response Updated Passport Client model, or HTTP 404 Response when the client is not found.
+     */
     public function updateClient(Request $request, string $clientId): Client|Response
     {
         $client         = auth()->user()->oauthApps()->where('revoked', false)->find($clientId);
