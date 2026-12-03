@@ -36,6 +36,8 @@ final class WebhookResponse extends Model
      * Get the ID
      *
      * @SuppressWarnings("PHPMD.ShortMethodName")
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function key(): Attribute
     {

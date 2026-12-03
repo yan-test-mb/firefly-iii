@@ -43,6 +43,10 @@ final class TransactionJournalLink extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -69,21 +73,41 @@ final class TransactionJournalLink extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Destination.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function destination(): BelongsTo
     {
         return $this->belongsTo(TransactionJournal::class, 'destination_id');
     }
 
+    /**
+     * Destination ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function destinationId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Link type.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function linkType(): BelongsTo
     {
         return $this->belongsTo(LinkType::class);
     }
 
+    /**
+     * Link type ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function linkTypeId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
@@ -91,17 +115,29 @@ final class TransactionJournalLink extends Model
 
     /**
      * Get all of the notes.
+     *
+     * @return MorphMany The resulting MorphMany.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * Source.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function source(): BelongsTo
     {
         return $this->belongsTo(TransactionJournal::class, 'source_id');
     }
 
+    /**
+     * Source ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function sourceId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

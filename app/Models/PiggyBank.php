@@ -69,6 +69,10 @@ final class PiggyBank extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -93,21 +97,41 @@ final class PiggyBank extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Account.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function account(): BelongsTo
     {
         return $this->belongsTo(Account::class);
     }
 
+    /**
+     * Account ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function accountId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Accounts.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function accounts(): BelongsToMany
     {
         return $this->belongsToMany(Account::class)->withPivot(['current_amount', 'native_current_amount']);
     }
 
+    /**
+     * Attachments.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
@@ -115,6 +139,8 @@ final class PiggyBank extends Model
 
     /**
      * Get all the piggy bank's notes.
+     *
+     * @return MorphMany The resulting MorphMany.
      */
     public function notes(): MorphMany
     {
@@ -123,22 +149,39 @@ final class PiggyBank extends Model
 
     /**
      * Get all the tags for the post.
+     *
+     * @return MorphToMany The resulting MorphToMany.
      */
     public function objectGroups(): MorphToMany
     {
         return $this->morphToMany(ObjectGroup::class, 'object_groupable');
     }
 
+    /**
+     * Order.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Piggy bank events.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function piggyBankEvents(): HasMany
     {
         return $this->hasMany(PiggyBankEvent::class);
     }
 
+    /**
+     * Piggy bank repetitions.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function piggyBankRepetitions(): HasMany
     {
         return $this->hasMany(PiggyBankRepetition::class);
@@ -146,6 +189,9 @@ final class PiggyBank extends Model
 
     /**
      * @param mixed $value
+     *
+     *
+     * @return void Nothing is returned.
      */
     public function setTargetAmountAttribute($value): void
     {
@@ -154,12 +200,19 @@ final class PiggyBank extends Model
 
     /**
      * Get the max amount
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function targetAmount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Transaction currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);

@@ -43,23 +43,65 @@ use Illuminate\Support\Collection;
  */
 interface AttachmentRepositoryInterface
 {
+    /**
+     * Destroy.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function destroy(Attachment $attachment): bool;
 
+    /**
+     * Exists.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return bool True if "exists" applies, false otherwise.
+     */
     public function exists(Attachment $attachment): bool;
 
+    /**
+     * Get.
+     *
+     * @return Collection The resulting Collection.
+     */
     public function get(): Collection;
 
+    /**
+     * Get content.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return string The content.
+     */
     public function getContent(Attachment $attachment): string;
 
     /**
      * Get attachment note text or empty string.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return string|null The note text, or null when there is none.
      */
     public function getNoteText(Attachment $attachment): ?string;
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Attachment The resulting Attachment.
      */
     public function store(array $data): Attachment;
 
+    /**
+     * Update.
+     *
+     * @param Attachment $attachment Attachment.
+     * @param array $attachmentData Attachment data.
+     *
+     * @return Attachment The resulting Attachment.
+     */
     public function update(Attachment $attachment, array $attachmentData): Attachment;
 }

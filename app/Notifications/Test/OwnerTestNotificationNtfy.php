@@ -39,6 +39,10 @@ final class OwnerTestNotificationNtfy extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {

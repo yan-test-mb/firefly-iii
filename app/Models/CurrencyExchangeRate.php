@@ -47,41 +47,81 @@ final class CurrencyExchangeRate extends Model
     #[Override]
     protected $fillable = ['user_id', 'user_group_id', 'from_currency_id', 'to_currency_id', 'date', 'date_tz', 'rate'];
 
+    /**
+     * From currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function fromCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class, 'from_currency_id');
     }
 
+    /**
+     * From currency ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function fromCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Rate.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function rate(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * To currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function toCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class, 'to_currency_id');
     }
 
+    /**
+     * To currency ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function toCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * User group.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);
     }
 
+    /**
+     * User rate.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function userRate(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);

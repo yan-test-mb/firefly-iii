@@ -36,6 +36,13 @@ final class ProcessesNewTransactionGroup implements ShouldQueue
 {
     use SupportsGroupProcessingTrait;
 
+    /**
+     * Handle.
+     *
+     * @param CreatedSingleTransactionGroup|UserRequestedBatchProcessing $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(CreatedSingleTransactionGroup|UserRequestedBatchProcessing $event): void
     {
         Log::debug(sprintf('Running event handler for %s', get_class($event)));

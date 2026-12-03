@@ -39,12 +39,23 @@ final class UserTestNotificationEmail extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(User $notifiable): array
     {
         return [];
     }
 
+    /**
+     * To mail.
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
+     */
     public function toMail(User $notifiable): MailMessage
     {
         $address = (string) $notifiable->email;
@@ -58,6 +69,10 @@ final class UserTestNotificationEmail extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(User $notifiable): array
     {

@@ -42,9 +42,36 @@ use Illuminate\Support\Collection;
  */
 interface AccountTaskerInterface
 {
+    /**
+     * Get account report.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The account report.
+     */
     public function getAccountReport(Collection $accounts, Carbon $start, Carbon $end): array;
 
+    /**
+     * Get expense report.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection $accounts Accounts.
+     *
+     * @return array The expense report.
+     */
     public function getExpenseReport(Carbon $start, Carbon $end, Collection $accounts): array;
 
+    /**
+     * Get income report.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection $accounts Accounts.
+     *
+     * @return array The income report.
+     */
     public function getIncomeReport(Carbon $start, Carbon $end, Collection $accounts): array;
 }

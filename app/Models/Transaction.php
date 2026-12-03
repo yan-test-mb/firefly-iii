@@ -71,6 +71,11 @@ final class Transaction extends Model
 
     /**
      * Check if a table is joined.
+     *
+     * @param Builder $query Query.
+     * @param string $table Table.
+     *
+     * @return bool True if "is joined" applies, false otherwise.
      */
     public static function isJoined(Builder $query, string $table): bool
     {
@@ -87,12 +92,19 @@ final class Transaction extends Model
 
     /**
      * Get the account this object belongs to.
+     *
+     * @return BelongsTo The resulting BelongsTo.
      */
     public function account(): BelongsTo
     {
         return $this->belongsTo(Account::class);
     }
 
+    /**
+     * Account ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function accountId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
@@ -100,6 +112,11 @@ final class Transaction extends Model
 
     /**
      * Check for transactions AFTER a specified date.
+     *
+     * @param Builder $query Query.
+     * @param Carbon $date Date.
+     *
+     * @return void Nothing is returned.
      */
     #[Scope]
     public function after(Builder $query, Carbon $date): void
@@ -112,12 +129,19 @@ final class Transaction extends Model
 
     /**
      * Get the amount
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function amount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Balance dirty.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function balanceDirty(): Attribute
     {
         return Attribute::make(get: static fn ($value): bool => 1 === (int) $value);
@@ -125,6 +149,11 @@ final class Transaction extends Model
 
     /**
      * Check for transactions BEFORE the specified date.
+     *
+     * @param Builder $query Query.
+     * @param Carbon $date Date.
+     *
+     * @return void Nothing is returned.
      */
     #[Scope]
     public function before(Builder $query, Carbon $date): void
@@ -137,6 +166,8 @@ final class Transaction extends Model
 
     /**
      * Get the budget(s) this object belongs to.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
      */
     public function budgets(): BelongsToMany
     {
@@ -145,6 +176,8 @@ final class Transaction extends Model
 
     /**
      * Get the category(ies) this object belongs to.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
      */
     public function categories(): BelongsToMany
     {
@@ -153,6 +186,8 @@ final class Transaction extends Model
 
     /**
      * Get the foreign amount
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function foreignAmount(): Attribute
     {
@@ -161,6 +196,8 @@ final class Transaction extends Model
 
     /**
      * Get the currency this object belongs to.
+     *
+     * @return BelongsTo The resulting BelongsTo.
      */
     public function foreignCurrency(): BelongsTo
     {
@@ -169,27 +206,53 @@ final class Transaction extends Model
 
     /**
      * @param mixed $value
+     *
+     *
+     * @return void Nothing is returned.
      */
     public function setAmountAttribute($value): void
     {
         $this->attributes['amount'] = (string) $value;
     }
 
+    /**
+     * Transaction currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Transaction journal.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionJournal(): BelongsTo
     {
         return $this->belongsTo(TransactionJournal::class);
     }
 
+    /**
+     * Transaction journal ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function transactionJournalId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Transaction types.
+     *
+     * @param Builder $query Query.
+     * @param array $types Types.
+     *
+     * @return void Nothing is returned.
+     */
     #[Scope]
     public function transactionTypes(Builder $query, array $types): void
     {

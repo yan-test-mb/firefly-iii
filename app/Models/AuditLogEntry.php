@@ -36,21 +36,41 @@ final class AuditLogEntry extends Model
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
 
+    /**
+     * Auditable.
+     *
+     * @return MorphTo The resulting MorphTo.
+     */
     public function auditable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Auditable ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function auditableId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Changer.
+     *
+     * @return MorphTo The resulting MorphTo.
+     */
     public function changer(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Changer ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function changerId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

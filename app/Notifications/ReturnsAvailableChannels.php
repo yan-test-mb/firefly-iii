@@ -35,6 +35,14 @@ use NotificationChannels\Pushover\PushoverChannel;
 
 final class ReturnsAvailableChannels
 {
+    /**
+     * Return channels.
+     *
+     * @param string $type Type.
+     * @param User|null $user User.
+     *
+     * @return array The resulting array.
+     */
     public static function returnChannels(string $type, ?User $user = null): array
     {
         $channels = ['mail'];

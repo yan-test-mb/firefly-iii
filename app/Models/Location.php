@@ -40,6 +40,10 @@ final class Location extends Model
 
     /**
      * Add rules for locations.
+     *
+     * @param array $rules Rules.
+     *
+     * @return array The resulting array.
      */
     public static function requestRules(array $rules): array
     {
@@ -50,6 +54,11 @@ final class Location extends Model
         return $rules;
     }
 
+    /**
+     * Accounts.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function accounts(): MorphMany
     {
         return $this->morphMany(Account::class, 'locatable');
@@ -57,17 +66,29 @@ final class Location extends Model
 
     /**
      * Get all the owning attachable models.
+     *
+     * @return MorphTo The resulting MorphTo.
      */
     public function locatable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Locatable ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function locatableId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Transaction journals.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function transactionJournals(): MorphMany
     {
         return $this->morphMany(TransactionJournal::class, 'locatable');

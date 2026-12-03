@@ -34,6 +34,13 @@ use InvalidArgumentException;
 
 final class RespondsToNewLogin implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param Login $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(Login $event): void
     {
         $user = $event->user;

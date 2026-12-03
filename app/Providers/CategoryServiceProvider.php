@@ -40,11 +40,15 @@ final class CategoryServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap the application services.
+     *
+     * @return void Nothing is returned.
      */
     public function boot(): void {}
 
     /**
      * Register the application services.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function register(): void

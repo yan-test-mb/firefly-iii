@@ -39,6 +39,13 @@ use Illuminate\Support\Facades\Mail;
 
 final class NotifiesAboutNewInvitation implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param NewInvitationCreated $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(NewInvitationCreated $event): void
     {
         $this->sendInvitationNotification($event->invitee);

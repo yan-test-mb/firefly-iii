@@ -56,6 +56,10 @@ final class Rule extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -80,41 +84,81 @@ final class Rule extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Description.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function description(): Attribute
     {
         return Attribute::make(set: static fn ($value): array => ['description' => e($value)]);
     }
 
+    /**
+     * Order.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Rule actions.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function ruleActions(): HasMany
     {
         return $this->hasMany(RuleAction::class);
     }
 
+    /**
+     * Rule group.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function ruleGroup(): BelongsTo
     {
         return $this->belongsTo(RuleGroup::class);
     }
 
+    /**
+     * Rule group ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function ruleGroupId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Rule triggers.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function ruleTriggers(): HasMany
     {
         return $this->hasMany(RuleTrigger::class);
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * User group.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);

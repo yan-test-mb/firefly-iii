@@ -42,6 +42,10 @@ final class UserTestNotificationPushover extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(User $notifiable): array
     {
@@ -50,6 +54,10 @@ final class UserTestNotificationPushover extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return PushoverMessage The resulting PushoverMessage.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -62,6 +70,10 @@ final class UserTestNotificationPushover extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(User $notifiable): array
     {

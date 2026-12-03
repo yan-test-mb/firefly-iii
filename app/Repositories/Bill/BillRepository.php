@@ -60,6 +60,14 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     use CreatesObjectGroups;
     use UserGroupTrait;
 
+    /**
+     * Bill ends with.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function billEndsWith(string $query, int $limit): Collection
     {
@@ -72,6 +80,14 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $search->take($limit)->get();
     }
 
+    /**
+     * Bill starts with.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function billStartsWith(string $query, int $limit): Collection
     {
@@ -86,6 +102,8 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Correct order of piggies in case of issues.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function correctOrder(): void
@@ -101,6 +119,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         }
     }
 
+    /**
+     * Correct transfers.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function correctTransfers(): void
     {
@@ -112,6 +135,13 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         $this->user->transactionJournals()->whereNotNull('bill_id')->where('transaction_type_id', '!=', $withdrawal->id)->update(['bill_id' => null]);
     }
 
+    /**
+     * Destroy.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function destroy(Bill $bill): bool
     {
@@ -122,6 +152,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return true;
     }
 
+    /**
+     * Destroy all.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroyAll(): void
     {
@@ -131,6 +166,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Find a bill by ID.
+     *
+     * @param int $billId Bill ID.
+     *
+     * @return Bill|null The resulting Bill, or null when there is none.
      */
     #[Override]
     public function find(int $billId): ?Bill
@@ -141,6 +180,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Find bill by parameters.
+     *
+     * @param int|null $billId Bill ID.
+     * @param string|null $billName Bill name.
+     *
+     * @return Bill|null The bill, or null when there is none.
      */
     #[Override]
     public function findBill(?int $billId, ?string $billName): ?Bill
@@ -168,6 +212,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Find a bill by name.
+     *
+     * @param string $name Name.
+     *
+     * @return Bill|null The Bill by name, or null when there is none.
      */
     #[Override]
     public function findByName(string $name): ?Bill
@@ -176,6 +224,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $this->user->bills()->where('name', $name)->first(['bills.*']);
     }
 
+    /**
+     * Get active bills.
+     *
+     * @return Collection The active bills.
+     */
     #[Override]
     public function getActiveBills(): Collection
     {
@@ -188,6 +241,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Get all attachments.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return Collection The attachments.
      */
     #[Override]
     public function getAttachments(Bill $bill): Collection
@@ -204,6 +261,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         });
     }
 
+    /**
+     * Get bills.
+     *
+     * @return Collection The bills.
+     */
     #[Override]
     public function getBills(): Collection
     {
@@ -215,6 +277,13 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         ;
     }
 
+    /**
+     * Get bills for accounts.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return Collection The bills for accounts.
+     */
     #[Override]
     public function getBillsForAccounts(Collection $accounts): Collection
     {
@@ -254,6 +323,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Get all bills with these ID's.
+     *
+     * @param array $billIds Bill ids.
+     *
+     * @return Collection The Collection by ids.
      */
     #[Override]
     public function getByIds(array $billIds): Collection
@@ -263,6 +336,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Get text or return empty string.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return string The note text.
      */
     #[Override]
     public function getNoteText(Bill $bill): string
@@ -273,6 +350,13 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return (string) $note?->text;
     }
 
+    /**
+     * Get overall average.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return array The overall average.
+     */
     #[Override]
     public function getOverallAverage(Bill $bill): array
     {
@@ -322,6 +406,13 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $result;
     }
 
+    /**
+     * Get paginator.
+     *
+     * @param int $size Size.
+     *
+     * @return LengthAwarePaginator The paginator.
+     */
     #[Override]
     public function getPaginator(int $size): LengthAwarePaginator
     {
@@ -330,6 +421,12 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * The "paid dates" list is a list of dates of transaction journals that are linked to this bill.
+     *
+     * @param Bill $bill Bill.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return Collection The paid dates in range.
      */
     #[Override]
     public function getPaidDatesInRange(Bill $bill, Carbon $start, Carbon $end): Collection
@@ -364,6 +461,12 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Between start and end, tells you on which date(s) the bill is expected to hit.
+     *
+     * @param Bill $bill Bill.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return Collection The pay dates in range.
      */
     #[Override]
     public function getPayDatesInRange(Bill $bill, Carbon $start, Carbon $end): Collection
@@ -395,6 +498,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Return all rules for one bill
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return Collection The rules for bill.
      */
     #[Override]
     public function getRulesForBill(Bill $bill): Collection
@@ -412,6 +519,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
      * 5= billid
      *
      * 5 => [['id' => 1, 'title' => 'Some rule'],['id' => 2, 'title' => 'Some other rule']]
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return array The rules for bills.
      */
     #[Override]
     public function getRulesForBills(Collection $collection): array
@@ -436,6 +547,14 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $return;
     }
 
+    /**
+     * Get year average.
+     *
+     * @param Bill $bill Bill.
+     * @param Carbon $date Date.
+     *
+     * @return array The year average.
+     */
     #[Override]
     public function getYearAverage(Bill $bill, Carbon $date): array
     {
@@ -495,6 +614,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Link a set of journals to a bill.
+     *
+     * @param Bill $bill Bill.
+     * @param array $transactions Transactions.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function linkCollectionToBill(Bill $bill, array $transactions): void
@@ -511,6 +635,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Given a bill and a date, this method will tell you at which moment this bill expects its next
      * transaction. Whether or not it is there already, is not relevant.
+     *
+     * @param Bill $bill Bill.
+     * @param Carbon $date Date.
+     *
+     * @return Carbon The resulting Carbon.
      */
     #[Override]
     public function nextDateMatch(Bill $bill, Carbon $date): Carbon
@@ -535,6 +664,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * Given the date in $date, this method will return a moment in the future where the bill is expected to be paid.
+     *
+     * @param Bill $bill Bill.
+     * @param Carbon $date Date.
+     *
+     * @return Carbon The resulting Carbon.
      */
     #[Override]
     public function nextExpectedMatch(Bill $bill, Carbon $date): Carbon
@@ -577,6 +711,13 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $start;
     }
 
+    /**
+     * Remove object group.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return Bill The resulting Bill.
+     */
     #[Override]
     public function removeObjectGroup(Bill $bill): Bill
     {
@@ -585,6 +726,14 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $bill;
     }
 
+    /**
+     * Search bill.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The bill.
+     */
     #[Override]
     public function searchBill(string $query, int $limit): Collection
     {
@@ -598,6 +747,14 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         ;
     }
 
+    /**
+     * Set object group.
+     *
+     * @param Bill $bill Bill.
+     * @param string $objectGroupTitle Object group title.
+     *
+     * @return Bill The resulting Bill.
+     */
     #[Override]
     public function setObjectGroup(Bill $bill, string $objectGroupTitle): Bill
     {
@@ -609,6 +766,14 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $bill;
     }
 
+    /**
+     * Set order.
+     *
+     * @param Bill $bill Bill.
+     * @param int $order Order.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setOrder(Bill $bill, int $order): void
     {
@@ -618,6 +783,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Bill The resulting Bill.
      */
     #[Override]
     public function store(array $data): Bill
@@ -629,6 +798,14 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $factory->create($data);
     }
 
+    /**
+     * Sum paid in range.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function sumPaidInRange(Carbon $start, Carbon $end): array
     {
@@ -686,6 +863,14 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $final;
     }
 
+    /**
+     * Sum unpaid in range.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function sumUnpaidInRange(Carbon $start, Carbon $end): array
     {
@@ -727,6 +912,13 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
         return $return;
     }
 
+    /**
+     * Unlink all.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function unlinkAll(Bill $bill): void
     {
@@ -735,6 +927,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
 
     /**
      * @throws FireflyException
+     *
+     * @param Bill $bill Bill.
+     * @param array $data Data.
+     *
+     * @return Bill The resulting Bill.
      */
     #[Override]
     public function update(Bill $bill, array $data): Bill

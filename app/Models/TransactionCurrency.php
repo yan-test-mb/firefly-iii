@@ -51,6 +51,10 @@ final class TransactionCurrency extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -72,16 +76,33 @@ final class TransactionCurrency extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Budget limits.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function budgetLimits(): HasMany
     {
         return $this->hasMany(BudgetLimit::class);
     }
 
+    /**
+     * Decimal places.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function decimalPlaces(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Refresh for user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function refreshForUser(User $user): void
     {
         Log::debug(sprintf('refreshForUser(#%d, "%s")', $user->id, $this->code));
@@ -95,11 +116,21 @@ final class TransactionCurrency extends Model
         $this->userGroupEnabled = null !== $current;
     }
 
+    /**
+     * Transaction journals.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function transactionJournals(): HasMany
     {
         return $this->hasMany(TransactionJournal::class);
     }
 
+    /**
+     * Transactions.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function transactions(): HasMany
     {
         return $this->hasMany(Transaction::class);
@@ -107,6 +138,8 @@ final class TransactionCurrency extends Model
 
     /**
      * Link to user groups
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
      */
     public function userGroups(): BelongsToMany
     {
@@ -115,6 +148,8 @@ final class TransactionCurrency extends Model
 
     /**
      * Link to users
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
      */
     public function users(): BelongsToMany
     {

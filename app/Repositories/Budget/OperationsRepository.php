@@ -53,6 +53,10 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
     /**
      * A method that returns the amount of money budgeted per day for this budget,
      * on average.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return string The resulting string.
      */
     #[Override]
     public function budgetedPerDay(Budget $budget): string
@@ -78,6 +82,17 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         return $avg;
     }
 
+    /**
+     * Collect expenses.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $budgets Budgets.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The expenses.
+     */
     #[Override]
     public function collectExpenses(
         Carbon $start,
@@ -132,6 +147,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
     /**
      * This method is being used to generate the budget overview in the year/multi-year report. Its used
      * in both the year/multi-year budget overview AND in the accompanying chart.
+     *
+     * @param Collection $budgets Budgets.
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The budget period report.
      */
     #[Override]
     #[Deprecated]
@@ -178,6 +200,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * This method returns a list of all the withdrawal transaction journals (as arrays) set in that period
      * which have the specified budget set to them. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always negative.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $budgets Budgets.
+     *
+     * @return array The expenses.
      */
     #[Override]
     public function listExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $budgets = null): array
@@ -271,6 +300,17 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         return $array;
     }
 
+    /**
+     * Sum collected expenses.
+     *
+     * @param array $expenses Expenses.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param TransactionCurrency $transactionCurrency Transaction currency.
+     * @param bool $convertToPrimary Convert to primary.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function sumCollectedExpenses(
         array $expenses,
@@ -292,6 +332,15 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         return $summarizer->groupByCurrencyId($expenses, 'negative', false);
     }
 
+    /**
+     * Sum collected expenses by budget.
+     *
+     * @param array $expenses Expenses.
+     * @param Budget $budget Budget.
+     * @param bool $convertToPrimary Convert to primary.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function sumCollectedExpensesByBudget(array $expenses, Budget $budget, bool $convertToPrimary = false): array
     {
@@ -307,6 +356,15 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
     /**
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $budgets Budgets.
+     * @param TransactionCurrency|null $currency Currency.
+     * @param bool $convertToPrimary Convert to primary.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumExpenses(

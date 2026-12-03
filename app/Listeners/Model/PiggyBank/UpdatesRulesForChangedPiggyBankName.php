@@ -32,6 +32,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 final class UpdatesRulesForChangedPiggyBankName implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param PiggyBankNameIsChanged $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(PiggyBankNameIsChanged $event): void
     {
         // loop all accounts, collect all user's rules.

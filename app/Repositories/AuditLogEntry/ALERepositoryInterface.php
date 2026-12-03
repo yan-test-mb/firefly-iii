@@ -44,9 +44,31 @@ use Illuminate\Support\Collection;
  */
 interface ALERepositoryInterface
 {
+    /**
+     * Get for ID.
+     *
+     * @param string $model Model.
+     * @param int $modelId Model ID.
+     *
+     * @return Collection The Collection for ID.
+     */
     public function getForId(string $model, int $modelId): Collection;
 
+    /**
+     * Get for object.
+     *
+     * @param Model $model Model.
+     *
+     * @return Collection The Collection for object.
+     */
     public function getForObject(Model $model): Collection;
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return AuditLogEntry The resulting AuditLogEntry.
+     */
     public function store(array $data): AuditLogEntry;
 }

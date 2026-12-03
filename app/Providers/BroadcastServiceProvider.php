@@ -33,6 +33,8 @@ final class BroadcastServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap any application services.
+     *
+     * @return void Nothing is returned.
      */
     public function boot(): void
     {

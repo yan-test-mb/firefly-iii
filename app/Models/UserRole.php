@@ -36,6 +36,11 @@ final class UserRole extends Model
     #[Override]
     protected $fillable = ['title'];
 
+    /**
+     * Group memberships.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function groupMemberships(): HasMany
     {
         return $this->hasMany(GroupMembership::class);

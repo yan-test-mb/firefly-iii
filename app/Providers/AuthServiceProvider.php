@@ -34,6 +34,8 @@ final class AuthServiceProvider extends ServiceProvider
      * Register any authentication / authorization services.
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @return void Nothing is returned.
      */
     public function boot(): void
     {

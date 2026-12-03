@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
 
 final class SendsWebhookMessages implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param WebhookMessagesRequestSending $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(WebhookMessagesRequestSending $event): void
     {
         Log::debug(sprintf('Now in %s for %s', __METHOD__, get_class($event)));

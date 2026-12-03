@@ -49,6 +49,10 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
 
     /**
      * @throws Exception
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function destroy(Attachment $attachment): bool
@@ -68,6 +72,13 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
         return true;
     }
 
+    /**
+     * Exists.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return bool True if "exists" applies, false otherwise.
+     */
     #[Override]
     public function exists(Attachment $attachment): bool
     {
@@ -77,12 +88,24 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
         return $disk->exists($attachment->fileName());
     }
 
+    /**
+     * Get.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function get(): Collection
     {
         return $this->user->attachments()->get();
     }
 
+    /**
+     * Get content.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return string The content.
+     */
     #[Override]
     public function getContent(Attachment $attachment): string
     {
@@ -107,6 +130,10 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
 
     /**
      * Get attachment note text or empty string.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return string|null The note text, or null when there is none.
      */
     #[Override]
     public function getNoteText(Attachment $attachment): ?string
@@ -121,6 +148,10 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Attachment The resulting Attachment.
      */
     #[Override]
     public function store(array $data): Attachment
@@ -132,6 +163,14 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
         return $factory->create($data);
     }
 
+    /**
+     * Update.
+     *
+     * @param Attachment $attachment Attachment.
+     * @param array $data Data.
+     *
+     * @return Attachment The resulting Attachment.
+     */
     #[Override]
     public function update(Attachment $attachment, array $data): Attachment
     {
@@ -158,6 +197,14 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
         return $attachment;
     }
 
+    /**
+     * Update note.
+     *
+     * @param Attachment $attachment Attachment.
+     * @param string $note Note.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function updateNote(Attachment $attachment, string $note): bool
     {
         if ('' === $note) {

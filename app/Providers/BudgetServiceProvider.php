@@ -44,6 +44,8 @@ final class BudgetServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap the application services.
+     *
+     * @return void Nothing is returned.
      */
     public function boot(): void {}
 
@@ -51,6 +53,8 @@ final class BudgetServiceProvider extends ServiceProvider
      * Register the application services.
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function register(): void

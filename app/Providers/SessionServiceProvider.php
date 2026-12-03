@@ -34,6 +34,8 @@ final class SessionServiceProvider extends BaseSessionServiceProvider
 {
     /**
      * Register the service provider.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function register(): void

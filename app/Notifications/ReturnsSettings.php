@@ -32,6 +32,15 @@ use Illuminate\Support\Facades\Log;
 
 final class ReturnsSettings
 {
+    /**
+     * Get settings.
+     *
+     * @param string $channel Channel.
+     * @param string $type Type.
+     * @param User|null $user User.
+     *
+     * @return array The settings.
+     */
     public static function getSettings(string $channel, string $type, ?User $user): array
     {
         if ('ntfy' === $channel) {

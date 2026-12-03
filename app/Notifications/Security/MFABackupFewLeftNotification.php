@@ -38,6 +38,12 @@ final class MFABackupFewLeftNotification extends Notification
 {
     use Queueable;
 
+    /**
+     * Create a new MFABackupFewLeftNotification instance.
+     *
+     * @param User $user User.
+     * @param int $count Count.
+     */
     public function __construct(
         private User $user,
         private int $count
@@ -45,6 +51,10 @@ final class MFABackupFewLeftNotification extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(User $notifiable): array
     {
@@ -53,6 +63,10 @@ final class MFABackupFewLeftNotification extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -88,6 +102,10 @@ final class MFABackupFewLeftNotification extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return PushoverMessage The resulting PushoverMessage.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -99,6 +117,10 @@ final class MFABackupFewLeftNotification extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return SlackMessage The resulting SlackMessage.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -109,6 +131,10 @@ final class MFABackupFewLeftNotification extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(User $notifiable): array
     {

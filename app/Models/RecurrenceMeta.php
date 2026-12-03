@@ -42,11 +42,21 @@ final class RecurrenceMeta extends Model
     #[Override]
     protected $table    = 'recurrences_meta';
 
+    /**
+     * Recurrence.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function recurrence(): BelongsTo
     {
         return $this->belongsTo(Recurrence::class);
     }
 
+    /**
+     * Recurrence ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function recurrenceId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

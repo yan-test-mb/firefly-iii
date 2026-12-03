@@ -38,6 +38,8 @@ final class RouteServiceProvider extends ServiceProvider
 
     /**
      * Define the routes for the application.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function boot(): void

@@ -56,6 +56,11 @@ final class OwnerNotifiable
         };
     }
 
+    /**
+     * Route notification for pushover.
+     *
+     * @return PushoverReceiver The resulting PushoverReceiver.
+     */
     public function routeNotificationForPushover(): PushoverReceiver
     {
         Log::debug('Return settings for routeNotificationForPushover');
@@ -65,6 +70,11 @@ final class OwnerNotifiable
         return PushoverReceiver::withUserKey($pushoverUserToken)->withApplicationToken($pushoverAppToken);
     }
 
+    /**
+     * Route notification for slack.
+     *
+     * @return string The resulting string.
+     */
     public function routeNotificationForSlack(): string
     {
         $res = AppConfiguration::getEncrypted('slack_webhook_url', '')->data;

@@ -45,10 +45,39 @@ use Illuminate\Support\Collection;
  */
 interface NoBudgetRepositoryInterface
 {
+    /**
+     * Collect expenses.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The expenses.
+     */
     public function collectExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?TransactionCurrency $currency = null): array;
 
+    /**
+     * Get no budget period report.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The no budget period report.
+     */
     #[Deprecated]
     public function getNoBudgetPeriodReport(Collection $accounts, Carbon $start, Carbon $end): array;
 
+    /**
+     * Sum expenses.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
+     */
     public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?TransactionCurrency $currency = null): array;
 }

@@ -40,12 +40,21 @@ final class VersionCheckResult extends Notification
 {
     use Queueable;
 
+    /**
+     * Create a new VersionCheckResult instance.
+     *
+     * @param string $message Message.
+     */
     public function __construct(
         private string $message
     ) {}
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -54,6 +63,10 @@ final class VersionCheckResult extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
      */
     public function toMail(OwnerNotifiable $notifiable): MailMessage
     {
@@ -80,6 +93,10 @@ final class VersionCheckResult extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return PushoverMessage The resulting PushoverMessage.
      */
     public function toPushover(OwnerNotifiable $notifiable): PushoverMessage
     {
@@ -90,6 +107,10 @@ final class VersionCheckResult extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return SlackMessage The resulting SlackMessage.
      */
     public function toSlack(OwnerNotifiable $notifiable): SlackMessage
     {
@@ -103,6 +124,10 @@ final class VersionCheckResult extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

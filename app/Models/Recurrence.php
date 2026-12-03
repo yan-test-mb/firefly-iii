@@ -79,6 +79,10 @@ final class Recurrence extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -103,6 +107,11 @@ final class Recurrence extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Attachments.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
@@ -110,42 +119,79 @@ final class Recurrence extends Model
 
     /**
      * Get all the notes.
+     *
+     * @return MorphMany The resulting MorphMany.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * Recurrence meta.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function recurrenceMeta(): HasMany
     {
         return $this->hasMany(RecurrenceMeta::class);
     }
 
+    /**
+     * Recurrence repetitions.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function recurrenceRepetitions(): HasMany
     {
         return $this->hasMany(RecurrenceRepetition::class);
     }
 
+    /**
+     * Recurrence transactions.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function recurrenceTransactions(): HasMany
     {
         return $this->hasMany(RecurrenceTransaction::class);
     }
 
+    /**
+     * Transaction currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Transaction type.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionType(): BelongsTo
     {
         return $this->belongsTo(TransactionType::class);
     }
 
+    /**
+     * Transaction type ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function transactionTypeId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

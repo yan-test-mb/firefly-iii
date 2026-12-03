@@ -47,6 +47,11 @@ final class TransactionJournalMeta extends Model
     #[Override]
     protected $table    = 'journal_meta';
 
+    /**
+     * Data.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function data(): Attribute
     {
         return Attribute::make(get: static fn ($value): mixed => json_decode((string) $value, false), set: static function ($value): array {
@@ -56,11 +61,21 @@ final class TransactionJournalMeta extends Model
         });
     }
 
+    /**
+     * Transaction journal.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionJournal(): BelongsTo
     {
         return $this->belongsTo(TransactionJournal::class);
     }
 
+    /**
+     * Transaction journal ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function transactionJournalId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

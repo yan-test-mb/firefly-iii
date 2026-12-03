@@ -57,6 +57,13 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
     /**
      * Tells you which amount has been budgeted (for the given budgets)
      * in the selected query. Returns a positive amount as a string.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param TransactionCurrency $currency Currency.
+     * @param Collection|null $budgets Budgets.
+     *
+     * @return string The resulting string.
      */
     #[Override]
     public function budgeted(Carbon $start, Carbon $end, TransactionCurrency $currency, ?Collection $budgets = null): string
@@ -135,6 +142,8 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
 
     /**
      * Destroy all budget limits.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function destroyAll(): void
@@ -150,6 +159,10 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
 
     /**
      * Destroy a budget limit.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function destroyBudgetLimit(BudgetLimit $budgetLimit): void
@@ -163,6 +176,16 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         event(new WebhookMessagesRequestSending());
     }
 
+    /**
+     * Find.
+     *
+     * @param Budget $budget Budget.
+     * @param TransactionCurrency $currency Currency.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return BudgetLimit|null The resulting BudgetLimit, or null when there is none.
+     */
     #[Override]
     public function find(Budget $budget, TransactionCurrency $currency, Carbon $start, Carbon $end): ?BudgetLimit
     {
@@ -176,6 +199,14 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         ;
     }
 
+    /**
+     * Get all budget limits.
+     *
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
+     *
+     * @return Collection The Collection all budget limits.
+     */
     #[Override]
     public function getAllBudgetLimits(?Carbon $start = null, ?Carbon $end = null): Collection
     {
@@ -234,6 +265,15 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         ;
     }
 
+    /**
+     * Get all budget limits by currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
+     *
+     * @return Collection The Collection all budget limits by currency.
+     */
     #[Override]
     public function getAllBudgetLimitsByCurrency(TransactionCurrency $currency, ?Carbon $start = null, ?Carbon $end = null): Collection
     {
@@ -242,6 +282,15 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         );
     }
 
+    /**
+     * Get budget limits.
+     *
+     * @param Budget $budget Budget.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
+     *
+     * @return Collection The budget limits.
+     */
     #[Override]
     public function getBudgetLimits(Budget $budget, ?Carbon $start = null, ?Carbon $end = null): Collection
     {
@@ -291,6 +340,13 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         ;
     }
 
+    /**
+     * Get daily amount.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return string The daily amount.
+     */
     #[Override]
     public function getDailyAmount(BudgetLimit $budgetLimit): string
     {
@@ -308,12 +364,27 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         return $amount;
     }
 
+    /**
+     * Get note text.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return string The note text.
+     */
     #[Override]
     public function getNoteText(BudgetLimit $budgetLimit): string
     {
         return (string) $budgetLimit->notes()->first()?->text;
     }
 
+    /**
+     * Set note text.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param string $text Text.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setNoteText(BudgetLimit $budgetLimit, string $text): void
     {
@@ -333,6 +404,10 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return BudgetLimit The resulting BudgetLimit.
      */
     #[Override]
     public function store(array $data): BudgetLimit
@@ -399,6 +474,11 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
 
     /**
      * @throws FireflyException
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param array $data Data.
+     *
+     * @return BudgetLimit The resulting BudgetLimit.
      */
     #[Override]
     public function update(BudgetLimit $budgetLimit, array $data): BudgetLimit

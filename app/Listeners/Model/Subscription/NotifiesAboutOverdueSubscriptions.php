@@ -34,6 +34,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesAboutOverdueSubscriptions implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param SubscriptionsAreOverdueForPayment $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(SubscriptionsAreOverdueForPayment $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

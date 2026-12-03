@@ -46,6 +46,12 @@ final class AccountTasker implements AccountTaskerInterface, UserGroupInterface
 
     /**
      * @throws FireflyException
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The account report.
      */
     #[Override]
     public function getAccountReport(Collection $accounts, Carbon $start, Carbon $end): array
@@ -117,6 +123,12 @@ final class AccountTasker implements AccountTaskerInterface, UserGroupInterface
 
     /**
      * @throws FireflyException
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection $accounts Accounts.
+     *
+     * @return array The expense report.
      */
     #[Override]
     public function getExpenseReport(Carbon $start, Carbon $end, Collection $accounts): array
@@ -149,6 +161,12 @@ final class AccountTasker implements AccountTaskerInterface, UserGroupInterface
 
     /**
      * @throws FireflyException
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection $accounts Accounts.
+     *
+     * @return array The income report.
      */
     #[Override]
     public function getIncomeReport(Carbon $start, Carbon $end, Collection $accounts): array

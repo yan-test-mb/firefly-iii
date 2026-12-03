@@ -87,6 +87,10 @@ final class Bill extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -113,6 +117,8 @@ final class Bill extends Model
 
     /**
      * Get the max amount
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function amountMax(): Attribute
     {
@@ -121,12 +127,19 @@ final class Bill extends Model
 
     /**
      * Get the min amount
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function amountMin(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Attachments.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
@@ -134,6 +147,8 @@ final class Bill extends Model
 
     /**
      * Get all of the notes.
+     *
+     * @return MorphMany The resulting MorphMany.
      */
     public function notes(): MorphMany
     {
@@ -142,12 +157,19 @@ final class Bill extends Model
 
     /**
      * Get all the tags for the post.
+     *
+     * @return MorphToMany The resulting MorphToMany.
      */
     public function objectGroups(): MorphToMany
     {
         return $this->morphToMany(ObjectGroup::class, 'object_groupable');
     }
 
+    /**
+     * Order.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
@@ -155,6 +177,9 @@ final class Bill extends Model
 
     /**
      * @param mixed $value
+     *
+     *
+     * @return void Nothing is returned.
      */
     public function setAmountMaxAttribute($value): void
     {
@@ -163,6 +188,9 @@ final class Bill extends Model
 
     /**
      * @param mixed $value
+     *
+     *
+     * @return void Nothing is returned.
      */
     public function setAmountMinAttribute($value): void
     {
@@ -171,27 +199,49 @@ final class Bill extends Model
 
     /**
      * Get the skip
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function skip(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Transaction currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Transaction currency ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function transactionCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Transaction journals.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function transactionJournals(): HasMany
     {
         return $this->hasMany(TransactionJournal::class);
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

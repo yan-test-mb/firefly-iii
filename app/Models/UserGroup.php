@@ -46,6 +46,10 @@ final class UserGroup extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -77,6 +81,8 @@ final class UserGroup extends Model
 
     /**
      * Link to accounts.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function accounts(): HasMany
     {
@@ -85,6 +91,8 @@ final class UserGroup extends Model
 
     /**
      * Link to attachments.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function attachments(): HasMany
     {
@@ -93,6 +101,8 @@ final class UserGroup extends Model
 
     /**
      * Link to bills.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function availableBudgets(): HasMany
     {
@@ -101,6 +111,8 @@ final class UserGroup extends Model
 
     /**
      * Link to bills.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function bills(): HasMany
     {
@@ -109,6 +121,8 @@ final class UserGroup extends Model
 
     /**
      * Link to budgets.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function budgets(): HasMany
     {
@@ -117,6 +131,8 @@ final class UserGroup extends Model
 
     /**
      * Link to categories.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function categories(): HasMany
     {
@@ -125,6 +141,8 @@ final class UserGroup extends Model
 
     /**
      * Link to currencies
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
      */
     public function currencies(): BelongsToMany
     {
@@ -133,17 +151,29 @@ final class UserGroup extends Model
 
     /**
      * Link to exchange rates.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function currencyExchangeRates(): HasMany
     {
         return $this->hasMany(CurrencyExchangeRate::class);
     }
 
+    /**
+     * Group memberships.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function groupMemberships(): HasMany
     {
         return $this->hasMany(GroupMembership::class);
     }
 
+    /**
+     * Object groups.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function objectGroups(): HasMany
     {
         return $this->hasMany(ObjectGroup::class);
@@ -151,6 +181,8 @@ final class UserGroup extends Model
 
     /**
      * Link to accounts.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function periodStatistics(): HasMany
     {
@@ -159,32 +191,59 @@ final class UserGroup extends Model
 
     /**
      * Link to piggy banks.
+     *
+     * @return HasManyThrough The resulting HasManyThrough.
      */
     public function piggyBanks(): HasManyThrough
     {
         return $this->hasManyThrough(PiggyBank::class, Account::class);
     }
 
+    /**
+     * Recurrences.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function recurrences(): HasMany
     {
         return $this->hasMany(Recurrence::class);
     }
 
+    /**
+     * Rule groups.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function ruleGroups(): HasMany
     {
         return $this->hasMany(RuleGroup::class);
     }
 
+    /**
+     * Rules.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function rules(): HasMany
     {
         return $this->hasMany(Rule::class);
     }
 
+    /**
+     * Tags.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function tags(): HasMany
     {
         return $this->hasMany(Tag::class);
     }
 
+    /**
+     * Transaction groups.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function transactionGroups(): HasMany
     {
         return $this->hasMany(TransactionGroup::class);
@@ -192,12 +251,19 @@ final class UserGroup extends Model
 
     /**
      * Link to transaction journals.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function transactionJournals(): HasMany
     {
         return $this->hasMany(TransactionJournal::class);
     }
 
+    /**
+     * Webhooks.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function webhooks(): HasMany
     {
         return $this->hasMany(Webhook::class);

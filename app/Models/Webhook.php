@@ -48,6 +48,11 @@ final class Webhook extends Model
     use ReturnsIntegerUserIdTrait;
     use SoftDeletes;
 
+    /**
+     * Get deliveries.
+     *
+     * @return array The deliveries.
+     */
     public static function getDeliveries(): array
     {
         $array = [];
@@ -62,6 +67,11 @@ final class Webhook extends Model
     #[Override]
     protected $fillable = ['active', 'trigger', 'response', 'delivery', 'user_id', 'user_group_id', 'url', 'title', 'secret'];
 
+    /**
+     * Get deliveries for validation.
+     *
+     * @return array The deliveries for validation.
+     */
     public static function getDeliveriesForValidation(): array
     {
         $array = [];
@@ -74,6 +84,11 @@ final class Webhook extends Model
         return $array;
     }
 
+    /**
+     * Get responses.
+     *
+     * @return array The responses.
+     */
     public static function getResponses(): array
     {
         $array = [];
@@ -85,6 +100,11 @@ final class Webhook extends Model
         return $array;
     }
 
+    /**
+     * Get responses for validation.
+     *
+     * @return array The responses for validation.
+     */
     public static function getResponsesForValidation(): array
     {
         $array = [];
@@ -97,6 +117,11 @@ final class Webhook extends Model
         return $array;
     }
 
+    /**
+     * Get triggers.
+     *
+     * @return array The triggers.
+     */
     public static function getTriggers(): array
     {
         $array = [];
@@ -108,6 +133,11 @@ final class Webhook extends Model
         return $array;
     }
 
+    /**
+     * Get triggers for validation.
+     *
+     * @return array The triggers for validation.
+     */
     public static function getTriggersForValidation(): array
     {
         $array = [];
@@ -124,6 +154,10 @@ final class Webhook extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -146,26 +180,51 @@ final class Webhook extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * Webhook deliveries.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function webhookDeliveries(): BelongsToMany
     {
         return $this->belongsToMany(WebhookDelivery::class);
     }
 
+    /**
+     * Webhook messages.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function webhookMessages(): HasMany
     {
         return $this->hasMany(WebhookMessage::class);
     }
 
+    /**
+     * Webhook responses.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function webhookResponses(): BelongsToMany
     {
         return $this->belongsToMany(WebhookResponse::class);
     }
 
+    /**
+     * Webhook triggers.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function webhookTriggers(): BelongsToMany
     {
         return $this->belongsToMany(WebhookTrigger::class);

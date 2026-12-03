@@ -36,6 +36,13 @@ use Illuminate\Support\Facades\Log;
 
 final class MailsNewTransactionsReport implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param TransactionGroupsRequestedReporting $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(TransactionGroupsRequestedReporting $event): void
     {
         Log::debug('In MailsNewTransactionsReport.');

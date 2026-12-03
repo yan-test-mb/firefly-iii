@@ -37,6 +37,10 @@ final class UndoEmailChangeMail extends Mailable
 
     /**
      * UndoEmailChangeMail constructor.
+     *
+     * @param string $newEmail New email.
+     * @param string $oldEmail Old email.
+     * @param string $url Url.
      */
     public function __construct(
         public string $newEmail,

@@ -31,6 +31,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 final class SendsUserNewPassword implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UserRequestedNewPassword $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UserRequestedNewPassword $event): void
     {
         NotificationSender::send($event->user, new UserNewPassword(route('password.reset', [$event->token])));

@@ -43,21 +43,41 @@ final class GroupMembership extends Model
     #[Override]
     protected $fillable = ['user_id', 'user_group_id', 'user_role_id'];
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * User group.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);
     }
 
+    /**
+     * User role.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function userRole(): BelongsTo
     {
         return $this->belongsTo(UserRole::class);
     }
 
+    /**
+     * User role ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function userRoleId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

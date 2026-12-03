@@ -38,6 +38,13 @@ use Illuminate\Support\Facades\Log;
 
 final class ProcessesExchangeRates
 {
+    /**
+     * Handle.
+     *
+     * @param CreatedCurrencyExchangeRate|DestroyedCurrencyExchangeRate|UpdatedCurrencyExchangeRate $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(CreatedCurrencyExchangeRate|DestroyedCurrencyExchangeRate|UpdatedCurrencyExchangeRate $event): void
     {
         Preferences::mark();

@@ -32,6 +32,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 final class NotifiesOwnerAboutUnknownUser implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UnknownUserTriedLogin $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UnknownUserTriedLogin $event): void
     {
         $owner = new OwnerNotifiable();

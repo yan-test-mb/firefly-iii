@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class CreatesPiggyBankEventForChangedAmount implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param PiggyBankAmountIsChanged $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(PiggyBankAmountIsChanged $event): void
     {
         // find journal if group is present.

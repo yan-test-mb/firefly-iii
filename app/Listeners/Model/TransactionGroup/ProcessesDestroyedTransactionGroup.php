@@ -33,6 +33,13 @@ final class ProcessesDestroyedTransactionGroup implements ShouldQueue
 {
     use SupportsGroupProcessingTrait;
 
+    /**
+     * Handle.
+     *
+     * @param DestroyedSingleTransactionGroup $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(DestroyedSingleTransactionGroup $event): void
     {
         Log::debug(sprintf('User called %s', get_class($event)));

@@ -68,6 +68,10 @@ final class AvailableBudget extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -92,11 +96,21 @@ final class AvailableBudget extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Amount.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function amount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * End date.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function endDate(): Attribute
     {
         return Attribute::make(
@@ -105,6 +119,11 @@ final class AvailableBudget extends Model
         );
     }
 
+    /**
+     * Start date.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function startDate(): Attribute
     {
         return Attribute::make(
@@ -113,16 +132,31 @@ final class AvailableBudget extends Model
         );
     }
 
+    /**
+     * Transaction currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Transaction currency ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function transactionCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

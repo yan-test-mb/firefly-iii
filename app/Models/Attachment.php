@@ -64,6 +64,10 @@ final class Attachment extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -91,12 +95,19 @@ final class Attachment extends Model
 
     /**
      * Get all of the owning attachable models.
+     *
+     * @return MorphTo The resulting MorphTo.
      */
     public function attachable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Attachable ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function attachableId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
@@ -104,6 +115,8 @@ final class Attachment extends Model
 
     /**
      * Returns the expected filename for this attachment.
+     *
+     * @return string The resulting string.
      */
     public function fileName(): string
     {
@@ -112,12 +125,19 @@ final class Attachment extends Model
 
     /**
      * Get all the notes.
+     *
+     * @return MorphMany The resulting MorphMany.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesAboutExtensionOrRenewal implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param SubscriptionNeedsExtensionOrRenewal $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(SubscriptionNeedsExtensionOrRenewal $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

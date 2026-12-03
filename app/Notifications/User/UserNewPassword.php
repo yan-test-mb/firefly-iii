@@ -41,12 +41,21 @@ final class UserNewPassword extends Notification
 {
     use Queueable;
 
+    /**
+     * Create a new UserNewPassword instance.
+     *
+     * @param string $url Url.
+     */
     public function __construct(
         private string $url
     ) {}
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(User $notifiable): array
     {
@@ -55,6 +64,10 @@ final class UserNewPassword extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -87,6 +100,10 @@ final class UserNewPassword extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return PushoverMessage The resulting PushoverMessage.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -95,12 +112,23 @@ final class UserNewPassword extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return SlackMessage The resulting SlackMessage.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
         return new SlackMessage()->content((string) trans('email.reset_pw_message'));
     }
 
+    /**
+     * Via.
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
+     */
     public function via(User $notifiable): array
     {
         return ReturnsAvailableChannels::returnChannels('user', $notifiable);

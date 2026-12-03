@@ -35,6 +35,14 @@ use Illuminate\Support\Facades\Notification as NotificationFacade;
 
 final class NotificationSender
 {
+    /**
+     * Send.
+     *
+     * @param OwnerNotifiable|User $user User.
+     * @param Notification $notification Notification.
+     *
+     * @return void Nothing is returned.
+     */
     public static function send(OwnerNotifiable|User $user, Notification $notification): void
     {
         // ::locale($user->locale))

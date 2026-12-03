@@ -32,6 +32,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 final class NotifiesUserAboutNewIpAddress implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UserLoggedInFromNewIpAddress $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UserLoggedInFromNewIpAddress $event): void
     {
         $user = $event->user;

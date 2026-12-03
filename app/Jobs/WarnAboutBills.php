@@ -54,6 +54,8 @@ final class WarnAboutBills implements ShouldQueue
 
     /**
      * Create a new job instance.
+     *
+     * @param Carbon|null $date Date.
      */
     public function __construct(?Carbon $date)
     {
@@ -74,6 +76,8 @@ final class WarnAboutBills implements ShouldQueue
 
     /**
      * Execute the job.
+     *
+     * @return void Nothing is returned.
      */
     public function handle(): void
     {
@@ -102,6 +106,13 @@ final class WarnAboutBills implements ShouldQueue
         Log::debug('Done with handle()');
     }
 
+    /**
+     * Set date.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDate(Carbon $date): void
     {
         $newDate    = clone $date;
@@ -109,11 +120,25 @@ final class WarnAboutBills implements ShouldQueue
         $this->date = $newDate;
     }
 
+    /**
+     * Set force.
+     *
+     * @param bool $force Force.
+     *
+     * @return void Nothing is returned.
+     */
     public function setForce(bool $force): void
     {
         $this->force = $force;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;

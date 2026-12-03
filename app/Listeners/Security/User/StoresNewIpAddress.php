@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
 
 final class StoresNewIpAddress implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UserSuccessfullyLoggedIn $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UserSuccessfullyLoggedIn $event): void
     {
         Log::debug('Now in storeUserIPAddress');

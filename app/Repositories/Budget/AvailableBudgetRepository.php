@@ -47,6 +47,11 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 {
     use UserGroupTrait;
 
+    /**
+     * Cleanup.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function cleanup(): void
     {
@@ -85,6 +90,8 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Delete all available budgets.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function destroyAll(): void
@@ -93,6 +100,13 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         $this->user->availableBudgets()->delete();
     }
 
+    /**
+     * Destroy available budget.
+     *
+     * @param AvailableBudget $availableBudget Available budget.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroyAvailableBudget(AvailableBudget $availableBudget): void
     {
@@ -101,6 +115,12 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Find existing AB.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return AvailableBudget|null The resulting AvailableBudget, or null when there is none.
      */
     #[Override]
     public function find(TransactionCurrency $currency, Carbon $start, Carbon $end): ?AvailableBudget
@@ -114,6 +134,13 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         ;
     }
 
+    /**
+     * Find by ID.
+     *
+     * @param int $id ID.
+     *
+     * @return AvailableBudget|null The AvailableBudget by ID, or null when there is none.
+     */
     #[Override]
     public function findById(int $id): ?AvailableBudget
     {
@@ -121,6 +148,15 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $this->user->availableBudgets->find($id);
     }
 
+    /**
+     * Find in range.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return Collection The Collection in range.
+     */
     #[Override]
     public function findInRange(TransactionCurrency $currency, Carbon $start, Carbon $end): Collection
     {
@@ -138,6 +174,11 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Return a list of all available budgets (in all currencies) (for the selected period).
+     *
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
+     *
+     * @return Collection The resulting Collection.
      */
     #[Override]
     public function get(?Carbon $start = null, ?Carbon $end = null): Collection
@@ -155,6 +196,15 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $result;
     }
 
+    /**
+     * Get available budget.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The available budget.
+     */
     #[Override]
     #[Deprecated]
     public function getAvailableBudget(TransactionCurrency $currency, Carbon $start, Carbon $end): string
@@ -177,6 +227,10 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Returns all available budget objects.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return Collection The available budgets by currency.
      */
     #[Override]
     public function getAvailableBudgetsByCurrency(TransactionCurrency $currency): Collection
@@ -186,6 +240,11 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Returns all available budget objects.
+     *
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
+     *
+     * @return Collection The available budgets by date.
      */
     #[Override]
     public function getAvailableBudgetsByDate(?Carbon $start, ?Carbon $end): Collection
@@ -204,6 +263,11 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Returns all available budget objects.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return Collection The available budgets by exact date.
      */
     #[Override]
     public function getAvailableBudgetsByExactDate(Carbon $start, Carbon $end): Collection
@@ -211,6 +275,14 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $this->user->availableBudgets()->where('start_date', '=', $start->format('Y-m-d'))->where('end_date', '=', $end->format('Y-m-d'))->get();
     }
 
+    /**
+     * Get available budget with currency.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The available budget with currency.
+     */
     #[Override]
     public function getAvailableBudgetWithCurrency(Carbon $start, Carbon $end): array
     {
@@ -239,6 +311,15 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $return;
     }
 
+    /**
+     * Get by currency date.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return AvailableBudget|null The AvailableBudget by currency date, or null when there is none.
+     */
     #[Override]
     public function getByCurrencyDate(Carbon $start, Carbon $end, TransactionCurrency $currency): ?AvailableBudget
     {
@@ -251,6 +332,13 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         ;
     }
 
+    /**
+     * Recalculate amount.
+     *
+     * @param AvailableBudget $availableBudget Available budget.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function recalculateAmount(AvailableBudget $availableBudget): void
     {
@@ -283,6 +371,16 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         $this->update($availableBudget, ['amount' => $newAmount]);
     }
 
+    /**
+     * Set available budget.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param string $amount Amount.
+     *
+     * @return AvailableBudget The resulting AvailableBudget.
+     */
     #[Override]
     #[Deprecated]
     public function setAvailableBudget(TransactionCurrency $currency, Carbon $start, Carbon $end, string $amount): AvailableBudget
@@ -309,6 +407,13 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $availableBudget;
     }
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return AvailableBudget The resulting AvailableBudget.
+     */
     #[Override]
     public function store(array $data): AvailableBudget
     {
@@ -333,6 +438,14 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         ]);
     }
 
+    /**
+     * Update.
+     *
+     * @param AvailableBudget $availableBudget Available budget.
+     * @param array $data Data.
+     *
+     * @return AvailableBudget The resulting AvailableBudget.
+     */
     #[Override]
     public function update(AvailableBudget $availableBudget, array $data): AvailableBudget
     {
@@ -344,6 +457,14 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $availableBudget;
     }
 
+    /**
+     * Update available budget.
+     *
+     * @param AvailableBudget $availableBudget Available budget.
+     * @param array $data Data.
+     *
+     * @return AvailableBudget The resulting AvailableBudget.
+     */
     #[Override]
     public function updateAvailableBudget(AvailableBudget $availableBudget, array $data): AvailableBudget
     {

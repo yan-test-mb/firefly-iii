@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutRepeatedMFAFailures implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UserKeepsFailingMFA $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UserKeepsFailingMFA $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

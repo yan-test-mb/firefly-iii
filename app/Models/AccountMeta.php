@@ -41,11 +41,21 @@ final class AccountMeta extends Model
     #[Override]
     protected $table    = 'account_meta';
 
+    /**
+     * Account.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function account(): BelongsTo
     {
         return $this->belongsTo(Account::class);
     }
 
+    /**
+     * Data.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function data(): Attribute
     {
         return Attribute::make(

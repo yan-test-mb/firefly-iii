@@ -46,6 +46,8 @@ final class AppServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap any application services.
+     *
+     * @return void Nothing is returned.
      */
     public function boot(): void
     {
@@ -79,6 +81,8 @@ final class AppServiceProvider extends ServiceProvider
 
     /**
      * Register any application services.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function register(): void

@@ -36,12 +36,21 @@ final class TransactionCreation extends Notification
 {
     use Queueable;
 
+    /**
+     * Create a new TransactionCreation instance.
+     *
+     * @param array $collection Collection.
+     */
     public function __construct(
         private array $collection
     ) {}
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(User $notifiable): array
     {
@@ -50,6 +59,10 @@ final class TransactionCreation extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -61,6 +74,10 @@ final class TransactionCreation extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(User $notifiable): array
     {

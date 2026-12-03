@@ -39,6 +39,13 @@ use Illuminate\Support\Facades\Log;
 
 final class ProcessesBudgetLimits implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param CreatedBudgetLimit|DestroyedBudgetLimit|UpdatedBudgetLimit $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(CreatedBudgetLimit|DestroyedBudgetLimit|UpdatedBudgetLimit $event): void
     {
         Log::debug(sprintf('Now in ProcessesBudgetLimits::handle for event %s', get_class($event)));

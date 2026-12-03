@@ -38,6 +38,10 @@ final class UserRegistration extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(User $notifiable): array
     {
@@ -46,6 +50,10 @@ final class UserRegistration extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -57,6 +65,10 @@ final class UserRegistration extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(User $notifiable): array
     {

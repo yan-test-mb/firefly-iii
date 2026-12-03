@@ -43,6 +43,11 @@ final class Configuration extends Model
     #[Override]
     protected $table = 'configuration';
 
+    /**
+     * Data.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function data(): Attribute
     {
         return Attribute::make(get: static fn ($value): mixed => json_decode((string) $value), set: static fn ($value): array => ['data' => json_encode($value)]);

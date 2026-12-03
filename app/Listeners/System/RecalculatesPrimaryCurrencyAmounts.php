@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
 
 final class RecalculatesPrimaryCurrencyAmounts
 {
+    /**
+     * Handle.
+     *
+     * @param UserGroupChangedPrimaryCurrency $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UserGroupChangedPrimaryCurrency $event): void
     {
         // fire laravel command to recalculate them all.

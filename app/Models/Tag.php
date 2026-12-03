@@ -59,6 +59,10 @@ final class Tag extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -83,26 +87,51 @@ final class Tag extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Attachments.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
     }
 
+    /**
+     * Locations.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function locations(): MorphMany
     {
         return $this->morphMany(Location::class, 'locatable');
     }
 
+    /**
+     * Primary period statistics.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function primaryPeriodStatistics(): MorphMany
     {
         return $this->morphMany(PeriodStatistic::class, 'primary_statable');
     }
 
+    /**
+     * Transaction journals.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function transactionJournals(): BelongsToMany
     {
         return $this->belongsToMany(TransactionJournal::class);
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

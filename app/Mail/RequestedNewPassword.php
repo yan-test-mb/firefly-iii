@@ -38,6 +38,8 @@ final class RequestedNewPassword extends Mailable
 
     /**
      * RequestedNewPassword constructor.
+     *
+     * @param string $url Url.
      */
     public function __construct(
         public string $url

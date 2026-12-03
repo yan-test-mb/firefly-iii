@@ -21,6 +21,13 @@ final class HandlesNewUserRegistration implements ShouldQueue
 {
     use HandlesUserRegistrationTrait;
 
+    /**
+     * Handle.
+     *
+     * @param NewUserRegistered $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(NewUserRegistered $event): void
     {
         $this->sendRegistrationMail($event->user);

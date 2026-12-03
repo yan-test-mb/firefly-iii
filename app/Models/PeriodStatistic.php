@@ -42,26 +42,51 @@ final class PeriodStatistic extends Model
 {
     use ReturnsIntegerUserIdTrait;
 
+    /**
+     * Count.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function count(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Primary statable.
+     *
+     * @return MorphTo The resulting MorphTo.
+     */
     public function primaryStatable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Secondary statable.
+     *
+     * @return MorphTo The resulting MorphTo.
+     */
     public function secondaryStatable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Tertiary statable.
+     *
+     * @return MorphTo The resulting MorphTo.
+     */
     public function tertiaryStatable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * User group.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);

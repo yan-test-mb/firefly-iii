@@ -20,6 +20,13 @@ use Illuminate\Support\Facades\Log;
 
 final class UpdatesAccountInformation implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param CreatedNewAccount|UpdatedExistingAccount $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(CreatedNewAccount|UpdatedExistingAccount $event): void
     {
         $this->recalculateCredit($event->account);

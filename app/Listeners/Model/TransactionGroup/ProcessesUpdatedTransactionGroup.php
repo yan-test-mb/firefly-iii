@@ -37,6 +37,13 @@ final class ProcessesUpdatedTransactionGroup
 {
     use SupportsGroupProcessingTrait;
 
+    /**
+     * Handle.
+     *
+     * @param UpdatedSingleTransactionGroup $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UpdatedSingleTransactionGroup $event): void
     {
         Log::debug(sprintf('Now handling event %s', get_class($event)));

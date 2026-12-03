@@ -39,6 +39,10 @@ final class OwnerTestNotificationEmail extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -47,6 +51,10 @@ final class OwnerTestNotificationEmail extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
      */
     public function toMail(OwnerNotifiable $notifiable): MailMessage
     {
@@ -61,6 +69,10 @@ final class OwnerTestNotificationEmail extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

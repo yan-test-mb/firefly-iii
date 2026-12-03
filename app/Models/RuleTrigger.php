@@ -36,16 +36,31 @@ final class RuleTrigger extends Model
     #[Override]
     protected $fillable = ['rule_id', 'trigger_type', 'trigger_value', 'order', 'active', 'stop_processing'];
 
+    /**
+     * Order.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Rule.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function rule(): BelongsTo
     {
         return $this->belongsTo(Rule::class);
     }
 
+    /**
+     * Rule ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function ruleId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

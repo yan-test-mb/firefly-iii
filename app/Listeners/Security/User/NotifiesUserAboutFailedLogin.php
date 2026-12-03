@@ -31,6 +31,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 final class NotifiesUserAboutFailedLogin implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UserFailedLoginAttempt $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UserFailedLoginAttempt $event): void
     {
         NotificationSender::send($event->user, new NotificationFailedLoginAttempt($event->user));

@@ -68,6 +68,10 @@ final class Account extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws AuthenticationException|NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -92,11 +96,21 @@ final class Account extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Account ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function accountId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Account meta.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function accountMeta(): HasMany
     {
         return $this->hasMany(AccountMeta::class);
@@ -104,6 +118,8 @@ final class Account extends Model
 
     /**
      * Get the account number.
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function accountNumber(): Attribute
     {
@@ -115,6 +131,11 @@ final class Account extends Model
         });
     }
 
+    /**
+     * Account type.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function accountType(): BelongsTo
     {
         return $this->belongsTo(AccountType::class);
@@ -122,12 +143,22 @@ final class Account extends Model
 
     /**
      * Get the user ID
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function accountTypeId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Account type in.
+     *
+     * @param EloquentBuilder $query Query.
+     * @param array $types Types.
+     *
+     * @return void Nothing is returned.
+     */
     #[Scope]
     public function accountTypeIn(EloquentBuilder $query, array $types): void
     {
@@ -138,11 +169,21 @@ final class Account extends Model
         $query->whereIn('account_types.type', $types);
     }
 
+    /**
+     * Attachments.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
     }
 
+    /**
+     * Casts.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function casts(): array
     {
@@ -159,6 +200,11 @@ final class Account extends Model
         ];
     }
 
+    /**
+     * Edit name.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function editName(): Attribute
     {
         return Attribute::make(get: function () {
@@ -171,11 +217,21 @@ final class Account extends Model
         });
     }
 
+    /**
+     * Iban.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function iban(): Attribute
     {
         return Attribute::make(get: static fn ($value): ?string => null === $value ? null : trim(str_replace(' ', '', (string) $value)));
     }
 
+    /**
+     * Locations.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function locations(): MorphMany
     {
         return $this->morphMany(Location::class, 'locatable');
@@ -183,6 +239,8 @@ final class Account extends Model
 
     /**
      * Get all the notes.
+     *
+     * @return MorphMany The resulting MorphMany.
      */
     public function notes(): MorphMany
     {
@@ -191,27 +249,51 @@ final class Account extends Model
 
     /**
      * Get all the tags for the post.
+     *
+     * @return MorphToMany The resulting MorphToMany.
      */
     public function objectGroups(): MorphToMany
     {
         return $this->morphToMany(ObjectGroup::class, 'object_groupable');
     }
 
+    /**
+     * Order.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Piggy banks.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function piggyBanks(): BelongsToMany
     {
         return $this->belongsToMany(PiggyBank::class);
     }
 
+    /**
+     * Primary period statistics.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function primaryPeriodStatistics(): MorphMany
     {
         return $this->morphMany(PeriodStatistic::class, 'primary_statable');
     }
 
+    /**
+     * Set virtual balance attribute.
+     *
+     * @param mixed $value Value.
+     *
+     * @return void Nothing is returned.
+     */
     public function setVirtualBalanceAttribute(mixed $value): void
     {
         $value                               = (string) $value;
@@ -221,16 +303,31 @@ final class Account extends Model
         $this->attributes['virtual_balance'] = $value;
     }
 
+    /**
+     * Transactions.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function transactions(): HasMany
     {
         return $this->hasMany(Transaction::class);
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * User group.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);
@@ -238,6 +335,8 @@ final class Account extends Model
 
     /**
      * Get the virtual balance
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function virtualBalance(): Attribute
     {

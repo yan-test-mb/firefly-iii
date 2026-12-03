@@ -43,12 +43,21 @@ final class UserInvitation extends Notification
 {
     use Queueable;
 
+    /**
+     * Create a new UserInvitation instance.
+     *
+     * @param InvitedUser $invitee Invitee.
+     */
     public function __construct(
         private InvitedUser $invitee
     ) {}
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -57,6 +66,10 @@ final class UserInvitation extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
      */
     public function toMail(OwnerNotifiable $notifiable): MailMessage
     {
@@ -95,6 +108,10 @@ final class UserInvitation extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return PushoverMessage The resulting PushoverMessage.
      */
     public function toPushover(OwnerNotifiable $notifiable): PushoverMessage
     {
@@ -108,6 +125,10 @@ final class UserInvitation extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return SlackMessage The resulting SlackMessage.
      */
     public function toSlack(OwnerNotifiable $notifiable): SlackMessage
     {
@@ -119,6 +140,10 @@ final class UserInvitation extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

@@ -36,6 +36,11 @@ final class RecurrenceRepetition extends Model
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
 
+    /**
+     * Recurrence.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function recurrence(): BelongsTo
     {
         return $this->belongsTo(Recurrence::class);
@@ -47,16 +52,31 @@ final class RecurrenceRepetition extends Model
     #[Override]
     protected $table    = 'recurrences_repetitions';
 
+    /**
+     * Recurrence ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function recurrenceId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Repetition skip.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function repetitionSkip(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Weekend.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function weekend(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

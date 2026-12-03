@@ -50,17 +50,29 @@ final class PiggyBankEvent extends Model
 
     /**
      * Get the amount
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function amount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Piggy bank.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function piggyBank(): BelongsTo
     {
         return $this->belongsTo(PiggyBank::class);
     }
 
+    /**
+     * Piggy bank ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function piggyBankId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
@@ -68,12 +80,20 @@ final class PiggyBankEvent extends Model
 
     /**
      * @param mixed $value
+     *
+     *
+     * @return void Nothing is returned.
      */
     public function setAmountAttribute($value): void
     {
         $this->attributes['amount'] = (string) $value;
     }
 
+    /**
+     * Transaction journal.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionJournal(): BelongsTo
     {
         return $this->belongsTo(TransactionJournal::class);

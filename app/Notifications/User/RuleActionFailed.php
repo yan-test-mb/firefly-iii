@@ -44,6 +44,11 @@ final class RuleActionFailed extends Notification
     private string $ruleLink;
     private string $ruleTitle;
 
+    /**
+     * Create a new RuleActionFailed instance.
+     *
+     * @param array $params Params.
+     */
     public function __construct(array $params)
     {
         [$mainMessage, $groupTitle, $groupLink, $ruleTitle, $ruleLink] = $params;
@@ -56,6 +61,10 @@ final class RuleActionFailed extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(User $notifiable): array
     {
@@ -74,6 +83,10 @@ final class RuleActionFailed extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return PushoverMessage The resulting PushoverMessage.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -82,6 +95,10 @@ final class RuleActionFailed extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return SlackMessage The resulting SlackMessage.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -103,6 +120,10 @@ final class RuleActionFailed extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(User $notifiable): array
     {

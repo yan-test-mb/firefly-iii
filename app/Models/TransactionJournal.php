@@ -79,6 +79,11 @@ final class TransactionJournal extends Model
 
     /**
      * Checks if tables are joined.
+     *
+     * @param EloquentBuilder $query Query.
+     * @param string $table Table.
+     *
+     * @return bool True if "is joined" applies, false otherwise.
      */
     public static function isJoined(EloquentBuilder $query, string $table): bool
     {
@@ -96,6 +101,10 @@ final class TransactionJournal extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -120,36 +129,71 @@ final class TransactionJournal extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Attachments.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
     }
 
+    /**
+     * Audit log entries.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function auditLogEntries(): MorphMany
     {
         return $this->morphMany(AuditLogEntry::class, 'auditable');
     }
 
+    /**
+     * Bill.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function bill(): BelongsTo
     {
         return $this->belongsTo(Bill::class);
     }
 
+    /**
+     * Budgets.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function budgets(): BelongsToMany
     {
         return $this->belongsToMany(Budget::class);
     }
 
+    /**
+     * Categories.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class);
     }
 
+    /**
+     * Dest journal links.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function destJournalLinks(): HasMany
     {
         return $this->hasMany(TransactionJournalLink::class, 'destination_id');
     }
 
+    /**
+     * Is transfer.
+     *
+     * @return bool True if "is transfer" applies, false otherwise.
+     */
     public function isTransfer(): bool
     {
         if (null !== $this->transaction_type_type) {
@@ -159,6 +203,11 @@ final class TransactionJournal extends Model
         return $this->transactionType->isTransfer();
     }
 
+    /**
+     * Locations.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function locations(): MorphMany
     {
         return $this->morphMany(Location::class, 'locatable');
@@ -166,72 +215,148 @@ final class TransactionJournal extends Model
 
     /**
      * Get all the notes.
+     *
+     * @return MorphMany The resulting MorphMany.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * Order.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Piggy bank events.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function piggyBankEvents(): HasMany
     {
         return $this->hasMany(PiggyBankEvent::class);
     }
 
+    /**
+     * Scope after.
+     *
+     * @param EloquentBuilder $query Query.
+     * @param Carbon $date Date.
+     *
+     * @return EloquentBuilder The resulting EloquentBuilder.
+     */
     public function scopeAfter(EloquentBuilder $query, Carbon $date): EloquentBuilder
     {
         return $query->where('transaction_journals.date', '>=', $date->format('Y-m-d H:i:s'));
     }
 
+    /**
+     * Scope before.
+     *
+     * @param EloquentBuilder $query Query.
+     * @param Carbon $date Date.
+     *
+     * @return EloquentBuilder The resulting EloquentBuilder.
+     */
     public function scopeBefore(EloquentBuilder $query, Carbon $date): EloquentBuilder
     {
         return $query->where('transaction_journals.date', '<=', $date->format('Y-m-d H:i:s'));
     }
 
+    /**
+     * Source journal links.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function sourceJournalLinks(): HasMany
     {
         return $this->hasMany(TransactionJournalLink::class, 'source_id');
     }
 
+    /**
+     * Tags.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class);
     }
 
+    /**
+     * Transaction currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Transaction group.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionGroup(): BelongsTo
     {
         return $this->belongsTo(TransactionGroup::class);
     }
 
+    /**
+     * Transaction journal meta.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function transactionJournalMeta(): HasMany
     {
         return $this->hasMany(TransactionJournalMeta::class);
     }
 
+    /**
+     * Transactions.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function transactions(): HasMany
     {
         return $this->hasMany(Transaction::class);
     }
 
+    /**
+     * Transaction type.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionType(): BelongsTo
     {
         return $this->belongsTo(TransactionType::class);
     }
 
+    /**
+     * Transaction type ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function transactionTypeId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Transaction types.
+     *
+     * @param EloquentBuilder $query Query.
+     * @param array $types Types.
+     *
+     * @return void Nothing is returned.
+     */
     #[Scope]
     public function transactionTypes(EloquentBuilder $query, array $types): void
     {
@@ -243,11 +368,21 @@ final class TransactionJournal extends Model
         }
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * User group.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);

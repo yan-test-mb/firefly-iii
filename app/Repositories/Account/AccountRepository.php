@@ -60,6 +60,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 {
     use UserGroupTrait;
 
+    /**
+     * Count.
+     *
+     * @param array $types Types.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function count(array $types): int
     {
@@ -68,6 +75,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Moved here from account CRUD.
+     *
+     * @param Account $account Account.
+     * @param Account|null $moveTo Move to.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function destroy(Account $account, ?Account $moveTo): bool
@@ -81,6 +93,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Find account with same name OR same IBAN or both, but not the same type or ID.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return Collection The resulting Collection.
      */
     #[Override]
     public function expandWithDoubles(Collection $accounts): Collection
@@ -113,6 +129,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * @deprecated
+     *
+     * @param int $accountId Account ID.
+     *
+     * @return Account|null The resulting Account, or null when there is none.
      */
     #[Override]
     public function find(int $accountId): ?Account
@@ -121,6 +141,14 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $this->user->accounts()->find($accountId);
     }
 
+    /**
+     * Find by account number.
+     *
+     * @param string $number Number.
+     * @param array $types Types.
+     *
+     * @return Account|null The Account by account number, or null when there is none.
+     */
     #[Override]
     public function findByAccountNumber(string $number, array $types): ?Account
     {
@@ -143,6 +171,14 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $dbQuery->first(['accounts.*']);
     }
 
+    /**
+     * Find by iban null.
+     *
+     * @param string $iban Iban.
+     * @param array $types Types.
+     *
+     * @return Account|null The Account by iban null, or null when there is none.
+     */
     #[Override]
     public function findByIbanNull(string $iban, array $types): ?Account
     {
@@ -158,6 +194,14 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->where('iban', $iban)->first(['accounts.*']);
     }
 
+    /**
+     * Find by name.
+     *
+     * @param string $name Name.
+     * @param array $types Types.
+     *
+     * @return Account|null The Account by name, or null when there is none.
+     */
     #[Override]
     public function findByName(string $name, array $types): ?Account
     {
@@ -183,6 +227,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $account;
     }
 
+    /**
+     * Find for group.
+     *
+     * @param int $accountId Account ID.
+     *
+     * @return Account|null The Account for group, or null when there is none.
+     */
     #[Override]
     public function findForGroup(int $accountId): ?Account
     {
@@ -190,6 +241,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $this->userGroup->accounts()->find($accountId);
     }
 
+    /**
+     * Get account currency.
+     *
+     * @param Account $account Account.
+     *
+     * @return TransactionCurrency|null The account currency, or null when there is none.
+     */
     #[Override]
     public function getAccountCurrency(Account $account): ?TransactionCurrency
     {
@@ -208,6 +266,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return null;
     }
 
+    /**
+     * Get accounts by ID.
+     *
+     * @param array $accountIds Account ids.
+     *
+     * @return Collection The accounts by ID.
+     */
     #[Override]
     public function getAccountsById(array $accountIds): Collection
     {
@@ -223,6 +288,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
+    /**
+     * Get accounts by ID for group.
+     *
+     * @param array $accountIds Account ids.
+     *
+     * @return Collection The accounts by ID for group.
+     */
     #[Override]
     public function getAccountsByIdForGroup(array $accountIds): Collection
     {
@@ -238,6 +310,16 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
+    /**
+     * Get accounts by type.
+     *
+     * @param array $types Types.
+     * @param array|null $sort Sort.
+     * @param array|null $filter Filter.
+     * @param bool|null $filterActive Filter active.
+     *
+     * @return Collection The accounts by type.
+     */
     #[Override]
     public function getAccountsByType(array $types, ?array $sort = [], ?array $filter = [], ?bool $filterActive = null): Collection
     {
@@ -327,6 +409,14 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
+    /**
+     * Get accounts by type for group.
+     *
+     * @param array $types Types.
+     * @param array|null $sort Sort.
+     *
+     * @return Collection The accounts by type for group.
+     */
     #[Override]
     public function getAccountsByTypeForGroup(array $types, ?array $sort = []): Collection
     {
@@ -368,6 +458,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Return account type or null if not found.
+     *
+     * @param string $type Type.
+     *
+     * @return AccountType|null The account type by type, or null when there is none.
      */
     #[Override]
     public function getAccountTypeByType(string $type): ?AccountType
@@ -375,6 +469,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return AccountType::whereType(ucfirst($type))->first();
     }
 
+    /**
+     * Get active accounts by type.
+     *
+     * @param array $types Types.
+     *
+     * @return Collection The active accounts by type.
+     */
     #[Override]
     public function getActiveAccountsByType(array $types): Collection
     {
@@ -397,6 +498,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
+    /**
+     * Get attachments.
+     *
+     * @param Account $account Account.
+     *
+     * @return Collection The attachments.
+     */
     #[Override]
     public function getAttachments(Account $account): Collection
     {
@@ -416,6 +524,8 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * @throws FireflyException
+     *
+     * @return Account The cash account.
      */
     #[Override]
     public function getCashAccount(): Account
@@ -430,6 +540,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $factory->findOrCreate('Cash account', $type->type);
     }
 
+    /**
+     * Get credit transaction group.
+     *
+     * @param Account $account Account.
+     *
+     * @return TransactionGroup|null The credit transaction group, or null when there is none.
+     */
     #[Override]
     public function getCreditTransactionGroup(Account $account): ?TransactionGroup
     {
@@ -442,6 +559,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $journal?->transactionGroup;
     }
 
+    /**
+     * Get inactive accounts by type.
+     *
+     * @param array $types Types.
+     *
+     * @return Collection The inactive accounts by type.
+     */
     #[Override]
     public function getInactiveAccountsByType(array $types): Collection
     {
@@ -461,6 +585,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
+    /**
+     * Get location.
+     *
+     * @param Account $account Account.
+     *
+     * @return Location|null The location, or null when there is none.
+     */
     #[Override]
     public function getLocation(Account $account): ?Location
     {
@@ -470,6 +601,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Return meta value for account. Null if not found.
+     *
+     * @param Account $account Account.
+     * @param string $field Field.
+     *
+     * @return string|null The meta value, or null when there is none.
      */
     #[Override]
     public function getMetaValue(Account $account, string $field): ?string
@@ -487,6 +623,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Get note text or null.
+     *
+     * @param Account $account Account.
+     *
+     * @return string|null The note text, or null when there is none.
      */
     #[Override]
     public function getNoteText(Account $account): ?string
@@ -494,6 +634,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $account->notes()->first()?->text;
     }
 
+    /**
+     * Get opening balance.
+     *
+     * @param Account $account Account.
+     *
+     * @return TransactionJournal|null The opening balance, or null when there is none.
+     */
     #[Override]
     public function getOpeningBalance(Account $account): ?TransactionJournal
     {
@@ -506,6 +653,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Returns the amount of the opening balance for this account.
+     *
+     * @param Account $account Account.
+     * @param bool $convertToPrimary Convert to primary.
+     *
+     * @return string|null The opening balance amount, or null when there is none.
      */
     #[Override]
     public function getOpeningBalanceAmount(Account $account, bool $convertToPrimary): ?string
@@ -531,6 +683,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Return date of opening balance as string or null.
+     *
+     * @param Account $account Account.
+     *
+     * @return string|null The opening balance date, or null when there is none.
      */
     #[Override]
     public function getOpeningBalanceDate(Account $account): ?string
@@ -543,6 +699,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         ;
     }
 
+    /**
+     * Get opening balance group.
+     *
+     * @param Account $account Account.
+     *
+     * @return TransactionGroup|null The opening balance group, or null when there is none.
+     */
     #[Override]
     public function getOpeningBalanceGroup(Account $account): ?TransactionGroup
     {
@@ -551,6 +714,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $journal?->transactionGroup;
     }
 
+    /**
+     * Get piggy banks.
+     *
+     * @param Account $account Account.
+     *
+     * @return Collection The piggy banks.
+     */
     #[Override]
     public function getPiggyBanks(Account $account): Collection
     {
@@ -559,6 +729,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * @throws FireflyException
+     *
+     * @param Account $account Account.
+     *
+     * @return Account The reconciliation.
      */
     #[Override]
     public function getReconciliation(Account $account): Account
@@ -595,6 +769,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $factory->create($data);
     }
 
+    /**
+     * Get used currencies.
+     *
+     * @param Account $account Account.
+     *
+     * @return Collection The used currencies.
+     */
     #[Override]
     public function getUsedCurrencies(Account $account): Collection
     {
@@ -608,6 +789,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return TransactionCurrency::query()->whereIn('id', $currencyIds)->get();
     }
 
+    /**
+     * Is liability.
+     *
+     * @param Account $account Account.
+     *
+     * @return bool True if "is liability" applies, false otherwise.
+     */
     #[Override]
     public function isLiability(Account $account): bool
     {
@@ -618,6 +806,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         );
     }
 
+    /**
+     * Max order.
+     *
+     * @param string $type Type.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function maxOrder(string $type): int
     {
@@ -665,6 +860,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Returns the date of the very first transaction in this account.
+     *
+     * @param Account $account Account.
+     *
+     * @return TransactionJournal|null The resulting TransactionJournal, or null when there is none.
      */
     #[Override]
     public function oldestJournal(Account $account): ?TransactionJournal
@@ -689,6 +888,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Returns the date of the very first transaction in this account.
+     *
+     * @param Account $account Account.
+     *
+     * @return Carbon|null The resulting Carbon, or null when there is none.
      */
     #[Override]
     public function oldestJournalDate(Account $account): ?Carbon
@@ -698,6 +901,15 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $journal?->date;
     }
 
+    /**
+     * Period collection.
+     *
+     * @param Account $account Account.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function periodCollection(Account $account, Carbon $start, Carbon $end): array
     {
@@ -738,6 +950,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         ;
     }
 
+    /**
+     * Reset account order.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function resetAccountOrder(): void
     {
@@ -784,6 +1001,15 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         ;
     }
 
+    /**
+     * Search account.
+     *
+     * @param string $query Query.
+     * @param array $types Types.
+     * @param int $limit Limit.
+     *
+     * @return Collection The account.
+     */
     #[Override]
     public function searchAccount(string $query, array $types, int $limit): Collection
     {
@@ -811,6 +1037,15 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $dbQuery->take($limit)->get(['accounts.*']);
     }
 
+    /**
+     * Search account including inactive.
+     *
+     * @param string $query Query.
+     * @param array $types Types.
+     * @param int $limit Limit.
+     *
+     * @return Collection The account including inactive.
+     */
     #[Override]
     public function searchAccountIncludingInactive(string $query, array $types, int $limit): Collection
     {
@@ -836,6 +1071,15 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $dbQuery->take($limit)->get(['accounts.*']);
     }
 
+    /**
+     * Search account nr.
+     *
+     * @param string $query Query.
+     * @param array $types Types.
+     * @param int $limit Limit.
+     *
+     * @return Collection The account nr.
+     */
     #[Override]
     public function searchAccountNr(string $query, array $types, int $limit): Collection
     {
@@ -872,6 +1116,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Account The resulting Account.
      */
     #[Override]
     public function store(array $data): Account
@@ -885,6 +1133,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * @throws FireflyException
+     *
+     * @param Account $account Account.
+     * @param array $data Data.
+     *
+     * @return Account The resulting Account.
      */
     #[Override]
     public function update(Account $account, array $data): Account

@@ -48,6 +48,12 @@ interface OperationsRepositoryInterface
      * This method returns a list of all the withdrawal transaction journals (as arrays) set in that period
      * which have the specified accounts. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always negative.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection $accounts Accounts.
+     *
+     * @return array The expenses.
      */
     public function listExpenses(Carbon $start, Carbon $end, Collection $accounts): array;
 
@@ -55,6 +61,12 @@ interface OperationsRepositoryInterface
      * This method returns a list of all the deposit transaction journals (as arrays) set in that period
      * which have the specified accounts. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always positive.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     *
+     * @return array The income.
      */
     public function listIncome(Carbon $start, Carbon $end, ?Collection $accounts = null): array;
 
@@ -62,6 +74,14 @@ interface OperationsRepositoryInterface
      * Sum of withdrawal journals in period for a set of accounts, grouped per currency. Amounts are always negative.
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $expense Expense.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     public function sumExpenses(
         Carbon $start,
@@ -76,6 +96,14 @@ interface OperationsRepositoryInterface
      * always negative.
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $expense Expense.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     public function sumExpensesByDestination(
         Carbon $start,
@@ -90,6 +118,14 @@ interface OperationsRepositoryInterface
      * negative.
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $expense Expense.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     public function sumExpensesBySource(
         Carbon $start,
@@ -103,6 +139,14 @@ interface OperationsRepositoryInterface
      * Sum of income journals in period for a set of accounts, grouped per currency. Amounts are always positive.
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $revenue Revenue.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     public function sumIncome(
         Carbon $start,
@@ -117,6 +161,14 @@ interface OperationsRepositoryInterface
      * positive.
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $revenue Revenue.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     public function sumIncomeByDestination(
         Carbon $start,
@@ -131,6 +183,14 @@ interface OperationsRepositoryInterface
      * positive.
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $revenue Revenue.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     public function sumIncomeBySource(
         Carbon $start,
@@ -142,6 +202,13 @@ interface OperationsRepositoryInterface
 
     /**
      * Sum of transfers in period for a set of accounts, grouped per currency. Amounts are always positive.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     public function sumTransfers(Carbon $start, Carbon $end, ?Collection $accounts = null, ?TransactionCurrency $currency = null): array;
 }

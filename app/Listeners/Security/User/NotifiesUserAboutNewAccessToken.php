@@ -31,6 +31,13 @@ use Laravel\Passport\Events\AccessTokenCreated;
 
 final class NotifiesUserAboutNewAccessToken
 {
+    /**
+     * Handle.
+     *
+     * @param AccessTokenCreated $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(AccessTokenCreated $event): void
     {
         /** @var UserRepositoryInterface $repository */

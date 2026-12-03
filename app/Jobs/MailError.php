@@ -50,6 +50,11 @@ final class MailError extends Job implements ShouldQueue
 
     /**
      * MailError constructor.
+     *
+     * @param array $userData User data.
+     * @param string $destination Destination.
+     * @param string $ipAddress Ip address.
+     * @param array $exception Exception.
      */
     public function __construct(
         protected array $userData,
@@ -65,6 +70,8 @@ final class MailError extends Job implements ShouldQueue
 
     /**
      * Execute the job.
+     *
+     * @return void Nothing is returned.
      */
     public function handle(): void
     {

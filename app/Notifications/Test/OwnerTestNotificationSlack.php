@@ -40,6 +40,10 @@ final class OwnerTestNotificationSlack extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -48,6 +52,10 @@ final class OwnerTestNotificationSlack extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return SlackMessage The resulting SlackMessage.
      */
     public function toSlack(OwnerNotifiable $notifiable): SlackMessage
     {
@@ -58,6 +66,10 @@ final class OwnerTestNotificationSlack extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

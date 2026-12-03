@@ -39,6 +39,8 @@ final class OAuthTokenCreatedMail extends Mailable
 
     /**
      * OAuthTokenCreatedMail constructor.
+     *
+     * @param Client $client Client.
      */
     public function __construct(
         public Client $client

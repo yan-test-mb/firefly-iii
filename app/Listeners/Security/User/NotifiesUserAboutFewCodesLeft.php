@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutFewCodesLeft implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UserHasFewMFABackupCodesLeft $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UserHasFewMFABackupCodesLeft $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

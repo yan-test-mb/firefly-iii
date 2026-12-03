@@ -43,6 +43,16 @@ final class NoBudgetRepository implements NoBudgetRepositoryInterface, UserGroup
 {
     use UserGroupTrait;
 
+    /**
+     * Collect expenses.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The expenses.
+     */
     #[Override]
     public function collectExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?TransactionCurrency $currency = null): array
     {
@@ -62,6 +72,15 @@ final class NoBudgetRepository implements NoBudgetRepositoryInterface, UserGroup
         return $collector->getExtractedJournals();
     }
 
+    /**
+     * Get no budget period report.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The no budget period report.
+     */
     #[Override]
     #[Deprecated]
     public function getNoBudgetPeriodReport(Collection $accounts, Carbon $start, Carbon $end): array
@@ -103,6 +122,16 @@ final class NoBudgetRepository implements NoBudgetRepositoryInterface, UserGroup
         return $data;
     }
 
+    /**
+     * Sum expenses.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?TransactionCurrency $currency = null): array
     {

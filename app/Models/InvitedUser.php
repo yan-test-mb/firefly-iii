@@ -48,6 +48,10 @@ final class InvitedUser extends Model
 
     /**
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -69,6 +73,11 @@ final class InvitedUser extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

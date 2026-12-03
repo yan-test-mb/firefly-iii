@@ -42,6 +42,13 @@ final class NewAccessToken extends Notification
 {
     use Queueable;
 
+    /**
+     * To array.
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
+     */
     public function toArray(User $notifiable): array
     {
         return [];
@@ -49,6 +56,10 @@ final class NewAccessToken extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -72,6 +83,10 @@ final class NewAccessToken extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return PushoverMessage The resulting PushoverMessage.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -80,6 +95,10 @@ final class NewAccessToken extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return SlackMessage The resulting SlackMessage.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -88,6 +107,10 @@ final class NewAccessToken extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(User $notifiable): array
     {

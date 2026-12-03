@@ -53,6 +53,10 @@ final class Budget extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -77,16 +81,31 @@ final class Budget extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Attachments.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
     }
 
+    /**
+     * Auto budgets.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function autoBudgets(): HasMany
     {
         return $this->hasMany(AutoBudget::class);
     }
 
+    /**
+     * Budgetlimits.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function budgetlimits(): HasMany
     {
         return $this->hasMany(BudgetLimit::class);
@@ -94,32 +113,59 @@ final class Budget extends Model
 
     /**
      * Get all of the notes.
+     *
+     * @return MorphMany The resulting MorphMany.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * Order.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Primary period statistics.
+     *
+     * @return MorphMany The resulting MorphMany.
+     */
     public function primaryPeriodStatistics(): MorphMany
     {
         return $this->morphMany(PeriodStatistic::class, 'primary_statable');
     }
 
+    /**
+     * Transaction journals.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function transactionJournals(): BelongsToMany
     {
         return $this->belongsToMany(TransactionJournal::class, 'budget_transaction_journal', 'budget_id');
     }
 
+    /**
+     * Transactions.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
+     */
     public function transactions(): BelongsToMany
     {
         return $this->belongsToMany(Transaction::class, 'budget_transaction', 'budget_id');
     }
 
+    /**
+     * User.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

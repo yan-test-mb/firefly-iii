@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutDisabledMFA implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UserHasDisabledMFA $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UserHasDisabledMFA $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

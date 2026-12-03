@@ -46,6 +46,12 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * This method returns a list of all the withdrawal transaction journals (as arrays) set in that period
      * which have the specified accounts. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always negative.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection $accounts Accounts.
+     *
+     * @return array The expenses.
      */
     #[Override]
     public function listExpenses(Carbon $start, Carbon $end, Collection $accounts): array
@@ -59,6 +65,12 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * This method returns a list of all the deposit transaction journals (as arrays) set in that period
      * which have the specified accounts. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always positive.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     *
+     * @return array The income.
      */
     #[Override]
     public function listIncome(Carbon $start, Carbon $end, ?Collection $accounts = null): array
@@ -70,6 +82,14 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
     /**
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $expense Expense.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumExpenses(
@@ -86,6 +106,14 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
     /**
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $expense Expense.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumExpensesByDestination(
@@ -102,6 +130,14 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
     /**
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $expense Expense.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumExpensesBySource(
@@ -118,6 +154,14 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
     /**
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $revenue Revenue.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumIncome(
@@ -134,6 +178,14 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
     /**
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $revenue Revenue.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumIncomeByDestination(
@@ -150,6 +202,14 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
     /**
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $revenue Revenue.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumIncomeBySource(
@@ -164,6 +224,16 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         return $this->groupByDirection($journals, 'source', 'positive');
     }
 
+    /**
+     * Sum transfers.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function sumTransfers(Carbon $start, Carbon $end, ?Collection $accounts = null, ?TransactionCurrency $currency = null): array
     {

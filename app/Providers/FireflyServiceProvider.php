@@ -90,6 +90,8 @@ final class FireflyServiceProvider extends ServiceProvider
 {
     /**
      * Start provider.
+     *
+     * @return void Nothing is returned.
      */
     public function boot(): void
     {
@@ -100,6 +102,8 @@ final class FireflyServiceProvider extends ServiceProvider
      * Register stuff.
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function register(): void

@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class StoresAuditLogEntry implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param TransactionGroupRequestsAuditLogEntry $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(TransactionGroupRequestsAuditLogEntry $event): void
     {
         Log::debug('Now in StoresAuditLogEntry::handle()');

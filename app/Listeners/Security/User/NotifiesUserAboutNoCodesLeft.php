@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutNoCodesLeft implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UserHasNoMFABackupCodesLeft $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UserHasNoMFABackupCodesLeft $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

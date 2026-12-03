@@ -32,6 +32,11 @@ final class AccountType extends Model
 {
     use ReturnsIntegerIdTrait;
 
+    /**
+     * Accounts.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function accounts(): HasMany
     {
         return $this->hasMany(Account::class);

@@ -40,6 +40,13 @@ final class ChecksForNewVersion implements ShouldQueue
 {
     use UpdateTrait;
 
+    /**
+     * Handle.
+     *
+     * @param SystemRequestedVersionCheck $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(SystemRequestedVersionCheck $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

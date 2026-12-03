@@ -56,71 +56,141 @@ final class RecurrenceTransaction extends Model
     #[Override]
     protected $table    = 'recurrences_transactions';
 
+    /**
+     * Amount.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function amount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Destination account.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function destinationAccount(): BelongsTo
     {
         return $this->belongsTo(Account::class, 'destination_id');
     }
 
+    /**
+     * Destination ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function destinationId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Foreign amount.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function foreignAmount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Foreign currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function foreignCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Recurrence.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function recurrence(): BelongsTo
     {
         return $this->belongsTo(Recurrence::class);
     }
 
+    /**
+     * Recurrence ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function recurrenceId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Recurrence transaction meta.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function recurrenceTransactionMeta(): HasMany
     {
         return $this->hasMany(RecurrenceTransactionMeta::class, 'rt_id');
     }
 
+    /**
+     * Source account.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function sourceAccount(): BelongsTo
     {
         return $this->belongsTo(Account::class, 'source_id');
     }
 
+    /**
+     * Source ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function sourceId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Transaction currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Transaction currency ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function transactionCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Transaction type.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionType(): BelongsTo
     {
         return $this->belongsTo(TransactionType::class);
     }
 
+    /**
+     * User ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function userId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

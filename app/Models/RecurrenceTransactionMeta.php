@@ -42,11 +42,21 @@ final class RecurrenceTransactionMeta extends Model
     #[Override]
     protected $table    = 'rt_meta';
 
+    /**
+     * Recurrence transaction.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function recurrenceTransaction(): BelongsTo
     {
         return $this->belongsTo(RecurrenceTransaction::class, 'rt_id');
     }
 
+    /**
+     * Rt ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function rtId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

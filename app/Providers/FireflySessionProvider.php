@@ -35,6 +35,8 @@ final class FireflySessionProvider extends ServiceProvider
 {
     /**
      * Register the service provider.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function register(): void

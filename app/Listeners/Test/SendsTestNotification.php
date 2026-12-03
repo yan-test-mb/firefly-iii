@@ -37,6 +37,13 @@ use Illuminate\Support\Facades\Log;
 
 final class SendsTestNotification
 {
+    /**
+     * Handle.
+     *
+     * @param OwnerTestsNotificationChannel|UserTestsNotificationChannel $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(OwnerTestsNotificationChannel|UserTestsNotificationChannel $event): void
     {
         Log::debug(sprintf('Now in SendsTestNotification::handle(%s->"%s")', get_class($event), $event->channel));

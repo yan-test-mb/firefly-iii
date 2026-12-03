@@ -56,6 +56,10 @@ final class BudgetLimit extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -81,17 +85,29 @@ final class BudgetLimit extends Model
 
     /**
      * Get the amount
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function amount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Budget.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function budget(): BelongsTo
     {
         return $this->belongsTo(Budget::class);
     }
 
+    /**
+     * Budget ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function budgetId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
@@ -99,17 +115,29 @@ final class BudgetLimit extends Model
 
     /**
      * Get all the notes.
+     *
+     * @return MorphMany The resulting MorphMany.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * Transaction currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Transaction currency ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function transactionCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

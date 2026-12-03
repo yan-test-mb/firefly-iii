@@ -35,6 +35,13 @@ use Illuminate\Support\Facades\Log;
 
 final class UpdatesRulesForChangedBill implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UpdatedExistingBill $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UpdatedExistingBill $event): void
     {
         // update rule actions.

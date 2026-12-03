@@ -34,6 +34,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutFailedRuleAction implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param RuleActionFailedOnArray|RuleActionFailedOnObject $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(RuleActionFailedOnArray|RuleActionFailedOnObject $event): void
     {
         $ruleAction  = $event->ruleAction;

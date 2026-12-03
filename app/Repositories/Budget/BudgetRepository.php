@@ -64,6 +64,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
 {
     use UserGroupTrait;
 
+    /**
+     * Budgeted in period.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function budgetedInPeriod(Carbon $start, Carbon $end): array
     {
@@ -137,6 +145,15 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $return;
     }
 
+    /**
+     * Budgeted in period for budget.
+     *
+     * @param Budget $budget Budget.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function budgetedInPeriodForBudget(Budget $budget, Carbon $start, Carbon $end): array
     {
@@ -193,6 +210,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $return;
     }
 
+    /**
+     * Budget ends with.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function budgetEndsWith(string $query, int $limit): Collection
     {
@@ -205,6 +230,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $search->take($limit)->get();
     }
 
+    /**
+     * Budget starts with.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function budgetStartsWith(string $query, int $limit): Collection
     {
@@ -217,6 +250,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $search->take($limit)->get();
     }
 
+    /**
+     * Cleanup budgets.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function cleanupBudgets(): bool
     {
@@ -238,6 +276,13 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return true;
     }
 
+    /**
+     * Destroy.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function destroy(Budget $budget): bool
     {
@@ -250,6 +295,8 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
 
     /**
      * Destroy all budgets.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function destroyAll(): void
@@ -275,6 +322,13 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         Log::channel('audit')->info('Delete all budgets through destroyAll');
     }
 
+    /**
+     * Destroy auto budget.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroyAutoBudget(Budget $budget): void
     {
@@ -288,6 +342,9 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
      * Find a budget or return NULL
      *
      * @param null|int $budgetId |null
+     *
+     *
+     * @return Budget|null The resulting Budget, or null when there is none.
      */
     #[Override]
     public function find(?int $budgetId = null): ?Budget
@@ -296,6 +353,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $this->user->budgets()->find($budgetId);
     }
 
+    /**
+     * Find budget.
+     *
+     * @param int|null $budgetId Budget ID.
+     * @param string|null $budgetName Budget name.
+     *
+     * @return Budget|null The budget, or null when there is none.
+     */
     #[Override]
     public function findBudget(?int $budgetId, ?string $budgetName): ?Budget
     {
@@ -316,6 +381,10 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
 
     /**
      * Find budget by name.
+     *
+     * @param string|null $name Name.
+     *
+     * @return Budget|null The Budget by name, or null when there is none.
      */
     #[Override]
     public function findByName(?string $name): ?Budget
@@ -332,6 +401,10 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
     /**
      * This method returns the oldest journal or transaction date known to this budget.
      * Will cache result.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return Carbon|null The use date, or null when there is none.
      */
     #[Override]
     public function firstUseDate(Budget $budget): ?Carbon
@@ -341,6 +414,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $journal?->date;
     }
 
+    /**
+     * Get active budgets.
+     *
+     * @return Collection The active budgets.
+     */
     #[Override]
     public function getActiveBudgets(): Collection
     {
@@ -352,6 +430,13 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         ;
     }
 
+    /**
+     * Get attachments.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return Collection The attachments.
+     */
     #[Override]
     public function getAttachments(Budget $budget): Collection
     {
@@ -368,6 +453,13 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         });
     }
 
+    /**
+     * Get auto budget.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return AutoBudget|null The auto budget, or null when there is none.
+     */
     #[Override]
     public function getAutoBudget(Budget $budget): ?AutoBudget
     {
@@ -375,6 +467,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $budget->autoBudgets()->first();
     }
 
+    /**
+     * Get budgets.
+     *
+     * @return Collection The budgets.
+     */
     #[Override]
     public function getBudgets(): Collection
     {
@@ -387,6 +484,10 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
 
     /**
      * Get all budgets with these ID's.
+     *
+     * @param array $budgetIds Budget ids.
+     *
+     * @return Collection The Collection by ids.
      */
     #[Override]
     public function getByIds(array $budgetIds): Collection
@@ -394,6 +495,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $this->user->budgets()->whereIn('id', $budgetIds)->get();
     }
 
+    /**
+     * Get inactive budgets.
+     *
+     * @return Collection The inactive budgets.
+     */
     #[Override]
     public function getInactiveBudgets(): Collection
     {
@@ -405,12 +511,24 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         ;
     }
 
+    /**
+     * Get max order.
+     *
+     * @return int The max order.
+     */
     #[Override]
     public function getMaxOrder(): int
     {
         return (int) $this->user->budgets()->max('order');
     }
 
+    /**
+     * Get note text.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return string|null The note text, or null when there is none.
+     */
     #[Override]
     public function getNoteText(Budget $budget): ?string
     {
@@ -419,6 +537,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $note?->text;
     }
 
+    /**
+     * Search budget.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The budget.
+     */
     #[Override]
     public function searchBudget(string $query, int $limit): Collection
     {
@@ -431,6 +557,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $search->take($limit)->get();
     }
 
+    /**
+     * Set budget order.
+     *
+     * @param Budget $budget Budget.
+     * @param int $order Order.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setBudgetOrder(Budget $budget, int $order): void
     {
@@ -438,6 +572,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         $budget->saveQuietly();
     }
 
+    /**
+     * Spent in period.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function spentInPeriod(Carbon $start, Carbon $end): array
     {
@@ -502,6 +644,15 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $array;
     }
 
+    /**
+     * Spent in period for budget.
+     *
+     * @param Budget $budget Budget.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function spentInPeriodForBudget(Budget $budget, Carbon $start, Carbon $end): array
     {
@@ -570,6 +721,10 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
+     *
+     * @param array $data Data.
+     *
+     * @return Budget The resulting Budget.
      */
     #[Override]
     public function store(array $data): Budget
@@ -667,6 +822,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
 
     /**
      * @throws FireflyException
+     *
+     * @param Budget $budget Budget.
+     * @param array $data Data.
+     *
+     * @return Budget The resulting Budget.
      */
     #[Override]
     public function update(Budget $budget, array $data): Budget

@@ -37,12 +37,21 @@ final class SubscriptionsOverdueReminder extends Notification
 {
     use Queueable;
 
+    /**
+     * Create a new SubscriptionsOverdueReminder instance.
+     *
+     * @param array $overdue Overdue.
+     */
     public function __construct(
         private array $overdue
     ) {}
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(User $notifiable): array
     {
@@ -51,6 +60,10 @@ final class SubscriptionsOverdueReminder extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -85,6 +98,10 @@ final class SubscriptionsOverdueReminder extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return PushoverMessage The resulting PushoverMessage.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -93,6 +110,10 @@ final class SubscriptionsOverdueReminder extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return SlackMessage The resulting SlackMessage.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -109,6 +130,10 @@ final class SubscriptionsOverdueReminder extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(User $notifiable): array
     {

@@ -41,6 +41,10 @@ final class TransactionType extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -61,26 +65,51 @@ final class TransactionType extends Model
     #[Override]
     protected $fillable = ['type'];
 
+    /**
+     * Is deposit.
+     *
+     * @return bool True if "is deposit" applies, false otherwise.
+     */
     public function isDeposit(): bool
     {
         return TransactionTypeEnum::DEPOSIT->value === $this->type;
     }
 
+    /**
+     * Is opening balance.
+     *
+     * @return bool True if "is opening balance" applies, false otherwise.
+     */
     public function isOpeningBalance(): bool
     {
         return TransactionTypeEnum::OPENING_BALANCE->value === $this->type;
     }
 
+    /**
+     * Is transfer.
+     *
+     * @return bool True if "is transfer" applies, false otherwise.
+     */
     public function isTransfer(): bool
     {
         return TransactionTypeEnum::TRANSFER->value === $this->type;
     }
 
+    /**
+     * Is withdrawal.
+     *
+     * @return bool True if "is withdrawal" applies, false otherwise.
+     */
     public function isWithdrawal(): bool
     {
         return TransactionTypeEnum::WITHDRAWAL->value === $this->type;
     }
 
+    /**
+     * Transaction journals.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function transactionJournals(): HasMany
     {
         return $this->hasMany(TransactionJournal::class);

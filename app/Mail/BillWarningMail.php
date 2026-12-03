@@ -39,6 +39,10 @@ final class BillWarningMail extends Mailable
 
     /**
      * ConfirmEmailChangeMail constructor.
+     *
+     * @param Bill $bill Bill.
+     * @param string $field Field.
+     * @param int $diff Diff.
      */
     public function __construct(
         public Bill $bill,

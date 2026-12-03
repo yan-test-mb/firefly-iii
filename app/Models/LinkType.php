@@ -43,6 +43,10 @@ final class LinkType extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -62,6 +66,11 @@ final class LinkType extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Transaction journal links.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function transactionJournalLinks(): HasMany
     {
         return $this->hasMany(TransactionJournalLink::class);

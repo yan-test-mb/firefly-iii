@@ -45,23 +45,44 @@ final class PiggyBankRepetition extends Model
 
     /**
      * Get the amount
+     *
+     * @return Attribute The resulting Attribute.
      */
     public function currentAmount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * On dates.
+     *
+     * @param EloquentBuilder $query Query.
+     * @param Carbon $start Start.
+     * @param Carbon $target Target.
+     *
+     * @return EloquentBuilder The resulting EloquentBuilder.
+     */
     #[Scope]
     public function onDates(EloquentBuilder $query, Carbon $start, Carbon $target): EloquentBuilder
     {
         return $query->where('start_date', $start->format('Y-m-d'))->where('target_date', $target->format('Y-m-d'));
     }
 
+    /**
+     * Piggy bank.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function piggyBank(): BelongsTo
     {
         return $this->belongsTo(PiggyBank::class);
     }
 
+    /**
+     * Piggy bank ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function piggyBankId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
@@ -69,6 +90,9 @@ final class PiggyBankRepetition extends Model
 
     /**
      * @return EloquentBuilder
+     *
+     * @param EloquentBuilder $query Query.
+     * @param Carbon $date Date.
      */
     #[Scope]
     public function relevantOnDate(EloquentBuilder $query, Carbon $date)
@@ -84,6 +108,9 @@ final class PiggyBankRepetition extends Model
 
     /**
      * @param mixed $value
+     *
+     *
+     * @return void Nothing is returned.
      */
     public function setCurrentAmountAttribute($value): void
     {

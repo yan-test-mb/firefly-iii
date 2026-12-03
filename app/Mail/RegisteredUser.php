@@ -39,6 +39,8 @@ final class RegisteredUser extends Mailable
 
     /**
      * Create a new message instance.
+     *
+     * @param string $address Address.
      */
     public function __construct(
         public string $address

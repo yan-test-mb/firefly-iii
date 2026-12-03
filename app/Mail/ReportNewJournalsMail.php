@@ -45,6 +45,8 @@ final class ReportNewJournalsMail extends Mailable
 
     /**
      * ConfirmEmailChangeMail constructor.
+     *
+     * @param Collection $groups Groups.
      */
     public function __construct(
         public Collection $groups

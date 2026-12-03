@@ -42,6 +42,10 @@ final class WebhookAttempt extends Model
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -66,11 +70,21 @@ final class WebhookAttempt extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Webhook message.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function webhookMessage(): BelongsTo
     {
         return $this->belongsTo(WebhookMessage::class);
     }
 
+    /**
+     * Webhook message ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function webhookMessageId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

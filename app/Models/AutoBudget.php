@@ -42,6 +42,11 @@ final class AutoBudget extends Model
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
 
+    /**
+     * Amount.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function amount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
@@ -50,21 +55,41 @@ final class AutoBudget extends Model
     #[Override]
     protected $fillable = ['budget_id', 'amount', 'period', 'native_amount'];
 
+    /**
+     * Budget.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function budget(): BelongsTo
     {
         return $this->belongsTo(Budget::class);
     }
 
+    /**
+     * Budget ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function budgetId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Transaction currency.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Transaction currency ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function transactionCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

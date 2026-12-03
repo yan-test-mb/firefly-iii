@@ -33,6 +33,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 final class NotifiesOwnerAboutNewVersion implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param SystemFoundNewVersionOnline $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(SystemFoundNewVersionOnline $event): void
     {
         $sendMail = AppConfiguration::get('notification_new_version', true)->data;

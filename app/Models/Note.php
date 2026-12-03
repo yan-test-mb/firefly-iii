@@ -40,12 +40,19 @@ final class Note extends Model
 
     /**
      * Get all the owning noteable models.
+     *
+     * @return MorphTo The resulting MorphTo.
      */
     public function noteable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Noteable ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function noteableId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

@@ -40,6 +40,13 @@ final class RuleAction extends Model
     #[Override]
     protected $fillable = ['rule_id', 'action_type', 'action_value', 'order', 'active', 'stop_processing'];
 
+    /**
+     * Get value.
+     *
+     * @param array $journal Journal.
+     *
+     * @return string The value.
+     */
     public function getValue(array $journal): string
     {
         if (false === AppConfiguration::get('enable_expression_engine', false)->data) {
@@ -65,16 +72,31 @@ final class RuleAction extends Model
         return $result;
     }
 
+    /**
+     * Order.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Rule.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function rule(): BelongsTo
     {
         return $this->belongsTo(Rule::class);
     }
 
+    /**
+     * Rule ID.
+     *
+     * @return Attribute The resulting Attribute.
+     */
     public function ruleId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

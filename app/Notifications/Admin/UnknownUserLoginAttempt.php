@@ -39,12 +39,21 @@ final class UnknownUserLoginAttempt extends Notification
 {
     use Queueable;
 
+    /**
+     * Create a new UnknownUserLoginAttempt instance.
+     *
+     * @param string $address Address.
+     */
     public function __construct(
         private string $address
     ) {}
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -53,6 +62,10 @@ final class UnknownUserLoginAttempt extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return MailMessage The resulting MailMessage.
      */
     public function toMail(OwnerNotifiable $notifiable): MailMessage
     {
@@ -93,6 +106,10 @@ final class UnknownUserLoginAttempt extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return PushoverMessage The resulting PushoverMessage.
      */
     public function toPushover(OwnerNotifiable $notifiable): PushoverMessage
     {
@@ -105,6 +122,10 @@ final class UnknownUserLoginAttempt extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return SlackMessage The resulting SlackMessage.
      */
     public function toSlack(OwnerNotifiable $notifiable): SlackMessage
     {
@@ -115,6 +136,10 @@ final class UnknownUserLoginAttempt extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Notifiable.
+     *
+     * @return array The resulting array.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

@@ -34,6 +34,14 @@ use Override;
  */
 final class ALERepository implements ALERepositoryInterface
 {
+    /**
+     * Get for ID.
+     *
+     * @param string $model Model.
+     * @param int $modelId Model ID.
+     *
+     * @return Collection The Collection for ID.
+     */
     #[Override]
     public function getForId(string $model, int $modelId): Collection
     {
@@ -41,6 +49,13 @@ final class ALERepository implements ALERepositoryInterface
         return AuditLogEntry::query()->where('auditable_id', $modelId)->where('auditable_type', $model)->get();
     }
 
+    /**
+     * Get for object.
+     *
+     * @param Model $model Model.
+     *
+     * @return Collection The Collection for object.
+     */
     #[Override]
     public function getForObject(Model $model): Collection
     {
@@ -48,6 +63,13 @@ final class ALERepository implements ALERepositoryInterface
         return AuditLogEntry::query()->where('auditable_id', $model->id)->where('auditable_type', $model::class)->get();
     }
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return AuditLogEntry The resulting AuditLogEntry.
+     */
     #[Override]
     public function store(array $data): AuditLogEntry
     {

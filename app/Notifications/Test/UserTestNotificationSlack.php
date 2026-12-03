@@ -40,6 +40,10 @@ final class UserTestNotificationSlack extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $user User.
+     *
+     * @return array The resulting array.
      */
     public function toArray(User $user): array
     {
@@ -48,6 +52,10 @@ final class UserTestNotificationSlack extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $user User.
+     *
+     * @return SlackMessage The resulting SlackMessage.
      */
     public function toSlack(User $user): SlackMessage
     {
@@ -58,6 +66,10 @@ final class UserTestNotificationSlack extends Notification
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $user User.
+     *
+     * @return array The resulting array.
      */
     public function via(User $user): array
     {

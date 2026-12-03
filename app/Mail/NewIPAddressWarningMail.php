@@ -44,6 +44,8 @@ final class NewIPAddressWarningMail extends Mailable
 
     /**
      * OAuthTokenCreatedMail constructor.
+     *
+     * @param string $ipAddress Ip address.
      */
     public function __construct(
         public string $ipAddress

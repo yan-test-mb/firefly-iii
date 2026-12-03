@@ -42,6 +42,10 @@ final class InvitationMail extends Mailable
 
     /**
      * OAuthTokenCreatedMail constructor.
+     *
+     * @param string $invitee Invitee.
+     * @param string $admin Admin.
+     * @param string $url Url.
      */
     public function __construct(
         public string $invitee,

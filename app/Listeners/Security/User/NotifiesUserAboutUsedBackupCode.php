@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutUsedBackupCode implements ShouldQueue
 {
+    /**
+     * Handle.
+     *
+     * @param UserHasUsedBackupCode $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function handle(UserHasUsedBackupCode $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));
