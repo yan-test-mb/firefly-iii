@@ -18,6 +18,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Run the sidebar helper.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export default () => ({
     foo: "bar",
     init() {

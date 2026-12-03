@@ -20,6 +20,15 @@ export default class {
     processedData = {};
     chart = null;
     cacheKey = "ds_data_sankey";
+    /**
+     * Create a new sankey-chart instance.
+     *
+     * @param {*} start Start.
+     * @param {*} end End.
+     * @param {*} anonymous Anonymous.
+     * @param {*} accounts Accounts.
+     * @param {*} holder Holder.
+     */
     constructor(start, end, anonymous, accounts, holder) {
         this.start = start;
         this.end = end;
@@ -44,6 +53,11 @@ export default class {
         this.translations.budget = i18next.t("firefly.budget");
     }
 
+    /**
+     * Load chart.
+     *
+     * @returns {void} Nothing is returned.
+     */
     loadChart() {
         if (true === this.loading) {
             return;
@@ -57,6 +71,11 @@ export default class {
         }
         this.getFreshData();
     }
+    /**
+     * Get fresh data.
+     *
+     * @returns {void} Nothing is returned.
+     */
     getFreshData() {
         const cacheKey = getCacheKey(this.cacheKey, { start: this.start, end: this.end });
 
@@ -79,6 +98,13 @@ export default class {
         this.downloadTransactions(params);
     }
 
+    /**
+     * Download transactions.
+     *
+     * @param {*} params Params.
+     *
+     * @returns {void} Nothing is returned.
+     */
     downloadTransactions(params) {
         const cacheKey = getCacheKey(this.cacheKey, {
             convertToPrimary: this.convertToPrimary,
@@ -103,6 +129,11 @@ export default class {
         });
     }
 
+    /**
+     * Generate options.
+     *
+     * @returns {*} The result of this call.
+     */
     generateOptions() {
         const darkModeMql = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
         let theme = document.documentElement.getAttribute("data-bs-theme");
@@ -183,6 +214,11 @@ export default class {
         return options;
     }
 
+    /**
+     * Parse transaction groups.
+     *
+     * @returns {void} Nothing is returned.
+     */
     parseTransactionGroups() {
         //console.log('Will now process groups');
         this.processedData = {
@@ -199,6 +235,11 @@ export default class {
         this.groupProcessedData();
         // console.log("Processed data", this.processedData);
     }
+    /**
+     * Group processed data.
+     *
+     * @returns {void} Nothing is returned.
+     */
     groupProcessedData() {
         // hier doen we even sorteren.
         let unordered = Object.values(this.processedData.amounts);
@@ -241,6 +282,13 @@ export default class {
         this.processedData.amounts = newAmounts;
     }
 
+    /**
+     * Parse transaction group.
+     *
+     * @param {*} group Group.
+     *
+     * @returns {void} Nothing is returned.
+     */
     parseTransactionGroup(group) {
         // console.log('Will now process group #', group.id);
         for (let ii in group.attributes.transactions) {
@@ -251,6 +299,13 @@ export default class {
             }
         }
     }
+    /**
+     * Parse transaction.
+     *
+     * @param {*} transaction Transaction.
+     *
+     * @returns {void} Nothing is returned.
+     */
     parseTransaction(transaction) {
         // console.log('Will now process transaction #', transaction.transaction_journal_id);
         let sourceId = parseInt(transaction.source_id);
@@ -279,6 +334,15 @@ export default class {
         }
     }
 
+    /**
+     * Parse withdrawal.
+     *
+     * @param {*} transaction Transaction.
+     * @param {*} currencyCode Currency code.
+     * @param {*} amount Amount.
+     *
+     * @returns {void} Nothing is returned.
+     */
     parseWithdrawal(transaction, currencyCode, amount) {
         // console.log('Process as withdrawal');
         /*
@@ -356,6 +420,15 @@ export default class {
         this.processedData.amounts[flowKey].amount += amount;
     }
 
+    /**
+     * Parse deposit.
+     *
+     * @param {*} transaction Transaction.
+     * @param {*} currencyCode Currency code.
+     * @param {*} amount Amount.
+     *
+     * @returns {void} Nothing is returned.
+     */
     parseDeposit(transaction, currencyCode, amount) {
         // console.log('Process as deposit');
         /*
@@ -405,6 +478,16 @@ export default class {
         this.processedData.amounts[flowKey].amount += amount;
     }
 
+    /**
+     * Get object name.
+     *
+     * @param {*} type Type.
+     * @param {*} name Name.
+     * @param {*} direction Direction.
+     * @param {*} code Code.
+     *
+     * @returns {*} The object name.
+     */
     getObjectName(type, name, direction, code) {
         if (true === this.convertToPrimary) {
             return this.getObjectNameWithoutCurrency(type, name, direction);
@@ -412,6 +495,15 @@ export default class {
         return this.getObjectNameWithCurrency(type, name, direction, code);
     }
 
+    /**
+     * Get label.
+     *
+     * @param {*} type Type.
+     * @param {*} name Name.
+     * @param {*} code Code.
+     *
+     * @returns {*} The label.
+     */
     getLabel(type, name, code) {
         if (true === this.convertToPrimary) {
             return this.getLabelWithoutCurrency(type, name);
@@ -419,6 +511,14 @@ export default class {
         return this.getLabelWithCurrency(type, name, code);
     }
 
+    /**
+     * Get label without currency.
+     *
+     * @param {*} type Type.
+     * @param {*} name Name.
+     *
+     * @returns {*} The label without currency.
+     */
     getLabelWithoutCurrency(type, name) {
         if ("category" === type) {
             return null === name ? this.translations.unknown_category : this.translations.category + ' "' + name + '"';
@@ -431,6 +531,15 @@ export default class {
         }
         console.error('[a] Cannot handle: type:"' + type + '"');
     }
+    /**
+     * Get label with currency.
+     *
+     * @param {*} type Type.
+     * @param {*} name Name.
+     * @param {*} code Code.
+     *
+     * @returns {*} The label with currency.
+     */
     getLabelWithCurrency(type, name, code) {
         if ("category" === type) {
             return (
@@ -454,6 +563,15 @@ export default class {
         console.error('[b] Cannot handle: type:"' + type + '"');
     }
 
+    /**
+     * Get object name without currency.
+     *
+     * @param {*} type Type.
+     * @param {*} name Name.
+     * @param {*} direction Direction.
+     *
+     * @returns {*} The object name without currency.
+     */
     getObjectNameWithoutCurrency(type, name, direction) {
         if ("category" === type) {
             let catName =
@@ -476,6 +594,16 @@ export default class {
         console.error('[a] Cannot handle: type:"' + type + '", dir: "' + direction + '"');
     }
 
+    /**
+     * Get object name with currency.
+     *
+     * @param {*} type Type.
+     * @param {*} name Name.
+     * @param {*} direction Direction.
+     * @param {*} code Code.
+     *
+     * @returns {*} The object name with currency.
+     */
     getObjectNameWithCurrency(type, name, direction, code) {
         if ("category" === type) {
             let catName =
@@ -503,6 +631,13 @@ export default class {
         console.error('[b] Cannot handle: type:"' + type + '", dir: "' + direction + '"');
     }
 
+    /**
+     * Get color.
+     *
+     * @param {*} key Key.
+     *
+     * @returns {*} The color.
+     */
     getColor(key) {
         if (key.includes(this.translations.revenue_account)) {
             return "forestgreen";
@@ -523,6 +658,13 @@ export default class {
         }
         return "red";
     }
+    /**
+     * Draw chart.
+     *
+     * @param {*} options Options.
+     *
+     * @returns {void} Nothing is returned.
+     */
     drawChart(options) {
         if (null !== this.chart) {
             this.chart.data.datasets = options.data.datasets;

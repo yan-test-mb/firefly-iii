@@ -1,5 +1,13 @@
 import Get from "../../../api/model/transaction/get.js";
 
+/**
+ * Load transaction links.
+ *
+ * @param {*} index Index.
+ * @param {*} journalId Journal ID.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function loadTransactionLinks(index, journalId) {
     // console.log(
     //     "Get transaction links for index #" +

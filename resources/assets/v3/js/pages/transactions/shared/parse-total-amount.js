@@ -20,6 +20,11 @@
 
 import formatMoney from "../../../util/format-money.js";
 
+/**
+ * Parse total amount.
+ *
+ * @returns {*} The total amount.
+ */
 export function parseTotalAmount() {
     if (this.entries.length === 0) {
         return formatMoney(this.groupProperties.totalAmount, "EUR");

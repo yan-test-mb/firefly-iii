@@ -20,6 +20,13 @@
 
 import Get from "../api/preferences/index.js";
 
+/**
+ * Get fresh variables.
+ *
+ * @param {*} preferences Preferences.
+ *
+ * @returns {*} The fresh variables.
+ */
 export function getFreshVariables(preferences) {
     let chain = Promise.resolve();
     let result = {};
@@ -42,6 +49,13 @@ export function getFreshVariables(preferences) {
     return chain;
 }
 
+/**
+ * Parse responses.
+ *
+ * @param {*} response Response.
+ *
+ * @returns {*} The responses.
+ */
 export function parseResponses(response) {
     let result = {};
     for (let i in response.data.data) {

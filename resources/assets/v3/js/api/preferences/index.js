@@ -21,16 +21,45 @@
 import { api } from "../../boot/axios";
 
 export default class Preferences {
+    /**
+     * Get by name.
+     *
+     * @param {*} name Name.
+     *
+     * @returns {*} The by name.
+     */
     getByName(name) {
         return api.get("/api/v1/preferences/" + name);
     }
+    /**
+     * Get list.
+     *
+     * @param {*} names Names.
+     *
+     * @returns {*} The list.
+     */
     getList(names) {
         return api.get("/api/v1/preferences-list/" + names);
     }
+    /**
+     * Get by name now.
+     *
+     * @param {*} name Name.
+     *
+     * @returns {*} The by name now.
+     */
     getByNameNow(name) {
         return api.get("/api/v1/preferences/" + name);
     }
 
+    /**
+     * Post by name.
+     *
+     * @param {*} name Name.
+     * @param {*} value Value.
+     *
+     * @returns {*} The result of this call.
+     */
     postByName(name, value) {
         return api.post("/api/v1/preferences", { name: name, data: value });
     }

@@ -20,6 +20,11 @@
 
 import formatDate from "../../../util/format-date.js";
 
+/**
+ * Get account.
+ *
+ * @returns {*} The account.
+ */
 export function getAccount() {
     return {
         id: "",
@@ -30,6 +35,11 @@ export function getAccount() {
     };
 }
 
+/**
+ * Default error set.
+ *
+ * @returns {*} The result of this call.
+ */
 export function defaultErrorSet() {
     return {
         description: [],
@@ -72,6 +82,11 @@ export function defaultErrorSet() {
     };
 }
 
+/**
+ * Create empty split.
+ *
+ * @returns {*} The empty split.
+ */
 export function createEmptySplit() {
     let now = new Date();
     let formatted = formatDate(now, "yyyy-MM-dd HH:mm");

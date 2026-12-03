@@ -18,6 +18,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Get expected account types.
+ *
+ * @param {*} transactionType Transaction type.
+ * @param {*} sourceType Source type.
+ *
+ * @returns {*} The expected account types.
+ */
 export default function getExpectedAccountTypes(transactionType, sourceType) {
     transactionType = transactionType.toLowerCase();
     // console.log(

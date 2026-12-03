@@ -21,9 +21,24 @@
 import { api } from "../../boot/axios";
 
 export default class Get {
+    /**
+     * List.
+     *
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     list(params) {
         return api.get("/api/v1/user-groups", { params: params });
     }
+    /**
+     * Run the get helper.
+     *
+     * @param {*} id ID.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     get(id, params) {
         return api.get("/api/v1/user-groups/" + parseInt(id), {
             params: params,

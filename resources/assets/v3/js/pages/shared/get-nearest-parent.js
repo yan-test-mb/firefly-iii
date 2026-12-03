@@ -18,6 +18,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Run the get nearest parent helper.
+ *
+ * @param {*} htmlElementNode Html element node.
+ * @param {*} tagName Tag name.
+ *
+ * @returns {*} The result of this call.
+ */
 export default function (htmlElementNode, tagName) {
     while (htmlElementNode) {
         htmlElementNode = htmlElementNode.parentNode;

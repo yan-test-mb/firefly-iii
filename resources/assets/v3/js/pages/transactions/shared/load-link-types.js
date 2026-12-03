@@ -1,5 +1,10 @@
 import Get from "../../../api/model/link-type/get.js";
 
+/**
+ * Load link types.
+ *
+ * @returns {*} The link types.
+ */
 export function loadLinkTypes() {
     let params = {
         page: 1,

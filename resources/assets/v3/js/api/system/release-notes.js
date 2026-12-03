@@ -21,6 +21,11 @@
 import { api } from "../../boot/axios.js";
 
 export default class ReleaseNotes {
+    /**
+     * Get.
+     *
+     * @returns {*} The result of this call.
+     */
     get() {
         return api.get("/api/v1/release-notes");
     }

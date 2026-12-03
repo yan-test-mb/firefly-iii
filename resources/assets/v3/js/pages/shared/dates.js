@@ -23,6 +23,11 @@ import formatDate from "../../util/format-date.js";
 import i18next from "i18next";
 import { addPeriod, subtractPeriod } from "../../support/get-viewrange.js";
 
+/**
+ * Run the dates helper.
+ *
+ * @returns {*} The result of this call.
+ */
 export default () => ({
     range: {
         start: null,

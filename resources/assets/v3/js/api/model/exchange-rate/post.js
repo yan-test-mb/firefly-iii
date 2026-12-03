@@ -21,6 +21,13 @@
 import { api } from "../../../boot/axios";
 
 export default class Post {
+    /**
+     * Run the post helper.
+     *
+     * @param {*} submission Submission.
+     *
+     * @returns {*} The result of this call.
+     */
     post(submission) {
         let url = "/api/v1/exchange-rates";
         return api.post(url, submission);

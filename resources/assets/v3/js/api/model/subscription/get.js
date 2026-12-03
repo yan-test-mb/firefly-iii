@@ -30,10 +30,24 @@ export default class Get {
         return api.get("/api/v1/subscriptions", { params: params });
     }
 
+    /**
+     * Paid.
+     *
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     paid(params) {
         return api.get("/api/v1/subscriptions/sum/paid", { params: params });
     }
 
+    /**
+     * Unpaid.
+     *
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     unpaid(params) {
         return api.get("/api/v1/subscriptions/sum/unpaid", { params: params });
     }

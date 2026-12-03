@@ -26,6 +26,13 @@ export default class Get {
     get(id) {
         return api.get(`/api/v1/accounts/${id}`);
     }
+    /**
+     * List.
+     *
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     list(params) {
         return api.get("/api/v1/accounts", { params: params });
     }

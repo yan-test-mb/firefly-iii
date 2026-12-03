@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Add drag.
+ *
+ * @param {*} tbody Tbody.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function addDrag(tbody) {
     // TODO needs query selector ALL.
     // const tbody = document.querySelector(".sortable tbody");

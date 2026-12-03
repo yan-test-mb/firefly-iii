@@ -2,6 +2,13 @@ import PostLink from "../../../api/model/transaction-link/post.js";
 import PutLink from "../../../api/model/transaction-link/put.js";
 import i18next from "i18next";
 
+/**
+ * Process transaction links.
+ *
+ * @param {*} transactions Transactions.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function processTransactionLinks(transactions) {
     this.notifications.wait.show = true;
     this.notifications.wait.text = i18next.t("firefly.save_links_working");

@@ -18,6 +18,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Focus first input.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export default function focusFirstInput() {
     let list = document.querySelectorAll('div.app-content form input[type="search"]:enabled');
     if (list.length > 0) {

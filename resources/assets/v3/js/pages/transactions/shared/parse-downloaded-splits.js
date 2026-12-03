@@ -21,6 +21,14 @@
 import { createEmptySplit } from "./create-empty-split.js";
 import formatDate from "../../../util/format-date.js";
 
+/**
+ * Parse downloaded splits.
+ *
+ * @param {*} downloads Downloads.
+ * @param {*} groupId Group ID.
+ *
+ * @returns {*} The downloaded splits.
+ */
 export function parseDownloadedSplits(downloads, groupId) {
     let returnArray = [];
     for (let i in downloads) {

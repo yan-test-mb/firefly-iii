@@ -21,6 +21,11 @@
 import i18next from "i18next";
 import Tags from "bootstrap5-tags";
 
+/**
+ * Show message or redirect user.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function showMessageOrRedirectUser() {
     if (false === this.formStates.storedGroup) {
         console.warn("The transaction group is not yet stored, return and do nothing.");

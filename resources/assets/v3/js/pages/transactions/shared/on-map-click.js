@@ -22,6 +22,13 @@ import L from "leaflet";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerRetinaIcon from "leaflet/dist/images/marker-icon-2x.png";
 import shadow from "leaflet/dist/images/marker-shadow.png";
+/**
+ * On map click.
+ *
+ * @param {*} event Event.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function onMapClick(event) {
     L.Marker.prototype.setIcon(
         L.icon({

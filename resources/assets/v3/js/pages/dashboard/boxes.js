@@ -26,6 +26,11 @@ import { cleanupCache } from "../../support/cleanup-cache.js";
 import formatDate from "../../util/format-date.js";
 
 let afterPromises = false;
+/**
+ * Run the boxes helper.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export default () => ({
     balanceBox: { amounts: [], subtitles: [] },
     billBox: { paid: [], unpaid: [] },

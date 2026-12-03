@@ -91,6 +91,15 @@ const locales = {
 
 // by providing a default string of 'PP' or any of its variants for `formatStr`
 // it will format dates in whichever way is appropriate to the locale
+/**
+ * Run the format date helper.
+ *
+ * @param {*} date Date.
+ * @param {*=} formatStr Format str.
+ * @param {*} locale Locale.
+ *
+ * @returns {*} The result of this call.
+ */
 export default function (date, formatStr = "PP", locale) {
     if (typeof locale === "undefined") {
         locale = window.__localeId__.replace("_", "").replace("-", "");

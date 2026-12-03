@@ -20,6 +20,11 @@
 
 import Get from "../../../api/model/piggy-bank/get.js";
 
+/**
+ * Load piggy banks.
+ *
+ * @returns {*} The piggy banks.
+ */
 export function loadPiggyBanks() {
     let params = {
         page: 1,

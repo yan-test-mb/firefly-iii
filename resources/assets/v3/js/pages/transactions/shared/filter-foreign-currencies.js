@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Filter foreign currencies.
+ *
+ * @param {*} code Code.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export default function filterForeignCurrencies(code) {
     // console.log('filterForeignCurrencies("' + code + '")');
     // console.log("Source currency code is ", this.entries[0].source_account.currency_code);

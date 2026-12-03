@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Clear location.
+ *
+ * @param {*} e E.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function clearLocation(e) {
     let index = parseInt(e.currentTarget.dataset.index);
     this.entries[index].hasLocation = false;

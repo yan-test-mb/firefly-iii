@@ -20,6 +20,11 @@
 
 import { createEmptySplit } from "./create-empty-split.js";
 
+/**
+ * Add split.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function addSplit() {
     this.entries.push(createEmptySplit());
     if (this.entries.length > 1) {

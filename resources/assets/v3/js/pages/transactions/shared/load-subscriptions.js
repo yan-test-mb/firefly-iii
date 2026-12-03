@@ -21,6 +21,13 @@
 import SubscriptionGet from "../../../api/model/subscription/get.js";
 import i18next from "i18next";
 
+/**
+ * Load subscriptions.
+ *
+ * @param {*} includeInactive Include inactive.
+ *
+ * @returns {*} The subscriptions.
+ */
 export function loadSubscriptions(includeInactive) {
     let params = {
         page: 1,

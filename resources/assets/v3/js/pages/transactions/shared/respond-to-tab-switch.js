@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Respond to tab switch.
+ *
+ * @param {*} event Event.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function respondToTabSwitch(event) {
     // event.target // newly activated tab
     // event.relatedTarget // previous active tab

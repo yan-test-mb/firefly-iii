@@ -18,6 +18,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Change category.
+ *
+ * @param {*} item Item.
+ * @param {*} ac Ac.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function changeCategory(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
     if (typeof item !== "undefined" && item.name) {
@@ -27,6 +35,14 @@ export function changeCategory(item, ac) {
     document.querySelector("#form")._x_dataStack[0].$data.entries[index].category_name = ac._searchInput.value;
 }
 
+/**
+ * Change description.
+ *
+ * @param {*} item Item.
+ * @param {*} ac Ac.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function changeDescription(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
     if (typeof item !== "undefined" && item.description) {
@@ -36,6 +52,14 @@ export function changeDescription(item, ac) {
     document.querySelector("#form")._x_dataStack[0].$data.entries[index].description = ac._searchInput.value;
 }
 
+/**
+ * Change destination account.
+ *
+ * @param {*} item Item.
+ * @param {*} ac Ac.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function changeDestinationAccount(item, ac) {
     // console.log("changeDestinationAccount");
     if (typeof item === "object") {
@@ -76,6 +100,14 @@ export function changeDestinationAccount(item, ac) {
     }
 }
 
+/**
+ * Select destination account.
+ *
+ * @param {*} item Item.
+ * @param {*} ac Ac.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function selectDestinationAccount(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
     // console.log("selectDestinationAccount(" + index + ")");
@@ -100,6 +132,14 @@ export function selectDestinationAccount(item, ac) {
         ._x_dataStack[0].changedDestinationAccount("selectDestinationAccount(" + index + ")");
 }
 
+/**
+ * Change source account.
+ *
+ * @param {*} item Item.
+ * @param {*} ac Ac.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function changeSourceAccount(item, ac) {
     if (typeof item === "object") {
         // changed account but did not select.
@@ -129,6 +169,14 @@ export function changeSourceAccount(item, ac) {
     }
 }
 
+/**
+ * Select source account.
+ *
+ * @param {*} item Item.
+ * @param {*} ac Ac.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function selectSourceAccount(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
     document.querySelector("#form")._x_dataStack[0].$data.entries[index].source_account = {

@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Changed foreign amount.
+ *
+ * @param {*} e E.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function changedForeignAmount(e) {
     if (null !== e) {
         let index = parseInt(e.target.dataset.index);

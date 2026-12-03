@@ -29,6 +29,14 @@ function cleanupErrors(fullName, shortName, errors) {
     return newErrors;
 }
 
+/**
+ * Splice errors into transactions.
+ *
+ * @param {*} errors Errors.
+ * @param {*} transactions Transactions.
+ *
+ * @returns {*} The result of this call.
+ */
 export function spliceErrorsIntoTransactions(errors, transactions) {
     let transactionIndex;
     let fieldName;

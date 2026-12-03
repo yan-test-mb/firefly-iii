@@ -20,6 +20,11 @@
 
 import Get from "../../../api/model/currency/get.js";
 
+/**
+ * Load currencies.
+ *
+ * @returns {*} The currencies.
+ */
 export function loadCurrencies() {
     let params = {
         page: 1,

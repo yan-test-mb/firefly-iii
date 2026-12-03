@@ -1,3 +1,11 @@
+/**
+ * Redirect after transaction links.
+ *
+ * @param {*} oldI Old i.
+ * @param {*} oldJ Old j.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function redirectAfterTransactionLinks(oldI, oldJ) {
     this.links[oldI][oldJ].stored = true;
     let completed = true;

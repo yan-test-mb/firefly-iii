@@ -21,6 +21,14 @@
 import { api } from "../../boot/axios";
 
 export default class Post {
+    /**
+     * Run the post helper.
+     *
+     * @param {*} name Name.
+     * @param {*} value Value.
+     *
+     * @returns {*} The result of this call.
+     */
     post(name, value) {
         let url = "/api/v1/preferences";
         return api.post(url, { name: name, data: value });

@@ -23,6 +23,14 @@ import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerRetinaIcon from "leaflet/dist/images/marker-icon-2x.png";
 import shadow from "leaflet/dist/images/marker-shadow.png";
 
+/**
+ * Render map.
+ *
+ * @param {*} index Index.
+ * @param {*} useDefault Use default.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function renderMap(index, useDefault) {
     const el = document.getElementById("location_map_" + index);
     let latitude = parseFloat(this.formBehaviour.defaultCoordinates.latitude);

@@ -38,10 +38,22 @@ export class sortableTable {
 
     loadingNewSorts = {};
 
+    /**
+     * Create a new sortableTable instance.
+     *
+     * @param {*} tableIds Table ids.
+     */
     constructor(tableIds) {
         this.tableIds = tableIds;
     }
 
+    /**
+     * Init.
+     *
+     * @param {*} parent Parent.
+     *
+     * @returns {void} Nothing is returned.
+     */
     init(parent) {
         //console.log("Now in sortable tables init()");
 
@@ -73,6 +85,11 @@ export class sortableTable {
         });
     }
 
+    /**
+     * Add watch.
+     *
+     * @returns {void} Nothing is returned.
+     */
     addWatch() {
         // console.log("Now in addWatch()");
         const params = new Proxy(new URLSearchParams(window.location.search), {
@@ -115,6 +132,11 @@ export class sortableTable {
         //console.log("Done with addWatch()");
     }
 
+    /**
+     * Capture page navigation.
+     *
+     * @returns {void} Nothing is returned.
+     */
     capturePageNavigation() {
         // console.log("capturePageNavigation()");
         document.querySelectorAll("a.page-link").forEach((el) => {
@@ -123,6 +145,13 @@ export class sortableTable {
         });
     }
 
+    /**
+     * Click column title.
+     *
+     * @param {*} event Event.
+     *
+     * @returns {void} Nothing is returned.
+     */
     clickColumnTitle(event) {
         let parent = event.currentTarget.parentNode;
         const parentTable = getNearestParent(parent, "table");
@@ -155,6 +184,13 @@ export class sortableTable {
         this.fireSortOrDataChangeEvent(tableId);
     }
 
+    /**
+     * Handle page click.
+     *
+     * @param {*} e E.
+     *
+     * @returns {*} The result of this call.
+     */
     handlePageClick(e) {
         let link = e.currentTarget;
         let nav = getNearestParent(link, "nav");
@@ -184,6 +220,13 @@ export class sortableTable {
         return false;
     }
 
+    /**
+     * Fire sort or data change event.
+     *
+     * @param {*} tableId Table ID.
+     *
+     * @returns {void} Nothing is returned.
+     */
     fireSortOrDataChangeEvent(tableId) {
         // console.log("Now calling update header classes from fireSortOrDataChangeEvent");
         this.updateHeaderClasses();
@@ -202,6 +245,13 @@ export class sortableTable {
         }
     }
 
+    /**
+     * Click close button.
+     *
+     * @param {*} event Event.
+     *
+     * @returns {void} Nothing is returned.
+     */
     clickCloseButton(event) {
         let th = event.currentTarget.parentNode.parentNode.parentNode;
         const table = getNearestParent(th, "table");
@@ -218,6 +268,11 @@ export class sortableTable {
         this.fireSortOrDataChangeEvent(tableId);
     }
 
+    /**
+     * Add click events.
+     *
+     * @returns {void} Nothing is returned.
+     */
     addClickEvents() {
         // add sortable click events.
         for (let i in this.tableIds) {
@@ -281,6 +336,13 @@ export class sortableTable {
         }
     }
 
+    /**
+     * Show edit options.
+     *
+     * @param {*} el El.
+     *
+     * @returns {void} Nothing is returned.
+     */
     showEditOptions(el) {
         if ("name" !== el.dataset.column) {
             el.classList.add("invisible");
@@ -301,6 +363,13 @@ export class sortableTable {
 
         //
     }
+    /**
+     * Hide edit options.
+     *
+     * @param {*} el El.
+     *
+     * @returns {void} Nothing is returned.
+     */
     hideEditOptions(el) {
         if ("name" !== el.dataset.column) {
             el.classList.add("invisible");
@@ -327,6 +396,13 @@ export class sortableTable {
         //
     }
 
+    /**
+     * Create search box.
+     *
+     * @param {*} th Th.
+     *
+     * @returns {void} Nothing is returned.
+     */
     createSearchBox(th) {
         //console.log('createSearchBox', th);
         let column = th.dataset.filterColumn;
@@ -376,6 +452,11 @@ export class sortableTable {
         th.appendChild(inset);
     }
 
+    /**
+     * Update header classes.
+     *
+     * @returns {void} Nothing is returned.
+     */
     updateHeaderClasses() {
         //console.log("Now in updateHeaderClasses()", this.tableIds);
         for (let i in this.tableIds) {
@@ -460,6 +541,11 @@ function objectToQueryString(obj, prefix) {
         .join("&");
 }
 
+/**
+ * Init from local storage.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function initFromLocalStorage() {
     // grab state from localStorage.
     let fromStore = window.store.get(this.storageKey);
@@ -493,6 +579,11 @@ function parseQueryParams(search = window.location.search) {
     return result;
 }
 
+/**
+ * Init from query params.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function initFromQueryParams() {
     const params = parseQueryParams();
     this.defaultPages = params.page || this.defaultPages;
@@ -508,6 +599,13 @@ export function initFromQueryParams() {
     this.defaultSortDirections = params.direction ?? this.defaultSortDirections;
 }
 
+/**
+ * Respond to sort change.
+ *
+ * @param {*} event Event.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function respondToSortChange(event) {
     //console.log("sortable-table-sort-change", event.detail);
     const tableId = event.detail.tableId;
@@ -524,6 +622,11 @@ export function respondToSortChange(event) {
     this.downloadObjects(tableId);
 }
 
+/**
+ * Update history.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function updateHistory() {
     if (history.pushState) {
         let obj = {
@@ -543,6 +646,16 @@ export function updateHistory() {
     }
 }
 
+/**
+ * Store filter and sort.
+ *
+ * @param {*} storageKey Storage key.
+ * @param {*} column Column.
+ * @param {*} direction Direction.
+ * @param {*} filter Filter.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function storeFilterAndSort(storageKey, column, direction, filter) {
     let obj = {
         column: column,
@@ -553,6 +666,13 @@ export function storeFilterAndSort(storageKey, column, direction, filter) {
     window.store.set(storageKey, obj);
 }
 
+/**
+ * Get sort instructions.
+ *
+ * @param {*} tableId Table ID.
+ *
+ * @returns {*} The sort instructions.
+ */
 export function getSortInstructions(tableId) {
     let sort = "-undefined";
     // for all things
@@ -598,6 +718,14 @@ export function getSortInstructions(tableId) {
     return sort;
 }
 
+/**
+ * Sort grouped objects.
+ *
+ * @param {*} downloadedObjectGroups Downloaded object groups.
+ * @param {*} pageSize Page size.
+ *
+ * @returns {*} The result of this call.
+ */
 export function sortGroupedObjects(downloadedObjectGroups, pageSize) {
     // turn grouped objects into array:
     let array = Object.keys(downloadedObjectGroups).map((key) => downloadedObjectGroups[key]);
@@ -639,6 +767,13 @@ export function sortGroupedObjects(downloadedObjectGroups, pageSize) {
     return downloadedObjectGroups;
 }
 
+/**
+ * Launch sortable table.
+ *
+ * @param {*} groupedObjects Grouped objects.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function launchSortableTable(groupedObjects) {
     // create sortable table.
     let tables = Object.keys(groupedObjects);

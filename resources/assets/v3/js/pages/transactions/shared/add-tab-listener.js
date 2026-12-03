@@ -18,6 +18,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Add tab listener.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function addTabListener() {
     // on switch tab (to re-render map if necessary).
     const tabEl = document.querySelectorAll('button[data-bs-toggle="tab"]');

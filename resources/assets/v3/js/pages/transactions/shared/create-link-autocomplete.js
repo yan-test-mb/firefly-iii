@@ -23,6 +23,14 @@ import formatMoney from "../../../util/format-money.js";
 import i18next from "i18next";
 import formatDate from "../../../util/format-date.js";
 
+/**
+ * Create link autocomplete.
+ *
+ * @param {*} fieldIdentifier Field identifier.
+ * @param {*} url Url.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function createLinkAutocomplete(fieldIdentifier, url) {
     const renderJournal = function (item) {
         let locale = window.store.get("locale");

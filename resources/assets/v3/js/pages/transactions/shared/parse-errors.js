@@ -20,6 +20,13 @@
 import i18next from "i18next";
 import { spliceErrorsIntoTransactions } from "./splice-errors-into-transactions.js";
 
+/**
+ * Parse errors.
+ *
+ * @param {*} data Data.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function parseErrors(data) {
     // disable all messages:
     this.notifications.error.show = true;

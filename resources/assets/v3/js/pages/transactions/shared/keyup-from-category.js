@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Key up from category.
+ *
+ * @param {*} e E.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function keyUpFromCategory(e) {
     let target = null === e.currentTarget ? null : e.currentTarget.nextSibling;
     if ("Enter" === e.key && "UL" === target.nodeName && !target.classList.contains("show")) {

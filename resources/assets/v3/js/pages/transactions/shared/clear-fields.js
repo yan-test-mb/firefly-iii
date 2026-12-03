@@ -20,29 +20,71 @@
 
 import { getAccount } from "./create-empty-split.js";
 
+/**
+ * Clear source account.
+ *
+ * @param {*} index Index.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function clearSourceAccount(index) {
     this.entries[index].source_account = getAccount();
     this.detectTransactionType();
 }
 
+/**
+ * Clear destination account.
+ *
+ * @param {*} index Index.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function clearDestinationAccount(index) {
     this.entries[index].destination_account = getAccount();
     this.entries[index].destination_account.alpine_name = null; // very sneaky trick.
     this.detectTransactionType();
 }
+/**
+ * Clear description.
+ *
+ * @param {*} index Index.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function clearDescription(index) {
     this.entries[index].description = "";
 }
+/**
+ * Clear amount.
+ *
+ * @param {*} index Index.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function clearAmount(index) {
     this.entries[index].amount = "";
     this.changedAmount(null);
 }
 
+/**
+ * Clear foreign amount.
+ *
+ * @param {*} index Index.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function clearForeignAmount(index) {
     this.entries[index].foreign_amount = "";
     // this.changedForeignAmount(null);
 }
 
+/**
+ * Clear category.
+ *
+ * @param {*} index Index.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function clearCategory(index) {
     this.entries[index].category_name = "";
 }

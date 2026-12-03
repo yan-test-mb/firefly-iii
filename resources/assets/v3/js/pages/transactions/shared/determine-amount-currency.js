@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Determine amount currency.
+ *
+ * @param {*} code Code.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function determineAmountCurrency(code) {
     let list = [];
     let currency;

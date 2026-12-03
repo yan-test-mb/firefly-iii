@@ -31,6 +31,11 @@ import {
 import Tags from "bootstrap5-tags";
 import getExpectedAccountTypes from "../../../form/get-expected-account-types.js";
 
+/**
+ * Get urls.
+ *
+ * @returns {*} The urls.
+ */
 export function getUrls() {
     return {
         description: "./api/v1/autocomplete/transactions",
@@ -40,6 +45,11 @@ export function getUrls() {
     };
 }
 
+/**
+ * Add all autocomplete to form.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function addAllAutocompleteToForm() {
     // filters are hard coded.
     // part of the account selection auto-complete
@@ -142,6 +152,13 @@ export function addAllAutocompleteToForm() {
     }, 100);
 }
 
+/**
+ * Add autocomplete.
+ *
+ * @param {*} options Options.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function addAutocomplete(options) {
     // console.log('addAutocomplete("' + options.serverUrl + '")');
     const params = {

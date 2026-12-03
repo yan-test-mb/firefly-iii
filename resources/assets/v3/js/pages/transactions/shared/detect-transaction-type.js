@@ -18,6 +18,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Detect transaction type.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function detectTransactionType() {
     const sourceType = this.entries[0].source_account.type ?? "unknown";
     const destType = this.entries[0].destination_account.type ?? "unknown";

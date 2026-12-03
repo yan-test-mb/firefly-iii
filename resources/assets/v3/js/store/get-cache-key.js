@@ -1,4 +1,12 @@
 import { format } from "date-fns";
+/**
+ * Run the get cache key helper.
+ *
+ * @param {*} string String.
+ * @param {*} params Params.
+ *
+ * @returns {*} The result of this call.
+ */
 export default function (string, params) {
     const lastActivity = window.store.get("lastActivity");
     let newParams = { lastActivity: lastActivity, key: string };

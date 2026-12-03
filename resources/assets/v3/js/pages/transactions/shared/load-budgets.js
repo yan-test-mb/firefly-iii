@@ -21,6 +21,13 @@
 import Get from "../../../api/model/budget/get.js";
 import i18next from "i18next";
 
+/**
+ * Load budgets.
+ *
+ * @param {*} includeInactive Include inactive.
+ *
+ * @returns {*} The budgets.
+ */
 export function loadBudgets(includeInactive) {
     let params = {
         page: 1,

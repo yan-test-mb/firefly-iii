@@ -1,3 +1,11 @@
+/**
+ * Serialize.
+ *
+ * @param {*} obj Obj.
+ * @param {*} prefix Prefix.
+ *
+ * @returns {*} The result of this call.
+ */
 export default function serialize(obj, prefix) {
     let str = [],
         p;

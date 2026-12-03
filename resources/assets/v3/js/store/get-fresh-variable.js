@@ -21,6 +21,14 @@
 import Get from "../api/preferences/index.js";
 import Post from "../api/preferences/post.js";
 
+/**
+ * Get fresh variable.
+ *
+ * @param {*} name Name.
+ * @param {*=} defaultValue Default value.
+ *
+ * @returns {*} The fresh variable.
+ */
 export function getFreshVariable(name, defaultValue = null) {
     let getter = new Get();
     return getter

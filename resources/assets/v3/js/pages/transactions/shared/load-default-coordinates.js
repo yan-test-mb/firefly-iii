@@ -20,6 +20,11 @@
 
 import Configuration from "../../../api/configuration/get.js";
 
+/**
+ * Load default coordinates.
+ *
+ * @returns {*} The default coordinates.
+ */
 export function loadDefaultCoordinates() {
     return new Configuration().getByName("firefly.default_location").then((data) => {
         return data.data.data.value;

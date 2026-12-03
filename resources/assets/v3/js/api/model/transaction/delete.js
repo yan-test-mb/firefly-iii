@@ -21,6 +21,13 @@
 import { api } from "../../../boot/axios";
 
 export default class Delete {
+    /**
+     * Run the delete helper.
+     *
+     * @param {*} id ID.
+     *
+     * @returns {*} The result of this call.
+     */
     delete(id) {
         let url = "/api/v1/transactions/" + parseInt(id);
         return api.delete(url);

@@ -21,21 +21,62 @@
 import { api } from "../../../boot/axios";
 
 export default class Get {
+    /**
+     * List.
+     *
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     list(params) {
         return api.get("/api/v1/webhooks", { params: params });
     }
 
+    /**
+     * Show.
+     *
+     * @param {*} id ID.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     show(id, params) {
         return api.get("/api/v1/webhooks/" + parseInt(id), { params: params });
     }
+    /**
+     * Messages.
+     *
+     * @param {*} id ID.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     messages(id, params) {
         return api.get("/api/v1/webhooks/" + parseInt(id) + "/messages", {
             params: params,
         });
     }
+    /**
+     * Message.
+     *
+     * @param {*} webhook Webhook.
+     * @param {*} message Message.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     message(webhook, message, params) {
         return api.get("/api/v1/webhooks/" + parseInt(webhook) + "/messages/" + parseInt(message), { params: params });
     }
+    /**
+     * Attempts.
+     *
+     * @param {*} webhook Webhook.
+     * @param {*} message Message.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     attempts(webhook, message, params) {
         return api.get("/api/v1/webhooks/" + parseInt(webhook) + "/messages/" + parseInt(message) + "/attempts", {
             params: params,

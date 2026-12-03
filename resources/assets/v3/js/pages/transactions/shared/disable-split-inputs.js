@@ -22,6 +22,11 @@
 import Autocomplete from "bootstrap5-autocomplete";
 import getExpectedAccountTypes from "../../../form/get-expected-account-types.js";
 
+/**
+ * Disable split inputs.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function disableSplitInputs() {
     let isTransferOrWithdrawal =
         "transfer" === this.groupProperties.transactionType || "withdrawal" === this.groupProperties.transactionType;

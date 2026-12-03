@@ -21,6 +21,15 @@
 import { api } from "../../../boot/axios";
 
 export default class Post {
+    /**
+     * Run the post helper.
+     *
+     * @param {*} fileName File name.
+     * @param {*} attachableType Attachable type.
+     * @param {*} attachableId Attachable ID.
+     *
+     * @returns {*} The result of this call.
+     */
     post(fileName, attachableType, attachableId) {
         let url = "/api/v1/attachments";
         return api.post(url, {
@@ -30,6 +39,14 @@ export default class Post {
         });
     }
 
+    /**
+     * Upload.
+     *
+     * @param {*} id ID.
+     * @param {*} data Data.
+     *
+     * @returns {*} The result of this call.
+     */
     upload(id, data) {
         let url = "./api/v1/attachments/" + id + "/upload";
         return api.post(url, data);

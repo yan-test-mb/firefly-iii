@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Display map.
+ *
+ * @param {*} index Index.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function displayMap(index) {
     index = parseInt(index);
     // show location?

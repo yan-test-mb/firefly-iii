@@ -21,6 +21,13 @@
 import Delete from "../../../api/model/transaction/delete.js";
 import i18next from "i18next";
 
+/**
+ * Process upload error.
+ *
+ * @param {*} event Event.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function processUploadError(event) {
     this.notifications.success.show = false;
     this.notifications.wait.show = false;

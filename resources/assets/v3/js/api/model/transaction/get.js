@@ -29,16 +29,40 @@ export default class Get {
     list(params) {
         return api.get("/api/v1/transactions", { params: params });
     }
+    /**
+     * Show.
+     *
+     * @param {*} id ID.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     show(id, params) {
         return api.get("/api/v1/transactions/" + parseInt(id), {
             params: params,
         });
     }
+    /**
+     * Show journal.
+     *
+     * @param {*} id ID.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     showJournal(id, params) {
         return api.get("/api/v1/transaction-journals/" + parseInt(id), {
             params: params,
         });
     }
+    /**
+     * Transaction links.
+     *
+     * @param {*} id ID.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     transactionLinks(id, params) {
         return api.get("/api/v1/transaction-journals/" + parseInt(id) + "/links", { params: params });
     }

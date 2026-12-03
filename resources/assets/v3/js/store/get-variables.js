@@ -20,6 +20,13 @@
 
 import Get from "../api/preferences/index.js";
 
+/**
+ * Get variables.
+ *
+ * @param {*} preferences Preferences.
+ *
+ * @returns {*} The variables.
+ */
 export function getVariables(preferences) {
     //console.log('Now in getVariables', preferences);
     let chain = Promise.resolve();
@@ -91,6 +98,13 @@ export function getVariables(preferences) {
     return chain;
 }
 
+/**
+ * Parse responses.
+ *
+ * @param {*} response Response.
+ *
+ * @returns {*} The responses.
+ */
 export function parseResponses(response) {
     let result = {};
     for (let i in response.data.data) {

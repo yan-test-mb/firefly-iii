@@ -21,10 +21,26 @@
 import { api } from "../../../boot/axios";
 
 export default class Put {
+    /**
+     * Run the put helper.
+     *
+     * @param {*} submission Submission.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     put(submission, params) {
         let url = "/api/v1/transactions/" + parseInt(params.id);
         return api.put(url, submission);
     }
+    /**
+     * Submit.
+     *
+     * @param {*} submission Submission.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     submit(submission, params) {
         return this.put(submission, params);
     }

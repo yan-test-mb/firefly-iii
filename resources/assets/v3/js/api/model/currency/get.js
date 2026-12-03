@@ -29,6 +29,13 @@ export default class Get {
     list(params) {
         return api.get("/api/v1/currencies", { params: params });
     }
+    /**
+     * Run the get helper.
+     *
+     * @param {*} code Code.
+     *
+     * @returns {*} The result of this call.
+     */
     get(code) {
         return api.get("/api/v1/currencies/" + code);
     }

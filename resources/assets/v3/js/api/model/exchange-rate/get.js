@@ -21,6 +21,15 @@
 import { api } from "../../../boot/axios";
 
 export default class Get {
+    /**
+     * Run the get helper.
+     *
+     * @param {*} from From.
+     * @param {*} to To.
+     * @param {*} params Params.
+     *
+     * @returns {*} The result of this call.
+     */
     get(from, to, params) {
         return api.get("/api/v1/exchange-rates/" + from + "/" + to, {
             params: params,

@@ -18,6 +18,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Run the format money helper.
+ *
+ * @param {*} amount Amount.
+ * @param {*} currencyCode Currency code.
+ *
+ * @returns {*} The result of this call.
+ */
 export default function (amount, currencyCode) {
     if ((typeof amount !== "number" && typeof amount !== "string") || isNaN(amount)) {
         if (null !== amount) {

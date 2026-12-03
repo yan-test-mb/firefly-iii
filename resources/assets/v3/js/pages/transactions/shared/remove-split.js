@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Remove split.
+ *
+ * @param {*} index Index.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function removeSplit(index) {
     this.entries.splice(index, 1);
     this.links.splice(index, 1);

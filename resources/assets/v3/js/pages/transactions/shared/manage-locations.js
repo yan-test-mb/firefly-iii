@@ -82,6 +82,13 @@ function dragEnd(event) {
     document.dispatchEvent(moveEvent);
 }
 
+/**
+ * Add location.
+ *
+ * @param {*} index Index.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function addLocation(index) {
     if (index > 0) {
         console.warn("Corwardly refuse to add a map on split #" + (index + 1));

@@ -68,6 +68,14 @@ let uploadFiles = function (fileData) {
     }
 };
 
+/**
+ * Process attachments.
+ *
+ * @param {*} groupId Group ID.
+ * @param {*} transactions Transactions.
+ *
+ * @returns {*} The result of this call.
+ */
 export function processAttachments(groupId, transactions) {
     // reverse list of transactions
     transactions = transactions.reverse();

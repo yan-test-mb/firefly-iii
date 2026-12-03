@@ -21,6 +21,11 @@
 import i18next from "i18next";
 import Get from "../../../api/configuration/get.js";
 
+/**
+ * Load triggers.
+ *
+ * @returns {*} The triggers.
+ */
 export function loadTriggers() {
     let result = [];
 

@@ -20,6 +20,13 @@
 
 import Delete from "../../../api/model/transaction-link/delete.js";
 
+/**
+ * Remove link.
+ *
+ * @param {*} e E.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function removeLink(e) {
     let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
     let index = parseInt(e.currentTarget.dataset.index);

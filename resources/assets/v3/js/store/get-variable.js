@@ -21,6 +21,14 @@
 import Get from "../api/preferences/index.js";
 import Post from "../api/preferences/post.js";
 
+/**
+ * Get variable.
+ *
+ * @param {*} name Name.
+ * @param {*=} defaultValue Default value.
+ *
+ * @returns {*} The variable.
+ */
 export function getVariable(name, defaultValue = null) {
     const validCache = window.store.get("cacheValid");
     // console.log('Cache valid: ', validCache);
@@ -61,6 +69,14 @@ export function getVariable(name, defaultValue = null) {
         });
 }
 
+/**
+ * Parse response.
+ *
+ * @param {*} name Name.
+ * @param {*} response Response.
+ *
+ * @returns {*} The response.
+ */
 export function parseResponse(name, response) {
     let value = response.data.data.attributes.data;
     window.store.set(name, value);

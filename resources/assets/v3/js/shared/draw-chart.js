@@ -60,6 +60,18 @@ let defaultChartOptions = {
     },
 };
 
+/**
+ * Draw multi currency chart.
+ *
+ * @param {*} type Type.
+ * @param {*} url Url.
+ * @param {*} holder Holder.
+ * @param {*} anonymous Anonymous.
+ * @param {*} drawTodayMarker Draw today marker.
+ * @param {*} colorData Color data.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function drawMultiCurrencyChart(type, url, holder, anonymous, drawTodayMarker, colorData) {
     if ("line" === type) {
         drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, colorData);
@@ -73,6 +85,16 @@ export function drawMultiCurrencyChart(type, url, holder, anonymous, drawTodayMa
     console.error('Cannot draw a "' + type + '" chart yet :(');
 }
 
+/**
+ * Draw single currency chart.
+ *
+ * @param {*} type Type.
+ * @param {*} url Url.
+ * @param {*} holder Holder.
+ * @param {*} anonymous Anonymous.
+ *
+ * @returns {void} Nothing is returned.
+ */
 export function drawSingleCurrencyChart(type, url, holder, anonymous) {
     if ("line" === type) {
         drawSingleCurrencyLineChart(url, holder, anonymous);
