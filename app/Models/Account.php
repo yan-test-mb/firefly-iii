@@ -71,7 +71,7 @@ final class Account extends Model
      *
      * @throws AuthenticationException|NotFoundHttpException
      *
-     * @param self|string $value Route parameter containing a account ID as a string, or an already-bound account model.
+     * @param self|string $value Route parameter containing an account ID as a string, or an already-bound account model.
      *
      * @return self Resolved account; no model is returned when lookup or authentication raises an exception.
      */

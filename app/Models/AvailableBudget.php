@@ -71,7 +71,7 @@ final class AvailableBudget extends Model
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Route parameter containing a available-budget period ID as a string, or an already-bound available-budget period model.
+     * @param self|string $value Route parameter containing an available-budget period ID as a string, or an already-bound available-budget period model.
      *
      * @return self Resolved available-budget period; no model is returned when lookup or authentication raises an exception.
      */

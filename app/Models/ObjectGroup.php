@@ -50,7 +50,7 @@ final class ObjectGroup extends Model
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Route parameter containing a object group ID as a string, or an already-bound object group model.
+     * @param self|string $value Route parameter containing an object group ID as a string, or an already-bound object group model.
      *
      * @return self Resolved object group; no model is returned when lookup or authentication raises an exception.
      */

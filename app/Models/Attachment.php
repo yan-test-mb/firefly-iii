@@ -67,7 +67,7 @@ final class Attachment extends Model
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Route parameter containing a attachment ID as a string, or an already-bound attachment model.
+     * @param self|string $value Route parameter containing an attachment ID as a string, or an already-bound attachment model.
      *
      * @return self Resolved attachment; no model is returned when lookup or authentication raises an exception.
      */
