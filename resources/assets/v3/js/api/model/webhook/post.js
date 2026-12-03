@@ -21,10 +21,25 @@
 import { api } from "../../../boot/axios";
 
 export default class Post {
+    /**
+     * Manually generate webhook messages for a transaction group and request delivery.
+     *
+     * @param {number|string} webhook ID of the configured webhook to trigger.
+     * @param {number|string} transaction Transaction group ID expected by the endpoint.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Empty HTTP 204 Axios response once generation has run and delivery is requested, not a delivery receipt.
+     */
     triggerTransaction(webhook, transaction) {
         return api.post("./api/v1/webhooks/" + webhook + "/trigger-transaction/" + transaction, {});
     }
 
+    /**
+     * Create a webhook with its delivery and event settings.
+     *
+     * @param {object} submission Webhook configuration, including the target URL and configured triggers, responses, and deliveries.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the created webhook resource.
+     */
     post(submission) {
         let url = "/api/v1/webhooks/";
         return api.post(url, submission);

@@ -1,4 +1,12 @@
 import { format } from "date-fns";
+/**
+ * Build a cache key from an operation, its parameters, and the last recorded activity.
+ *
+ * @param {string} string Operation or cache namespace included in the hash input.
+ * @param {Object<string, *>} params Named request inputs; dates are formatted and null or undefined values become empty strings before hashing.
+ *
+ * @returns {string} Key consisting of dcx_, the first 12 hex characters of the parameter hash, and the cached lastActivity value.
+ */
 export default function (string, params) {
     const lastActivity = window.store.get("lastActivity");
     let newParams = { lastActivity: lastActivity, key: string };

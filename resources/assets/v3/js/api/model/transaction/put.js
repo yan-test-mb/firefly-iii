@@ -21,10 +21,26 @@
 import { api } from "../../../boot/axios";
 
 export default class Put {
+    /**
+     * Persist changes to an existing transaction group and its journal splits.
+     *
+     * @param {object} submission Group-level settings and transaction split fields to update.
+     * @param {object} params Route options containing the transaction group ID in params.id.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the updated transaction group and its splits.
+     */
     put(submission, params) {
         let url = "/api/v1/transactions/" + parseInt(params.id);
         return api.put(url, submission);
     }
+    /**
+     * Send an edited transaction form to the group update endpoint.
+     *
+     * @param {object} submission Edited form payload with the group's splits and group-level settings.
+     * @param {object} params Route options containing the transaction group ID in params.id, not a journal ID.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the saved transaction group and its splits.
+     */
     submit(submission, params) {
         return this.put(submission, params);
     }

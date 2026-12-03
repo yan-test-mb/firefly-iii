@@ -21,6 +21,14 @@
 import { api } from "../../../boot/axios";
 
 export default class Put {
+    /**
+     * Update the supplied fields of an existing account.
+     *
+     * @param {object} submission Account fields to change, such as the name or active flag.
+     * @param {object} params Route options containing the ID of the account to update in params.id.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the updated account resource.
+     */
     put(submission, params) {
         let url = "/api/v1/accounts/" + parseInt(params.id);
         return api.put(url, submission);

@@ -21,16 +21,45 @@
 import { api } from "../../boot/axios";
 
 export default class Preferences {
+    /**
+     * Fetch one of the current user's stored preferences.
+     *
+     * @param {string} name Key under which the preference is stored.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the preference resource containing the stored value.
+     */
     getByName(name) {
         return api.get("/api/v1/preferences/" + name);
     }
+    /**
+     * Fetch several user preferences in one request.
+     *
+     * @param {string} names Comma-separated preference keys placed in the request path.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with preference resources containing the names and stored values.
+     */
     getList(names) {
         return api.get("/api/v1/preferences-list/" + names);
     }
+    /**
+     * Read a preference directly from the API without looking in the client cache.
+     *
+     * @param {string} name Key of the preference to read from the server.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the server's preference resource with its name and saved value.
+     */
     getByNameNow(name) {
         return api.get("/api/v1/preferences/" + name);
     }
 
+    /**
+     * Save a value for a named user preference.
+     *
+     * @param {string} name Preference key to create or overwrite.
+     * @param {*} value Data to store; its shape depends on the setting.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the saved preference resource.
+     */
     postByName(name, value) {
         return api.post("/api/v1/preferences", { name: name, data: value });
     }

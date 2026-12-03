@@ -18,6 +18,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Save a selected or typed category name to its split.
+ *
+ * @param {object|undefined} item Category suggestion containing a name, or undefined for typed text.
+ * @param {object} ac Autocomplete instance whose search input supplies the split index and fallback text.
+ *
+ * @returns {void} Writes the category name to the form entry.
+ */
 export function changeCategory(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
     if (typeof item !== "undefined" && item.name) {
@@ -27,6 +35,14 @@ export function changeCategory(item, ac) {
     document.querySelector("#form")._x_dataStack[0].$data.entries[index].category_name = ac._searchInput.value;
 }
 
+/**
+ * Save a selected or typed transaction description to its split.
+ *
+ * @param {object|undefined} item Transaction suggestion containing a description, or undefined for typed text.
+ * @param {object} ac Autocomplete instance whose search input supplies the split index and fallback text.
+ *
+ * @returns {void} Writes the description to the form entry.
+ */
 export function changeDescription(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
     if (typeof item !== "undefined" && item.description) {
@@ -36,6 +52,14 @@ export function changeDescription(item, ac) {
     document.querySelector("#form")._x_dataStack[0].$data.entries[index].description = ac._searchInput.value;
 }
 
+/**
+ * Update the pending destination account when its autocomplete value changes.
+ *
+ * @param {object|undefined} item Account suggestion containing a name and currency codes, or undefined for free text.
+ * @param {object} ac Autocomplete instance whose search input supplies the split index and typed account name.
+ *
+ * @returns {void} Updates the split and notifies the form if the destination name changed.
+ */
 export function changeDestinationAccount(item, ac) {
     // console.log("changeDestinationAccount");
     if (typeof item === "object") {
@@ -76,6 +100,14 @@ export function changeDestinationAccount(item, ac) {
     }
 }
 
+/**
+ * Apply a selected destination account to its split.
+ *
+ * @param {object} item Selected account record containing its ID, name, type, and currency codes.
+ * @param {object} ac Autocomplete instance whose search input identifies the split.
+ *
+ * @returns {void} Replaces the split's destination account and invokes the form's destination-change handler.
+ */
 export function selectDestinationAccount(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
     // console.log("selectDestinationAccount(" + index + ")");
@@ -100,6 +132,14 @@ export function selectDestinationAccount(item, ac) {
         ._x_dataStack[0].changedDestinationAccount("selectDestinationAccount(" + index + ")");
 }
 
+/**
+ * Update the source account from an autocomplete item or manually typed name.
+ *
+ * @param {object|undefined} item Account record with ID, name, type, and currency codes, or undefined for free text.
+ * @param {object} ac Autocomplete instance whose search input supplies the split index and typed account name.
+ *
+ * @returns {void} Writes the source account state and invokes the form's source-change handler when applicable.
+ */
 export function changeSourceAccount(item, ac) {
     if (typeof item === "object") {
         // changed account but did not select.
@@ -129,6 +169,14 @@ export function changeSourceAccount(item, ac) {
     }
 }
 
+/**
+ * Apply a selected source account to its split.
+ *
+ * @param {object} item Selected account record containing its ID, name, type, and currency codes.
+ * @param {object} ac Autocomplete instance whose search input identifies the split.
+ *
+ * @returns {void} Replaces the split's source account and invokes the form's source-change handler.
+ */
 export function selectSourceAccount(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
     document.querySelector("#form")._x_dataStack[0].$data.entries[index].source_account = {

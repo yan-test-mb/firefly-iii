@@ -38,10 +38,22 @@ export class sortableTable {
 
     loadingNewSorts = {};
 
+    /**
+     * Create a controller for a set of sortable tables on the page.
+     *
+     * @param {string[]} tableIds Values of data-sort-identifier on the managed tables.
+     */
     constructor(tableIds) {
         this.tableIds = tableIds;
     }
 
+    /**
+     * Initialize pagination state and schedule setup of the table controls.
+     *
+     * @param {object} parent Alpine component supplying reactive filter state and callbacks for history, downloads, and inline edits.
+     *
+     * @returns {void} Stores the parent and queues header styling, click handlers, and filter watchers.
+     */
     init(parent) {
         //console.log("Now in sortable tables init()");
 
@@ -73,6 +85,11 @@ export class sortableTable {
         });
     }
 
+    /**
+     * Restore filters and watch the reactive value for each filterable column.
+     *
+     * @returns {void} Initializes filter controls from the URL or browser store and registers watchers that request a refresh.
+     */
     addWatch() {
         // console.log("Now in addWatch()");
         const params = new Proxy(new URLSearchParams(window.location.search), {
@@ -115,6 +132,11 @@ export class sortableTable {
         //console.log("Done with addWatch()");
     }
 
+    /**
+     * Route pagination link clicks through the sortable table instead of normal navigation.
+     *
+     * @returns {void} Replaces the bound click handler on each pagination link.
+     */
     capturePageNavigation() {
         // console.log("capturePageNavigation()");
         document.querySelectorAll("a.page-link").forEach((el) => {
@@ -123,6 +145,13 @@ export class sortableTable {
         });
     }
 
+    /**
+     * Apply a clicked header's sort column, toggling direction when it is already selected.
+     *
+     * @param {MouseEvent} event Click on the column title inside a sortable header, which supplies the column and table IDs.
+     *
+     * @returns {void} Updates current sort state and invokes the sort-change dispatcher.
+     */
     clickColumnTitle(event) {
         let parent = event.currentTarget.parentNode;
         const parentTable = getNearestParent(parent, "table");
@@ -155,6 +184,13 @@ export class sortableTable {
         this.fireSortOrDataChangeEvent(tableId);
     }
 
+    /**
+     * Handle a pagination click and request that table's new page.
+     *
+     * @param {MouseEvent} e Click on a pagination link with data-page inside navigation carrying the table identifier.
+     *
+     * @returns {false} Always false after preventing navigation, including when the page number is invalid.
+     */
     handlePageClick(e) {
         let link = e.currentTarget;
         let nav = getNearestParent(link, "nav");
@@ -184,6 +220,13 @@ export class sortableTable {
         return false;
     }
 
+    /**
+     * Notify listeners that a table's sort or filter changed.
+     *
+     * @param {string} tableId Identifier used to look up the table's current sort column and direction.
+     *
+     * @returns {void} Updates header classes and dispatches the sort-change event unless refresh is disabled.
+     */
     fireSortOrDataChangeEvent(tableId) {
         // console.log("Now calling update header classes from fireSortOrDataChangeEvent");
         this.updateHeaderClasses();
@@ -202,6 +245,13 @@ export class sortableTable {
         }
     }
 
+    /**
+     * Close the column filter and clear its active search value.
+     *
+     * @param {MouseEvent} event Click on the close button inside the filterable column header.
+     *
+     * @returns {void} Restores the header title, clears the filter, and requests a refresh.
+     */
     clickCloseButton(event) {
         let th = event.currentTarget.parentNode.parentNode.parentNode;
         const table = getNearestParent(th, "table");
@@ -218,6 +268,11 @@ export class sortableTable {
         this.fireSortOrDataChangeEvent(tableId);
     }
 
+    /**
+     * Install sortable header controls and wire row editing.
+     *
+     * @returns {void} Creates search inputs and binds click handlers for sorting, filtering, and inline edits.
+     */
     addClickEvents() {
         // add sortable click events.
         for (let i in this.tableIds) {
@@ -281,6 +336,13 @@ export class sortableTable {
         }
     }
 
+    /**
+     * Open an inline editor for a name cell.
+     *
+     * @param {HTMLElement} el Edit control in the target cell whose data-column identifies the editable field.
+     *
+     * @returns {void} Shows the inline form for name cells; hides the control for unsupported columns.
+     */
     showEditOptions(el) {
         if ("name" !== el.dataset.column) {
             el.classList.add("invisible");
@@ -301,6 +363,13 @@ export class sortableTable {
 
         //
     }
+    /**
+     * Close an inline name editor and restore the original input value.
+     *
+     * @param {HTMLElement} el Control within the edited cell whose data-column identifies the editable field.
+     *
+     * @returns {void} Restores the cell display for name cells; hides the control for unsupported columns.
+     */
     hideEditOptions(el) {
         if ("name" !== el.dataset.column) {
             el.classList.add("invisible");
@@ -327,6 +396,13 @@ export class sortableTable {
         //
     }
 
+    /**
+     * Add a search control and an Alpine-bound filter input to a column header.
+     *
+     * @param {HTMLTableCellElement} th Header cell with data-filter-column inside a table carrying data-sort-identifier.
+     *
+     * @returns {void} Appends the filter controls and binds the close-button handler.
+     */
     createSearchBox(th) {
         //console.log('createSearchBox', th);
         let column = th.dataset.filterColumn;
@@ -376,6 +452,11 @@ export class sortableTable {
         th.appendChild(inset);
     }
 
+    /**
+     * Synchronize header sort indicators with each table's active sort state.
+     *
+     * @returns {void} Adds or removes the sorted, ascending, and descending classes on the affected headers.
+     */
     updateHeaderClasses() {
         //console.log("Now in updateHeaderClasses()", this.tableIds);
         for (let i in this.tableIds) {
@@ -460,6 +541,11 @@ function objectToQueryString(obj, prefix) {
         .join("&");
 }
 
+/**
+ * Restore saved default sort columns and directions from browser storage.
+ *
+ * @returns {void} Updates the component's default sort maps when an entry exists for its storage key.
+ */
 export function initFromLocalStorage() {
     // grab state from localStorage.
     let fromStore = window.store.get(this.storageKey);
@@ -493,6 +579,11 @@ function parseQueryParams(search = window.location.search) {
     return result;
 }
 
+/**
+ * Restore per-table page and sort defaults from the current URL.
+ *
+ * @returns {void} Updates the component's default sort maps and converts default page values to integers.
+ */
 export function initFromQueryParams() {
     const params = parseQueryParams();
     this.defaultPages = params.page || this.defaultPages;
@@ -508,6 +599,13 @@ export function initFromQueryParams() {
     this.defaultSortDirections = params.direction ?? this.defaultSortDirections;
 }
 
+/**
+ * Apply a table's sort change to the component and reload its rows.
+ *
+ * @param {CustomEvent} event Sort-change event whose detail supplies tableId, sortColumn, and sortDirection.
+ *
+ * @returns {void} Updates the controller state, persists table preferences, and starts a reload for the affected table.
+ */
 export function respondToSortChange(event) {
     //console.log("sortable-table-sort-change", event.detail);
     const tableId = event.detail.tableId;
@@ -524,6 +622,11 @@ export function respondToSortChange(event) {
     this.downloadObjects(tableId);
 }
 
+/**
+ * Write table page, sort, and filter state into the browser URL.
+ *
+ * @returns {void} Pushes a history entry without loading the page if the History API is available.
+ */
 export function updateHistory() {
     if (history.pushState) {
         let obj = {
@@ -543,6 +646,16 @@ export function updateHistory() {
     }
 }
 
+/**
+ * Save per-table sort and filter preferences in the browser store.
+ *
+ * @param {string} storageKey Key under which the table view's settings are saved.
+ * @param {Object<string, string>} column Map from table ID to selected sort column.
+ * @param {Object<string, string>} direction Map from table ID to sort direction, asc or desc.
+ * @param {Object<string, Object<string, string>>} filter Search text keyed by table ID and then column.
+ *
+ * @returns {void} Writes the sort maps and a plain copy of the filters to the browser store.
+ */
 export function storeFilterAndSort(storageKey, column, direction, filter) {
     let obj = {
         column: column,
@@ -553,6 +666,13 @@ export function storeFilterAndSort(storageKey, column, direction, filter) {
     window.store.set(storageKey, obj);
 }
 
+/**
+ * Resolve an API sort argument from a table's active or default sort state.
+ *
+ * @param {string|null} tableId Table identifier, or null for the main table.
+ *
+ * @returns {string|undefined} Column name for ascending sort or a minus-prefixed name for descending sort; can be undefined or "-undefined" if no column is configured.
+ */
 export function getSortInstructions(tableId) {
     let sort = "-undefined";
     // for all things
@@ -598,6 +718,14 @@ export function getSortInstructions(tableId) {
     return sort;
 }
 
+/**
+ * Order object groups and apply any group-specific client-side sort.
+ *
+ * @param {Object<string, object>} downloadedObjectGroups Groups with a group key, order, items, and optional custom-sort flags and instructions.
+ * @param {number} pageSize Maximum items retained for each group that uses a custom sort.
+ *
+ * @returns {Object<string, object>} New lookup keyed by group ID, with custom-sorted item arrays limited to the requested size.
+ */
 export function sortGroupedObjects(downloadedObjectGroups, pageSize) {
     // turn grouped objects into array:
     let array = Object.keys(downloadedObjectGroups).map((key) => downloadedObjectGroups[key]);
@@ -639,6 +767,13 @@ export function sortGroupedObjects(downloadedObjectGroups, pageSize) {
     return downloadedObjectGroups;
 }
 
+/**
+ * Create and configure a sortable-table controller for downloaded object groups.
+ *
+ * @param {Object<string, object>} groupedObjects Groups keyed by table identifier, each with a total row count for pagination.
+ *
+ * @returns {void} Sets the component's table controller and grouped data, initializes filters, and binds the controls.
+ */
 export function launchSortableTable(groupedObjects) {
     // create sortable table.
     let tables = Object.keys(groupedObjects);

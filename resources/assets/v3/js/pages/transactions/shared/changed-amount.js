@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Normalize an edited amount and recompute the total across all splits.
+ *
+ * @param {Event|null} e Amount input event with a split index in target.dataset.index, or null to only recompute the total.
+ *
+ * @returns {void} Writes the normalized amount when supplied and always updates the group total.
+ */
 export function changedAmount(e) {
     if (null !== e) {
         let index = parseInt(e.target.dataset.index);

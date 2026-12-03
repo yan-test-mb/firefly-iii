@@ -21,6 +21,13 @@
 import { api } from "../../boot/axios.js";
 
 export default class Notifications {
+    /**
+     * Ask the server to send a test notification over the specified channel.
+     *
+     * @param {"email"|"slack"|"pushover"} channel Configured notification transport to test.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Empty HTTP 204 Axios response acknowledging the request, not a delivery receipt.
+     */
     testNotification(channel) {
         return api.get("/api/v1/notifications/test/" + channel);
     }

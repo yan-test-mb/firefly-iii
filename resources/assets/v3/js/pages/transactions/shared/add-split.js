@@ -20,6 +20,11 @@
 
 import { createEmptySplit } from "./create-empty-split.js";
 
+/**
+ * Append a blank split, using the previous split's date when available.
+ *
+ * @returns {void} Mutates the form's split and link arrays and refreshes input restrictions.
+ */
 export function addSplit() {
     this.entries.push(createEmptySplit());
     if (this.entries.length > 1) {

@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Normalize a split's foreign amount by dropping a leading minus and converting a lone comma to a decimal point.
+ *
+ * @param {Event|null} e Foreign amount input event with a split index in target.dataset.index, or null to skip the update.
+ *
+ * @returns {void} Writes the normalized text to the split's foreign_amount field.
+ */
 export function changedForeignAmount(e) {
     if (null !== e) {
         let index = parseInt(e.target.dataset.index);

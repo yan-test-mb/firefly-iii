@@ -21,6 +21,11 @@
 import { api } from "../../boot/axios.js";
 
 export default class ReleaseNotes {
+    /**
+     * Fetch release notes for the running Firefly III version.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the version and notes in HTML and Markdown; both note fields are null if no notes file exists.
+     */
     get() {
         return api.get("/api/v1/release-notes");
     }

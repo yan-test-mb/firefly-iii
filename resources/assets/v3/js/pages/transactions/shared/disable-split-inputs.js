@@ -22,6 +22,11 @@
 import Autocomplete from "bootstrap5-autocomplete";
 import getExpectedAccountTypes from "../../../form/get-expected-account-types.js";
 
+/**
+ * Apply account, date, and destination suggestion restrictions for the current transaction kind.
+ *
+ * @returns {void} Updates split input flags, destination autocomplete filters, and blank withdrawal destinations in place.
+ */
 export function disableSplitInputs() {
     let isTransferOrWithdrawal =
         "transfer" === this.groupProperties.transactionType || "withdrawal" === this.groupProperties.transactionType;

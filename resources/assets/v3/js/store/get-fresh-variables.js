@@ -20,6 +20,13 @@
 
 import Get from "../api/preferences/index.js";
 
+/**
+ * Fetch several preferences directly from the API and refresh their cached values.
+ *
+ * @param {string[]} preferences Preference keys to send together in the list request.
+ *
+ * @returns {Promise<Object<string, *>|undefined>} Resolves to fetched values keyed by preference name, or undefined for an empty request or failed fetch.
+ */
 export function getFreshVariables(preferences) {
     let chain = Promise.resolve();
     let result = {};
@@ -42,6 +49,13 @@ export function getFreshVariables(preferences) {
     return chain;
 }
 
+/**
+ * Extract a preference list and cache the returned values.
+ *
+ * @param {import("axios").AxiosResponse} response Preference-list response with attributes.name and attributes.data on each resource.
+ *
+ * @returns {Object<string, *>} Map of the returned preference names to their stored data values.
+ */
 export function parseResponses(response) {
     let result = {};
     for (let i in response.data.data) {

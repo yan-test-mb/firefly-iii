@@ -18,6 +18,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Infer a transaction kind from the first split's source and destination account types.
+ *
+ * @returns {void} Updates the group type for recognized combinations and refreshes the split input and currency restrictions.
+ */
 export function detectTransactionType() {
     const sourceType = this.entries[0].source_account.type ?? "unknown";
     const destType = this.entries[0].destination_account.type ?? "unknown";

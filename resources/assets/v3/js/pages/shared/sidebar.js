@@ -18,6 +18,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Create the Alpine sidebar state with a handler for the logout control.
+ *
+ * @returns {object} Sidebar component whose logout handler submits the hidden logout form.
+ */
 export default () => ({
     foo: "bar",
     init() {

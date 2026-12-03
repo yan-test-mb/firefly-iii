@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Submit the form on Enter from the destination account input if its suggestions are closed.
+ *
+ * @param {KeyboardEvent} e Key release from the destination account input; its next sibling is the suggestion list.
+ *
+ * @returns {void} Invokes the save handler for Enter when the suggestion list is hidden.
+ */
 export function keyUpFromDestination(e) {
     let target = null === e.currentTarget ? null : e.currentTarget.nextSibling;
     if ("Enter" === e.key && "UL" === target.nodeName && !target.classList.contains("show")) {

@@ -20,6 +20,15 @@ export default class {
     processedData = {};
     chart = null;
     cacheKey = "ds_data_sankey";
+    /**
+     * Configure the Sankey chart for a date range and optional account filter.
+     *
+     * @param {Date} start Beginning of the transaction reporting period.
+     * @param {Date} end End of the transaction reporting period.
+     * @param {boolean} anonymous Page anonymity setting retained on the instance but not used in flow rendering.
+     * @param {number[]} accounts IDs matched against source or destination accounts; an empty array includes all accounts.
+     * @param {string} holder DOM ID of the canvas that receives the chart.
+     */
     constructor(start, end, anonymous, accounts, holder) {
         this.start = start;
         this.end = end;
@@ -44,6 +53,11 @@ export default class {
         this.translations.budget = i18next.t("firefly.budget");
     }
 
+    /**
+     * Render the Sankey chart from loaded transactions or start loading its data.
+     *
+     * @returns {void} Updates the chart or starts loading, and does nothing if a load is already underway.
+     */
     loadChart() {
         if (true === this.loading) {
             return;
@@ -57,6 +71,11 @@ export default class {
         }
         this.getFreshData();
     }
+    /**
+     * Look up cached Sankey chart transactions or start a paginated API fetch.
+     *
+     * @returns {void} Renders cached data when valid; otherwise starts fetching withdrawals and deposits without returning a promise.
+     */
     getFreshData() {
         const cacheKey = getCacheKey(this.cacheKey, { start: this.start, end: this.end });
 
@@ -79,6 +98,13 @@ export default class {
         this.downloadTransactions(params);
     }
 
+    /**
+     * Request a page of transaction groups and continue until all pages are loaded.
+     *
+     * @param {{start: string, end: string, type: string, page: number}} params Transaction query with start and end dates, comma-separated transaction types, and a 1-based page number incremented between requests.
+     *
+     * @returns {void} Accumulates transaction resources, caches them, and renders after the last page; does not return a fetch promise.
+     */
     downloadTransactions(params) {
         const cacheKey = getCacheKey(this.cacheKey, {
             convertToPrimary: this.convertToPrimary,
@@ -103,6 +129,11 @@ export default class {
         });
     }
 
+    /**
+     * Build the Chart.js configuration for the current transaction flows.
+     *
+     * @returns {object} Sankey configuration with a dataset of source-to-target flow amounts, node labels and colors, theme styling, and currency-formatted tooltips.
+     */
     generateOptions() {
         const darkModeMql = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
         let theme = document.documentElement.getAttribute("data-bs-theme");
@@ -183,6 +214,11 @@ export default class {
         return options;
     }
 
+    /**
+     * Rebuild the chart's flow totals and labels from all loaded transaction groups.
+     *
+     * @returns {void} Resets and repopulates processedData and orders the resulting flows.
+     */
     parseTransactionGroups() {
         //console.log('Will now process groups');
         this.processedData = {
@@ -199,6 +235,11 @@ export default class {
         this.groupProcessedData();
         // console.log("Processed data", this.processedData);
     }
+    /**
+     * Reorder the accumulated Sankey flows by descending amount.
+     *
+     * @returns {void} Replaces the flow lookup with entries ordered by amount without changing the flow totals.
+     */
     groupProcessedData() {
         // hier doen we even sorteren.
         let unordered = Object.values(this.processedData.amounts);
@@ -241,6 +282,13 @@ export default class {
         this.processedData.amounts = newAmounts;
     }
 
+    /**
+     * Accumulate the journal splits from one API transaction group into the chart.
+     *
+     * @param {object} group API group resource whose attributes.transactions array holds its individual journal splits.
+     *
+     * @returns {void} Passes each split to the flow parser, which updates the chart's accumulated data.
+     */
     parseTransactionGroup(group) {
         // console.log('Will now process group #', group.id);
         for (let ii in group.attributes.transactions) {
@@ -251,6 +299,13 @@ export default class {
             }
         }
     }
+    /**
+     * Filter a journal split by account and route its amount to the appropriate flow builder.
+     *
+     * @param {object} transaction API journal split with source and destination IDs, transaction type, transaction and primary currency amounts, and flow metadata.
+     *
+     * @returns {void} Accumulates recognized deposit or withdrawal flows that pass the account filter.
+     */
     parseTransaction(transaction) {
         // console.log('Will now process transaction #', transaction.transaction_journal_id);
         let sourceId = parseInt(transaction.source_id);
@@ -279,6 +334,15 @@ export default class {
         }
     }
 
+    /**
+     * Accumulate a withdrawal through the total-money node, its budget and category, and its expense account.
+     *
+     * @param {object} transaction Withdrawal journal with budget, category, and destination account IDs and names.
+     * @param {string} currencyCode Currency used for this flow, after any primary-currency conversion.
+     * @param {number} amount Withdrawal amount in the selected flow currency.
+     *
+     * @returns {void} Increments the three outgoing flow totals and stores their display labels.
+     */
     parseWithdrawal(transaction, currencyCode, amount) {
         // console.log('Process as withdrawal');
         /*
@@ -356,6 +420,15 @@ export default class {
         this.processedData.amounts[flowKey].amount += amount;
     }
 
+    /**
+     * Accumulate a deposit from its revenue account through its category to the total-money node.
+     *
+     * @param {object} transaction Deposit journal with source account and category IDs and names.
+     * @param {string} currencyCode Currency used for the deposit flow, after any primary-currency conversion.
+     * @param {number} amount Deposit amount in the selected flow currency.
+     *
+     * @returns {void} Increments the two incoming flow totals and stores their display labels.
+     */
     parseDeposit(transaction, currencyCode, amount) {
         // console.log('Process as deposit');
         /*
@@ -405,6 +478,16 @@ export default class {
         this.processedData.amounts[flowKey].amount += amount;
     }
 
+    /**
+     * Build a Sankey node identifier, distinguishing flows by currency unless converted to primary currency.
+     *
+     * @param {string} type Entity represented by the node: category, account, or budget.
+     * @param {string|null} name Entity's display name, or null for the translated unknown label.
+     * @param {"in"|"out"} direction Incoming or outgoing flow for accounts and categories; unused for budgets.
+     * @param {string} code Flow currency code, omitted from the node identifier in primary-currency mode.
+     *
+     * @returns {string|undefined} Node identifier incorporating entity, direction where applicable, and currency when enabled; undefined for an unsupported type.
+     */
     getObjectName(type, name, direction, code) {
         if (true === this.convertToPrimary) {
             return this.getObjectNameWithoutCurrency(type, name, direction);
@@ -412,6 +495,15 @@ export default class {
         return this.getObjectNameWithCurrency(type, name, direction, code);
     }
 
+    /**
+     * Build a display label for a flow node in the current currency mode.
+     *
+     * @param {string} type Entity represented by the node: category, account, or budget.
+     * @param {string|null} name Entity name, or null for the translated unknown label.
+     * @param {string} code Flow currency code to append when primary-currency mode is off.
+     *
+     * @returns {string|undefined} Localized entity label, with a currency suffix when appropriate, or undefined for an unsupported type.
+     */
     getLabel(type, name, code) {
         if (true === this.convertToPrimary) {
             return this.getLabelWithoutCurrency(type, name);
@@ -419,6 +511,14 @@ export default class {
         return this.getLabelWithCurrency(type, name, code);
     }
 
+    /**
+     * Format an entity's display label without a currency suffix.
+     *
+     * @param {string} type Entity type selecting the category, account, or budget label format.
+     * @param {string|null} name Entity name, or null to use the translated unknown label.
+     *
+     * @returns {string|undefined} Localized label without currency, or undefined for an unsupported type.
+     */
     getLabelWithoutCurrency(type, name) {
         if ("category" === type) {
             return null === name ? this.translations.unknown_category : this.translations.category + ' "' + name + '"';
@@ -431,6 +531,15 @@ export default class {
         }
         console.error('[a] Cannot handle: type:"' + type + '"');
     }
+    /**
+     * Format an entity's display label with its flow currency.
+     *
+     * @param {string} type Entity type selecting the category, account, or budget label format.
+     * @param {string|null} name Entity name, or null to use the translated unknown label.
+     * @param {string} code Currency code appended in parentheses.
+     *
+     * @returns {string|undefined} Localized label with the currency suffix, or undefined for an unsupported type.
+     */
     getLabelWithCurrency(type, name, code) {
         if ("category" === type) {
             return (
@@ -454,6 +563,15 @@ export default class {
         console.error('[b] Cannot handle: type:"' + type + '"');
     }
 
+    /**
+     * Build a Sankey node identifier that distinguishes incoming and outgoing flows but not currencies.
+     *
+     * @param {string} type Type of entity represented: category, account, or budget.
+     * @param {string|null} name Entity name, or null for the translated unknown label.
+     * @param {"in"|"out"} direction Incoming or outgoing flow for accounts and categories; ignored for budgets.
+     *
+     * @returns {string|undefined} Localized node identifier without currency, or undefined for an unsupported type.
+     */
     getObjectNameWithoutCurrency(type, name, direction) {
         if ("category" === type) {
             let catName =
@@ -476,6 +594,16 @@ export default class {
         console.error('[a] Cannot handle: type:"' + type + '", dir: "' + direction + '"');
     }
 
+    /**
+     * Build a currency-specific Sankey node identifier.
+     *
+     * @param {string} type Type of entity represented: category, account, or budget.
+     * @param {string|null} name Entity name, or null for the translated unknown label.
+     * @param {"in"|"out"} direction Incoming or outgoing flow for accounts and categories; ignored for budgets.
+     * @param {string} code Flow currency used to distinguish nodes for the same entity.
+     *
+     * @returns {string|undefined} Localized node identifier with currency and, for accounts or categories, direction; undefined for an unsupported type.
+     */
     getObjectNameWithCurrency(type, name, direction, code) {
         if ("category" === type) {
             let catName =
@@ -503,6 +631,13 @@ export default class {
         console.error('[b] Cannot handle: type:"' + type + '", dir: "' + direction + '"');
     }
 
+    /**
+     * Select a Sankey node color based on the content of its translated identifier.
+     *
+     * @param {string} key Node identifier such as a translated revenue account, budget, or total-money node.
+     *
+     * @returns {string} CSS color name for the first matching node classification, with red as the fallback.
+     */
     getColor(key) {
         if (key.includes(this.translations.revenue_account)) {
             return "forestgreen";
@@ -523,6 +658,13 @@ export default class {
         }
         return "red";
     }
+    /**
+     * Draw the Sankey chart on its configured canvas, or update its existing dataset.
+     *
+     * @param {object} options Chart.js Sankey configuration with flow data in options.data.datasets.
+     *
+     * @returns {void} Stores a new Chart instance or updates the existing chart in place without returning it.
+     */
     drawChart(options) {
         if (null !== this.chart) {
             this.chart.data.datasets = options.data.datasets;

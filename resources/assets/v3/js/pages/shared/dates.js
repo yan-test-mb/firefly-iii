@@ -23,6 +23,11 @@ import formatDate from "../../util/format-date.js";
 import i18next from "i18next";
 import { addPeriod, subtractPeriod } from "../../support/get-viewrange.js";
 
+/**
+ * Create the shared date-range selector state for pages with reporting periods.
+ *
+ * @returns {object} Alpine component with current and default ranges, date navigation helpers, and form submission handlers.
+ */
 export default () => ({
     range: {
         start: null,

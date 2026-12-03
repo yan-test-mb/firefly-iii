@@ -18,6 +18,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Format an amount as currency with the page locale and digit grouping.
+ *
+ * @param {number|string|null} amount Amount in major currency units; a numeric string is accepted and null is treated as missing.
+ * @param {string} currencyCode Three-letter ISO 4217 code used to select the currency symbol and fraction digits.
+ *
+ * @returns {string} Localized currency text, or an empty string if the amount fails numeric validation or the code is not a three-character string.
+ */
 export default function (amount, currencyCode) {
     if ((typeof amount !== "number" && typeof amount !== "string") || isNaN(amount)) {
         if (null !== amount) {

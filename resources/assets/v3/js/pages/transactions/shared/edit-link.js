@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Enter edit mode for one transaction-link row.
+ *
+ * @param {Event} e Edit-control event whose currentTarget data attributes identify the split index and link row index.
+ *
+ * @returns {void} Sets the matching form row's editMode flag.
+ */
 export function editLink(e) {
     let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
     let index = parseInt(e.currentTarget.dataset.index);

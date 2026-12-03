@@ -21,6 +21,11 @@
 import i18next from "i18next";
 import Tags from "bootstrap5-tags";
 
+/**
+ * Finish a transaction submission only after the group, attachments, and links are stored.
+ *
+ * @returns {void} Either shows success in place, optionally resetting the form, or redirects to the originating page or transaction details.
+ */
 export function showMessageOrRedirectUser() {
     if (false === this.formStates.storedGroup) {
         console.warn("The transaction group is not yet stored, return and do nothing.");

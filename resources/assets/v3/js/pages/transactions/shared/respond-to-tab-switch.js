@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Recompute the Leaflet map size when its split tab becomes visible.
+ *
+ * @param {Event} event Bootstrap shown.bs.tab event whose tab button has the split position in data-index.
+ *
+ * @returns {void} Invalidates the size of the split's map if it has already been created.
+ */
 export function respondToTabSwitch(event) {
     // event.target // newly activated tab
     // event.relatedTarget // previous active tab

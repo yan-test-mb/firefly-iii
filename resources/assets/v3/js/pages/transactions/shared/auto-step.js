@@ -24,6 +24,11 @@
 import { loadLinkTypes } from "./load-link-types.js";
 import i18next from "i18next";
 
+/**
+ * Advance link setup as the form and transaction data become ready.
+ *
+ * @returns {void} Starts any needed link-type and journal-link loads without returning their promises.
+ */
 export function autoStep() {
     // check if custom field "links" is enabled and if so, load the link types and save them in formData.
     if (

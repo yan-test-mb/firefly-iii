@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Delete a split and its links from the form, then return to the first split tab.
+ *
+ * @param {number} index Zero-based position of the split and parallel link list to remove.
+ *
+ * @returns {void} Mutates the split and link arrays and recomputes the transaction total.
+ */
 export function removeSplit(index) {
     this.entries.splice(index, 1);
     this.links.splice(index, 1);

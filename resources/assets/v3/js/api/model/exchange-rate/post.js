@@ -21,6 +21,13 @@
 import { api } from "../../../boot/axios";
 
 export default class Post {
+    /**
+     * Store a dated rate for converting between two currencies.
+     *
+     * @param {object} submission Exchange-rate payload with the source and target currency codes, date, and conversion rate.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the stored exchange-rate resource.
+     */
     post(submission) {
         let url = "/api/v1/exchange-rates";
         return api.post(url, submission);

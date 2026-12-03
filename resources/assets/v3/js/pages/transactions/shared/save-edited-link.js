@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Apply the selected relationship type and direction to an existing form link row.
+ *
+ * @param {Event} e Save-control event identifying the split and row and locating the adjacent link-type selector.
+ *
+ * @returns {void} Updates the row label and leaves edit mode if the selected link type exists.
+ */
 export function saveEditedLink(e) {
     let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
     let index = parseInt(e.currentTarget.dataset.index);

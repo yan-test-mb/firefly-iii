@@ -18,6 +18,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Wire Bootstrap tab changes to the form's tab-switch handler.
+ *
+ * @returns {void} Registers listeners on the tab buttons instead of returning them.
+ */
 export function addTabListener() {
     // on switch tab (to re-render map if necessary).
     const tabEl = document.querySelectorAll('button[data-bs-toggle="tab"]');

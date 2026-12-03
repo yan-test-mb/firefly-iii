@@ -60,6 +60,18 @@ let defaultChartOptions = {
     },
 };
 
+/**
+ * Fetch and render a line or stacked-column chart with multiple currency series.
+ *
+ * @param {string} type Chart mode: line or stacked-column; other values are logged and ignored.
+ * @param {string} url API URL for the chart series.
+ * @param {string} holder DOM ID of the canvas that receives the chart.
+ * @param {boolean} anonymous Whether to mask displayed monetary values as zero.
+ * @param {boolean} drawTodayMarker Whether to annotate today's point when it exists in a line series.
+ * @param {boolean} colorData Whether to apply colors to the datasets before rendering.
+ *
+ * @returns {void} Starts the fetch and draws into the canvas asynchronously without returning a chart or promise.
+ */
 export function drawMultiCurrencyChart(type, url, holder, anonymous, drawTodayMarker, colorData) {
     if ("line" === type) {
         drawMultiCurrencyLineChart(url, holder, anonymous, drawTodayMarker, colorData);
@@ -73,6 +85,16 @@ export function drawMultiCurrencyChart(type, url, holder, anonymous, drawTodayMa
     console.error('Cannot draw a "' + type + '" chart yet :(');
 }
 
+/**
+ * Fetch and render a line chart whose series use one currency.
+ *
+ * @param {string} type Chart mode; only line is handled.
+ * @param {string} url API URL returning the chart data and its currency metadata.
+ * @param {string} holder DOM ID of the canvas that receives the chart.
+ * @param {boolean} anonymous Whether to show zero instead of the real amounts on the axis and tooltips.
+ *
+ * @returns {void} Starts rendering asynchronously without returning the chart or fetch promise.
+ */
 export function drawSingleCurrencyChart(type, url, holder, anonymous) {
     if ("line" === type) {
         drawSingleCurrencyLineChart(url, holder, anonymous);

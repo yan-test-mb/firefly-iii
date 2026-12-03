@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Reverse the inward or outward direction of a transaction link in the form.
+ *
+ * @param {Event} e Direction-control event whose currentTarget data attributes identify the split and link row.
+ *
+ * @returns {void} Updates the row's direction and label in place if its link type exists.
+ */
 export function switchLink(e) {
     let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);
     let index = parseInt(e.currentTarget.dataset.index);

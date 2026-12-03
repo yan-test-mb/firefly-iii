@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Stage a relationship to a journal selected in the split's link dialog.
+ *
+ * @param {Event} e Add-control event whose currentTarget.dataset.index identifies the split and its picker fields.
+ *
+ * @returns {void} Appends an unsaved link and clears the search inputs if the type and selected journal are present.
+ */
 export function saveNewLink(e) {
     let index = parseInt(e.currentTarget.dataset.index);
 

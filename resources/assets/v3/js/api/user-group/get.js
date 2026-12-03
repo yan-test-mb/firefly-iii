@@ -21,9 +21,24 @@
 import { api } from "../../boot/axios";
 
 export default class Get {
+    /**
+     * Request a page of financial administrations accessible to the current user.
+     *
+     * @param {object} [params] Pagination options for listing user groups.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with a page of user-group resources and pagination metadata.
+     */
     list(params) {
         return api.get("/api/v1/user-groups", { params: params });
     }
+    /**
+     * Fetch the details of one financial administration.
+     *
+     * @param {number|string} id ID of the user group that represents the administration.
+     * @param {object} [params] Query options forwarded to the group detail endpoint.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the requested user-group resource.
+     */
     get(id, params) {
         return api.get("/api/v1/user-groups/" + parseInt(id), {
             params: params,

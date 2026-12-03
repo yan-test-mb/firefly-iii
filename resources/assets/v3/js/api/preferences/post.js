@@ -21,6 +21,14 @@
 import { api } from "../../boot/axios";
 
 export default class Post {
+    /**
+     * Persist a setting for the current user under a preference key.
+     *
+     * @param {string} name Preference key to create or overwrite.
+     * @param {*} value Value sent as the preference data; its shape depends on the setting.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the stored preference resource with its name and data.
+     */
     post(name, value) {
         let url = "/api/v1/preferences";
         return api.post(url, { name: name, data: value });

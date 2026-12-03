@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Submit the form on Enter from the category input if its suggestions are closed.
+ *
+ * @param {KeyboardEvent} e Key release from the category input; its next sibling is checked for an open suggestion list.
+ *
+ * @returns {void} Calls the form's save handler only when the Enter and menu checks pass.
+ */
 export function keyUpFromCategory(e) {
     let target = null === e.currentTarget ? null : e.currentTarget.nextSibling;
     if ("Enter" === e.key && "UL" === target.nodeName && !target.classList.contains("show")) {

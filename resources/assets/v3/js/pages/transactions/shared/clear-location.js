@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Remove the coordinates, zoom level, and visible location marker from a split.
+ *
+ * @param {Event} e Clear-control event whose currentTarget.dataset.index identifies the split.
+ *
+ * @returns {void} Updates the form entry and removes its marker layer if one exists.
+ */
 export function clearLocation(e) {
     let index = parseInt(e.currentTarget.dataset.index);
     this.entries[index].hasLocation = false;

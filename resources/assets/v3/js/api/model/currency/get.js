@@ -29,6 +29,13 @@ export default class Get {
     list(params) {
         return api.get("/api/v1/currencies", { params: params });
     }
+    /**
+     * Fetch the currency record for a specific currency code.
+     *
+     * @param {string} code Currency code used in the API path, such as EUR.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the matching currency resource.
+     */
     get(code) {
         return api.get("/api/v1/currencies/" + code);
     }

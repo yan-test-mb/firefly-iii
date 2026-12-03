@@ -21,6 +21,13 @@
 import { api } from "../../../boot/axios";
 
 export default class Delete {
+    /**
+     * Delete a transaction group and its splits.
+     *
+     * @param {number|string} id Transaction group ID rather than an individual journal ID.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Empty HTTP 204 Axios response acknowledging deletion.
+     */
     delete(id) {
         let url = "/api/v1/transactions/" + parseInt(id);
         return api.delete(url);

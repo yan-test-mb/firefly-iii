@@ -21,6 +21,15 @@
 import { api } from "../../../boot/axios";
 
 export default class Get {
+    /**
+     * Fetch the stored exchange rates for a direction-specific currency pair.
+     *
+     * @param {string} from Base currency code, whose units are converted.
+     * @param {string} to Quote currency code, into which units are converted.
+     * @param {object} [params] Pagination query options, including page and limit.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with a page of rates for the currency pair and pagination metadata.
+     */
     get(from, to, params) {
         return api.get("/api/v1/exchange-rates/" + from + "/" + to, {
             params: params,

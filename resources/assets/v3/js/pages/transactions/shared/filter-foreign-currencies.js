@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Restrict the available foreign amount currency and set it on every split.
+ *
+ * @param {string} code Currency code to match against enabled currencies and assign to the splits.
+ *
+ * @returns {void} Replaces the foreign currency choices and, when matched, enables foreign amounts only if the code differs from the source account's currency.
+ */
 export default function filterForeignCurrencies(code) {
     // console.log('filterForeignCurrencies("' + code + '")');
     // console.log("Source currency code is ", this.entries[0].source_account.currency_code);

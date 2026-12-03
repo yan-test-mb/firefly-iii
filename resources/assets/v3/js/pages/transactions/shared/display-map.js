@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Show a split map only when location fields are enabled, loading defaults if needed.
+ *
+ * @param {number|string} index Zero-based split position used to find its entry and map element.
+ *
+ * @returns {void} Renders the map immediately or after fetching defaults; does not expose the fetch promise.
+ */
 export function displayMap(index) {
     index = parseInt(index);
     // show location?

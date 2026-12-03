@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Enable mouse and touch reordering for rows with drag handles.
+ *
+ * @param {HTMLTableSectionElement|null} tbody Table body whose rows can be reordered, or null to skip registration.
+ *
+ * @returns {void} Installs listeners that dispatch the reordered row IDs and positions on drag completion.
+ */
 export function addDrag(tbody) {
     // TODO needs query selector ALL.
     // const tbody = document.querySelector(".sortable tbody");

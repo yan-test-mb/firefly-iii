@@ -18,6 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Record a map's new zoom level in the associated split.
+ *
+ * @param {import("leaflet").LeafletEvent} event Leaflet zoom event whose map container's data-index identifies the split.
+ *
+ * @returns {void} Writes the map's current zoom level into the form entry.
+ */
 export function onMapZoom(event) {
     let index = parseInt(event.target._container.dataset.index);
     this.entries[index].zoom_level = this.maps[index].getZoom();

@@ -21,6 +21,15 @@
 import { api } from "../../boot/axios.js";
 
 export default class Summary {
+    /**
+     * Request the dashboard summary figures for a reporting period.
+     *
+     * @param {string} start Beginning of the reporting period in YYYY-MM-DD format.
+     * @param {string} end End of the reporting period in YYYY-MM-DD format.
+     * @param {string|null} code Currency code to filter by, or null to omit the filter.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with keyed summary entries including balances and subscription figures with monetary values and currency codes.
+     */
     get(start, end, code) {
         return api.get("/api/v1/summary/basic", {
             params: { start: start, end: end, code: code },

@@ -21,6 +21,13 @@
 import Get from "../../../api/model/budget/get.js";
 import i18next from "i18next";
 
+/**
+ * Load budget options for the transaction form.
+ *
+ * @param {boolean} includeInactive Whether to retain inactive budgets and suffix their labels with the translated inactive marker.
+ *
+ * @returns {Promise<object[]>} Resolves to budget options with IDs, names, and active flags, preceded by the ID-zero no-budget option.
+ */
 export function loadBudgets(includeInactive) {
     let params = {
         page: 1,

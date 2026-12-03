@@ -82,6 +82,13 @@ function dragEnd(event) {
     document.dispatchEvent(moveEvent);
 }
 
+/**
+ * Initialize the standalone location map for the first split if its container exists.
+ *
+ * @param {number} index Zero-based split position; positions after zero are ignored.
+ *
+ * @returns {void} Registers a map and its click and zoom listeners if the slot is empty.
+ */
 export function addLocation(index) {
     if (index > 0) {
         console.warn("Corwardly refuse to add a map on split #" + (index + 1));

@@ -26,6 +26,13 @@ export default class Get {
     get(id) {
         return api.get(`/api/v1/accounts/${id}`);
     }
+    /**
+     * Request a page of accounts, optionally restricted by account type.
+     *
+     * @param {object} [params] Pagination, account type, and balance date query options.
+     *
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with a page of matching account resources and pagination metadata.
+     */
     list(params) {
         return api.get("/api/v1/accounts", { params: params });
     }

@@ -18,6 +18,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Choose destination account types for autocomplete based on the transaction and source.
+ *
+ * @param {string} transactionType Transaction kind such as withdrawal, deposit, or transfer; matched case-insensitively.
+ * @param {string} sourceType Display label of the source account type, such as Asset account or Loan.
+ *
+ * @returns {string[]} Allowed destination type labels: asset and liability types for deposits, also including Expense account for other transaction types.
+ */
 export default function getExpectedAccountTypes(transactionType, sourceType) {
     transactionType = transactionType.toLowerCase();
     // console.log(
