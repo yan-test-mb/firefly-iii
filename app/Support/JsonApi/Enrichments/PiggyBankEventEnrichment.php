@@ -50,12 +50,23 @@ final class PiggyBankEventEnrichment implements EnrichmentInterface
     // private bool       $convertToPrimary  = false;
     // private TransactionCurrency $primaryCurrency;
 
+    /**
+     * Create a new PiggyBankEventEnrichment instance.
+     *
+     */
     public function __construct()
     {
         // $this->convertToPrimary = Amount::convertToPrimary();
         // $this->primaryCurrency  = Amount::getPrimaryCurrency();
     }
 
+    /**
+     * Enrich.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -66,6 +77,13 @@ final class PiggyBankEventEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Enrich single.
+     *
+     * @param array|Model $model Model.
+     *
+     * @return array|Model The resulting array|Model.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -76,12 +94,26 @@ final class PiggyBankEventEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
         $this->setUserGroup($user->userGroup);
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void {}
 

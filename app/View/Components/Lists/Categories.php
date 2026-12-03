@@ -35,6 +35,8 @@ final class Categories extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param LengthAwarePaginator $categories Categories.
      */
     public function __construct(LengthAwarePaginator $categories)
     {
@@ -43,6 +45,8 @@ final class Categories extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

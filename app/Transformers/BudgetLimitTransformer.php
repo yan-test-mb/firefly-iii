@@ -42,6 +42,10 @@ final class BudgetLimitTransformer extends AbstractTransformer
     protected bool $convertToPrimary;
     protected TransactionCurrency $primaryCurrency;
 
+    /**
+     * Create a new BudgetLimitTransformer instance.
+     *
+     */
     public function __construct()
     {
         $this->primaryCurrency  = Amount::getPrimaryCurrency();
@@ -50,6 +54,10 @@ final class BudgetLimitTransformer extends AbstractTransformer
 
     /**
      * Include Budget
+     *
+     * @param BudgetLimit $limit Limit.
+     *
+     * @return Item The resulting Item.
      */
     public function includeBudget(BudgetLimit $limit): Item
     {
@@ -66,6 +74,10 @@ final class BudgetLimitTransformer extends AbstractTransformer
 
     /**
      * Transform the note.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return array The resulting array.
      */
     public function transform(BudgetLimit $budgetLimit): array
     {

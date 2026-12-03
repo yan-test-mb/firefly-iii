@@ -34,6 +34,11 @@ use Illuminate\Database\Seeder;
  */
 final class ExchangeRateSeeder extends Seeder
 {
+    /**
+     * Run.
+     *
+     * @return void Nothing is returned.
+     */
     public function run(): void
     {
         $count = User::count();

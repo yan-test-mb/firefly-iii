@@ -87,6 +87,11 @@ final class ActionExpression
     private readonly bool $isExpression;
     private readonly ?SyntaxError $validationError;
 
+    /**
+     * Create a new ActionExpression instance.
+     *
+     * @param string $expr Expr.
+     */
     public function __construct(
         private readonly string $expr
     ) {
@@ -96,6 +101,13 @@ final class ActionExpression
         $this->validationError    = $this->validate();
     }
 
+    /**
+     * Evaluate.
+     *
+     * @param array $journal Journal.
+     *
+     * @return string The resulting string.
+     */
     public function evaluate(array $journal): string
     {
         if (!$this->isExpression) {
@@ -105,11 +117,21 @@ final class ActionExpression
         return $this->evaluateExpression(substr($this->expr, 1), $journal);
     }
 
+    /**
+     * Get validation error.
+     *
+     * @return SyntaxError|null The validation error, or null when there is none.
+     */
     public function getValidationError(): ?SyntaxError
     {
         return $this->validationError;
     }
 
+    /**
+     * Is valid.
+     *
+     * @return bool True if "is valid" applies, false otherwise.
+     */
     public function isValid(): bool
     {
         return !$this->validationError instanceof SyntaxError;

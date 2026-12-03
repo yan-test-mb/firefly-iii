@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class JournalDestroyService
 {
+    /**
+     * Destroy.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(TransactionJournal $journal): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

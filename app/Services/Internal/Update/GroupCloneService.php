@@ -45,6 +45,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class GroupCloneService
 {
+    /**
+     * Clone group.
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return TransactionGroup The resulting TransactionGroup.
+     */
     public function cloneGroup(TransactionGroup $group): TransactionGroup
     {
         $newGroup = $group->replicate();

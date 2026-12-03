@@ -33,6 +33,10 @@ final class WebhookTransformer extends AbstractTransformer
 {
     /**
      * Transform webhook.
+     *
+     * @param Webhook $webhook Webhook.
+     *
+     * @return array The resulting array.
      */
     public function transform(Webhook $webhook): array
     {

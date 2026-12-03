@@ -47,6 +47,11 @@ final class PiggyBankControllerTest extends TestCase
      */
     use RefreshDatabase;
 
+    /**
+     * Test given an unauthenticated request when calling the budgets endpoint then returns401 http code.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAnUnauthenticatedRequestWhenCallingTheBudgetsEndpointThenReturns401HttpCode(): void
     {
         // test API
@@ -56,6 +61,11 @@ final class PiggyBankControllerTest extends TestCase
         $response->assertContent('{"message":"Unauthenticated.","exception":"AuthenticationException"}');
     }
 
+    /**
+     * Test given authenticated request when calling the budgets endpoint then returns200 http code.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBudgetsEndpointThenReturns200HttpCode(): void
     {
         // act as a user
@@ -67,6 +77,11 @@ final class PiggyBankControllerTest extends TestCase
         $response->assertHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Test given authenticated request when calling the budgets endpoint then returns budgets.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBudgetsEndpointThenReturnsBudgets(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -81,6 +96,11 @@ final class PiggyBankControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name']]);
     }
 
+    /**
+     * Test given authenticated request when calling the budgets endpoint with query then returns budgets that match query.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBudgetsEndpointWithQueryThenReturnsBudgetsThatMatchQuery(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -96,6 +116,11 @@ final class PiggyBankControllerTest extends TestCase
         $response->assertJsonMissing(['name' => 'Piggy bank 2']);
     }
 
+    /**
+     * Test given authenticated request when calling the budgets endpoint with query then returns budgets with limit.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheBudgetsEndpointWithQueryThenReturnsBudgetsWithLimit(): void
     {
         $user     = $this->createAuthenticatedUser();

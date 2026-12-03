@@ -48,6 +48,12 @@ trait TransactionValidation
      * Validates the given account information. Switches on given transaction type.
      *
      * Inclusion of user and/or group is optional.
+     *
+     * @param Validator $validator Validator.
+     * @param User|null $user User.
+     * @param UserGroup|null $userGroup User group.
+     *
+     * @return void Nothing is returned.
      */
     public function validateAccountInformation(Validator $validator, ?User $user = null, ?UserGroup $userGroup = null): void
     {
@@ -79,6 +85,11 @@ trait TransactionValidation
      * Validates the given account information. Switches on given transaction type.
      *
      * @throws FireflyException
+     *
+     * @param Validator $validator Validator.
+     * @param TransactionGroup $transactionGroup Transaction group.
+     *
+     * @return void Nothing is returned.
      */
     public function validateAccountInformationUpdate(Validator $validator, TransactionGroup $transactionGroup): void
     {
@@ -105,6 +116,10 @@ trait TransactionValidation
 
     /**
      * Adds an error to the validator when there are no transactions in the array of data.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function validateOneRecurrenceTransaction(Validator $validator): void
     {
@@ -119,6 +134,10 @@ trait TransactionValidation
 
     /**
      * Adds an error to the validator when there are no transactions in the array of data.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function validateOneTransaction(Validator $validator): void
     {
@@ -139,6 +158,13 @@ trait TransactionValidation
         Log::debug('Added NO errors.');
     }
 
+    /**
+     * Validate transaction array.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function validateTransactionArray(Validator $validator): void
     {
         if ($validator->errors()->count() > 0) {
@@ -157,6 +183,10 @@ trait TransactionValidation
 
     /**
      * All types of splits must be equal.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function validateTransactionTypes(Validator $validator): void
     {
@@ -184,6 +214,10 @@ trait TransactionValidation
 
     /**
      * All types of splits must be equal.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function validateTransactionTypesForUpdate(Validator $validator): void
     {

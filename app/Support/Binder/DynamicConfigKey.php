@@ -50,6 +50,11 @@ final class DynamicConfigKey
      * @throws NotFoundHttpException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $value Value.
+     * @param Route $route Route.
+     *
+     * @return string The resulting string.
      */
     public static function routeBinder(string $value, Route $route): string
     {

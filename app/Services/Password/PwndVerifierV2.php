@@ -37,6 +37,8 @@ final class PwndVerifierV2 implements Verifier
 {
     /**
      * Verify the given password against (some) service.
+     *
+     * @return mixed The result of this call.
      */
     #[Override]
     public function validPassword(#[SensitiveParameter] string $password): bool

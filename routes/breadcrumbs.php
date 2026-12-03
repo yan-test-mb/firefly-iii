@@ -49,6 +49,10 @@ use Illuminate\Support\Arr;
 if (!function_exists('limitStringLength')) {
     /**
      * Cuts away the middle of a string when it's very long.
+     *
+     * @param string $string String.
+     *
+     * @return string The resulting string.
      */
     function limitStringLength(string $string): string
     {

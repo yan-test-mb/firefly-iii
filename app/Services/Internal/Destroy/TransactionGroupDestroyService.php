@@ -36,6 +36,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class TransactionGroupDestroyService
 {
+    /**
+     * Destroy.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(TransactionGroup $transactionGroup): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

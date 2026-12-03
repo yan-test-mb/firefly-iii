@@ -47,6 +47,13 @@ final class Amount
      * int $signPosn = $localeconv['n_sign_posn']
      * string $sign = $localeconv['negative_sign']
      * bool $csPrecedes = $localeconv['n_cs_precedes'].
+     *
+     * @param bool $sepBySpace Sep by space.
+     * @param int $signPosn Sign posn.
+     * @param string $sign Sign.
+     * @param bool $csPrecedes Cs precedes.
+     *
+     * @return string The amount js config.
      */
     public static function getAmountJsConfig(bool $sepBySpace, int $signPosn, string $sign, bool $csPrecedes): string
     {
@@ -112,6 +119,13 @@ final class Amount
         return $posA.$posD.'%v'.$space.$posB.'%s'.$posC.$posE;
     }
 
+    /**
+     * Convert to primary.
+     *
+     * @param User|null $user User.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function convertToPrimary(?User $user = null): bool
     {
         $instance = PreferencesSingleton::getInstance();
@@ -147,12 +161,27 @@ final class Amount
      * as a currency, given two things: the currency required and the current locale.
      *
      * @throws FireflyException
+     *
+     * @param TransactionCurrency $format Format.
+     * @param string $amount Amount.
+     * @param bool|null $coloured Coloured.
+     *
+     * @return string The anything.
      */
     public function formatAnything(TransactionCurrency $format, string $amount, ?bool $coloured = null): string
     {
         return $this->formatFlat($format->symbol, $format->decimal_places, $amount, $coloured);
     }
 
+    /**
+     * Format by currency ID.
+     *
+     * @param int $currencyId Currency ID.
+     * @param string $amount Amount.
+     * @param bool|null $coloured Coloured.
+     *
+     * @return string The string by currency ID.
+     */
     public function formatByCurrencyId(int $currencyId, string $amount, ?bool $coloured = null): string
     {
         $format = $this->getTransactionCurrencyById($currencyId);
@@ -165,6 +194,13 @@ final class Amount
      * as a currency, given two things: the currency required and the current locale.
      *
      * @throws FireflyException
+     *
+     * @param string $symbol Symbol.
+     * @param int $decimalPlaces Decimal places.
+     * @param string $amount Amount.
+     * @param bool|null $coloured Coloured.
+     *
+     * @return string The flat.
      */
     public function formatFlat(string $symbol, int $decimalPlaces, string $amount, ?bool $coloured = null): string
     {
@@ -193,6 +229,11 @@ final class Amount
         return $result;
     }
 
+    /**
+     * Get all currencies.
+     *
+     * @return Collection The Collection all currencies.
+     */
     public function getAllCurrencies(): Collection
     {
         return TransactionCurrency::query()->orderBy('code', 'ASC')->get();
@@ -201,6 +242,10 @@ final class Amount
     /**
      * Experimental function to see if we can quickly and quietly get the amount from a journal.
      * This depends on the user's default currency and the wish to have it converted.
+     *
+     * @param array $journal Journal.
+     *
+     * @return string The amount from journal.
      */
     public function getAmountFromJournal(array $journal): string
     {
@@ -222,6 +267,11 @@ final class Amount
     /**
      * Experimental function to see if we can quickly and quietly get the amount from a journal.
      * This depends on the user's default currency and the wish to have it converted.
+     *
+     * @param TransactionJournal $journal Journal.
+     * @param bool $forceNormalAmount Force normal amount.
+     *
+     * @return string The amount from journal object.
      */
     public function getAmountFromJournalObject(TransactionJournal $journal, bool $forceNormalAmount = false): string
     {
@@ -249,6 +299,11 @@ final class Amount
         return $amount;
     }
 
+    /**
+     * Get currencies.
+     *
+     * @return Collection The currencies.
+     */
     public function getCurrencies(): Collection
     {
         /** @var User $user */
@@ -257,6 +312,13 @@ final class Amount
         return $user->currencies()->orderBy('code', 'ASC')->get();
     }
 
+    /**
+     * Get currency from journal.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return TransactionCurrency The currency from journal.
+     */
     public function getCurrencyFromJournal(TransactionJournal $journal): TransactionCurrency
     {
         /** @var null|Transaction $first */
@@ -275,6 +337,8 @@ final class Amount
      * Used only in one place.
      *
      * @throws FireflyException
+     *
+     * @return array The js config.
      */
     public function getJsConfig(): array
     {
@@ -289,6 +353,11 @@ final class Amount
         ];
     }
 
+    /**
+     * Get primary currency.
+     *
+     * @return TransactionCurrency The primary currency.
+     */
     public function getPrimaryCurrency(): TransactionCurrency
     {
         if (auth()->check()) {
@@ -302,6 +371,13 @@ final class Amount
         return $this->getSystemCurrency();
     }
 
+    /**
+     * Get primary currency by user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return TransactionCurrency The primary currency by user group.
+     */
     public function getPrimaryCurrencyByUserGroup(UserGroup $userGroup): TransactionCurrency
     {
         $cache   = new CacheProperties();
@@ -325,6 +401,11 @@ final class Amount
         return $primary;
     }
 
+    /**
+     * Get system currency.
+     *
+     * @return TransactionCurrency The system currency.
+     */
     public function getSystemCurrency(): TransactionCurrency
     {
         $res = TransactionCurrency::query()->whereNull('deleted_at')->where('code', 'EUR')->first();
@@ -335,6 +416,13 @@ final class Amount
         return $res;
     }
 
+    /**
+     * Get transaction currency by code.
+     *
+     * @param string $code Code.
+     *
+     * @return TransactionCurrency The transaction currency by code.
+     */
     public function getTransactionCurrencyByCode(string $code): TransactionCurrency
     {
         $instance = PreferencesSingleton::getInstance();
@@ -357,6 +445,13 @@ final class Amount
         return $currency;
     }
 
+    /**
+     * Get transaction currency by ID.
+     *
+     * @param int $currencyId Currency ID.
+     *
+     * @return TransactionCurrency The transaction currency by ID.
+     */
     public function getTransactionCurrencyById(int $currencyId): TransactionCurrency
     {
         if (0 === $currencyId) {

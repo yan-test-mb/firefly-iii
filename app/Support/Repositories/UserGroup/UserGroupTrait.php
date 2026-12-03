@@ -40,6 +40,13 @@ trait UserGroupTrait
     protected ?User      $user      = null;
     protected ?UserGroup $userGroup = null;
 
+    /**
+     * Check user group access.
+     *
+     * @param UserRoleEnum $role Role.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function checkUserGroupAccess(UserRoleEnum $role): bool
     {
         $result = $this->user->hasRoleInGroupOrOwner($this->userGroup, $role);
@@ -53,11 +60,21 @@ trait UserGroupTrait
         return false;
     }
 
+    /**
+     * Get user.
+     *
+     * @return User|null The user, or null when there is none.
+     */
     public function getUser(): ?User
     {
         return $this->user;
     }
 
+    /**
+     * Get user group.
+     *
+     * @return UserGroup|null The user group, or null when there is none.
+     */
     public function getUserGroup(): ?UserGroup
     {
         return $this->userGroup;
@@ -65,6 +82,10 @@ trait UserGroupTrait
 
     /**
      * @throws FireflyException
+     *
+     * @param Authenticatable|User|null $user User.
+     *
+     * @return void Nothing is returned.
      */
     public function setUser(Authenticatable|User|null $user): void
     {
@@ -84,6 +105,10 @@ trait UserGroupTrait
 
     /**
      * TODO This method does not check if the user has access to this particular user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
      */
     public function setUserGroup(UserGroup $userGroup): void
     {
@@ -95,6 +120,10 @@ trait UserGroupTrait
 
     /**
      * @throws FireflyException
+     *
+     * @param int $userGroupId User group ID.
+     *
+     * @return void Nothing is returned.
      */
     public function setUserGroupById(int $userGroupId): void
     {

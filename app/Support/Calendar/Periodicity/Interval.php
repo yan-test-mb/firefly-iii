@@ -31,6 +31,13 @@ abstract class Interval implements Interspacable
 {
     public const int INTERVAL = 1;
 
+    /**
+     * Skip.
+     *
+     * @param int $skip Skip.
+     *
+     * @return int The resulting int.
+     */
     final public function skip(int $skip): int
     {
         return static::INTERVAL * $skip;

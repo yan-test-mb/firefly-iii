@@ -36,6 +36,10 @@ final class Flash extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param bool $invalidMonetaryLocale Invalid monetary locale.
+     * @param string $upgradeSecurityMessage Upgrade security message.
+     * @param string $upgradeSecurityLevel Upgrade security level.
      */
     public function __construct(bool $invalidMonetaryLocale, string $upgradeSecurityMessage, string $upgradeSecurityLevel)
     {
@@ -46,6 +50,8 @@ final class Flash extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

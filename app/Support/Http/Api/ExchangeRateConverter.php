@@ -48,6 +48,10 @@ final class ExchangeRateConverter
 
     private UserGroup $userGroup;
 
+    /**
+     * Create a new ExchangeRateConverter instance.
+     *
+     */
     public function __construct()
     {
         if (auth()->check()) {
@@ -57,6 +61,13 @@ final class ExchangeRateConverter
 
     /**
      * @throws FireflyException
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     * @param Carbon $date Date.
+     * @param string $amount Amount.
+     *
+     * @return string The resulting string.
      */
     public function convert(TransactionCurrency $from, TransactionCurrency $to, Carbon $date, string $amount): string
     {
@@ -70,6 +81,11 @@ final class ExchangeRateConverter
         return Steam::bcround(bcmul($amount, $rate), $to->decimal_places);
     }
 
+    /**
+     * Enabled.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function enabled(): bool
     {
         return false !== AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data || $this->ignoreSettings;
@@ -77,6 +93,12 @@ final class ExchangeRateConverter
 
     /**
      * @throws FireflyException
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     * @param Carbon $date Date.
+     *
+     * @return string The currency rate.
      */
     public function getCurrencyRate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): string
     {
@@ -95,16 +117,35 @@ final class ExchangeRateConverter
         return '0' === $rate ? '1' : $rate;
     }
 
+    /**
+     * Set ignore settings.
+     *
+     * @param bool $ignoreSettings Ignore settings.
+     *
+     * @return void Nothing is returned.
+     */
     public function setIgnoreSettings(bool $ignoreSettings): void
     {
         $this->ignoreSettings = $ignoreSettings;
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;
     }
 
+    /**
+     * Summarize.
+     *
+     * @return void Nothing is returned.
+     */
     public function summarize(): void
     {
         if (false === $this->enabled()) {

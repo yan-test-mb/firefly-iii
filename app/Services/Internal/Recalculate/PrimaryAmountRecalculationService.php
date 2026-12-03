@@ -55,11 +55,20 @@ final class PrimaryAmountRecalculationService
 {
     private Carbon $date;
 
+    /**
+     * Create a new PrimaryAmountRecalculationService instance.
+     *
+     */
     public function __construct()
     {
         $this->date = Carbon::createFromDate(1970, 1, 1);
     }
 
+    /**
+     * Recalculate.
+     *
+     * @return void Nothing is returned.
+     */
     public function recalculate(): void
     {
         if (false === AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data) {
@@ -81,6 +90,13 @@ final class PrimaryAmountRecalculationService
         }
     }
 
+    /**
+     * Recalculate for group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function recalculateForGroup(UserGroup $userGroup): void
     {
         Log::debug(sprintf('Now recalculating primary amounts for user group #%d', $userGroup->id));
@@ -96,6 +112,14 @@ final class PrimaryAmountRecalculationService
         $this->calculateTransactions($userGroup, $currency);
     }
 
+    /**
+     * Recalculate for group and currency.
+     *
+     * @param UserGroup $userGroup User group.
+     * @param TransactionCurrency $limitCurrency Limit currency.
+     *
+     * @return void Nothing is returned.
+     */
     public function recalculateForGroupAndCurrency(UserGroup $userGroup, TransactionCurrency $limitCurrency): void
     {
         // do a check with the group's currency so we can skip some stuff.
@@ -114,6 +138,13 @@ final class PrimaryAmountRecalculationService
         $this->calculateTransactionsForCurrency($userGroup, $currency, $limitCurrency);
     }
 
+    /**
+     * Set date.
+     *
+     * @param Carbon|null $date Date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDate(?Carbon $date): void
     {
         $this->date = $date;

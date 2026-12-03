@@ -42,6 +42,10 @@ final class SafeDecrypter
 {
     /**
      * @throws DecryptException
+     *
+     * @param mixed $payload Payload.
+     *
+     * @return mixed The resulting mixed.
      */
     public static function decrypt(mixed $payload): mixed
     {
@@ -67,6 +71,10 @@ final class SafeDecrypter
 
     /**
      * @throws DecryptException
+     *
+     * @param mixed $payload Payload.
+     *
+     * @return string The resulting string.
      */
     public static function decryptString(mixed $payload): string
     {
@@ -80,6 +88,10 @@ final class SafeDecrypter
 
     /**
      * @throws DecryptException
+     *
+     * @param mixed $payload Payload.
+     *
+     * @return mixed The resulting mixed.
      */
     public static function decryptValue(mixed $payload): mixed
     {

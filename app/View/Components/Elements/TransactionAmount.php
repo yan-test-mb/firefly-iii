@@ -40,6 +40,13 @@ final class TransactionAmount extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $type Type.
+     * @param array $amount Amount.
+     * @param array $foreign Foreign.
+     * @param array $sourceAccount Source account.
+     * @param string|null $pcAmount Pc amount.
+     * @param Account|null $account Account.
      */
     public function __construct(string $type, array $amount, array $foreign, array $sourceAccount, ?string $pcAmount, ?Account $account)
     {
@@ -53,6 +60,8 @@ final class TransactionAmount extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

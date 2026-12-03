@@ -69,11 +69,23 @@ final class AccountValidator
         $this->accountRepository = app(AccountRepositoryInterface::class);
     }
 
+    /**
+     * Get source.
+     *
+     * @return Account|null The source, or null when there is none.
+     */
     public function getSource(): ?Account
     {
         return $this->source;
     }
 
+    /**
+     * Set destination.
+     *
+     * @param Account|null $account Account.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDestination(?Account $account): void
     {
         if (!$account instanceof Account) {
@@ -85,6 +97,13 @@ final class AccountValidator
         $this->destination = $account;
     }
 
+    /**
+     * Set source.
+     *
+     * @param Account|null $account Account.
+     *
+     * @return void Nothing is returned.
+     */
     public function setSource(?Account $account): void
     {
         if (!$account instanceof Account) {
@@ -96,22 +115,50 @@ final class AccountValidator
         $this->source = $account;
     }
 
+    /**
+     * Set transaction type.
+     *
+     * @param string $transactionType Transaction type.
+     *
+     * @return void Nothing is returned.
+     */
     public function setTransactionType(string $transactionType): void
     {
         Log::debug(sprintf('Transaction type for validator is now "%s".', ucfirst($transactionType)));
         $this->transactionType = ucfirst($transactionType);
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->accountRepository->setUser($user);
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->accountRepository->setUserGroup($userGroup);
     }
 
+    /**
+     * Validate destination.
+     *
+     * @param array $array Array.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function validateDestination(array $array): bool
     {
         Log::debug('Now in AccountValidator::validateDestination()', $array);
@@ -165,6 +212,13 @@ final class AccountValidator
         return $result;
     }
 
+    /**
+     * Validate source.
+     *
+     * @param array $array Array.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function validateSource(array $array): bool
     {
         Log::debug('Now in AccountValidator::validateSource()', $array);

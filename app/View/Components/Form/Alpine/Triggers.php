@@ -35,6 +35,9 @@ final class Triggers extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $value Value.
+     * @param string $multiple Multiple.
      */
     public function __construct(string $value, string $multiple = '')
     {
@@ -44,6 +47,8 @@ final class Triggers extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

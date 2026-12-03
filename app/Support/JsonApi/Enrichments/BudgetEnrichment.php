@@ -54,6 +54,13 @@ final class BudgetEnrichment implements EnrichmentInterface
     private User $user;
     private UserGroup $userGroup;
 
+    /**
+     * Enrich.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -69,6 +76,13 @@ final class BudgetEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Enrich single.
+     *
+     * @param array|Model $model Model.
+     *
+     * @return array|Model The resulting array|Model.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -79,16 +93,37 @@ final class BudgetEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Set end.
+     *
+     * @param Carbon|null $end End.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(?Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Set start.
+     *
+     * @param Carbon|null $start Start.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(?Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
@@ -96,6 +131,13 @@ final class BudgetEnrichment implements EnrichmentInterface
         $this->setUserGroup($user->userGroup);
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {

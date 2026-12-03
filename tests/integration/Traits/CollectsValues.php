@@ -31,6 +31,11 @@ use FireflyIII\User;
  */
 trait CollectsValues
 {
+    /**
+     * User.
+     *
+     * @return User The resulting User.
+     */
     public function user(): User
     {
         return User::query()->where('email', 'james@firefly')->first();

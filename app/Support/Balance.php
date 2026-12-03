@@ -36,6 +36,11 @@ final class Balance
      * Returns the accounts balances as an array, on the account ID.
      *
      * @deprecated
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $date Date.
+     *
+     * @return array The account balances.
      */
     public function getAccountBalances(Collection $accounts, Carbon $date): array
     {

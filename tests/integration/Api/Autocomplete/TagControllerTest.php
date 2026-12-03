@@ -41,6 +41,11 @@ final class TagControllerTest extends TestCase
      */
     use RefreshDatabase;
 
+    /**
+     * Test authenticated call.
+     *
+     * @return void Nothing is returned.
+     */
     public function testAuthenticatedCall(): void
     {
         // act as a user
@@ -52,6 +57,11 @@ final class TagControllerTest extends TestCase
         $response->assertHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Test given authenticated request with items.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItems(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -66,6 +76,11 @@ final class TagControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name', 'tag']]);
     }
 
+    /**
+     * Test given authenticated request with items limited.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItemsLimited(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -81,6 +96,11 @@ final class TagControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name', 'tag']]);
     }
 
+    /**
+     * Test given authenticated request with items lots.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItemsLots(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -96,6 +116,11 @@ final class TagControllerTest extends TestCase
         $response->assertJsonMissing(['name' => 'Tag 2']);
     }
 
+    /**
+     * Test unauthenticated call.
+     *
+     * @return void Nothing is returned.
+     */
     public function testUnauthenticatedCall(): void
     {
         // test API

@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
 
 trait ValidatesWebhooks
 {
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(static function (Validator $validator): void {

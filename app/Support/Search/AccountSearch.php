@@ -54,6 +54,11 @@ final class AccountSearch implements GenericSearchInterface
     private User $user;
     private UserGroup $userGroup;
 
+    /**
+     * Search.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function search(): Collection
     {
@@ -114,21 +119,49 @@ final class AccountSearch implements GenericSearchInterface
         return $searchQuery->distinct()->get(['accounts.*']);
     }
 
+    /**
+     * Set field.
+     *
+     * @param string $field Field.
+     *
+     * @return void Nothing is returned.
+     */
     public function setField(string $field): void
     {
         $this->field = $field;
     }
 
+    /**
+     * Set query.
+     *
+     * @param string $query Query.
+     *
+     * @return void Nothing is returned.
+     */
     public function setQuery(string $query): void
     {
         $this->query = $query;
     }
 
+    /**
+     * Set types.
+     *
+     * @param array $types Types.
+     *
+     * @return void Nothing is returned.
+     */
     public function setTypes(array $types): void
     {
         $this->types = $types;
     }
 
+    /**
+     * Set user.
+     *
+     * @param Authenticatable|User|null $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(Authenticatable|User|null $user): void
     {
         if ($user instanceof User) {
@@ -137,6 +170,13 @@ final class AccountSearch implements GenericSearchInterface
         }
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

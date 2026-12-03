@@ -51,6 +51,14 @@ use function Safe\json_encode;
  */
 trait RecurringTransactionTrait
 {
+    /**
+     * Update note.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     * @param string $note Note.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function updateNote(Recurrence $recurrence, string $note): bool
     {
         if ('' === $note) {

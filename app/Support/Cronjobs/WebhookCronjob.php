@@ -41,6 +41,8 @@ final class WebhookCronjob extends AbstractCronjob
 {
     /**
      * @throws FireflyException
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function fire(): void

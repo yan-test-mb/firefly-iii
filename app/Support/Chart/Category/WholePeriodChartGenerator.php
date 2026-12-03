@@ -40,6 +40,15 @@ final class WholePeriodChartGenerator
 {
     public bool $convertToPrimary;
 
+    /**
+     * Generate.
+     *
+     * @param Category $category Category.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     public function generate(Category $category, Carbon $start, Carbon $end): array
     {
         $collection        = new Collection()->push($category);

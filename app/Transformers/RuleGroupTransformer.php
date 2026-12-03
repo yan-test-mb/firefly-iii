@@ -33,6 +33,10 @@ final class RuleGroupTransformer extends AbstractTransformer
 {
     /**
      * Transform the rule group
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return array The resulting array.
      */
     public function transform(RuleGroup $ruleGroup): array
     {

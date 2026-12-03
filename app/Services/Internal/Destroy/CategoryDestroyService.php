@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\DB;
  */
 final class CategoryDestroyService
 {
+    /**
+     * Destroy.
+     *
+     * @param Category $category Category.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(Category $category): void
     {
         $category->delete();

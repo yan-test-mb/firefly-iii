@@ -34,6 +34,10 @@ final class RecurrenceDestroyService
 {
     /**
      * Delete recurrence.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return void Nothing is returned.
      */
     public function destroy(Recurrence $recurrence): void
     {
@@ -55,6 +59,10 @@ final class RecurrenceDestroyService
 
     /**
      * Delete recurrence by ID
+     *
+     * @param int $recurrenceId Recurrence ID.
+     *
+     * @return void Nothing is returned.
      */
     public function destroyById(int $recurrenceId): void
     {

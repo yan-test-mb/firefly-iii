@@ -48,6 +48,10 @@ final class AvailableBudgetTransformer extends AbstractTransformer
 
     /**
      * Transform the note.
+     *
+     * @param AvailableBudget $availableBudget Available budget.
+     *
+     * @return array The resulting array.
      */
     public function transform(AvailableBudget $availableBudget): array
     {

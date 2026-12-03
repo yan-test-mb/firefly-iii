@@ -40,11 +40,21 @@ use FireflyIII\Support\Calendar\Periodicity\Daily;
  */
 final class DailyTest extends IntervalTestCase
 {
+    /**
+     * Factory.
+     *
+     * @return Daily The resulting Daily.
+     */
     public static function factory(): Daily
     {
         return new Daily();
     }
 
+    /**
+     * Provide intervals.
+     *
+     * @return array The resulting array.
+     */
     public static function provideIntervals(): array
     {
         return [new IntervalProvider(Carbon::now(), Carbon::tomorrow()), new IntervalProvider(Carbon::parse('2023-01-31'), Carbon::parse('2023-02-01'))];

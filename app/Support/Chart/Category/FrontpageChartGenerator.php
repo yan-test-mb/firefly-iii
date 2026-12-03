@@ -52,6 +52,9 @@ final class FrontpageChartGenerator
 
     /**
      * FrontpageChartGenerator constructor.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
      */
     public function __construct(
         private Carbon $start,
@@ -63,6 +66,11 @@ final class FrontpageChartGenerator
         $this->noCatRepos   = app(NoCategoryRepositoryInterface::class);
     }
 
+    /**
+     * Generate.
+     *
+     * @return array The resulting array.
+     */
     public function generate(): array
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

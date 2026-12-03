@@ -44,6 +44,10 @@ final class ActionFactory
      * to "Groceries". Any transaction journal then fed to this object will have its category changed.
      *
      * @throws FireflyException
+     *
+     * @param RuleAction $action Action.
+     *
+     * @return ActionInterface The action.
      */
     public static function getAction(RuleAction $action): ActionInterface
     {
@@ -59,6 +63,10 @@ final class ActionFactory
      * (SetCategory) using the configuration (firefly.php).
      *
      * @throws FireflyException
+     *
+     * @param string $actionType Action type.
+     *
+     * @return string The action class.
      */
     public static function getActionClass(string $actionType): string
     {

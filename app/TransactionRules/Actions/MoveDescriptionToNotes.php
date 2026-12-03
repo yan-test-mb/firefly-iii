@@ -40,11 +40,20 @@ final class MoveDescriptionToNotes implements ActionInterface
 {
     /**
      * TriggerInterface constructor.
+     *
+     * @param RuleAction $action Action.
      */
     public function __construct(
         private readonly RuleAction $action
     ) {}
 
+    /**
+     * Act on array.
+     *
+     * @param array $journal Journal.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function actOnArray(array $journal): bool
     {

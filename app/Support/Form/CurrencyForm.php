@@ -46,6 +46,11 @@ final class CurrencyForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function amount(string $name, $value = null, ?array $options = null): string
     {
@@ -58,6 +63,11 @@ final class CurrencyForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function balanceAll(string $name, $value = null, ?array $options = null): string
     {
@@ -68,6 +78,11 @@ final class CurrencyForm
      * TODO cleanup and describe
      *
      * @param mixed $value
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function currencyList(string $name, $value = null, ?array $options = null): string
     {
@@ -90,6 +105,11 @@ final class CurrencyForm
      * TODO cleanup and describe
      *
      * @param mixed $value
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function currencyListEmpty(string $name, $value = null, ?array $options = null): string
     {

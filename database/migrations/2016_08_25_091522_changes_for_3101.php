@@ -31,6 +31,8 @@ use Illuminate\Database\Migrations\Migration;
 return new class extends Migration {
     /**
      * Reverse the migrations.
+     *
+     * @return void Nothing is returned.
      */
     public function down(): void {}
 
@@ -38,6 +40,8 @@ return new class extends Migration {
      * Run the migrations.
      *
      * @SuppressWarnings("PHPMD.ShortMethodName")
+     *
+     * @return void Nothing is returned.
      */
     public function up(): void {}
 };

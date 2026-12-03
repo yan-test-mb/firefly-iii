@@ -40,6 +40,8 @@ final class WebhookDataSeeder extends Seeder
 {
     /**
      * Run the database seeds.
+     *
+     * @return void Nothing is returned.
      */
     public function run(): void
     {

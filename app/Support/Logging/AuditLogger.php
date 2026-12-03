@@ -35,6 +35,10 @@ final class AuditLogger
 {
     /**
      * Customize the given logger instance.
+     *
+     * @param Logger $logger Logger.
+     *
+     * @return void Nothing is returned.
      */
     public function __invoke(Logger $logger): void
     {

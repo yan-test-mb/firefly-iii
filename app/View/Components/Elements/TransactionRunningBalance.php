@@ -41,6 +41,14 @@ final class TransactionRunningBalance extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param bool|null $balanceDirty Balance dirty.
+     * @param array $source Source.
+     * @param array $destination Destination.
+     * @param array $currency Currency.
+     * @param array $foreign Foreign.
+     * @param string $type Type.
+     * @param Account|null $account Account.
      */
     public function __construct(
         ?bool $balanceDirty,
@@ -62,6 +70,8 @@ final class TransactionRunningBalance extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

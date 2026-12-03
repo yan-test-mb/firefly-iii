@@ -46,6 +46,10 @@ final class CategoryTransformer extends AbstractTransformer
 
     /**
      * Convert category.
+     *
+     * @param Category $category Category.
+     *
+     * @return array The resulting array.
      */
     public function transform(Category $category): array
     {

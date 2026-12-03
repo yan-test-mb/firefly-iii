@@ -44,6 +44,11 @@ final class ListControllerTest extends TestCase
     private User $user;
     private Account $account;
 
+    /**
+     * Test index.
+     *
+     * @return void Nothing is returned.
+     */
     public function testIndex(): void
     {
         $this->actingAs($this->user);
@@ -52,6 +57,11 @@ final class ListControllerTest extends TestCase
         $response->assertJson(['meta' => ['pagination' => ['total' => 2, 'total_pages' => 1]]]);
     }
 
+    /**
+     * Test index can change page size.
+     *
+     * @return void Nothing is returned.
+     */
     public function testIndexCanChangePageSize(): void
     {
         $this->actingAs($this->user);

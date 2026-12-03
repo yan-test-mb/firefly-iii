@@ -45,6 +45,10 @@ final class BillTransformer extends AbstractTransformer
 
     /**
      * Transform the bill.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return array The resulting array.
      */
     public function transform(Bill $bill): array
     {

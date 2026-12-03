@@ -44,6 +44,11 @@ final class GroupUpdateService
      *
      * @throws DuplicateTransactionException
      * @throws FireflyException
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param array $data Data.
+     *
+     * @return TransactionGroup The resulting TransactionGroup.
      */
     public function update(TransactionGroup $transactionGroup, array $data): TransactionGroup
     {

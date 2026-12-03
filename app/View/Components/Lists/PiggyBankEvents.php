@@ -36,6 +36,9 @@ final class PiggyBankEvents extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param Collection $events Events.
+     * @param bool $showPiggyBank Show piggy bank.
      */
     public function __construct(Collection $events, bool $showPiggyBank)
     {
@@ -45,6 +48,8 @@ final class PiggyBankEvents extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

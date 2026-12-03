@@ -33,6 +33,9 @@ final class Amount extends Component
 {
     /**
      * Create a new component instance.
+     *
+     * @param Account $account Account.
+     * @param array $transaction Transaction.
      */
     public function __construct(
         public Account $account,
@@ -41,6 +44,8 @@ final class Amount extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

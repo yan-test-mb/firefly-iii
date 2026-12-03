@@ -36,6 +36,10 @@ final class TagTransformer extends AbstractTransformer
      * Transform a tag.
      *
      * TODO add spent, earned, transferred, etc.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return array The resulting array.
      */
     public function transform(Tag $tag): array
     {

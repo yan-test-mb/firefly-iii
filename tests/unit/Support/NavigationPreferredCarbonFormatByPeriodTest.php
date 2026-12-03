@@ -42,6 +42,14 @@ final class NavigationPreferredCarbonFormatByPeriodTest extends TestCase
 {
     private Navigation $navigation;
 
+    /**
+     * Test given aperiod when call preferred carbon format by period then returns expected format.
+     *
+     * @param string $period Period.
+     * @param string $expected Expected.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('providePeriods')]
     public function testGivenAPeriodWhenCallPreferredCarbonFormatByPeriodThenReturnsExpectedFormat(string $period, string $expected): void
     {
@@ -49,6 +57,11 @@ final class NavigationPreferredCarbonFormatByPeriodTest extends TestCase
         $this->assertSame($expected, $formatPeriod);
     }
 
+    /**
+     * Provide periods.
+     *
+     * @return iterable The resulting iterable.
+     */
     public static function providePeriods(): iterable
     {
         yield 'unknown' => ['1day', 'Y-m-d'];

@@ -51,6 +51,13 @@ final class WebhookEnrichment implements EnrichmentInterface
     private array $webhookResponses  = [];
     private array $webhookTriggers   = [];
 
+    /**
+     * Enrich.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -65,6 +72,13 @@ final class WebhookEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Enrich single.
+     *
+     * @param array|Model $model Model.
+     *
+     * @return array|Model The resulting array|Model.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -75,9 +89,23 @@ final class WebhookEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void {}
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void {}
 

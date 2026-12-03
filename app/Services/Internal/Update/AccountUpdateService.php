@@ -69,12 +69,26 @@ final class AccountUpdateService
         $this->accountRepository     = app(AccountRepositoryInterface::class);
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user      = $user;
         $this->userGroup = $user->userGroup;
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;
@@ -84,6 +98,11 @@ final class AccountUpdateService
      * Update account data.
      *
      * @throws FireflyException
+     *
+     * @param Account $account Account.
+     * @param array $data Data.
+     *
+     * @return Account The resulting Account.
      */
     public function update(Account $account, array $data): Account
     {
@@ -160,6 +179,14 @@ final class AccountUpdateService
         return $account;
     }
 
+    /**
+     * Update account order.
+     *
+     * @param Account $account Account.
+     * @param array $data Data.
+     *
+     * @return Account The resulting Account.
+     */
     public function updateAccountOrder(Account $account, array $data): Account
     {
         // skip if no order info

@@ -30,12 +30,24 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 final class AccountFactory extends Factory
 {
+    /**
+     * Definition.
+     *
+     * @return array The resulting array.
+     */
     #[\Override]
     public function definition(): array
     {
         return ['name' => fake()->name(), 'active' => true];
     }
 
+    /**
+     * With type.
+     *
+     * @param AccountTypeEnum $type Type.
+     *
+     * @return static This instance, for method chaining.
+     */
     public function withType(AccountTypeEnum $type): static
     {
         return $this->for(AccountType::query()->where('type', $type->value)->first());

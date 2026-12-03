@@ -40,6 +40,11 @@ final class GroupsLarge extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param Collection|LengthAwarePaginator $groups Groups.
+     * @param bool|null $showCategory Show category.
+     * @param bool|null $showBudget Show budget.
+     * @param Account|null $account Account.
      */
     public function __construct(Collection|LengthAwarePaginator $groups, ?bool $showCategory, ?bool $showBudget, ?Account $account = null)
     {
@@ -51,6 +56,8 @@ final class GroupsLarge extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

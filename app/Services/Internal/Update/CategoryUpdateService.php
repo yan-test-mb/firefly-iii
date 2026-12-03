@@ -56,6 +56,13 @@ final class CategoryUpdateService
         }
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;
@@ -63,6 +70,11 @@ final class CategoryUpdateService
 
     /**
      * @throws Exception
+     *
+     * @param Category $category Category.
+     * @param array $data Data.
+     *
+     * @return Category The resulting Category.
      */
     public function update(Category $category, array $data): Category
     {

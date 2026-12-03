@@ -31,6 +31,13 @@ use Monolog\LogRecord;
  */
 final class AuditProcessor
 {
+    /**
+     * Run AuditProcessor when it is invoked.
+     *
+     * @param LogRecord $record Record.
+     *
+     * @return LogRecord The resulting LogRecord.
+     */
     public function __invoke(LogRecord $record): LogRecord
     {
         if (auth()->check()) {

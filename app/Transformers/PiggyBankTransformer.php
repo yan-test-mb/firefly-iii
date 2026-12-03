@@ -45,6 +45,10 @@ final class PiggyBankTransformer extends AbstractTransformer
 
     /**
      * Transform the piggy bank.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return array The resulting array.
      */
     public function transform(PiggyBank $piggyBank): array
     {

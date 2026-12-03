@@ -36,6 +36,10 @@ final class EmptyPage extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $route Route.
+     * @param string $objectType Object type.
+     * @param string $type Type.
      */
     public function __construct(string $route, string $objectType, string $type)
     {
@@ -46,6 +50,8 @@ final class EmptyPage extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

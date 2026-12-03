@@ -43,6 +43,14 @@ final class BillUpdateService
 
     protected User $user;
 
+    /**
+     * Update.
+     *
+     * @param Bill $bill Bill.
+     * @param array $data Data.
+     *
+     * @return Bill The resulting Bill.
+     */
     public function update(Bill $bill, array $data): Bill
     {
         $this->user = $bill->user;

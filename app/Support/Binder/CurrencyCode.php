@@ -37,6 +37,11 @@ final class CurrencyCode implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Value.
+     * @param Route $route Route.
+     *
+     * @return TransactionCurrency The resulting TransactionCurrency.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): TransactionCurrency

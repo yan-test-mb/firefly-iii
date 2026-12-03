@@ -74,6 +74,9 @@ final class FireflyValidator extends Validator
      * @throws NotFoundExceptionInterface
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validate2faCode($attribute, $value): bool
     {
@@ -102,6 +105,9 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateBelongsToUser($attribute, $value, $parameters): bool
     {
@@ -117,6 +123,11 @@ final class FireflyValidator extends Validator
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param mixed $attribute Attribute.
+     * @param mixed $value Value.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateBic(mixed $attribute, mixed $value): bool
     {
@@ -129,6 +140,14 @@ final class FireflyValidator extends Validator
         return 0 !== $result;
     }
 
+    /**
+     * Validate existing mfa code.
+     *
+     * @param mixed $attribute Attribute.
+     * @param mixed $value Value.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function validateExistingMfaCode(mixed $attribute, mixed $value): bool
     {
         if (!is_string($value) || 6 !== strlen($value)) {
@@ -148,6 +167,11 @@ final class FireflyValidator extends Validator
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @param mixed $attribute Attribute.
+     * @param mixed $value Value.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateIban(mixed $attribute, mixed $value): bool
     {
@@ -270,6 +294,14 @@ final class FireflyValidator extends Validator
         return 1 === (int) $checksum;
     }
 
+    /**
+     * Validate is valid slack or discord url.
+     *
+     * @param mixed $attribute Attribute.
+     * @param string|null $value Value.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function validateIsValidSlackOrDiscordUrl(mixed $attribute, ?string $value): bool
     {
         $value = trim((string) $value);
@@ -293,6 +325,9 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateLess($attribute, $value, $parameters): bool
     {
@@ -308,6 +343,9 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateMore($attribute, $value, $parameters): bool
     {
@@ -323,6 +361,9 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateMustExist($attribute, $value, $parameters): bool
     {
@@ -336,6 +377,14 @@ final class FireflyValidator extends Validator
         return 1 === $count;
     }
 
+    /**
+     * Validate rule action value.
+     *
+     * @param string $attribute Attribute.
+     * @param string|null $value Value.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function validateRuleActionValue(string $attribute, ?string $value = null): bool
     {
         // first, get the index from this string:
@@ -403,6 +452,11 @@ final class FireflyValidator extends Validator
 
     /**
      * $attribute has the format triggers.%d.value.
+     *
+     * @param string $attribute Attribute.
+     * @param string|null $value Value.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateRuleTriggerValue(string $attribute, ?string $value = null): bool
     {
@@ -516,6 +570,14 @@ final class FireflyValidator extends Validator
         return true;
     }
 
+    /**
+     * Validate secure password.
+     *
+     * @param mixed $attribute Attribute.
+     * @param string|null $value Value.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function validateSecurePassword(mixed $attribute, ?string $value): bool
     {
         $value  = (string) $value;
@@ -539,6 +601,9 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateUniqueAccountForUser($attribute, $value, $parameters): bool
     {
@@ -594,6 +659,9 @@ final class FireflyValidator extends Validator
      * @throws JsonException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateUniqueAccountNumberForUser($attribute, $value, $parameters): bool
     {
@@ -648,6 +716,12 @@ final class FireflyValidator extends Validator
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $field Field.
+     * @param string $attribute Attribute.
+     * @param string $value Value.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateUniqueCurrency(string $field, string $attribute, string $value): bool
     {
@@ -656,17 +730,38 @@ final class FireflyValidator extends Validator
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string|null $attribute Attribute.
+     * @param string|null $value Value.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateUniqueCurrencyCode(?string $attribute, ?string $value): bool
     {
         return $this->validateUniqueCurrency('code', (string) $attribute, (string) $value);
     }
 
+    /**
+     * Validate unique currency name.
+     *
+     * @param string|null $attribute Attribute.
+     * @param string|null $value Value.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function validateUniqueCurrencyName(?string $attribute, ?string $value): bool
     {
         return $this->validateUniqueCurrency('name', (string) $attribute, (string) $value);
     }
 
+    /**
+     * Validate unique currency symbol.
+     *
+     * @param string|null $attribute Attribute.
+     * @param string|null $value Value.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function validateUniqueCurrencySymbol(?string $attribute, ?string $value): bool
     {
         return $this->validateUniqueCurrency('symbol', (string) $attribute, (string) $value);
@@ -678,6 +773,9 @@ final class FireflyValidator extends Validator
      * @param mixed $something
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateUniqueExistingWebhook($value, $parameters, $something): bool
     {
@@ -734,6 +832,9 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateUniqueObjectForUser($attribute, $value, $parameters): bool
     {
@@ -770,6 +871,9 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateUniqueObjectGroup($attribute, $value, $parameters): bool
     {
@@ -792,6 +896,9 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateUniquePiggyBankForUser($attribute, $value, $parameters): bool
     {
@@ -813,6 +920,9 @@ final class FireflyValidator extends Validator
      * @param mixed $parameters
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validateUniqueWebhook($value, $parameters): bool
     {

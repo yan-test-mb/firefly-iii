@@ -32,6 +32,12 @@ namespace FireflyIII\Support\Search\QueryParser;
  */
 final class NodeResult
 {
+    /**
+     * Create a new NodeResult instance.
+     *
+     * @param Node|null $node Node.
+     * @param bool $isSubqueryEnd Is subquery end.
+     */
     public function __construct(
         public readonly ?Node $node,
         public readonly bool $isSubqueryEnd

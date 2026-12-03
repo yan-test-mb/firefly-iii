@@ -76,12 +76,23 @@ final class RecurringEnrichment implements EnrichmentInterface
     private User $user;
     private UserGroup $userGroup;
 
+    /**
+     * Create a new RecurringEnrichment instance.
+     *
+     */
     public function __construct()
     {
         $this->primaryCurrency  = Amount::getPrimaryCurrency();
         $this->convertToPrimary = Amount::convertToPrimary();
     }
 
+    /**
+     * Enrich.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -100,6 +111,13 @@ final class RecurringEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Enrich single.
+     *
+     * @param array|Model $model Model.
+     *
+     * @return array|Model The resulting array|Model.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -113,6 +131,10 @@ final class RecurringEnrichment implements EnrichmentInterface
     /**
      * Parse the repetition in a string that is user readable.
      * TODO duplicate with repository.
+     *
+     * @param RecurrenceRepetition $repetition Repetition.
+     *
+     * @return string The repetition description.
      */
     public function getRepetitionDescription(RecurrenceRepetition $repetition): string
     {
@@ -172,6 +194,13 @@ final class RecurringEnrichment implements EnrichmentInterface
         return '';
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
@@ -180,6 +209,13 @@ final class RecurringEnrichment implements EnrichmentInterface
         $this->getLanguage();
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {

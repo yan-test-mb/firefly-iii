@@ -40,11 +40,21 @@ use FireflyIII\Support\Calendar\Periodicity\Monthly;
  */
 final class MonthlyTest extends IntervalTestCase
 {
+    /**
+     * Factory.
+     *
+     * @return Monthly The resulting Monthly.
+     */
     public static function factory(): Monthly
     {
         return new Monthly();
     }
 
+    /**
+     * Provide intervals.
+     *
+     * @return array The resulting array.
+     */
     public static function provideIntervals(): array
     {
         return [

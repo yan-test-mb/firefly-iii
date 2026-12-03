@@ -48,6 +48,11 @@ final class StandardWebhookSender implements WebhookSenderInterface
     private WebhookMessage $message;
     private int $version = 1;
 
+    /**
+     * Get version.
+     *
+     * @return int The version.
+     */
     #[Override]
     public function getVersion(): int
     {
@@ -58,6 +63,8 @@ final class StandardWebhookSender implements WebhookSenderInterface
      * @throws GuzzleException
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function send(): void
@@ -164,6 +171,13 @@ final class StandardWebhookSender implements WebhookSenderInterface
         Log::debug(sprintf('Response body: %s', $res->getBody()));
     }
 
+    /**
+     * Set message.
+     *
+     * @param WebhookMessage $message Message.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setMessage(WebhookMessage $message): void
     {

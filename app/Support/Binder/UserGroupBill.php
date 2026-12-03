@@ -36,6 +36,11 @@ final class UserGroupBill implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Value.
+     * @param Route $route Route.
+     *
+     * @return Bill The resulting Bill.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Bill

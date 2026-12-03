@@ -44,6 +44,10 @@ final class ObjectGroupTransformer extends AbstractTransformer
 
     /**
      * Transform the account.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return array The resulting array.
      */
     public function transform(ObjectGroup $objectGroup): array
     {

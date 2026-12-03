@@ -43,6 +43,11 @@ final class CategoryControllerTest extends TestCase
      */
     use RefreshDatabase;
 
+    /**
+     * Test given an unauthenticated request when calling the categories endpoint then returns401 http code.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAnUnauthenticatedRequestWhenCallingTheCategoriesEndpointThenReturns401HttpCode(): void
     {
         // test API
@@ -52,6 +57,11 @@ final class CategoryControllerTest extends TestCase
         $response->assertContent('{"message":"Unauthenticated.","exception":"AuthenticationException"}');
     }
 
+    /**
+     * Test given authenticated request when calling the categories endpoint then returns200 http code.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheCategoriesEndpointThenReturns200HttpCode(): void
     {
         // act as a user
@@ -63,6 +73,11 @@ final class CategoryControllerTest extends TestCase
         $response->assertHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Test given authenticated request when calling the categories endpoint then returns categories.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheCategoriesEndpointThenReturnsCategories(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -77,6 +92,11 @@ final class CategoryControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name']]);
     }
 
+    /**
+     * Test given authenticated request when calling the categories endpoint with query then returns categories that match query.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheCategoriesEndpointWithQueryThenReturnsCategoriesThatMatchQuery(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -92,6 +112,11 @@ final class CategoryControllerTest extends TestCase
         $response->assertJsonMissing(['name' => 'Category 2']);
     }
 
+    /**
+     * Test given authenticated request when calling the categories endpoint with query then returns categories with limit.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWhenCallingTheCategoriesEndpointWithQueryThenReturnsCategoriesWithLimit(): void
     {
         $user     = $this->createAuthenticatedUser();

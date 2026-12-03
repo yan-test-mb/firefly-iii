@@ -33,6 +33,10 @@ final class WebhookAttemptTransformer extends AbstractTransformer
 {
     /**
      * Transform the preference
+     *
+     * @param WebhookAttempt $attempt Attempt.
+     *
+     * @return array The resulting array.
      */
     public function transform(WebhookAttempt $attempt): array
     {

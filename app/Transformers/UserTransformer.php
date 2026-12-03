@@ -36,6 +36,10 @@ final class UserTransformer extends AbstractTransformer
 
     /**
      * Transform user.
+     *
+     * @param User $user User.
+     *
+     * @return array The resulting array.
      */
     public function transform(User $user): array
     {

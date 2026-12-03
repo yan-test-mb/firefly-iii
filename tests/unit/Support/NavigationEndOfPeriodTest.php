@@ -43,6 +43,15 @@ final class NavigationEndOfPeriodTest extends TestCase
 {
     private Navigation $navigation;
 
+    /**
+     * Test given adate and frequency when calculate the date then returns the expected date successful.
+     *
+     * @param string $frequency Frequency.
+     * @param Carbon $from From.
+     * @param Carbon $expected Expected.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('provideDates')]
     public function testGivenADateAndFrequencyWhenCalculateTheDateThenReturnsTheExpectedDateSuccessful(string $frequency, Carbon $from, Carbon $expected): void
     {
@@ -50,6 +59,11 @@ final class NavigationEndOfPeriodTest extends TestCase
         $this->assertSame($expected->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Provide dates.
+     *
+     * @return iterable The resulting iterable.
+     */
     public static function provideDates(): iterable
     {
         yield '1D' => ['1D', Carbon::now(), Carbon::now()->endOfDay()];
@@ -149,6 +163,15 @@ final class NavigationEndOfPeriodTest extends TestCase
         yield 'week 2023-08-05 to 2023-08-11' => ['1W', Carbon::parse('2023-08-05'), Carbon::parse('2023-08-11')->endOfDay()];
     }
 
+    /**
+     * Test given adate and unknown frequency when calculate the date then returns the same date successful.
+     *
+     * @param string $frequency Frequency.
+     * @param Carbon $from From.
+     * @param Carbon $expected Expected.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('provideUnknownFrequencies')]
     public function testGivenADateAndUnknownFrequencyWhenCalculateTheDateThenReturnsTheSameDateSuccessful(
         string $frequency,
@@ -164,6 +187,11 @@ final class NavigationEndOfPeriodTest extends TestCase
         Log::shouldHaveReceived('error', [$expectedMessage]);
     }
 
+    /**
+     * Provide unknown frequencies.
+     *
+     * @return iterable The resulting iterable.
+     */
     public static function provideUnknownFrequencies(): iterable
     {
         yield '1day' => ['1day', Carbon::now(), Carbon::now()];

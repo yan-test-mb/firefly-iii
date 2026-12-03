@@ -39,6 +39,11 @@ use Override;
  */
 final class ExchangeRatesCronjob extends AbstractCronjob
 {
+    /**
+     * Fire.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function fire(): void
     {

@@ -34,6 +34,15 @@ use Illuminate\Support\Facades\Log;
  */
 trait BillServiceTrait
 {
+    /**
+     * Update bill actions.
+     *
+     * @param Bill $bill Bill.
+     * @param string $oldName Old name.
+     * @param string $newName New name.
+     *
+     * @return void Nothing is returned.
+     */
     public function updateBillActions(Bill $bill, string $oldName, string $newName): void
     {
         if ($oldName === $newName) {
@@ -50,6 +59,14 @@ trait BillServiceTrait
         }
     }
 
+    /**
+     * Update note.
+     *
+     * @param Bill $bill Bill.
+     * @param string $note Note.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function updateNote(Bill $bill, string $note): bool
     {
         if ('' === $note) {

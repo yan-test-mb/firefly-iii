@@ -67,6 +67,10 @@ final class CalculatorTest extends TestCase
 
     /**
      * @throws IntervalException
+     *
+     * @param CalculatorProvider $provider Provider.
+     *
+     * @return void Nothing is returned.
      */
     #[DataProvider('provideAllPeriodicity')]
     public function testGivenADailyPeriodicityWhenCallTheNextDateByIntervalMethodThenReturnsTheExpectedDateSuccessful(CalculatorProvider $provider): void
@@ -76,6 +80,11 @@ final class CalculatorTest extends TestCase
         $this->assertSame($provider->expected()->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Provide all periodicity.
+     *
+     * @return iterable The resulting iterable.
+     */
     public static function provideAllPeriodicity(): iterable
     {
         $intervals = [];
@@ -96,6 +105,10 @@ final class CalculatorTest extends TestCase
 
     /**
      * @throws IntervalException
+     *
+     * @param CalculatorProvider $provider Provider.
+     *
+     * @return void Nothing is returned.
      */
     #[DataProvider('provideSkippedIntervals')]
     public function testGivenAnEpochWithSkipIntervalNumberWhenCallTheNextDateBySkippedIntervalMethodThenReturnsTheExpectedDateSuccessful(
@@ -106,6 +119,11 @@ final class CalculatorTest extends TestCase
         $this->assertSame($provider->expected()->toDateString(), $period->toDateString());
     }
 
+    /**
+     * Provide skipped intervals.
+     *
+     * @return iterable The resulting iterable.
+     */
     public static function provideSkippedIntervals(): iterable
     {
         return CalculatorProvider::providePeriodicityWithSkippedIntervals();

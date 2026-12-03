@@ -40,6 +40,11 @@ final class PiggyBankForm
      * TODO cleanup and describe
      *
      * @param mixed $value
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function piggyBankList(string $name, $value = null, ?array $options = null): string
     {

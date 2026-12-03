@@ -41,6 +41,11 @@ final class ExpandedForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function amountNoCurrency(string $name, $value = null, ?array $options = null): string
     {
@@ -78,6 +83,12 @@ final class ExpandedForm
      * @param mixed $checked
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param int|null $value Value.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function checkbox(string $name, ?int $value = null, $checked = null, ?array $options = null): string
     {
@@ -121,6 +132,11 @@ final class ExpandedForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function date(string $name, $value = null, ?array $options = null): string
     {
@@ -144,6 +160,11 @@ final class ExpandedForm
 
     /**
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function file(string $name, ?array $options = null): string
     {
@@ -166,6 +187,11 @@ final class ExpandedForm
 
     /**
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param mixed $value Value.
+     *
+     * @return string The resulting string.
      */
     public function hidden(string $name, mixed $value): string
     {
@@ -185,6 +211,11 @@ final class ExpandedForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function integer(string $name, $value = null, ?array $options = null): string
     {
@@ -217,6 +248,11 @@ final class ExpandedForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function location(string $name, $value = null, ?array $options = null): string
     {
@@ -244,6 +280,13 @@ final class ExpandedForm
         return $html;
     }
 
+    /**
+     * Make select list with empty.
+     *
+     * @param Collection $set Set.
+     *
+     * @return array The select list with empty.
+     */
     public function makeSelectListWithEmpty(Collection $set): array
     {
         $selectList    = [];
@@ -271,6 +314,10 @@ final class ExpandedForm
      * @param null|mixed $value
      *
      * @throws FireflyException
+     *
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function objectGroup($value = null, ?array $options = null): string
     {
@@ -305,6 +352,11 @@ final class ExpandedForm
 
     /**
      * @throws FireflyException
+     *
+     * @param string $type Type.
+     * @param string $name Name.
+     *
+     * @return string The resulting string.
      */
     public function optionsList(string $type, string $name): string
     {
@@ -322,6 +374,11 @@ final class ExpandedForm
 
     /**
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function password(string $name, ?array $options = null): string
     {
@@ -343,6 +400,12 @@ final class ExpandedForm
 
     /**
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param string $value Value.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function passwordWithValue(string $name, string $value, ?array $options = null): string
     {
@@ -374,6 +437,11 @@ final class ExpandedForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function percentage(string $name, $value = null, ?array $options = null): string
     {
@@ -406,6 +474,11 @@ final class ExpandedForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function staticText(string $name, $value, ?array $options = null): string
     {
@@ -429,6 +502,11 @@ final class ExpandedForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function text(string $name, $value = null, ?array $options = null): string
     {
@@ -453,6 +531,11 @@ final class ExpandedForm
      * @param mixed $value
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function textarea(string $name, $value = null, ?array $options = null): string
     {

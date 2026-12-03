@@ -40,6 +40,13 @@ final class UserGroupTransformer extends AbstractTransformer
     private array $memberships        = [];
     private array $membershipsVisible = [];
 
+    /**
+     * Collect meta data.
+     *
+     * @param Collection $objects Objects.
+     *
+     * @return Collection The meta data.
+     */
     public function collectMetaData(Collection $objects): Collection
     {
         if (auth()->check()) {
@@ -75,6 +82,10 @@ final class UserGroupTransformer extends AbstractTransformer
 
     /**
      * Transform the user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return array The resulting array.
      */
     public function transform(UserGroup $userGroup): array
     {

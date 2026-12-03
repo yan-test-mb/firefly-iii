@@ -41,11 +41,25 @@ final class Navigation
 {
     private readonly Calculator $calculator;
 
+    /**
+     * Create a new Navigation instance.
+     *
+     * @param Calculator|null $calculator Calculator.
+     */
     public function __construct(?Calculator $calculator = null)
     {
         $this->calculator = $calculator instanceof Calculator ? $calculator : new Calculator();
     }
 
+    /**
+     * Add period.
+     *
+     * @param Carbon $theDate The date.
+     * @param string $repeatFreq Repeat freq.
+     * @param int $skip Skip.
+     *
+     * @return Carbon The resulting Carbon.
+     */
     public function addPeriod(Carbon $theDate, string $repeatFreq, int $skip = 0): Carbon
     {
         $date        = clone $theDate;
@@ -86,6 +100,15 @@ final class Navigation
         return $this->nextDateByInterval($date, $functionMap[$repeatFreq], $skip);
     }
 
+    /**
+     * Block periods.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param string $range Range.
+     *
+     * @return array The resulting array.
+     */
     public function blockPeriods(Carbon $start, Carbon $end, string $range): array
     {
         if ($end < $start) {
@@ -131,6 +154,13 @@ final class Navigation
         return $periods;
     }
 
+    /**
+     * Days until end of month.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return int The resulting int.
+     */
     public function daysUntilEndOfMonth(Carbon $date): int
     {
         $endOfMonth = $date->copy()->endOfMonth();
@@ -138,6 +168,16 @@ final class Navigation
         return (int) $date->diffInDays($endOfMonth, true);
     }
 
+    /**
+     * Diff in periods.
+     *
+     * @param string $period Period.
+     * @param int $skip Skip.
+     * @param Carbon $beginning Beginning.
+     * @param Carbon $end End.
+     *
+     * @return int The resulting int.
+     */
     public function diffInPeriods(string $period, int $skip, Carbon $beginning, Carbon $end): int
     {
         [$beginning, $end] = $beginning->lt($end) ? [$beginning, $end] : [$end, $beginning];
@@ -183,6 +223,14 @@ final class Navigation
         return (int) $diff;
     }
 
+    /**
+     * End of period.
+     *
+     * @param Carbon $end End.
+     * @param string $repeatFreq Repeat freq.
+     *
+     * @return Carbon The resulting Carbon.
+     */
     public function endOfPeriod(Carbon $end, string $repeatFreq): Carbon
     {
         $currentEnd  = clone $end;
@@ -385,6 +433,15 @@ final class Navigation
         return $currentEnd;
     }
 
+    /**
+     * End of x.
+     *
+     * @param Carbon $theCurrentEnd The current end.
+     * @param string $repeatFreq Repeat freq.
+     * @param Carbon|null $maxDate Max date.
+     *
+     * @return Carbon The resulting Carbon.
+     */
     public function endOfX(Carbon $theCurrentEnd, string $repeatFreq, ?Carbon $maxDate): Carbon
     {
         $functionMap = [
@@ -421,6 +478,10 @@ final class Navigation
     /**
      * Returns the user's view range and if necessary, corrects the dynamic view
      * range to a normal range.
+     *
+     * @param bool $correct Correct.
+     *
+     * @return string The view range.
      */
     public function getViewRange(bool $correct): string
     {
@@ -444,6 +505,11 @@ final class Navigation
 
     /**
      * @throws FireflyException
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The array of periods.
      */
     public function listOfPeriods(Carbon $start, Carbon $end): array
     {
@@ -479,6 +545,15 @@ final class Navigation
         return $entries;
     }
 
+    /**
+     * Next date by interval.
+     *
+     * @param Carbon $epoch Epoch.
+     * @param Periodicity $periodicity Periodicity.
+     * @param int $skipInterval Skip interval.
+     *
+     * @return Carbon The resulting Carbon.
+     */
     public function nextDateByInterval(Carbon $epoch, Periodicity $periodicity, int $skipInterval = 0): Carbon
     {
         try {
@@ -498,6 +573,14 @@ final class Navigation
         return $epoch;
     }
 
+    /**
+     * Period show.
+     *
+     * @param Carbon $theDate The date.
+     * @param string $repeatFrequency Repeat frequency.
+     *
+     * @return string The resulting string.
+     */
     public function periodShow(Carbon $theDate, string $repeatFrequency): string
     {
         $date      = clone $theDate;
@@ -542,6 +625,11 @@ final class Navigation
     /**
      * If the date difference between start and end is less than a month, method returns "Y-m-d". If the difference is
      * less than a year, method returns "Y-m". If the date difference is larger, method returns "Y".
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The resulting string.
      */
     public function preferredCarbonFormat(Carbon $start, Carbon $end): string
     {
@@ -563,6 +651,10 @@ final class Navigation
 
     /**
      * Same as preferredCarbonFormat but by string
+     *
+     * @param string $period Period.
+     *
+     * @return string The resulting string.
      */
     public function preferredCarbonFormatByPeriod(string $period): string
     {
@@ -580,6 +672,11 @@ final class Navigation
      * If the date difference between start and end is less than a month, method returns trans(config.month_and_day).
      * If the difference is less than a year, method returns "config.month". If the date difference is larger, method
      * returns "config.year".
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The resulting string.
      */
     public function preferredCarbonLocalizedFormat(Carbon $start, Carbon $end): string
     {
@@ -599,6 +696,11 @@ final class Navigation
     /**
      * If the date difference between start and end is less than a month, method returns "endOfDay". If the difference
      * is less than a year, method returns "endOfMonth". If the date difference is larger, method returns "endOfYear".
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The resulting string.
      */
     public function preferredEndOfPeriod(Carbon $start, Carbon $end): string
     {
@@ -617,6 +719,11 @@ final class Navigation
     /**
      * If the date difference between start and end is less than a month, method returns "1D". If the difference is
      * less than a year, method returns "1M". If the date difference is larger, method returns "1Y".
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The resulting string.
      */
     public function preferredRangeFormat(Carbon $start, Carbon $end): string
     {
@@ -635,6 +742,11 @@ final class Navigation
     /**
      * If the date difference between start and end is less than a month, method returns "%Y-%m-%d". If the difference
      * is less than a year, method returns "%Y-%m". If the date difference is larger, method returns "%Y".
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return string The resulting string.
      */
     public function preferredSqlFormat(Carbon $start, Carbon $end): string
     {
@@ -650,6 +762,14 @@ final class Navigation
         return '%Y-%m-%d';
     }
 
+    /**
+     * Start of period.
+     *
+     * @param Carbon $theDate The date.
+     * @param string $repeatFreq Repeat freq.
+     *
+     * @return Carbon The resulting Carbon.
+     */
     public function startOfPeriod(Carbon $theDate, string $repeatFreq): Carbon
     {
         $date         = clone $theDate;
@@ -727,6 +847,12 @@ final class Navigation
 
     /**
      * @throws FireflyException
+     *
+     * @param Carbon $theDate The date.
+     * @param string $repeatFreq Repeat freq.
+     * @param int|null $subtract Subtract.
+     *
+     * @return Carbon The resulting Carbon.
      */
     public function subtractPeriod(Carbon $theDate, string $repeatFreq, ?int $subtract = null): Carbon
     {
@@ -819,6 +945,11 @@ final class Navigation
 
     /**
      * @throws FireflyException
+     *
+     * @param string $range Range.
+     * @param Carbon $start Start.
+     *
+     * @return Carbon The resulting Carbon.
      */
     public function updateEndDate(string $range, Carbon $start): Carbon
     {
@@ -866,6 +997,11 @@ final class Navigation
 
     /**
      * @throws FireflyException
+     *
+     * @param string $range Range.
+     * @param Carbon $start Start.
+     *
+     * @return Carbon The resulting Carbon.
      */
     public function updateStartDate(string $range, Carbon $start): Carbon
     {

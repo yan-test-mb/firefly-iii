@@ -30,6 +30,12 @@ readonly class IntervalProvider
 {
     public string $label;
 
+    /**
+     * Create a new IntervalProvider instance.
+     *
+     * @param Carbon $epoch Epoch.
+     * @param Carbon $expected Expected.
+     */
     public function __construct(
         public Carbon $epoch,
         public Carbon $expected

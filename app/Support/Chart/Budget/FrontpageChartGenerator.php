@@ -84,11 +84,25 @@ final class FrontpageChartGenerator
         return $data;
     }
 
+    /**
+     * Set end.
+     *
+     * @param Carbon $end End.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Set start.
+     *
+     * @param Carbon $start Start.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(Carbon $start): void
     {
         $this->start = $start;
@@ -96,6 +110,10 @@ final class FrontpageChartGenerator
 
     /**
      * A basic setter for the user. Also updates the repositories with the right user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
      */
     public function setUser(User $user): void
     {

@@ -38,6 +38,11 @@ use SensitiveParameter;
  */
 final class CLIToken implements BinderInterface
 {
+    /**
+     * Find user by token.
+     *
+     * @return mixed The result of this call.
+     */
     public static function findUserByToken(#[SensitiveParameter] string $token): ?User
     {
         /** @var UserRepositoryInterface $repository */
@@ -57,6 +62,11 @@ final class CLIToken implements BinderInterface
         return null;
     }
 
+    /**
+     * Route binder.
+     *
+     * @return mixed The result of this call.
+     */
     #[Override]
     public static function routeBinder(#[SensitiveParameter] string $value, Route $route): string
     {

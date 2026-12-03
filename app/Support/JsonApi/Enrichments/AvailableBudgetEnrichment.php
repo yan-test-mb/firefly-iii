@@ -53,6 +53,10 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
     private array $spentInBudgets        = [];
     private array $spentOutsideBudgets   = [];
 
+    /**
+     * Create a new AvailableBudgetEnrichment instance.
+     *
+     */
     public function __construct()
     {
         // $this->primaryCurrency    = Amount::getPrimaryCurrency();
@@ -62,6 +66,13 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
         $this->repository         = app(BudgetRepositoryInterface::class);
     }
 
+    /**
+     * Enrich.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -76,6 +87,13 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Enrich single.
+     *
+     * @param array|Model $model Model.
+     *
+     * @return array|Model The resulting array|Model.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -86,12 +104,26 @@ final class AvailableBudgetEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
         $this->setUserGroup($user->userGroup);
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {

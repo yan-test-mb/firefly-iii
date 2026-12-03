@@ -33,6 +33,10 @@ final class CurrencyTransformer extends AbstractTransformer
 {
     /**
      * Transform the currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return array The resulting array.
      */
     public function transform(TransactionCurrency $currency): array
     {

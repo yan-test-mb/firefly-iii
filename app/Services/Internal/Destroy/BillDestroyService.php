@@ -33,6 +33,13 @@ use FireflyIII\Repositories\Attachment\AttachmentRepositoryInterface;
  */
 final class BillDestroyService
 {
+    /**
+     * Destroy.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(Bill $bill): void
     {
         $repository = app(AttachmentRepositoryInterface::class);

@@ -43,6 +43,13 @@ final class TransactionLinkTransformer extends AbstractTransformer
         $this->repository = app(JournalRepositoryInterface::class);
     }
 
+    /**
+     * Transform.
+     *
+     * @param TransactionJournalLink $link Link.
+     *
+     * @return array The resulting array.
+     */
     public function transform(TransactionJournalLink $link): array
     {
         $notes = $this->repository->getLinkNoteText($link);

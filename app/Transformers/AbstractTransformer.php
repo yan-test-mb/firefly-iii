@@ -37,6 +37,8 @@ abstract class AbstractTransformer extends TransformerAbstract
 
     /**
      * @deprecated
+     *
+     * @return ParameterBag The parameters.
      */
     #[Deprecated]
     final public function getParameters(): ParameterBag
@@ -46,6 +48,10 @@ abstract class AbstractTransformer extends TransformerAbstract
 
     /**
      * @deprecated
+     *
+     * @param ParameterBag $parameters Parameters.
+     *
+     * @return void Nothing is returned.
      */
     #[Deprecated]
     final public function setParameters(ParameterBag $parameters): void

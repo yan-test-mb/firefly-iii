@@ -33,6 +33,8 @@ final class NodeGroup extends Node
 {
     /**
      * @param Node[] $nodes
+     *
+     * @param bool $prohibited Prohibited.
      */
     public function __construct(
         private readonly array $nodes,

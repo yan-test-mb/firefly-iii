@@ -48,6 +48,11 @@ final class OAuthKeys
     private const string PRIVATE_KEY = 'oauth_private_key';
     private const string PUBLIC_KEY  = 'oauth_public_key';
 
+    /**
+     * Generate keys.
+     *
+     * @return void Nothing is returned.
+     */
     public static function generateKeys(): void
     {
         Log::debug('Will now run generateKeys()');
@@ -56,6 +61,11 @@ final class OAuthKeys
         Log::debug('Done with generateKeys()');
     }
 
+    /**
+     * Has key files.
+     *
+     * @return bool True if "has key files" applies, false otherwise.
+     */
     public static function hasKeyFiles(): bool
     {
         Log::debug('hasKeyFiles()');
@@ -73,6 +83,11 @@ final class OAuthKeys
         return $result;
     }
 
+    /**
+     * Keys in database.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public static function keysInDatabase(): bool
     {
         $privateKey = '';
@@ -115,6 +130,8 @@ final class OAuthKeys
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
      * @throws FilesystemException
+     *
+     * @return bool True on success, false otherwise.
      */
     public static function restoreKeysFromDB(): bool
     {
@@ -161,6 +178,11 @@ final class OAuthKeys
         return true;
     }
 
+    /**
+     * Store keys in db.
+     *
+     * @return void Nothing is returned.
+     */
     public static function storeKeysInDB(): void
     {
         $private        = Passport::keyPath('oauth-private.key');
@@ -184,6 +206,11 @@ final class OAuthKeys
         ));
     }
 
+    /**
+     * Verify keys routine.
+     *
+     * @return void Nothing is returned.
+     */
     public static function verifyKeysRoutine(): void
     {
         if (!self::keysInDatabase() && !self::hasKeyFiles()) {

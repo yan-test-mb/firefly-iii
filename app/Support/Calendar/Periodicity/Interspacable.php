@@ -31,5 +31,13 @@ use Carbon\Carbon;
  */
 interface Interspacable
 {
+    /**
+     * Next date.
+     *
+     * @param Carbon $date Date.
+     * @param int $interval Interval.
+     *
+     * @return Carbon The resulting Carbon.
+     */
     public function nextDate(Carbon $date, int $interval = 1): Carbon;
 }

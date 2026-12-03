@@ -41,6 +41,11 @@ use Illuminate\Support\Facades\Session;
  */
 final class Preferences
 {
+    /**
+     * All.
+     *
+     * @return Collection The resulting Collection.
+     */
     public function all(): Collection
     {
         $user = auth()->user();
@@ -59,6 +64,11 @@ final class Preferences
         ;
     }
 
+    /**
+     * All api filtered.
+     *
+     * @return Collection The resulting Collection.
+     */
     public function allApiFiltered(): Collection
     {
         $user              = auth()->user();
@@ -90,6 +100,14 @@ final class Preferences
         });
     }
 
+    /**
+     * Begins with.
+     *
+     * @param User $user User.
+     * @param string $search Search.
+     *
+     * @return Collection The resulting Collection.
+     */
     public function beginsWith(User $user, string $search): Collection
     {
         $value = sprintf('%s%%', $search);
@@ -97,6 +115,14 @@ final class Preferences
         return Preference::query()->where('user_id', $user->id)->whereLike('name', $value)->get();
     }
 
+    /**
+     * Delete.
+     *
+     * @param string $name Name.
+     * @param bool $overrule Overrule.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function delete(string $name, bool $overrule = false): bool
     {
         $systemPreferences = config('firefly.system_preference_keys');
@@ -115,6 +141,15 @@ final class Preferences
         return true;
     }
 
+    /**
+     * Delete for user.
+     *
+     * @param User $user User.
+     * @param string $name Name.
+     * @param bool $overrule Overrule.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function deleteForUser(User $user, string $name, bool $overrule = false): bool
     {
         $systemPreferences = config('firefly.system_preference_keys');
@@ -135,12 +170,24 @@ final class Preferences
 
     /**
      * Find by name, has no user ID in it, because the method is called from an unauthenticated route any way.
+     *
+     * @param string $name Name.
+     *
+     * @return Collection The Collection by name.
      */
     public function findByName(string $name): Collection
     {
         return Preference::query()->where('name', $name)->get();
     }
 
+    /**
+     * Forget.
+     *
+     * @param User $user User.
+     * @param string $name Name.
+     *
+     * @return void Nothing is returned.
+     */
     public function forget(User $user, string $name): void
     {
         $key = sprintf('preference%s%s', $user->id, $name);
@@ -148,6 +195,15 @@ final class Preferences
         Cache::put($key, '', 5);
     }
 
+    /**
+     * Get.
+     *
+     * @param string $name Name.
+     * @param array|bool|int|string|null $default Default.
+     * @param bool $overrule Overrule.
+     *
+     * @return Preference|null The resulting Preference, or null when there is none.
+     */
     public function get(string $name, array|bool|int|string|null $default = null, bool $overrule = false): ?Preference
     {
         /** @var null|User $user */
@@ -163,6 +219,14 @@ final class Preferences
         return $this->getForUser($user, $name, $default, $overrule);
     }
 
+    /**
+     * Get array for user.
+     *
+     * @param User $user User.
+     * @param array $list List.
+     *
+     * @return array The array for user.
+     */
     public function getArrayForUser(User $user, array $list): array
     {
         $result      = [];
@@ -189,6 +253,14 @@ final class Preferences
         return $result;
     }
 
+    /**
+     * Get encrypted.
+     *
+     * @param string $name Name.
+     * @param mixed $default Default.
+     *
+     * @return Preference|null The encrypted, or null when there is none.
+     */
     public function getEncrypted(string $name, mixed $default = null): ?Preference
     {
         $result = $this->get($name, $default);
@@ -216,6 +288,15 @@ final class Preferences
         return $result;
     }
 
+    /**
+     * Get encrypted for user.
+     *
+     * @param User $user User.
+     * @param string $name Name.
+     * @param array|bool|int|string|null $default Default.
+     *
+     * @return Preference|null The encrypted for user, or null when there is none.
+     */
     public function getEncryptedForUser(User $user, string $name, array|bool|int|string|null $default = null): ?Preference
     {
         $result = $this->getForUser($user, $name, $default);
@@ -240,6 +321,16 @@ final class Preferences
         return $result;
     }
 
+    /**
+     * Get for user.
+     *
+     * @param User $user User.
+     * @param string $name Name.
+     * @param array|bool|int|string|null $default Default.
+     * @param bool $overrule Overrule.
+     *
+     * @return Preference|null The Preference for user, or null when there is none.
+     */
     public function getForUser(User $user, string $name, array|bool|int|string|null $default = null, bool $overrule = false): ?Preference
     {
         // Log::debug(sprintf('getForUser(#%d, "%s")', $user->id, $name));
@@ -275,6 +366,14 @@ final class Preferences
         return $this->setForUser($user, $name, $default, $overrule);
     }
 
+    /**
+     * Get fresh.
+     *
+     * @param string $name Name.
+     * @param array|bool|int|string|null $default Default.
+     *
+     * @return Preference|null The fresh, or null when there is none.
+     */
     public function getFresh(string $name, array|bool|int|string|null $default = null): ?Preference
     {
         /** @var null|User $user */
@@ -289,6 +388,11 @@ final class Preferences
         return $this->getForUser($user, $name, $default, false);
     }
 
+    /**
+     * Last activity.
+     *
+     * @return string The resulting string.
+     */
     public function lastActivity(): string
     {
         $instance     = PreferencesSingleton::getInstance();
@@ -312,6 +416,11 @@ final class Preferences
         return $setting;
     }
 
+    /**
+     * Mark.
+     *
+     * @return void Nothing is returned.
+     */
     public function mark(): void
     {
         $this->set('lastActivity', microtime());
@@ -320,6 +429,15 @@ final class Preferences
         Session::forget('first');
     }
 
+    /**
+     * Set.
+     *
+     * @param string $name Name.
+     * @param array|bool|int|string|null $value Value.
+     * @param bool $overrule Overrule.
+     *
+     * @return Preference The resulting Preference.
+     */
     public function set(string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
         $systemPreferences = config('firefly.system_preference_keys');
@@ -344,6 +462,15 @@ final class Preferences
         return $this->setForUser($user, $name, $value, $overrule);
     }
 
+    /**
+     * Set encrypted.
+     *
+     * @param string $name Name.
+     * @param mixed $value Value.
+     * @param bool $overrule Overrule.
+     *
+     * @return Preference The resulting Preference.
+     */
     public function setEncrypted(string $name, mixed $value, bool $overrule = false): Preference
     {
         $systemPreferences = config('firefly.system_preference_keys');
@@ -365,6 +492,16 @@ final class Preferences
         return $this->set($name, $encrypted, $overrule);
     }
 
+    /**
+     * Set for user.
+     *
+     * @param User $user User.
+     * @param string $name Name.
+     * @param array|bool|int|string|null $value Value.
+     * @param bool $overrule Overrule.
+     *
+     * @return Preference The resulting Preference.
+     */
     public function setForUser(User $user, string $name, array|bool|int|string|null $value, bool $overrule = false): Preference
     {
         $systemPreferences = config('firefly.system_preference_keys');

@@ -35,6 +35,14 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class TagOrId implements BinderInterface
 {
+    /**
+     * Route binder.
+     *
+     * @param string $value Value.
+     * @param Route $route Route.
+     *
+     * @return Tag The resulting Tag.
+     */
     #[Override]
     public static function routeBinder(string $value, Route $route): Tag
     {

@@ -45,11 +45,20 @@ final class AppendNotesToDescription implements ActionInterface
 
     /**
      * TriggerInterface constructor.
+     *
+     * @param RuleAction $action Action.
      */
     public function __construct(
         private RuleAction $action
     ) {}
 
+    /**
+     * Act on array.
+     *
+     * @param array $journal Journal.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function actOnArray(array $journal): bool
     {
@@ -89,6 +98,11 @@ final class AppendNotesToDescription implements ActionInterface
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $key Key.
+     * @param mixed $default Default.
+     *
+     * @return mixed The resulting mixed.
      */
     #[Override]
     public function get(string $key, mixed $default = null): mixed
@@ -98,6 +112,10 @@ final class AppendNotesToDescription implements ActionInterface
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param mixed $key Key.
+     *
+     * @return mixed True if "has" applies, false otherwise.
      */
     #[Override]
     public function has(mixed $key): mixed

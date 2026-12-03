@@ -35,6 +35,10 @@ final class ChartData
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return void Nothing is returned.
      */
     public function add(array $data): void
     {
@@ -54,6 +58,11 @@ final class ChartData
         $this->series[] = $data;
     }
 
+    /**
+     * Render.
+     *
+     * @return array The resulting array.
+     */
     public function render(): array
     {
         if (0 === count($this->series)) {

@@ -43,6 +43,15 @@ final class NavigationPreferredCarbonFormatTest extends TestCase
 {
     private Navigation $navigation;
 
+    /**
+     * Test given start and end dates when call preferred carbon format then returns the expected format successful.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param string $expected Expected.
+     *
+     * @return void Nothing is returned.
+     */
     #[DataProvider('providePeriods')]
     public function testGivenStartAndEndDatesWhenCallPreferredCarbonFormatThenReturnsTheExpectedFormatSuccessful(
         Carbon $start,
@@ -53,6 +62,11 @@ final class NavigationPreferredCarbonFormatTest extends TestCase
         $this->assertSame($expected, $carbonFormat);
     }
 
+    /**
+     * Provide periods.
+     *
+     * @return iterable The resulting iterable.
+     */
     public static function providePeriods(): iterable
     {
         yield '1 week' => [Carbon::now(), Carbon::now()->addWeek(), 'Y-m-d'];

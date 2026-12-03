@@ -38,6 +38,11 @@ use Override;
  */
 final class AutoBudgetCronjob extends AbstractCronjob
 {
+    /**
+     * Fire.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function fire(): void
     {

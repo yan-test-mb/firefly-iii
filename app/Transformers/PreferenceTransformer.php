@@ -36,6 +36,10 @@ final class PreferenceTransformer extends AbstractTransformer
 {
     /**
      * Transform the preference
+     *
+     * @param Preference $preference Preference.
+     *
+     * @return array The resulting array.
      */
     public function transform(Preference $preference): array
     {

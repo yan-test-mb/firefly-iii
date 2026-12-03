@@ -78,6 +78,13 @@ final class TransactionGroupTransformer extends AbstractTransformer
         $this->metaDateFields = ['interest_date', 'book_date', 'process_date', 'due_date', 'payment_date', 'invoice_date', '_internal_previous_date'];
     }
 
+    /**
+     * Transform.
+     *
+     * @param array $group Group.
+     *
+     * @return array The resulting array.
+     */
     public function transform(array $group): array
     {
         $data  = new NullArrayObject($group);
@@ -97,6 +104,10 @@ final class TransactionGroupTransformer extends AbstractTransformer
 
     /**
      * @throws FireflyException
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return array The object.
      */
     public function transformObject(TransactionGroup $group): array
     {

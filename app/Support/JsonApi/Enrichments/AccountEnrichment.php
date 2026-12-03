@@ -89,6 +89,10 @@ final class AccountEnrichment implements EnrichmentInterface
     #[Override]
     /**
      * Do the actual enrichment.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return Collection The resulting Collection.
      */
     public function enrich(Collection $collection): Collection
     {
@@ -111,6 +115,13 @@ final class AccountEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Enrich single.
+     *
+     * @param array|Model $model Model.
+     *
+     * @return Account|array The resulting Account|array.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): Account|array
     {
@@ -121,6 +132,11 @@ final class AccountEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Get date.
+     *
+     * @return Carbon The date.
+     */
     public function getDate(): Carbon
     {
         if (!$this->date instanceof Carbon) {
@@ -130,6 +146,13 @@ final class AccountEnrichment implements EnrichmentInterface
         return $this->date;
     }
 
+    /**
+     * Set date.
+     *
+     * @param Carbon|null $date Date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDate(?Carbon $date): void
     {
         if ($date instanceof Carbon) {
@@ -139,21 +162,49 @@ final class AccountEnrichment implements EnrichmentInterface
         $this->date = $date;
     }
 
+    /**
+     * Set end.
+     *
+     * @param Carbon|null $end End.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(?Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Set sort.
+     *
+     * @param array $sort Sort.
+     *
+     * @return void Nothing is returned.
+     */
     public function setSort(array $sort): void
     {
         $this->sort = $sort;
     }
 
+    /**
+     * Set start.
+     *
+     * @param Carbon|null $start Start.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(?Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
@@ -161,6 +212,13 @@ final class AccountEnrichment implements EnrichmentInterface
         $this->userGroup = $user->userGroup;
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void
     {

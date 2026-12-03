@@ -29,6 +29,13 @@ namespace FireflyIII\Support\Notifications;
  */
 final class UrlValidator
 {
+    /**
+     * Is valid webhook url.
+     *
+     * @param string $url Url.
+     *
+     * @return bool True if "is valid webhook url" applies, false otherwise.
+     */
     public static function isValidWebhookURL(string $url): bool
     {
         /*

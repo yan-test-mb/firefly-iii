@@ -40,11 +40,21 @@ use FireflyIII\Support\Calendar\Periodicity\Yearly;
  */
 final class YearlyTest extends IntervalTestCase
 {
+    /**
+     * Factory.
+     *
+     * @return Yearly The resulting Yearly.
+     */
     public static function factory(): Yearly
     {
         return new Yearly();
     }
 
+    /**
+     * Provide intervals.
+     *
+     * @return array The resulting array.
+     */
     public static function provideIntervals(): array
     {
         return [

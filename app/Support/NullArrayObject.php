@@ -36,6 +36,8 @@ final class NullArrayObject extends ArrayObject
      * NullArrayObject constructor.
      *
      * @param null $default
+     *
+     * @param array $array Array.
      */
     public function __construct(
         array $array,
@@ -46,6 +48,9 @@ final class NullArrayObject extends ArrayObject
 
     /**
      * @param mixed $key
+     *
+     *
+     * @return mixed The resulting mixed.
      */
     #[Override]
     public function offsetGet($key): mixed

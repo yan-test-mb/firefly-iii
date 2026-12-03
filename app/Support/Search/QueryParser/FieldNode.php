@@ -29,6 +29,13 @@ namespace FireflyIII\Support\Search\QueryParser;
  */
 final class FieldNode extends Node
 {
+    /**
+     * Create a new FieldNode instance.
+     *
+     * @param string $operator Operator.
+     * @param string $value Value.
+     * @param bool $prohibited Prohibited.
+     */
     public function __construct(
         private readonly string $operator,
         private readonly string $value,
@@ -37,11 +44,21 @@ final class FieldNode extends Node
         $this->prohibited = $prohibited;
     }
 
+    /**
+     * Get operator.
+     *
+     * @return string The operator.
+     */
     public function getOperator(): string
     {
         return $this->operator;
     }
 
+    /**
+     * Get value.
+     *
+     * @return string The value.
+     */
     public function getValue(): string
     {
         return $this->value;

@@ -39,11 +39,20 @@ final class SummaryBalanceGrouped
     private TransactionCurrency $default;
     private array $keys       = [self::SUM];
 
+    /**
+     * Create a new SummaryBalanceGrouped instance.
+     *
+     */
     public function __construct()
     {
         $this->currencyRepository = app(CurrencyRepositoryInterface::class);
     }
 
+    /**
+     * Group data.
+     *
+     * @return array The resulting array.
+     */
     public function groupData(): array
     {
         Log::debug('Now going to group data.');
@@ -97,6 +106,14 @@ final class SummaryBalanceGrouped
         return $return;
     }
 
+    /**
+     * Group transactions.
+     *
+     * @param string $key Key.
+     * @param array $journals Journals.
+     *
+     * @return void Nothing is returned.
+     */
     public function groupTransactions(string $key, array $journals): void
     {
         Log::debug(sprintf('Created new ExchangeRateConverter in %s', __METHOD__));
@@ -133,6 +150,13 @@ final class SummaryBalanceGrouped
         $converter->summarize();
     }
 
+    /**
+     * Set default.
+     *
+     * @param TransactionCurrency $default Default.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDefault(TransactionCurrency $default): void
     {
         $this->default = $default;

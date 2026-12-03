@@ -32,6 +32,14 @@ use Override;
  */
 final class Yearly extends Interval
 {
+    /**
+     * Next date.
+     *
+     * @param Carbon $date Date.
+     * @param int $interval Interval.
+     *
+     * @return Carbon The resulting Carbon.
+     */
     #[Override]
     public function nextDate(Carbon $date, int $interval = 1): Carbon
     {

@@ -40,11 +40,21 @@ use FireflyIII\Support\Calendar\Periodicity\Fortnightly;
  */
 final class FortnightlyTest extends IntervalTestCase
 {
+    /**
+     * Factory.
+     *
+     * @return Fortnightly The resulting Fortnightly.
+     */
     public static function factory(): Fortnightly
     {
         return new Fortnightly();
     }
 
+    /**
+     * Provide intervals.
+     *
+     * @return array The resulting array.
+     */
     public static function provideIntervals(): array
     {
         return [

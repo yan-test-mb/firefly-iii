@@ -57,6 +57,10 @@ final class BudgetTransformer extends AbstractTransformer
 
     /**
      * Transform a budget.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return array The resulting array.
      */
     public function transform(Budget $budget): array
     {

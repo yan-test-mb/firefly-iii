@@ -41,11 +41,25 @@ readonly class CalculatorProvider
         $this->label = "{$this->periodicity->name} {$this->intervalProvider->label}";
     }
 
+    /**
+     * From.
+     *
+     * @param Periodicity $periodicity Periodicity.
+     * @param IntervalProvider $interval Interval.
+     * @param int $skip Skip.
+     *
+     * @return self This instance, for method chaining.
+     */
     public static function from(Periodicity $periodicity, IntervalProvider $interval, int $skip = 0): self
     {
         return new self($interval, $periodicity, $skip);
     }
 
+    /**
+     * Provide periodicity with skipped intervals.
+     *
+     * @return Generator The resulting Generator.
+     */
     public static function providePeriodicityWithSkippedIntervals(): Generator
     {
         $intervals = [
@@ -120,11 +134,21 @@ readonly class CalculatorProvider
         }
     }
 
+    /**
+     * Epoch.
+     *
+     * @return Carbon The resulting Carbon.
+     */
     public function epoch(): Carbon
     {
         return $this->intervalProvider->epoch;
     }
 
+    /**
+     * Expected.
+     *
+     * @return Carbon The resulting Carbon.
+     */
     public function expected(): Carbon
     {
         return $this->intervalProvider->expected;

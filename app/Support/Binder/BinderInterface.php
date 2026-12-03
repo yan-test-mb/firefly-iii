@@ -32,6 +32,9 @@ interface BinderInterface
 {
     /**
      * @return mixed
+     *
+     * @param string $value Value.
+     * @param Route $route Route.
      */
     public static function routeBinder(string $value, Route $route);
 }

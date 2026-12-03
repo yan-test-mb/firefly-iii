@@ -34,6 +34,14 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class UserGroupTransaction implements BinderInterface
 {
+    /**
+     * Route binder.
+     *
+     * @param string $value Value.
+     * @param Route $route Route.
+     *
+     * @return TransactionGroup The resulting TransactionGroup.
+     */
     #[Override]
     public static function routeBinder(string $value, Route $route): TransactionGroup
     {

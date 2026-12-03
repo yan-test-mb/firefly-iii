@@ -33,6 +33,11 @@ use PDOException;
  */
 final class PermissionSeeder extends Seeder
 {
+    /**
+     * Run.
+     *
+     * @return void Nothing is returned.
+     */
     public function run(): void
     {
         $roles = [

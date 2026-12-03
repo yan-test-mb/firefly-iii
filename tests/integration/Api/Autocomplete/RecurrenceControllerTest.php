@@ -43,6 +43,11 @@ final class RecurrenceControllerTest extends TestCase
      */
     use RefreshDatabase;
 
+    /**
+     * Test authenticated call.
+     *
+     * @return void Nothing is returned.
+     */
     public function testAuthenticatedCall(): void
     {
         // act as a user
@@ -54,6 +59,11 @@ final class RecurrenceControllerTest extends TestCase
         $response->assertHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Test given authenticated request with items.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItems(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -68,6 +78,11 @@ final class RecurrenceControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name', 'active']]);
     }
 
+    /**
+     * Test given authenticated request with items limited.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItemsLimited(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -83,6 +98,11 @@ final class RecurrenceControllerTest extends TestCase
         $response->assertJsonStructure(['*' => ['id', 'name', 'active']]);
     }
 
+    /**
+     * Test given authenticated request with items lots.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestWithItemsLots(): void
     {
         $user     = $this->createAuthenticatedUser();
@@ -98,6 +118,11 @@ final class RecurrenceControllerTest extends TestCase
         $response->assertJsonMissing(['name' => 'Recurrence 2']);
     }
 
+    /**
+     * Test un authenticated call.
+     *
+     * @return void Nothing is returned.
+     */
     public function testUnAuthenticatedCall(): void
     {
         // test API

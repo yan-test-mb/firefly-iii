@@ -38,6 +38,13 @@ use Illuminate\Support\Facades\DB;
  */
 final class BudgetDestroyService
 {
+    /**
+     * Destroy.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(Budget $budget): void
     {
         // first trigger delete event so the webhook messages can get generated.

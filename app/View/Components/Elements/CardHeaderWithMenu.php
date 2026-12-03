@@ -36,6 +36,10 @@ final class CardHeaderWithMenu extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $cardTitle Card title.
+     * @param string $route Route.
+     * @param string $linkTitle Link title.
      */
     public function __construct(string $cardTitle, string $route, string $linkTitle)
     {
@@ -46,6 +50,8 @@ final class CardHeaderWithMenu extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

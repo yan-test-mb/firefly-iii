@@ -35,6 +35,11 @@ final class UpdateCheckCronjob extends AbstractCronjob
 {
     use UpdateTrait;
 
+    /**
+     * Fire.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function fire(): void
     {

@@ -35,6 +35,11 @@ final class PiggyBanks extends Component
      */
     public array $piggyBanks;
 
+    /**
+     * Create a new PiggyBanks instance.
+     *
+     * @param array $piggyBanks Piggy banks.
+     */
     public function __construct(array $piggyBanks)
     {
         $this->piggyBanks = $piggyBanks;
@@ -42,6 +47,8 @@ final class PiggyBanks extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

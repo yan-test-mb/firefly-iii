@@ -45,6 +45,8 @@ final class RemoteUserGuard implements Guard
 
     /**
      * Create a new authentication guard.
+     *
+     * @param UserProvider $provider Provider.
      */
     public function __construct(
         private UserProvider $provider
@@ -52,6 +54,11 @@ final class RemoteUserGuard implements Guard
         Log::debug(sprintf('Created RemoteUserGuard for %s "%s"', app()->get('request')?->getMethod(), app()->get('request')?->getRequestUri()));
     }
 
+    /**
+     * Authenticate.
+     *
+     * @return void Nothing is returned.
+     */
     public function authenticate(): void
     {
         $this->tried   = true;
@@ -110,6 +117,11 @@ final class RemoteUserGuard implements Guard
         $this->user    = $retrievedUser;
     }
 
+    /**
+     * Check.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function check(): bool
     {
@@ -118,6 +130,11 @@ final class RemoteUserGuard implements Guard
         return $this->user() instanceof User;
     }
 
+    /**
+     * Guest.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function guest(): bool
     {
@@ -126,6 +143,11 @@ final class RemoteUserGuard implements Guard
         return !$this->check();
     }
 
+    /**
+     * Has user.
+     *
+     * @return bool True if "has user" applies, false otherwise.
+     */
     #[Override]
     public function hasUser(): bool
     {
@@ -136,6 +158,8 @@ final class RemoteUserGuard implements Guard
 
     /**
      * @SuppressWarnings("PHPMD.ShortMethodName")
+     *
+     * @return int|string|null The resulting int|string, or null when there is none.
      */
     #[Override]
     public function id(): int|string|null
@@ -145,6 +169,13 @@ final class RemoteUserGuard implements Guard
         return $this->user?->id;
     }
 
+    /**
+     * Set user.
+     *
+     * @param Authenticatable|User|null $user User.
+     *
+     * @return Guard The resulting Guard.
+     */
     #[Override]
     public function setUser(Authenticatable|User|null $user): Guard
     {
@@ -159,6 +190,11 @@ final class RemoteUserGuard implements Guard
         return $this;
     }
 
+    /**
+     * User.
+     *
+     * @return User|null The resulting User, or null when there is none.
+     */
     #[Override]
     public function user(): ?User
     {
@@ -187,6 +223,10 @@ final class RemoteUserGuard implements Guard
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param array $credentials Credentials.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function validate(array $credentials = []): bool
@@ -196,6 +236,11 @@ final class RemoteUserGuard implements Guard
         throw new FireflyException('Did not implement RemoteUserGuard::validate()');
     }
 
+    /**
+     * Via remember.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function viaRemember(): bool
     {
         // Log::debug(sprintf('Now at %s', __METHOD__));

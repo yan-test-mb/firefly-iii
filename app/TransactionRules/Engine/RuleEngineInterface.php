@@ -34,37 +34,76 @@ interface RuleEngineInterface
 {
     /**
      * Add operators added to each search by the rule engine.
+     *
+     * @param array $operator Operator.
+     *
+     * @return void Nothing is returned.
      */
     public function addOperator(array $operator): void;
 
     /**
      * Find all transactions only, dont apply anything.
+     *
+     * @return Collection The resulting Collection.
      */
     public function find(): Collection;
 
     /**
      * Fire the rule engine.
+     *
+     * @return void Nothing is returned.
      */
     public function fire(): void;
 
     /**
      * Return the number of changed transactions from the previous "fire" action.
+     *
+     * @return int The results.
      */
     public function getResults(): int;
 
+    /**
+     * Remove operator.
+     *
+     * @param string $type Type.
+     *
+     * @return void Nothing is returned.
+     */
     public function removeOperator(string $type): void;
 
+    /**
+     * Set refresh triggers.
+     *
+     * @param bool $refreshTriggers Refresh triggers.
+     *
+     * @return void Nothing is returned.
+     */
     public function setRefreshTriggers(bool $refreshTriggers): void;
 
     /**
      * Add entire rule groups for the engine to execute.
+     *
+     * @param Collection $ruleGroups Rule groups.
+     *
+     * @return void Nothing is returned.
      */
     public function setRuleGroups(Collection $ruleGroups): void;
 
     /**
      * Add rules for the engine to execute.
+     *
+     * @param Collection $rules Rules.
+     *
+     * @return void Nothing is returned.
      */
     public function setRules(Collection $rules): void;
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void;
 }

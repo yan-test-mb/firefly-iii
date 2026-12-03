@@ -36,6 +36,11 @@ final class Timer
         // Private constructor to prevent direct instantiation.
     }
 
+    /**
+     * Get instance.
+     *
+     * @return self This instance, for method chaining.
+     */
     public static function getInstance(): self
     {
         if (!self::$instance instanceof self) {
@@ -45,11 +50,25 @@ final class Timer
         return self::$instance;
     }
 
+    /**
+     * Start.
+     *
+     * @param string $title Title.
+     *
+     * @return void Nothing is returned.
+     */
     public function start(string $title): void
     {
         $this->times[$title] = microtime(true);
     }
 
+    /**
+     * Stop.
+     *
+     * @param string $title Title.
+     *
+     * @return void Nothing is returned.
+     */
     public function stop(string $title): void
     {
         $start = $this->times[$title] ?? 0;

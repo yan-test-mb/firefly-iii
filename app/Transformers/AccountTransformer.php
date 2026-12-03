@@ -54,6 +54,10 @@ final class AccountTransformer extends AbstractTransformer
      * Transform the account.
      *
      * @throws FireflyException
+     *
+     * @param Account $account Account.
+     *
+     * @return array The resulting array.
      */
     public function transform(Account $account): array
     {

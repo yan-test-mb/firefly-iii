@@ -43,6 +43,16 @@ final class BillDateCalculatorTest extends TestCase
 
     /**
      * Stupid long method names I'm not going to do that.
+     *
+     * @param Carbon $earliest Earliest.
+     * @param Carbon $latest Latest.
+     * @param Carbon $billStart Bill start.
+     * @param string $period Period.
+     * @param int $skip Skip.
+     * @param Carbon|null $lastPaid Last paid.
+     * @param array $expected Expected.
+     *
+     * @return void Nothing is returned.
      */
     #[DataProvider('provideDates')]
     public function testGivenSomeDataItWorks(
@@ -58,6 +68,11 @@ final class BillDateCalculatorTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
+    /**
+     * Provide dates.
+     *
+     * @return iterable The resulting iterable.
+     */
     public static function provideDates(): iterable
     {
         // Carbon $earliest, Carbon $latest, Carbon $billStart, string $period, int $skip, ?Carbon $lastPaid

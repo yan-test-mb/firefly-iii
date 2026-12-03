@@ -57,12 +57,23 @@ final class PiggyBankEnrichment implements EnrichmentInterface
     private readonly TransactionCurrency $primaryCurrency;
     private ?Carbon $date;
 
+    /**
+     * Create a new PiggyBankEnrichment instance.
+     *
+     */
     public function __construct()
     {
         $this->primaryCurrency = Amount::getPrimaryCurrency();
         $this->date            = now(config('app.timezone'));
     }
 
+    /**
+     * Enrich.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -76,6 +87,13 @@ final class PiggyBankEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Enrich single.
+     *
+     * @param array|Model $model Model.
+     *
+     * @return array|Model The resulting array|Model.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -86,17 +104,38 @@ final class PiggyBankEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Set date.
+     *
+     * @param Carbon|null $date Date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDate(?Carbon $date): void
     {
         $this->date = $date;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
         $this->setUserGroup($user->userGroup);
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void {}
 

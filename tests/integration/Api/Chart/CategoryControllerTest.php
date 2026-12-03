@@ -40,6 +40,11 @@ final class CategoryControllerTest extends TestCase
 
     private ?User $user = null;
 
+    /**
+     * Test get overview chart.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGetOverviewChart(): void
     {
         $this->actingAs($this->user);
@@ -48,6 +53,11 @@ final class CategoryControllerTest extends TestCase
         $response->assertOk();
     }
 
+    /**
+     * Test get overview chart fails.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGetOverviewChartFails(): void
     {
         $this->actingAs($this->user);

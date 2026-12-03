@@ -57,12 +57,23 @@ final class SearchRuleEngine implements RuleEngineInterface
     private readonly Collection $rules;
     private User $user;
 
+    /**
+     * Create a new SearchRuleEngine instance.
+     *
+     */
     public function __construct()
     {
         $this->rules  = new Collection();
         $this->groups = new Collection();
     }
 
+    /**
+     * Add operator.
+     *
+     * @param array $operator Operator.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function addOperator(array $operator): void
     {
@@ -70,6 +81,11 @@ final class SearchRuleEngine implements RuleEngineInterface
         $this->operators[] = $operator;
     }
 
+    /**
+     * Find.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function find(): Collection
     {
@@ -93,6 +109,8 @@ final class SearchRuleEngine implements RuleEngineInterface
 
     /**
      * @throws FireflyException
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function fire(): void
@@ -135,6 +153,8 @@ final class SearchRuleEngine implements RuleEngineInterface
 
     /**
      * Return the number of changed transactions from the previous "fire" action.
+     *
+     * @return int The results.
      */
     #[Override]
     public function getResults(): int
@@ -142,6 +162,13 @@ final class SearchRuleEngine implements RuleEngineInterface
         return count($this->resultCount);
     }
 
+    /**
+     * Remove operator.
+     *
+     * @param string $type Type.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function removeOperator(string $type): void
     {
@@ -157,12 +184,26 @@ final class SearchRuleEngine implements RuleEngineInterface
         $this->operators = $new;
     }
 
+    /**
+     * Set refresh triggers.
+     *
+     * @param bool $refreshTriggers Refresh triggers.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setRefreshTriggers(bool $refreshTriggers): void
     {
         $this->refreshTriggers = $refreshTriggers;
     }
 
+    /**
+     * Set rule groups.
+     *
+     * @param Collection $ruleGroups Rule groups.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setRuleGroups(Collection $ruleGroups): void
     {
@@ -175,6 +216,13 @@ final class SearchRuleEngine implements RuleEngineInterface
         }
     }
 
+    /**
+     * Set rules.
+     *
+     * @param Collection $rules Rules.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setRules(Collection $rules): void
     {
@@ -187,6 +235,13 @@ final class SearchRuleEngine implements RuleEngineInterface
         }
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {

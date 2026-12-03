@@ -51,6 +51,11 @@ final class CategoryReportGenerator
         $this->noCatRepository = app(NoCategoryRepositoryInterface::class);
     }
 
+    /**
+     * Get report.
+     *
+     * @return array The report.
+     */
     public function getReport(): array
     {
         return $this->report;
@@ -59,6 +64,8 @@ final class CategoryReportGenerator
     /**
      * Generate the array required to show the overview of categories on the
      * default report.
+     *
+     * @return void Nothing is returned.
      */
     public function operations(): void
     {
@@ -80,21 +87,49 @@ final class CategoryReportGenerator
         }
     }
 
+    /**
+     * Set accounts.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccounts(Collection $accounts): void
     {
         $this->accounts = $accounts;
     }
 
+    /**
+     * Set end.
+     *
+     * @param Carbon $end End.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Set start.
+     *
+     * @param Carbon $start Start.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->noCatRepository->setUser($user);

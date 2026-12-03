@@ -37,6 +37,10 @@ final class Accounts extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param LengthAwarePaginator $accounts Accounts.
+     * @param string $objectType Object type.
+     * @param int $page Page.
      */
     public function __construct(LengthAwarePaginator $accounts, string $objectType, int $page)
     {
@@ -47,6 +51,8 @@ final class Accounts extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

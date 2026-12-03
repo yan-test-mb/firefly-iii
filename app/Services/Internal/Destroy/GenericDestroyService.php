@@ -28,6 +28,13 @@ use FireflyIII\Models\RuleTrigger;
 
 final class GenericDestroyService
 {
+    /**
+     * Delete rule trigger.
+     *
+     * @param RuleTrigger $ruleTrigger Rule trigger.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleteRuleTrigger(RuleTrigger $ruleTrigger): void
     {
         $ruleTrigger->forceDelete();

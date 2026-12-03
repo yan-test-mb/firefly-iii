@@ -38,6 +38,11 @@ final class Subscriptions extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param array $bills Bills.
+     * @param array $sums Sums.
+     * @param array $totals Totals.
+     * @param Carbon $today Today.
      */
     public function __construct(array $bills, array $sums, array $totals, Carbon $today)
     {
@@ -49,6 +54,8 @@ final class Subscriptions extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

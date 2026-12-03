@@ -39,6 +39,11 @@ final class Date implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Value.
+     * @param Route $route Route.
+     *
+     * @return Carbon The resulting Carbon.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Carbon

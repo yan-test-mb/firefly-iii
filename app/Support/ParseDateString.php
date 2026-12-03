@@ -52,6 +52,13 @@ final class ParseDateString
         'end of this year',
     ];
 
+    /**
+     * Is date range.
+     *
+     * @param string $date Date.
+     *
+     * @return bool True if "is date range" applies, false otherwise.
+     */
     public function isDateRange(string $date): bool
     {
         $date = strtolower($date);
@@ -73,6 +80,10 @@ final class ParseDateString
      * @throws PcreException
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
+     *
+     * @param string $date Date.
+     *
+     * @return Carbon The date.
      */
     public function parseDate(string $date): Carbon
     {
@@ -119,6 +130,13 @@ final class ParseDateString
         throw new FireflyException(sprintf('[d] Not a recognised date format: "%s"', $date));
     }
 
+    /**
+     * Parse range.
+     *
+     * @param string $date Date.
+     *
+     * @return array The range.
+     */
     public function parseRange(string $date): array
     {
         // several types of range can be submitted

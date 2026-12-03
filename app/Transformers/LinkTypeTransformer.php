@@ -33,6 +33,10 @@ final class LinkTypeTransformer extends AbstractTransformer
 {
     /**
      * Transform the currency.
+     *
+     * @param LinkType $linkType Link type.
+     *
+     * @return array The resulting array.
      */
     public function transform(LinkType $linkType): array
     {

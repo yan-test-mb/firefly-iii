@@ -40,6 +40,10 @@ final class CacheProperties
     private string $hash = '';
     private Collection $properties;
 
+    /**
+     * Create a new CacheProperties instance.
+     *
+     */
     public function __construct()
     {
         $this->properties = new Collection();
@@ -52,6 +56,9 @@ final class CacheProperties
 
     /**
      * @param mixed $property
+     *
+     *
+     * @return void Nothing is returned.
      */
     public function addProperty($property): void
     {
@@ -66,11 +73,21 @@ final class CacheProperties
         return Cache::get($this->hash);
     }
 
+    /**
+     * Get hash.
+     *
+     * @return string The hash.
+     */
     public function getHash(): string
     {
         return $this->hash;
     }
 
+    /**
+     * Has.
+     *
+     * @return bool True if "has" applies, false otherwise.
+     */
     public function has(): bool
     {
         if ('testing' === config('app.env')) {
@@ -83,6 +100,9 @@ final class CacheProperties
 
     /**
      * @param mixed $data
+     *
+     *
+     * @return void Nothing is returned.
      */
     public function store($data): void
     {

@@ -50,19 +50,45 @@ abstract class AbstractCronjob
         $this->date  = today(config('app.timezone'));
     }
 
+    /**
+     * Fire.
+     *
+     * @return void Nothing is returned.
+     */
     abstract public function fire(): void;
 
+    /**
+     * Set date.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return void Nothing is returned.
+     */
     final public function setDate(Carbon $date): void
     {
         $newDate    = clone $date;
         $this->date = $newDate;
     }
 
+    /**
+     * Set force.
+     *
+     * @param bool $force Force.
+     *
+     * @return void Nothing is returned.
+     */
     final public function setForce(bool $force): void
     {
         $this->force = $force;
     }
 
+    /**
+     * Set users.
+     *
+     * @param Collection $users Users.
+     *
+     * @return void Nothing is returned.
+     */
     final public function setUsers(Collection $users): void
     {
         $this->users = $users;

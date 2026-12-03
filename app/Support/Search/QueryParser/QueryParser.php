@@ -49,6 +49,13 @@ final class QueryParser implements QueryParserInterface
     private array $chrArray     = [];
     private int   $count        = 0;
 
+    /**
+     * Parse.
+     *
+     * @param string $query Query.
+     *
+     * @return NodeGroup The resulting NodeGroup.
+     */
     #[Override]
     public function parse(string $query): NodeGroup
     {

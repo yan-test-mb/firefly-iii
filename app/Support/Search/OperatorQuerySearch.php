@@ -104,6 +104,10 @@ final class OperatorQuerySearch implements SearchInterface
 
     /**
      * @throws FireflyException
+     *
+     * @param string $operator Operator.
+     *
+     * @return string The root operator.
      */
     public static function getRootOperator(string $operator): string
     {
@@ -132,36 +136,66 @@ final class OperatorQuerySearch implements SearchInterface
         return $original;
     }
 
+    /**
+     * Get excluded words.
+     *
+     * @return array The excluded words.
+     */
     #[Override]
     public function getExcludedWords(): array
     {
         return $this->prohibitedWords;
     }
 
+    /**
+     * Get invalid operators.
+     *
+     * @return array The invalid operators.
+     */
     #[Override]
     public function getInvalidOperators(): array
     {
         return $this->invalidOperators;
     }
 
+    /**
+     * Get modifiers.
+     *
+     * @return Collection The modifiers.
+     */
     #[Override]
     public function getModifiers(): Collection
     {
         return $this->getOperators();
     }
 
+    /**
+     * Get operators.
+     *
+     * @return Collection The operators.
+     */
     #[Override]
     public function getOperators(): Collection
     {
         return $this->operators;
     }
 
+    /**
+     * Get words.
+     *
+     * @return array The words.
+     */
     #[Override]
     public function getWords(): array
     {
         return $this->words;
     }
 
+    /**
+     * Get words as string.
+     *
+     * @return string The words as string.
+     */
     #[Override]
     public function getWordsAsString(): string
     {
@@ -170,6 +204,8 @@ final class OperatorQuerySearch implements SearchInterface
 
     /**
      * @throws FireflyException
+     *
+     * @return bool True if "has modifiers" applies, false otherwise.
      */
     #[Override]
     public function hasModifiers(): bool
@@ -179,6 +215,10 @@ final class OperatorQuerySearch implements SearchInterface
 
     /**
      * @throws FireflyException
+     *
+     * @param string $query Query.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function parseQuery(string $query): void
@@ -208,12 +248,22 @@ final class OperatorQuerySearch implements SearchInterface
         $this->collector->excludeSearchWords($this->prohibitedWords);
     }
 
+    /**
+     * Search time.
+     *
+     * @return float The time.
+     */
     #[Override]
     public function searchTime(): float
     {
         return microtime(true) - $this->startTime;
     }
 
+    /**
+     * Search transactions.
+     *
+     * @return LengthAwarePaginator The transactions.
+     */
     #[Override]
     public function searchTransactions(): LengthAwarePaginator
     {
@@ -235,12 +285,26 @@ final class OperatorQuerySearch implements SearchInterface
         return $this->collector->getPaginatedGroups();
     }
 
+    /**
+     * Set date.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setDate(Carbon $date): void
     {
         // $this->date = $date;
     }
 
+    /**
+     * Set limit.
+     *
+     * @param int $limit Limit.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setLimit(int $limit): void
     {
@@ -248,6 +312,13 @@ final class OperatorQuerySearch implements SearchInterface
         $this->collector->setLimit($this->limit);
     }
 
+    /**
+     * Set page.
+     *
+     * @param int $page Page.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setPage(int $page): void
     {
@@ -255,6 +326,13 @@ final class OperatorQuerySearch implements SearchInterface
         $this->collector->setPage($this->page);
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {

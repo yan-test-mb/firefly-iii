@@ -38,6 +38,13 @@ final class Calculator
     private static ?SplObjectStorage $intervalMap   = null;
     private static array                 $intervals = [];
 
+    /**
+     * Is available periodicity.
+     *
+     * @param Periodicity $periodicity Periodicity.
+     *
+     * @return bool True if "is available periodicity" applies, false otherwise.
+     */
     public function isAvailablePeriodicity(Periodicity $periodicity): bool
     {
         return $this->containsInterval($periodicity);
@@ -45,6 +52,12 @@ final class Calculator
 
     /**
      * @throws IntervalException
+     *
+     * @param Carbon $epoch Epoch.
+     * @param Periodicity $periodicity Periodicity.
+     * @param int $skipInterval Skip interval.
+     *
+     * @return Carbon The resulting Carbon.
      */
     public function nextDateByInterval(Carbon $epoch, Periodicity $periodicity, int $skipInterval = 0): Carbon
     {

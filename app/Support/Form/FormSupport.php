@@ -35,6 +35,16 @@ use Throwable;
  */
 trait FormSupport
 {
+    /**
+     * Multi select.
+     *
+     * @param string $name Name.
+     * @param array|null $list List.
+     * @param mixed $selected Selected.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
+     */
     public function multiSelect(string $name, ?array $list = null, mixed $selected = null, ?array $options = null): string
     {
         $list ??= [];
@@ -64,6 +74,12 @@ trait FormSupport
 
     /**
      * @param mixed $selected
+     *
+     * @param string $name Name.
+     * @param array|null $list List.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
      */
     public function select(string $name, ?array $list = null, $selected = null, ?array $options = null): string
     {

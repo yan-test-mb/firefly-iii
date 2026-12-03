@@ -41,6 +41,15 @@ final class RemoteUserProvider implements UserProvider
 {
     use HandlesUserRegistrationTrait;
 
+    /**
+     * Rehash password if required.
+     *
+     * @param Authenticatable $user User.
+     * @param array $credentials Credentials.
+     * @param bool $force Force.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function rehashPasswordIfRequired(Authenticatable $user, array $credentials, bool $force = false): void
     {
@@ -53,6 +62,10 @@ final class RemoteUserProvider implements UserProvider
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param array $credentials Credentials.
+     *
+     * @return Authenticatable|null The resulting Authenticatable, or null when there is none.
      */
     #[Override]
     public function retrieveByCredentials(array $credentials): ?Authenticatable
@@ -66,6 +79,9 @@ final class RemoteUserProvider implements UserProvider
      * @param mixed $identifier
      *
      * @throws FireflyException
+     *
+     *
+     * @return User The resulting User.
      */
     #[Override]
     public function retrieveById($identifier): User
@@ -98,6 +114,9 @@ final class RemoteUserProvider implements UserProvider
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return mixed The result of this call.
      */
     #[Override]
     public function retrieveByToken($identifier, #[SensitiveParameter] $token): ?Authenticatable
@@ -113,6 +132,10 @@ final class RemoteUserProvider implements UserProvider
      * @param mixed $token
      *
      * @throws FireflyException
+     *
+     * @param Authenticatable $user User.
+     *
+     * @return mixed The result of this call.
      */
     #[Override]
     public function updateRememberToken(Authenticatable $user, #[SensitiveParameter] $token): void
@@ -126,6 +149,11 @@ final class RemoteUserProvider implements UserProvider
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param Authenticatable $user User.
+     * @param array $credentials Credentials.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function validateCredentials(Authenticatable $user, array $credentials): bool

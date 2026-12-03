@@ -55,6 +55,14 @@ final class Steam
     /**
      * Calls accountsBalancesOptimized for the given accounts and makes sure that inclusive is set to false, so it
      * properly gets the balance of a range.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param TransactionCurrency|null $primary Primary.
+     * @param bool|null $convertToPrimary Convert to primary.
+     *
+     * @return array The resulting array.
      */
     public function accountsBalancesInRange(
         Collection $accounts,
@@ -69,6 +77,17 @@ final class Steam
         ];
     }
 
+    /**
+     * Accounts balances optimized.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon $date Date.
+     * @param TransactionCurrency|null $primary Primary.
+     * @param bool|null $convertToPrimary Convert to primary.
+     * @param bool $inclusive Inclusive.
+     *
+     * @return array The resulting array.
+     */
     public function accountsBalancesOptimized(
         Collection $accounts,
         Carbon $date,
@@ -178,6 +197,11 @@ final class Steam
         return $result;
     }
 
+    /**
+     * Anonymous.
+     *
+     * @return bool // get preference The resulting bool // get preference.
+     */
     public function anonymous(): bool // get preference
     {
         $singleton = PreferencesSingleton::getInstance();
@@ -193,6 +217,11 @@ final class Steam
 
     /**
      * https://stackoverflow.com/questions/1642614/how-to-ceil-floor-and-round-bcmath-numbers
+     *
+     * @param string|null $number Number.
+     * @param int $precision Precision.
+     *
+     * @return string The resulting string.
      */
     public function bcround(?string $number, int $precision = 0): string
     {
@@ -219,6 +248,16 @@ final class Steam
         return $number;
     }
 
+    /**
+     * Filter account balance.
+     *
+     * @param array $set Set.
+     * @param Account $account Account.
+     * @param bool $convertToPrimary Convert to primary.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
+     */
     public function filterAccountBalance(array $set, Account $account, bool $convertToPrimary, ?TransactionCurrency $currency = null): array
     {
         //        Log::debug(sprintf('filterAccountBalance(#%d)', $account->id), $set);
@@ -270,6 +309,16 @@ final class Steam
         return $set;
     }
 
+    /**
+     * Filter account balances.
+     *
+     * @param array $total Total.
+     * @param Account $account Account.
+     * @param bool $convertToPrimary Convert to primary.
+     * @param TransactionCurrency|null $currency Currency.
+     *
+     * @return array The resulting array.
+     */
     public function filterAccountBalances(array $total, Account $account, bool $convertToPrimary, ?TransactionCurrency $currency = null): array
     {
         //        Log::debug(sprintf('filterAccountBalances(#%d)', $account->id));
@@ -282,6 +331,13 @@ final class Steam
         return $return;
     }
 
+    /**
+     * Filter spaces.
+     *
+     * @param string $string String.
+     *
+     * @return string The resulting string.
+     */
     public function filterSpaces(string $string): string
     {
         $search = [
@@ -341,6 +397,17 @@ final class Steam
         return str_replace($search, '', $string);
     }
 
+    /**
+     * Final account balance.
+     *
+     * @param Account $account Account.
+     * @param Carbon $date Date.
+     * @param TransactionCurrency|null $primary Primary.
+     * @param bool|null $convertToPrimary Convert to primary.
+     * @param bool $inclusive Inclusive.
+     *
+     * @return array The resulting array.
+     */
     #[Deprecated(message: <<<'TXT'
 
         By default this method returns "smaller than or equal to", so be careful with END OF DAY.
@@ -440,6 +507,13 @@ final class Steam
 
     /**
      * Returns the balance for the given account in the range, with daily precision.
+     *
+     * @param Account $account Account.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param bool $convertToPrimary Convert to primary.
+     *
+     * @return array The resulting array.
      */
     public function finalAccountBalanceInRange(Account $account, Carbon $start, Carbon $end, bool $convertToPrimary): array
     {
@@ -580,6 +654,10 @@ final class Steam
      *
      * Convert a scientific notation to float
      * Additionally fixed a problem with PHP <= 5.2.x with big integers
+     *
+     * @param string $value Value.
+     *
+     * @return string The resulting string.
      */
     public function floatalize(string $value): string
     {
@@ -605,6 +683,15 @@ final class Steam
         return number_format((float) $value, 0, '.', '');
     }
 
+    /**
+     * Format amount by code.
+     *
+     * @param string $amount Amount.
+     * @param string $code Code.
+     * @param bool|null $coloured Coloured.
+     *
+     * @return string The amount by code.
+     */
     public function formatAmountByCode(string $amount, string $code, ?bool $coloured = null): string
     {
         $coloured ??= true;
@@ -622,6 +709,13 @@ final class Steam
 
     /**
      * Will format the amount by the currency related to the given account.
+     *
+     * @param string $amount Amount.
+     * @param string|null $symbol Symbol.
+     * @param int|null $decimalPlaces Decimal places.
+     * @param bool|null $coloured Coloured.
+     *
+     * @return string The amount by symbol.
      */
     public function formatAmountBySymbol(string $amount, ?string $symbol = null, ?int $decimalPlaces = null, ?bool $coloured = null): string
     {
@@ -647,6 +741,13 @@ final class Steam
         return Amount::formatAnything($currency, $amount, $coloured);
     }
 
+    /**
+     * Get account currency.
+     *
+     * @param Account $account Account.
+     *
+     * @return TransactionCurrency|null The account currency, or null when there is none.
+     */
     public function getAccountCurrency(Account $account): ?TransactionCurrency
     {
         $type   = $account->accountType->type;
@@ -664,6 +765,13 @@ final class Steam
         return Amount::getTransactionCurrencyById((int) $result->data);
     }
 
+    /**
+     * Get host name.
+     *
+     * @param string $ipAddress Ip address.
+     *
+     * @return string The host name.
+     */
     public function getHostName(string $ipAddress): string
     {
         $host = '';
@@ -688,6 +796,8 @@ final class Steam
      * @throws FireflyException
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     *
+     * @return string // get preference The language.
      */
     public function getLanguage(): string // get preference
     {
@@ -699,6 +809,13 @@ final class Steam
         return str_replace('-', '_', $preference);
     }
 
+    /**
+     * Get last activities.
+     *
+     * @param array $accounts Accounts.
+     *
+     * @return array The last activities.
+     */
     public function getLastActivities(array $accounts): array
     {
         $list = [];
@@ -723,6 +840,8 @@ final class Steam
 
     /**
      * Get user's locale.
+     *
+     * @return string // get preference The locale.
      */
     public function getLocale(): string // get preference
     {
@@ -749,6 +868,13 @@ final class Steam
         return $locale;
     }
 
+    /**
+     * Get locale array.
+     *
+     * @param string $locale Locale.
+     *
+     * @return array The locale array.
+     */
     public function getLocaleArray(string $locale): array
     {
         return [sprintf('%s.utf8', $locale), sprintf('%s.UTF-8', $locale)];
@@ -763,6 +889,8 @@ final class Steam
      * Uses the session's previousUrl() function as inspired by GitHub user @z1r0-
      *
      *  session()->previousUrl() uses getSafeUrl() so we can safely return it:
+     *
+     * @return string The safe previous url.
      */
     public function getSafePreviousUrl(): string
     {
@@ -773,6 +901,11 @@ final class Steam
 
     /**
      * Make sure URL is safe.
+     *
+     * @param string $unknownUrl Unknown url.
+     * @param string $safeUrl Safe url.
+     *
+     * @return string The safe url.
      */
     public function getSafeUrl(string $unknownUrl, string $safeUrl): string
     {
@@ -809,6 +942,13 @@ final class Steam
         return $returnUrl;
     }
 
+    /**
+     * Negative.
+     *
+     * @param string $amount Amount.
+     *
+     * @return string The resulting string.
+     */
     public function negative(string $amount): string
     {
         if ('' === $amount) {
@@ -823,6 +963,13 @@ final class Steam
         return $amount;
     }
 
+    /**
+     * Opposite.
+     *
+     * @param string|null $amount Amount.
+     *
+     * @return string|null The resulting string, or null when there is none.
+     */
     public function opposite(?string $amount = null): ?string
     {
         if (null === $amount) {
@@ -832,6 +979,13 @@ final class Steam
         return bcmul($amount, '-1');
     }
 
+    /**
+     * Php bytes.
+     *
+     * @param string $string String.
+     *
+     * @return int The resulting int.
+     */
     public function phpBytes(string $string): int
     {
         $string = str_replace(['kb', 'mb', 'gb'], ['k', 'm', 'g'], strtolower($string));
@@ -860,6 +1014,13 @@ final class Steam
         return (int) $string;
     }
 
+    /**
+     * Positive.
+     *
+     * @param string $amount Amount.
+     *
+     * @return string The resulting string.
+     */
     public function positive(string $amount): string
     {
         if ('' === $amount) {
@@ -880,6 +1041,13 @@ final class Steam
         return $amount;
     }
 
+    /**
+     * Seconds as time.
+     *
+     * @param int $seconds Seconds.
+     *
+     * @return string The resulting string.
+     */
     public function secondsAsTime(int $seconds): string
     {
         $seconds          = $seconds < 0 ? abs($seconds) : $seconds;

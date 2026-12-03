@@ -42,6 +42,11 @@ final class ShowControllerTest extends TestCase
 
     private User $user;
 
+    /**
+     * Test index.
+     *
+     * @return void Nothing is returned.
+     */
     public function testIndex(): void
     {
         $this->actingAs($this->user);
@@ -50,6 +55,11 @@ final class ShowControllerTest extends TestCase
         $response->assertJson(['meta' => ['pagination' => ['total' => 5]]]);
     }
 
+    /**
+     * Test index can filter on account type.
+     *
+     * @return void Nothing is returned.
+     */
     public function testIndexCanFilterOnAccountType(): void
     {
         $this->actingAs($this->user);
@@ -61,6 +71,11 @@ final class ShowControllerTest extends TestCase
         ]);
     }
 
+    /**
+     * Test index fails on unknown account type.
+     *
+     * @return void Nothing is returned.
+     */
     public function testIndexFailsOnUnknownAccountType(): void
     {
         $this->actingAs($this->user);

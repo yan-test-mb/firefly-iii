@@ -45,11 +45,20 @@ final class AvailableBudgetCalculator
     private AvailableBudgetRepositoryInterface $abRepository;
     private BudgetLimitRepositoryInterface $blRepository;
 
+    /**
+     * Create a new AvailableBudgetCalculator instance.
+     *
+     */
     public function __construct()
     {
         Log::debug('Created new AvailableBudgetCalculator');
     }
 
+    /**
+     * Recalculate by range.
+     *
+     * @return void Nothing is returned.
+     */
     public function recalculateByRange(): void
     {
         Log::debug(sprintf('Now in recalculateByRange(%s, %s)', $this->start->format('Y-m-d'), $this->start->format('Y-m-d')));
@@ -85,26 +94,61 @@ final class AvailableBudgetCalculator
         }
     }
 
+    /**
+     * Set create.
+     *
+     * @param bool $create Create.
+     *
+     * @return void Nothing is returned.
+     */
     public function setCreate(bool $create): void
     {
         $this->create = $create;
     }
 
+    /**
+     * Set currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return void Nothing is returned.
+     */
     public function setCurrency(TransactionCurrency $currency): void
     {
         $this->currency = $currency;
     }
 
+    /**
+     * Set end.
+     *
+     * @param Carbon $end End.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Set start.
+     *
+     * @param Carbon $start Start.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user         = $user;

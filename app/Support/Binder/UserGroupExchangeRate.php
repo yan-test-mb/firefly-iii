@@ -34,6 +34,14 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class UserGroupExchangeRate implements BinderInterface
 {
+    /**
+     * Route binder.
+     *
+     * @param string $value Value.
+     * @param Route $route Route.
+     *
+     * @return CurrencyExchangeRate The resulting CurrencyExchangeRate.
+     */
     #[Override]
     public static function routeBinder(string $value, Route $route): CurrencyExchangeRate
     {

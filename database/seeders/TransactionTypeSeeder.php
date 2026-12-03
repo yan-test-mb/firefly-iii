@@ -34,6 +34,11 @@ use PDOException;
  */
 final class TransactionTypeSeeder extends Seeder
 {
+    /**
+     * Run.
+     *
+     * @return void Nothing is returned.
+     */
     public function run(): void
     {
         /** @var TransactionTypeEnum $type */

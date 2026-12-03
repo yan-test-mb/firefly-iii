@@ -112,11 +112,21 @@ final class JournalUpdateService
         $this->transactionGroupRepository = app(TransactionGroupRepositoryInterface::class);
     }
 
+    /**
+     * Get transaction journal.
+     *
+     * @return TransactionJournal|null The transaction journal, or null when there is none.
+     */
     public function getTransactionJournal(): ?TransactionJournal
     {
         return $this->transactionJournal;
     }
 
+    /**
+     * Is compare hash changed.
+     *
+     * @return bool True if "is compare hash changed" applies, false otherwise.
+     */
     public function isCompareHashChanged(): bool
     {
         Log::debug(sprintf('Now in %s', __METHOD__));
@@ -133,11 +143,25 @@ final class JournalUpdateService
         return $compareHash !== $this->startCompareHash;
     }
 
+    /**
+     * Set data.
+     *
+     * @param array $data Data.
+     *
+     * @return void Nothing is returned.
+     */
     public function setData(array $data): void
     {
         $this->data = $data;
     }
 
+    /**
+     * Set transaction group.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setTransactionGroup(TransactionGroup $transactionGroup): void
     {
         $this->transactionGroup       = $transactionGroup;
@@ -154,11 +178,23 @@ final class JournalUpdateService
         $this->startCompareHash       = $this->transactionGroupRepository->getCompareHash($transactionGroup);
     }
 
+    /**
+     * Set transaction journal.
+     *
+     * @param TransactionJournal $transactionJournal Transaction journal.
+     *
+     * @return void Nothing is returned.
+     */
     public function setTransactionJournal(TransactionJournal $transactionJournal): void
     {
         $this->transactionJournal = $transactionJournal;
     }
 
+    /**
+     * Update.
+     *
+     * @return void Nothing is returned.
+     */
     public function update(): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

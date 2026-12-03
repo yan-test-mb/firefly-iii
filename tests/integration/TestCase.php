@@ -44,6 +44,11 @@ abstract class TestCase extends BaseTestCase
 
     protected $seed                = true;
 
+    /**
+     * Date range provider.
+     *
+     * @return array The resulting array.
+     */
     public function dateRangeProvider(): array
     {
         return [

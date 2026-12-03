@@ -49,6 +49,10 @@ final class RuleTransformer extends AbstractTransformer
      * Transform the rule.
      *
      * @throws FireflyException
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return array The resulting array.
      */
     public function transform(Rule $rule): array
     {

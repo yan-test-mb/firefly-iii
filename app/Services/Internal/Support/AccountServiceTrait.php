@@ -57,6 +57,13 @@ trait AccountServiceTrait
 {
     protected AccountRepositoryInterface $accountRepository;
 
+    /**
+     * Filter iban.
+     *
+     * @param string|null $iban Iban.
+     *
+     * @return string|null The resulting string, or null when there is none.
+     */
     public function filterIban(?string $iban): ?string
     {
         if (null === $iban) {
@@ -76,6 +83,10 @@ trait AccountServiceTrait
 
     /**
      * Returns true if the data in the array is submitted but empty.
+     *
+     * @param array $data Data.
+     *
+     * @return bool True if "is empty obdata" applies, false otherwise.
      */
     public function isEmptyOBData(array $data): bool
     {
@@ -98,6 +109,11 @@ trait AccountServiceTrait
      * @SuppressWarnings("PHPMD.NPathComplexity")
      *
      * TODO this method treats expense accounts and liabilities the same way (tries to save interest)
+     *
+     * @param Account $account Account.
+     * @param array $data Data.
+     *
+     * @return void Nothing is returned.
      */
     public function updateMetaData(Account $account, array $data): void
     {
@@ -155,6 +171,14 @@ trait AccountServiceTrait
         }
     }
 
+    /**
+     * Update note.
+     *
+     * @param Account $account Account.
+     * @param string $note Note.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function updateNote(Account $account, string $note): bool
     {
         $dbNote       = $account->notes()->first();
@@ -175,6 +199,10 @@ trait AccountServiceTrait
 
     /**
      * Verify if array contains valid data to possibly store or update the opening balance.
+     *
+     * @param array $data Data.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function validOBData(array $data): bool
     {

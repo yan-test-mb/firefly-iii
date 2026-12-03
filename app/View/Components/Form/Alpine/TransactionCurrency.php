@@ -14,6 +14,8 @@ final class TransactionCurrency extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $value Value.
      */
     public function __construct(string $value)
     {
@@ -22,6 +24,8 @@ final class TransactionCurrency extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

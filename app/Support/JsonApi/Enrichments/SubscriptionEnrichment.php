@@ -60,12 +60,23 @@ final class SubscriptionEnrichment implements EnrichmentInterface
     private array       $subscriptionIds = [];
     private User $user;
 
+    /**
+     * Create a new SubscriptionEnrichment instance.
+     *
+     */
     public function __construct()
     {
         $this->convertToPrimary = Amount::convertToPrimary();
         $this->primaryCurrency  = Amount::getPrimaryCurrency();
     }
 
+    /**
+     * Enrich.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -145,6 +156,13 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         return $collection;
     }
 
+    /**
+     * Enrich single.
+     *
+     * @param array|Model $model Model.
+     *
+     * @return array|Model The resulting array|Model.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|Model
     {
@@ -155,22 +173,50 @@ final class SubscriptionEnrichment implements EnrichmentInterface
         return $collection->first();
     }
 
+    /**
+     * Set end.
+     *
+     * @param Carbon|null $end End.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(?Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Set start.
+     *
+     * @param Carbon|null $start Start.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(?Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
         $this->user = $user;
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void {}
 

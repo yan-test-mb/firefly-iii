@@ -36,6 +36,10 @@ final class Checkbox extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param string $id ID.
+     * @param string $value Value.
+     * @param string $title Title.
      */
     public function __construct(string $id, string $value, string $title)
     {
@@ -46,6 +50,8 @@ final class Checkbox extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

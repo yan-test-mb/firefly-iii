@@ -35,6 +35,11 @@ final class PreferencesSingleton
         // Private constructor to prevent direct instantiation.
     }
 
+    /**
+     * Get instance.
+     *
+     * @return self This instance, for method chaining.
+     */
     public static function getInstance(): self
     {
         if (!self::$instance instanceof self) {
@@ -44,16 +49,36 @@ final class PreferencesSingleton
         return self::$instance;
     }
 
+    /**
+     * Get preference.
+     *
+     * @param string $key Key.
+     *
+     * @return mixed The preference.
+     */
     public function getPreference(string $key): mixed
     {
         return $this->preferences[$key] ?? null;
     }
 
+    /**
+     * Reset preferences.
+     *
+     * @return void Nothing is returned.
+     */
     public function resetPreferences(): void
     {
         $this->preferences = [];
     }
 
+    /**
+     * Set preference.
+     *
+     * @param string $key Key.
+     * @param mixed $value Value.
+     *
+     * @return void Nothing is returned.
+     */
     public function setPreference(string $key, mixed $value): void
     {
         $this->preferences[$key] = $value;

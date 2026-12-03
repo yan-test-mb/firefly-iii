@@ -34,6 +34,11 @@ use PDOException;
  */
 final class AccountTypeSeeder extends Seeder
 {
+    /**
+     * Run.
+     *
+     * @return void Nothing is returned.
+     */
     public function run(): void
     {
         foreach (AccountTypeEnum::cases() as $type) {

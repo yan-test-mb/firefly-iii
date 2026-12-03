@@ -34,6 +34,10 @@ final class RecurrenceTransformer extends AbstractTransformer
 {
     /**
      * Transform the recurring transaction.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return array The resulting array.
      */
     public function transform(Recurrence $recurrence): array
     {

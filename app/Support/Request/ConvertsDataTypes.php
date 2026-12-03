@@ -98,6 +98,11 @@ trait ConvertsDataTypes
     /**
      * Abstract method that always exists in the Request classes that use this
      * trait, OR a stub needs to be added by any other class that uses this train.
+     *
+     * @param string $key Key.
+     * @param mixed $default Default.
+     *
+     * @return mixed The resulting mixed.
      */
     abstract public function get(string $key, mixed $default = null): mixed;
 
@@ -111,6 +116,13 @@ trait ConvertsDataTypes
      */
     abstract public function has($key);
 
+    /**
+     * Clear iban.
+     *
+     * @param string|null $string String.
+     *
+     * @return string|null The resulting string, or null when there is none.
+     */
     public function clearIban(?string $string): ?string
     {
         $string = $this->clearString($string);
@@ -118,6 +130,13 @@ trait ConvertsDataTypes
         return Steam::filterSpaces($string);
     }
 
+    /**
+     * Clear string.
+     *
+     * @param string|null $string String.
+     *
+     * @return string|null The resulting string, or null when there is none.
+     */
     public function clearString(?string $string): ?string
     {
         $string = $this->clearStringKeepNewlines($string);
@@ -135,6 +154,13 @@ trait ConvertsDataTypes
         return trim($string);
     }
 
+    /**
+     * Clear string keep newlines.
+     *
+     * @param string|null $string String.
+     *
+     * @return string|null The resulting string, or null when there is none.
+     */
     public function clearStringKeepNewlines(?string $string): ?string
     {
         if (null === $string) {
@@ -151,6 +177,14 @@ trait ConvertsDataTypes
         return trim($string);
     }
 
+    /**
+     * Convert filter parameters.
+     *
+     * @param string $field Field.
+     * @param string $class Class.
+     *
+     * @return array The filter parameters.
+     */
     public function convertFilterParameters(string $field, string $class): array
     {
         $parameter       = request()->query->all($field);
@@ -170,6 +204,13 @@ trait ConvertsDataTypes
         return $return;
     }
 
+    /**
+     * Convert iban.
+     *
+     * @param string $field Field.
+     *
+     * @return string The iban.
+     */
     public function convertIban(string $field): string
     {
         return Steam::filterSpaces($this->convertString($field));
@@ -177,12 +218,24 @@ trait ConvertsDataTypes
 
     /**
      * Return integer value.
+     *
+     * @param string $field Field.
+     *
+     * @return int The integer.
      */
     public function convertInteger(string $field): int
     {
         return (int) $this->get($field);
     }
 
+    /**
+     * Convert sort parameters.
+     *
+     * @param string $field Field.
+     * @param string $class Class.
+     *
+     * @return array The sort parameters.
+     */
     public function convertSortParameters(string $field, string $class): array
     {
         // assume this all works, because the validator would have caught any errors.
@@ -207,6 +260,11 @@ trait ConvertsDataTypes
 
     /**
      * Return string value.
+     *
+     * @param string $field Field.
+     * @param string $default Default.
+     *
+     * @return string The string.
      */
     public function convertString(string $field, string $default = ''): string
     {
@@ -225,6 +283,8 @@ trait ConvertsDataTypes
      * TODO duplicate, see SelectTransactionsRequest
      *
      * Validate list of accounts. This one is for V2 endpoints, so it searches for groups, not users.
+     *
+     * @return Collection The account list.
      */
     public function getAccountList(): Collection
     {
@@ -254,6 +314,10 @@ trait ConvertsDataTypes
 
     /**
      * Return string value with newlines.
+     *
+     * @param string $field Field.
+     *
+     * @return string The resulting string.
      */
     public function stringWithNewlines(string $field): string
     {

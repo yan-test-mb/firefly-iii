@@ -48,12 +48,21 @@ final class CreditRecalculateService
     private AccountRepositoryInterface $repository;
     private array $work                = [];
 
+    /**
+     * Create a new CreditRecalculateService instance.
+     *
+     */
     public function __construct()
     {
         $this->journals = new Collection();
         $this->accounts = new Collection();
     }
 
+    /**
+     * Recalculate.
+     *
+     * @return void Nothing is returned.
+     */
     public function recalculate(): void
     {
         if (true !== config('firefly.feature_flags.handle_debts')) {
@@ -80,21 +89,49 @@ final class CreditRecalculateService
         $this->processWork();
     }
 
+    /**
+     * Set account.
+     *
+     * @param Account|null $account Account.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccount(?Account $account): void
     {
         $this->account = $account;
     }
 
+    /**
+     * Set accounts.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccounts(Collection $accounts): void
     {
         $this->accounts = $accounts;
     }
 
+    /**
+     * Set group.
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setGroup(TransactionGroup $group): void
     {
         $this->group = $group;
     }
 
+    /**
+     * Set journals.
+     *
+     * @param Collection $journals Journals.
+     *
+     * @return void Nothing is returned.
+     */
     public function setJournals(Collection $journals): void
     {
         $this->journals = $journals;

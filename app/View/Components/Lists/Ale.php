@@ -35,6 +35,8 @@ final class Ale extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param array|Collection $logEntries Log entries.
      */
     public function __construct(array|Collection $logEntries)
     {
@@ -43,6 +45,8 @@ final class Ale extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

@@ -34,6 +34,8 @@ final class Periods extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param array $periods Periods.
      */
     public function __construct(array $periods)
     {
@@ -42,6 +44,8 @@ final class Periods extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

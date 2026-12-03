@@ -33,6 +33,11 @@ use PDOException;
  */
 final class LinkTypeSeeder extends Seeder
 {
+    /**
+     * Run.
+     *
+     * @return void Nothing is returned.
+     */
     public function run(): void
     {
         $types = [

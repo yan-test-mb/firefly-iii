@@ -68,6 +68,14 @@ trait AppendsLocationData
      */
     abstract public function routeIs(...$patterns);
 
+    /**
+     * Add fromrom transaction store.
+     *
+     * @param array $information Information.
+     * @param array $return Return.
+     *
+     * @return array The resulting array.
+     */
     public function addFromromTransactionStore(array $information, array $return): array
     {
         $return['store_location'] = false;

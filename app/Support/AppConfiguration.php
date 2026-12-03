@@ -39,6 +39,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class AppConfiguration
 {
+    /**
+     * Delete.
+     *
+     * @param string $name Name.
+     *
+     * @return void Nothing is returned.
+     */
     public function delete(string $name): void
     {
         $fullName = 'ff3-config-'.$name;
@@ -52,6 +59,10 @@ final class AppConfiguration
      * @param null|bool|int|string $default
      *
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     *
+     * @return Configuration|null The resulting Configuration, or null when there is none.
      */
     public function get(string $name, mixed $default = null): ?Configuration
     {
@@ -80,6 +91,13 @@ final class AppConfiguration
         return $this->set($name, $default);
     }
 
+    /**
+     * Get by prefix.
+     *
+     * @param string $name Name.
+     *
+     * @return Collection The Collection by prefix.
+     */
     public function getByPrefix(string $name): Collection
     {
         try {
@@ -92,6 +110,14 @@ final class AppConfiguration
         return $collection;
     }
 
+    /**
+     * Get encrypted.
+     *
+     * @param string $name Name.
+     * @param mixed $default Default.
+     *
+     * @return Configuration|null The encrypted, or null when there is none.
+     */
     public function getEncrypted(string $name, mixed $default = null): ?Configuration
     {
         $result = $this->get($name, $default);
@@ -115,6 +141,14 @@ final class AppConfiguration
         return $result;
     }
 
+    /**
+     * Get fresh.
+     *
+     * @param string $name Name.
+     * @param mixed $default Default.
+     *
+     * @return Configuration|null The fresh, or null when there is none.
+     */
     public function getFresh(string $name, mixed $default = null): ?Configuration
     {
         $config = Configuration::query()->where('name', $name)->first(['id', 'name', 'data']);
@@ -129,6 +163,13 @@ final class AppConfiguration
         return $this->set($name, $default);
     }
 
+    /**
+     * Has setting.
+     *
+     * @param string $name Name.
+     *
+     * @return bool True if "has setting" applies, false otherwise.
+     */
     public function hasSetting(string $name): bool
     {
         return 1 === Configuration::query()->where('name', $name)->count();
@@ -136,6 +177,10 @@ final class AppConfiguration
 
     /**
      * @param mixed $value
+     *
+     * @param string $name Name.
+     *
+     * @return Configuration The resulting Configuration.
      */
     public function put(string $name, $value): Configuration
     {
@@ -144,6 +189,11 @@ final class AppConfiguration
 
     /**
      * @throws FireflyException
+     *
+     * @param string $name Name.
+     * @param mixed $value Value.
+     *
+     * @return Configuration The resulting Configuration.
      */
     public function set(string $name, mixed $value): Configuration
     {
@@ -174,6 +224,14 @@ final class AppConfiguration
         return $config;
     }
 
+    /**
+     * Set encrypted.
+     *
+     * @param string $name Name.
+     * @param mixed $value Value.
+     *
+     * @return Configuration The resulting Configuration.
+     */
     public function setEncrypted(string $name, mixed $value): Configuration
     {
         try {

@@ -32,6 +32,8 @@ interface Verifier
 {
     /**
      * Verify the given password against (some) service.
+     *
+     * @return mixed The result of this call.
      */
     public function validPassword(#[SensitiveParameter] string $password): bool;
 }

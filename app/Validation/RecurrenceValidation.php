@@ -40,6 +40,10 @@ trait RecurrenceValidation
 {
     /**
      * Adds an error to the validator when there are no repetitions in the array of data.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function validateOneRepetition(Validator $validator): void
     {
@@ -53,6 +57,10 @@ trait RecurrenceValidation
 
     /**
      * Adds an error to the validator when there are no repetitions in the array of data.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function validateOneRepetitionUpdate(Validator $validator): void
     {
@@ -70,6 +78,10 @@ trait RecurrenceValidation
     /**
      * Validates that the recurrence has valid repetition information. It either doesn't stop,
      * or stops after X times or at X date. Not both of them.,
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function validateRecurrenceRepetition(Validator $validator): void
     {
@@ -83,6 +95,13 @@ trait RecurrenceValidation
         }
     }
 
+    /**
+     * Validate recurring config.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function validateRecurringConfig(Validator $validator): void
     {
         $data        = $validator->getData();
@@ -101,6 +120,13 @@ trait RecurrenceValidation
         }
     }
 
+    /**
+     * Validate repetition moment.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function validateRepetitionMoment(Validator $validator): void
     {
         $data        = $validator->getData();
@@ -161,6 +187,10 @@ trait RecurrenceValidation
      * Validate account information input for recurrences which are being updated.
      *
      * TODO Must always trigger when the type of the recurrence changes.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function valUpdateAccountInfo(Validator $validator): void
     {

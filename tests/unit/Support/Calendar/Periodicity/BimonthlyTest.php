@@ -40,11 +40,21 @@ use FireflyIII\Support\Calendar\Periodicity\Bimonthly;
  */
 final class BimonthlyTest extends IntervalTestCase
 {
+    /**
+     * Factory.
+     *
+     * @return Bimonthly The resulting Bimonthly.
+     */
     public static function factory(): Bimonthly
     {
         return new Bimonthly();
     }
 
+    /**
+     * Provide intervals.
+     *
+     * @return array The resulting array.
+     */
     public static function provideIntervals(): array
     {
         return [

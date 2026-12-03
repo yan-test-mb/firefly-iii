@@ -29,6 +29,12 @@ namespace FireflyIII\Support\Search\QueryParser;
  */
 final class StringNode extends Node
 {
+    /**
+     * Create a new StringNode instance.
+     *
+     * @param string $value Value.
+     * @param bool $prohibited Prohibited.
+     */
     public function __construct(
         private readonly string $value,
         bool $prohibited = false
@@ -36,6 +42,11 @@ final class StringNode extends Node
         $this->prohibited = $prohibited;
     }
 
+    /**
+     * Get value.
+     *
+     * @return string The value.
+     */
     public function getValue(): string
     {
         return $this->value;

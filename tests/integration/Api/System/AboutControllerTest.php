@@ -43,6 +43,11 @@ final class AboutControllerTest extends TestCase
 
     private ?User $user = null;
 
+    /**
+     * Test given authenticated request returns system information.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestReturnsSystemInformation(): void
     {
         $response = $this->getJson(route('api.v1.about.index'));
@@ -51,6 +56,11 @@ final class AboutControllerTest extends TestCase
         $response->assertJsonStructure(['data' => ['version', 'api_version', 'php_version', 'os', 'driver']]);
     }
 
+    /**
+     * Test given authenticated request returns user information.
+     *
+     * @return void Nothing is returned.
+     */
     public function testGivenAuthenticatedRequestReturnsUserInformation(): void
     {
         $response = $this->getJson(route('api.v1.about.user'));

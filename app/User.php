@@ -94,6 +94,10 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Value.
+     *
+     * @return self This instance, for method chaining.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -113,6 +117,11 @@ final class User extends Authenticatable implements OAuthenticatable
         throw new NotFoundHttpException();
     }
 
+    /**
+     * Accounts.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function accounts(): HasMany
     {
         return $this->hasMany(Account::class);
@@ -120,6 +129,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to attachments
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function attachments(): HasMany
     {
@@ -128,6 +139,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to available budgets
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function availableBudgets(): HasMany
     {
@@ -136,6 +149,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to bills.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function bills(): HasMany
     {
@@ -144,6 +159,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to budgets.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function budgets(): HasMany
     {
@@ -152,6 +169,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to categories
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function categories(): HasMany
     {
@@ -160,6 +179,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to currencies
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
      */
     public function currencies(): BelongsToMany
     {
@@ -168,6 +189,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to currency exchange rates
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function currencyExchangeRates(): HasMany
     {
@@ -178,6 +201,8 @@ final class User extends Authenticatable implements OAuthenticatable
      * Generates access token.
      *
      * @throws Exception
+     *
+     * @return string The access token.
      */
     public function generateAccessToken(): string
     {
@@ -190,6 +215,8 @@ final class User extends Authenticatable implements OAuthenticatable
      * A safe method that returns the user's current administration ID (group ID).
      *
      * @throws FireflyException
+     *
+     * @return int The administration ID.
      */
     public function getAdministrationId(): int
     {
@@ -214,6 +241,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Get the database column name of the domain.
+     *
+     * @return string The ldap domain column.
      */
     #[Deprecated]
     public function getLdapDomainColumn(): string
@@ -234,6 +263,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Get the models LDAP GUID database column name.
+     *
+     * @return string The ldap guid column.
      */
     #[Deprecated]
     public function getLdapGuidColumn(): string
@@ -241,6 +272,11 @@ final class User extends Authenticatable implements OAuthenticatable
         return 'objectguid';
     }
 
+    /**
+     * Group memberships.
+     *
+     * @return HasMany The resulting HasMany.
+     */
     public function groupMemberships(): HasMany
     {
         return $this->hasMany(GroupMembership::class)->with(['userGroup', 'userRole']);
@@ -248,6 +284,10 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * This method refers to the "global" role a user can have, outside of any group they may be part of.
+     *
+     * @param string $role Role.
+     *
+     * @return bool True if "has role" applies, false otherwise.
      */
     public function hasRole(string $role): bool
     {
@@ -259,6 +299,11 @@ final class User extends Authenticatable implements OAuthenticatable
      *
      * If $allowOverride is set to true, then the roles FULL or OWNER will also be checked,
      * which means that in most cases the user DOES have access, regardless of the original role submitted in $role.
+     *
+     * @param UserGroup $userGroup User group.
+     * @param UserRoleEnum $role Role.
+     *
+     * @return bool True if "has role in group or owner" applies, false otherwise.
      */
     public function hasRoleInGroupOrOwner(UserGroup $userGroup, UserRoleEnum $role): bool
     {
@@ -269,6 +314,11 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Does the user have role X in group Y?
+     *
+     * @param UserGroup $userGroup User group.
+     * @param UserRoleEnum $role Role.
+     *
+     * @return bool True if "has specific role in group" applies, false otherwise.
      */
     public function hasSpecificRoleInGroup(UserGroup $userGroup, UserRoleEnum $role): bool
     {
@@ -277,6 +327,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to object groups.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function objectGroups(): HasMany
     {
@@ -285,6 +337,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to piggy banks.
+     *
+     * @return HasManyThrough The resulting HasManyThrough.
      */
     public function piggyBanks(): HasManyThrough
     {
@@ -293,6 +347,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to preferences.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function preferences(): HasMany
     {
@@ -301,6 +357,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to recurring transactions.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function recurrences(): HasMany
     {
@@ -309,6 +367,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to roles.
+     *
+     * @return BelongsToMany The resulting BelongsToMany.
      */
     public function roles(): BelongsToMany
     {
@@ -346,6 +406,11 @@ final class User extends Authenticatable implements OAuthenticatable
         };
     }
 
+    /**
+     * Route notification for pushover.
+     *
+     * @return PushoverReceiver The resulting PushoverReceiver.
+     */
     public function routeNotificationForPushover(): PushoverReceiver
     {
         $appToken  = (string) Preferences::getEncrypted('pushover_app_token', '')->data;
@@ -356,6 +421,10 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Route notifications for the Slack channel.
+     *
+     * @param Notification $notification Notification.
+     *
+     * @return string The resulting string.
      */
     public function routeNotificationForSlack(Notification $notification): string
     {
@@ -387,6 +456,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to rule groups.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function ruleGroups(): HasMany
     {
@@ -397,6 +468,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to rules.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function rules(): HasMany
     {
@@ -407,6 +480,9 @@ final class User extends Authenticatable implements OAuthenticatable
      * Send the password reset notification.
      *
      * @param string $token
+     *
+     *
+     * @return mixed The result of this call.
      */
     #[Override]
     public function sendPasswordResetNotification(#[SensitiveParameter] $token): void
@@ -420,6 +496,9 @@ final class User extends Authenticatable implements OAuthenticatable
      * Set the models LDAP domain.
      *
      * @param string $domain
+     *
+     *
+     * @return void Nothing is returned.
      */
     #[Deprecated]
     public function setLdapDomain($domain): void
@@ -431,6 +510,9 @@ final class User extends Authenticatable implements OAuthenticatable
      * Set the models LDAP GUID.
      *
      * @param string $guid
+     *
+     *
+     * @return void Nothing is returned.
      */
     #[Deprecated]
     public function setLdapGuid($guid): void
@@ -440,6 +522,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to tags.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function tags(): HasMany
     {
@@ -448,6 +532,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to transaction groups.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function transactionGroups(): HasMany
     {
@@ -456,6 +542,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to transaction journals.
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function transactionJournals(): HasMany
     {
@@ -464,12 +552,19 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to transactions.
+     *
+     * @return HasManyThrough The resulting HasManyThrough.
      */
     public function transactions(): HasManyThrough
     {
         return $this->hasManyThrough(Transaction::class, TransactionJournal::class);
     }
 
+    /**
+     * User group.
+     *
+     * @return BelongsTo The resulting BelongsTo.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);
@@ -477,6 +572,8 @@ final class User extends Authenticatable implements OAuthenticatable
 
     /**
      * Link to webhooks
+     *
+     * @return HasMany The resulting HasMany.
      */
     public function webhooks(): HasMany
     {

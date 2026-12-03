@@ -44,6 +44,10 @@ final class AttachmentTransformer extends AbstractTransformer
 
     /**
      * Transform attachment.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return array The resulting array.
      */
     public function transform(Attachment $attachment): array
     {

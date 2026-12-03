@@ -40,11 +40,21 @@ use FireflyIII\Support\Calendar\Periodicity\Quarterly;
  */
 final class QuarterlyTest extends IntervalTestCase
 {
+    /**
+     * Factory.
+     *
+     * @return Quarterly The resulting Quarterly.
+     */
     public static function factory(): Quarterly
     {
         return new Quarterly();
     }
 
+    /**
+     * Provide intervals.
+     *
+     * @return array The resulting array.
+     */
     public static function provideIntervals(): array
     {
         return [

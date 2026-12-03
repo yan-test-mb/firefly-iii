@@ -51,6 +51,13 @@ final class ChartColour
         [194, 24, 91],
     ];
 
+    /**
+     * Get colour.
+     *
+     * @param int $index Index.
+     *
+     * @return string The colour.
+     */
     public static function getColour(int $index): string
     {
         $index %= count(self::$colours);

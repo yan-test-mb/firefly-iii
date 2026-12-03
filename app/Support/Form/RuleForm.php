@@ -35,6 +35,15 @@ final class RuleForm
 {
     use FormSupport;
 
+    /**
+     * Rule group list.
+     *
+     * @param string $name Name.
+     * @param mixed $value Value.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
+     */
     public function ruleGroupList(string $name, mixed $value = null, ?array $options = null): string
     {
         /** @var RuleGroupRepositoryInterface $groupRepos */
@@ -52,6 +61,15 @@ final class RuleForm
         return $this->select($name, $array, $value, $options);
     }
 
+    /**
+     * Rule group list with empty.
+     *
+     * @param string $name Name.
+     * @param mixed $value Value.
+     * @param array|null $options Options.
+     *
+     * @return string The resulting string.
+     */
     public function ruleGroupListWithEmpty(string $name, mixed $value = null, ?array $options = null): string
     {
         $options ??= [];

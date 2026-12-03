@@ -37,6 +37,10 @@ final class WebhookMessageTransformer extends AbstractTransformer
 {
     /**
      * Transform the preference
+     *
+     * @param WebhookMessage $message Message.
+     *
+     * @return array The resulting array.
      */
     public function transform(WebhookMessage $message): array
     {

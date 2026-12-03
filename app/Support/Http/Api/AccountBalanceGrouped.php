@@ -50,6 +50,10 @@ final class AccountBalanceGrouped
     private TransactionCurrency $primary;
     private Carbon $start;
 
+    /**
+     * Create a new AccountBalanceGrouped instance.
+     *
+     */
     public function __construct()
     {
         $this->converter = app(ExchangeRateConverter::class);
@@ -57,6 +61,8 @@ final class AccountBalanceGrouped
 
     /**
      * Convert the given input to a chart compatible array.
+     *
+     * @return array The array to chart data.
      */
     public function convertToChartData(): array
     {
@@ -131,6 +137,8 @@ final class AccountBalanceGrouped
     /**
      * Group the given journals by currency and then by period.
      * If they are part of a set of accounts this basically means it's balance chart.
+     *
+     * @return void Nothing is returned.
      */
     public function groupByCurrencyAndPeriod(): void
     {
@@ -145,27 +153,62 @@ final class AccountBalanceGrouped
         $converter->summarize();
     }
 
+    /**
+     * Set accounts.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccounts(Collection $accounts): void
     {
         $this->accountIds = $accounts->pluck('id')->toArray();
     }
 
+    /**
+     * Set end.
+     *
+     * @param Carbon $end End.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Set journals.
+     *
+     * @param array $journals Journals.
+     *
+     * @return void Nothing is returned.
+     */
     public function setJournals(array $journals): void
     {
         $this->journals = $journals;
     }
 
+    /**
+     * Set preferred range.
+     *
+     * @param string $preferredRange Preferred range.
+     *
+     * @return void Nothing is returned.
+     */
     public function setPreferredRange(string $preferredRange): void
     {
         $this->preferredRange = $preferredRange;
         $this->carbonFormat   = Navigation::preferredCarbonFormatByPeriod($preferredRange);
     }
 
+    /**
+     * Set primary.
+     *
+     * @param TransactionCurrency $primary Primary.
+     *
+     * @return void Nothing is returned.
+     */
     public function setPrimary(TransactionCurrency $primary): void
     {
         $this->primary                  = $primary;
@@ -185,6 +228,13 @@ final class AccountBalanceGrouped
         ];
     }
 
+    /**
+     * Set start.
+     *
+     * @param Carbon $start Start.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(Carbon $start): void
     {
         $this->start = $start;

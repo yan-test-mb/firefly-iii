@@ -33,31 +33,111 @@ use Illuminate\Support\Collection;
  */
 interface SearchInterface
 {
+    /**
+     * Get excluded words.
+     *
+     * @return array The excluded words.
+     */
     public function getExcludedWords(): array;
 
+    /**
+     * Get invalid operators.
+     *
+     * @return array The invalid operators.
+     */
     public function getInvalidOperators(): array;
 
+    /**
+     * Get modifiers.
+     *
+     * @return Collection The modifiers.
+     */
     public function getModifiers(): Collection;
 
+    /**
+     * Get operators.
+     *
+     * @return Collection The operators.
+     */
     public function getOperators(): Collection;
 
+    /**
+     * Get words.
+     *
+     * @return array The words.
+     */
     public function getWords(): array;
 
+    /**
+     * Get words as string.
+     *
+     * @return string The words as string.
+     */
     public function getWordsAsString(): string;
 
+    /**
+     * Has modifiers.
+     *
+     * @return bool True if "has modifiers" applies, false otherwise.
+     */
     public function hasModifiers(): bool;
 
+    /**
+     * Parse query.
+     *
+     * @param string $query Query.
+     *
+     * @return void Nothing is returned.
+     */
     public function parseQuery(string $query): void;
 
+    /**
+     * Search time.
+     *
+     * @return float The time.
+     */
     public function searchTime(): float;
 
+    /**
+     * Search transactions.
+     *
+     * @return LengthAwarePaginator The transactions.
+     */
     public function searchTransactions(): LengthAwarePaginator;
 
+    /**
+     * Set date.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return void Nothing is returned.
+     */
     public function setDate(Carbon $date): void;
 
+    /**
+     * Set limit.
+     *
+     * @param int $limit Limit.
+     *
+     * @return void Nothing is returned.
+     */
     public function setLimit(int $limit): void;
 
+    /**
+     * Set page.
+     *
+     * @param int $page Page.
+     *
+     * @return void Nothing is returned.
+     */
     public function setPage(int $page): void;
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void;
 }

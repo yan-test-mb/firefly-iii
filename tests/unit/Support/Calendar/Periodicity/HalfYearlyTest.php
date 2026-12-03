@@ -40,11 +40,21 @@ use FireflyIII\Support\Calendar\Periodicity\HalfYearly;
  */
 final class HalfYearlyTest extends IntervalTestCase
 {
+    /**
+     * Factory.
+     *
+     * @return HalfYearly The resulting HalfYearly.
+     */
     public static function factory(): HalfYearly
     {
         return new HalfYearly();
     }
 
+    /**
+     * Provide intervals.
+     *
+     * @return array The resulting array.
+     */
     public static function provideIntervals(): array
     {
         return [

@@ -37,6 +37,8 @@ final class NavigationCustomEndOfPeriodTest extends TestCase
 {
     /**
      * @preserveGlobalState disabled
+     *
+     * @return void Nothing is returned.
      */
     public function testGivenADateAndCustomFrequencyWhenCalculateTheDateThenReturnsTheEndOfMonthSuccessful(): void
     {

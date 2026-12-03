@@ -49,6 +49,15 @@ final class AccountBalanceCalculator
         // no-op
     }
 
+    /**
+     * Get latest balance.
+     *
+     * @param int $accountId Account ID.
+     * @param int $currencyId Currency ID.
+     * @param Carbon|null $notBefore Not before.
+     *
+     * @return string The latest balance.
+     */
     public static function getLatestBalance(int $accountId, int $currencyId, ?Carbon $notBefore): string
     {
         if (!$notBefore instanceof Carbon) {
@@ -101,6 +110,14 @@ final class AccountBalanceCalculator
         return $balance;
     }
 
+    /**
+     * Optimized calculation.
+     *
+     * @param Collection $accounts Accounts.
+     * @param Carbon|null $notBefore Not before.
+     *
+     * @return void Nothing is returned.
+     */
     public static function optimizedCalculation(Collection $accounts, ?Carbon $notBefore = null): void
     {
         if ($notBefore instanceof Carbon) {
@@ -200,6 +217,10 @@ final class AccountBalanceCalculator
 
     /**
      * Recalculate all account and transaction balances.
+     *
+     * @param bool $forced Forced.
+     *
+     * @return void Nothing is returned.
      */
     public static function recalculateAll(bool $forced): void
     {
@@ -213,6 +234,13 @@ final class AccountBalanceCalculator
         self::optimizedCalculation(new Collection());
     }
 
+    /**
+     * Recalculate for journal.
+     *
+     * @param TransactionJournal $transactionJournal Transaction journal.
+     *
+     * @return void Nothing is returned.
+     */
     public static function recalculateForJournal(TransactionJournal $transactionJournal): void
     {
         if (false === AppConfiguration::get('use_running_balance', config('firefly.feature_flags.running_balance_column'))->data) {

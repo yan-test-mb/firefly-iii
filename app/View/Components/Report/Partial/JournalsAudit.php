@@ -37,6 +37,10 @@ final class JournalsAudit extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param array $journals Journals.
+     * @param array $auditData Audit data.
+     * @param Account $account Account.
      */
     public function __construct(array $journals, array $auditData, Account $account)
     {
@@ -47,6 +51,8 @@ final class JournalsAudit extends Component
 
     /**
      * Get the view / contents that represent the component.
+     *
+     * @return View The resulting View.
      */
     #[Override]
     public function render(): View

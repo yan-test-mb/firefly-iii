@@ -55,12 +55,23 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
     private readonly TransactionCurrency $primaryCurrency;
     private array $tags            = [];
 
+    /**
+     * Create a new TransactionGroupEnrichment instance.
+     *
+     */
     public function __construct()
     {
         $this->dateFields      = ['interest_date', 'book_date', 'process_date', 'due_date', 'payment_date', 'invoice_date'];
         $this->primaryCurrency = Amount::getPrimaryCurrency();
     }
 
+    /**
+     * Enrich.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function enrich(Collection $collection): Collection
     {
@@ -80,6 +91,13 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
         return $this->collection;
     }
 
+    /**
+     * Enrich single.
+     *
+     * @param array|Model $model Model.
+     *
+     * @return array|TransactionGroup The resulting array|TransactionGroup.
+     */
     #[Override]
     public function enrichSingle(array|Model $model): array|TransactionGroup
     {
@@ -94,9 +112,23 @@ final class TransactionGroupEnrichment implements EnrichmentInterface
         throw new FireflyException('Cannot enrich single model.');
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void {}
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUserGroup(UserGroup $userGroup): void {}
 

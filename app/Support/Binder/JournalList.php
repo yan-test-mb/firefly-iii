@@ -37,6 +37,11 @@ final class JournalList implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Value.
+     * @param Route $route Route.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): array

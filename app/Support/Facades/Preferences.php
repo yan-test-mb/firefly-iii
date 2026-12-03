@@ -29,6 +29,10 @@ use Override;
 
 final class Preferences extends Facade
 {
+    /**
+     * Create a new Preferences instance.
+     *
+     */
     public function __construct()
     {
         Log::warning('Hi there');

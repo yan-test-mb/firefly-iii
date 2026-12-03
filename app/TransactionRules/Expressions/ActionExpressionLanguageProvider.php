@@ -33,6 +33,11 @@ use Symfony\Component\ExpressionLanguage\ExpressionFunctionProviderInterface;
  */
 final class ActionExpressionLanguageProvider implements ExpressionFunctionProviderInterface
 {
+    /**
+     * Get functions.
+     *
+     * @return array The functions.
+     */
     #[Override]
     public function getFunctions(): array
     {

@@ -93,6 +93,10 @@ final class ExportDataGenerator
 
     // private UserGroup $userGroup;
 
+    /**
+     * Create a new ExportDataGenerator instance.
+     *
+     */
     public function __construct()
     {
         $this->accounts = new Collection();
@@ -107,6 +111,8 @@ final class ExportDataGenerator
      * @throws Exception
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
+     *
+     * @return array The resulting array.
      */
     public function export(): array
     {
@@ -144,6 +150,11 @@ final class ExportDataGenerator
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $key Key.
+     * @param mixed $default Default.
+     *
+     * @return mixed The resulting mixed.
      */
     #[Override]
     public function get(string $key, mixed $default = null): mixed
@@ -153,6 +164,10 @@ final class ExportDataGenerator
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param mixed $key Key.
+     *
+     * @return mixed True if "has" applies, false otherwise.
      */
     #[Override]
     public function has(mixed $key): mixed
@@ -160,71 +175,169 @@ final class ExportDataGenerator
         return null;
     }
 
+    /**
+     * Set accounts.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccounts(Collection $accounts): void
     {
         $this->accounts = $accounts;
     }
 
+    /**
+     * Set end.
+     *
+     * @param Carbon $end End.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Set export accounts.
+     *
+     * @param bool $exportAccounts Export accounts.
+     *
+     * @return void Nothing is returned.
+     */
     public function setExportAccounts(bool $exportAccounts): void
     {
         $this->exportAccounts = $exportAccounts;
     }
 
+    /**
+     * Set export bills.
+     *
+     * @param bool $exportBills Export bills.
+     *
+     * @return void Nothing is returned.
+     */
     public function setExportBills(bool $exportBills): void
     {
         $this->exportBills = $exportBills;
     }
 
+    /**
+     * Set export budgets.
+     *
+     * @param bool $exportBudgets Export budgets.
+     *
+     * @return void Nothing is returned.
+     */
     public function setExportBudgets(bool $exportBudgets): void
     {
         $this->exportBudgets = $exportBudgets;
     }
 
+    /**
+     * Set export categories.
+     *
+     * @param bool $exportCategories Export categories.
+     *
+     * @return void Nothing is returned.
+     */
     public function setExportCategories(bool $exportCategories): void
     {
         $this->exportCategories = $exportCategories;
     }
 
+    /**
+     * Set export piggies.
+     *
+     * @param bool $exportPiggies Export piggies.
+     *
+     * @return void Nothing is returned.
+     */
     public function setExportPiggies(bool $exportPiggies): void
     {
         $this->exportPiggies = $exportPiggies;
     }
 
+    /**
+     * Set export recurring.
+     *
+     * @param bool $exportRecurring Export recurring.
+     *
+     * @return void Nothing is returned.
+     */
     public function setExportRecurring(bool $exportRecurring): void
     {
         $this->exportRecurring = $exportRecurring;
     }
 
+    /**
+     * Set export rules.
+     *
+     * @param bool $exportRules Export rules.
+     *
+     * @return void Nothing is returned.
+     */
     public function setExportRules(bool $exportRules): void
     {
         $this->exportRules = $exportRules;
     }
 
+    /**
+     * Set export tags.
+     *
+     * @param bool $exportTags Export tags.
+     *
+     * @return void Nothing is returned.
+     */
     public function setExportTags(bool $exportTags): void
     {
         $this->exportTags = $exportTags;
     }
 
+    /**
+     * Set export transactions.
+     *
+     * @param bool $exportTransactions Export transactions.
+     *
+     * @return void Nothing is returned.
+     */
     public function setExportTransactions(bool $exportTransactions): void
     {
         $this->exportTransactions = $exportTransactions;
     }
 
+    /**
+     * Set start.
+     *
+     * @param Carbon $start Start.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         // $this->userGroup = $userGroup;

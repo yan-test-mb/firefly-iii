@@ -36,6 +36,11 @@ final class TransactionSummarizer
     private TransactionCurrency $default;
     private User $user;
 
+    /**
+     * Create a new TransactionSummarizer instance.
+     *
+     * @param User|null $user User.
+     */
     public function __construct(?User $user = null)
     {
         if ($user instanceof User) {
@@ -43,6 +48,15 @@ final class TransactionSummarizer
         }
     }
 
+    /**
+     * Group by currency ID.
+     *
+     * @param array $journals Journals.
+     * @param string $method Method.
+     * @param bool $includeForeign Include foreign.
+     *
+     * @return array The resulting array.
+     */
     public function groupByCurrencyId(array $journals, string $method = 'negative', bool $includeForeign = true): array
     {
         // Log::debug(sprintf('Now in groupByCurrencyId([%d journals], "%s", %s)', count($journals), $method, var_export($includeForeign, true)));
@@ -151,6 +165,15 @@ final class TransactionSummarizer
         return $array;
     }
 
+    /**
+     * Group by direction.
+     *
+     * @param array $journals Journals.
+     * @param string $method Method.
+     * @param string $direction Direction.
+     *
+     * @return array The resulting array.
+     */
     public function groupByDirection(array $journals, string $method, string $direction): array
     {
         $array            = [];
@@ -232,12 +255,26 @@ final class TransactionSummarizer
         return $array;
     }
 
+    /**
+     * Set convert to primary.
+     *
+     * @param bool $convertToPrimary Convert to primary.
+     *
+     * @return void Nothing is returned.
+     */
     public function setConvertToPrimary(bool $convertToPrimary): void
     {
         // Log::debug(sprintf('Overrule convertToPrimary to become %s', var_export($convertToPrimary, true)));
         $this->convertToPrimary = $convertToPrimary;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user             = $user;

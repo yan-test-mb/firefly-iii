@@ -40,6 +40,10 @@ final class GdbotsQueryParser implements QueryParserInterface
 {
     private readonly BaseQueryParser $parser;
 
+    /**
+     * Create a new GdbotsQueryParser instance.
+     *
+     */
     public function __construct()
     {
         $this->parser = new BaseQueryParser();
@@ -48,6 +52,10 @@ final class GdbotsQueryParser implements QueryParserInterface
     /**
      * @throws FireflyException
      * @throws FilesystemException
+     *
+     * @param string $query Query.
+     *
+     * @return NodeGroup The resulting NodeGroup.
      */
     #[Override]
     public function parse(string $query): NodeGroup

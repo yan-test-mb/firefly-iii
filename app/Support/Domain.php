@@ -28,16 +28,31 @@ namespace FireflyIII\Support;
  */
 final class Domain
 {
+    /**
+     * Get bindables.
+     *
+     * @return array The bindables.
+     */
     public static function getBindables(): array
     {
         return config('bindables.bindables');
     }
 
+    /**
+     * Get rule actions.
+     *
+     * @return array The rule actions.
+     */
     public static function getRuleActions(): array
     {
         return config('firefly.rule-actions');
     }
 
+    /**
+     * Get rule triggers.
+     *
+     * @return array The rule triggers.
+     */
     public static function getRuleTriggers(): array
     {
         return array_keys(config('search.operators'));

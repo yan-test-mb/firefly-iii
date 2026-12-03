@@ -38,6 +38,11 @@ final class TagList implements BinderInterface
 {
     /**
      * @throws NotFoundHttpException
+     *
+     * @param string $value Value.
+     * @param Route $route Route.
+     *
+     * @return Collection The resulting Collection.
      */
     #[Override]
     public static function routeBinder(string $value, Route $route): Collection

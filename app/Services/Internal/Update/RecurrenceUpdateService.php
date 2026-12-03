@@ -52,6 +52,11 @@ final class RecurrenceUpdateService
      * TODO if the user updates the type, the accounts must be validated again.
      *
      * @throws FireflyException
+     *
+     * @param Recurrence $recurrence Recurrence.
+     * @param array $data Data.
+     *
+     * @return Recurrence The resulting Recurrence.
      */
     public function update(Recurrence $recurrence, array $data): Recurrence
     {

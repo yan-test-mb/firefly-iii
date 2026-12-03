@@ -31,6 +31,14 @@ use FireflyIII\Models\TransactionCurrency;
  */
 final class CurrencyUpdateService
 {
+    /**
+     * Update.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param array $data Data.
+     *
+     * @return TransactionCurrency The resulting TransactionCurrency.
+     */
     public function update(TransactionCurrency $currency, array $data): TransactionCurrency
     {
         if (array_key_exists('code', $data) && '' !== (string) $data['code']) {

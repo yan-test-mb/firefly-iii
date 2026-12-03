@@ -40,6 +40,14 @@ use stdClass;
  */
 final class AccountDestroyService
 {
+    /**
+     * Destroy.
+     *
+     * @param Account $account Account.
+     * @param Account|null $moveTo Move to.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(Account $account, ?Account $moveTo): void
     {
         // find and delete opening balance journal + opposing account
@@ -64,6 +72,14 @@ final class AccountDestroyService
         $account->delete();
     }
 
+    /**
+     * Move transactions.
+     *
+     * @param Account $account Account.
+     * @param Account $moveTo Move to.
+     *
+     * @return void Nothing is returned.
+     */
     public function moveTransactions(Account $account, Account $moveTo): void
     {
         Log::debug(sprintf('Move from account #%d to #%d', $account->id, $moveTo->id));

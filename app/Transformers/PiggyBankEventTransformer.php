@@ -51,6 +51,10 @@ final class PiggyBankEventTransformer extends AbstractTransformer
      * Convert piggy bank event.
      *
      * @throws FireflyException
+     *
+     * @param PiggyBankEvent $event Event.
+     *
+     * @return array The resulting array.
      */
     public function transform(PiggyBankEvent $event): array
     {

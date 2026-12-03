@@ -33,6 +33,13 @@ abstract class Node
 {
     protected bool $prohibited;
 
+    /**
+     * Equals.
+     *
+     * @param self $compare Compare.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function equals(self $compare): bool
     {
         if ($compare->isProhibited(false) !== $this->isProhibited(false)) {

@@ -67,6 +67,8 @@ final class BudgetReportGenerator
 
     /**
      * Returns the data necessary for the "account per budget" block on the budget report.
+     *
+     * @return void Nothing is returned.
      */
     public function accountPerBudget(): void
     {
@@ -88,6 +90,8 @@ final class BudgetReportGenerator
     /**
      * Generates the data necessary to create the card that displays
      * the budget overview in the general report.
+     *
+     * @return void Nothing is returned.
      */
     public function general(): void
     {
@@ -98,31 +102,71 @@ final class BudgetReportGenerator
         $this->percentageReport();
     }
 
+    /**
+     * Get report.
+     *
+     * @return array The report.
+     */
     public function getReport(): array
     {
         return $this->report;
     }
 
+    /**
+     * Set accounts.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccounts(Collection $accounts): void
     {
         $this->accounts = $accounts;
     }
 
+    /**
+     * Set budgets.
+     *
+     * @param Collection $budgets Budgets.
+     *
+     * @return void Nothing is returned.
+     */
     public function setBudgets(Collection $budgets): void
     {
         $this->budgets = $budgets;
     }
 
+    /**
+     * Set end.
+     *
+     * @param Carbon $end End.
+     *
+     * @return void Nothing is returned.
+     */
     public function setEnd(Carbon $end): void
     {
         $this->end = $end;
     }
 
+    /**
+     * Set start.
+     *
+     * @param Carbon $start Start.
+     *
+     * @return void Nothing is returned.
+     */
     public function setStart(Carbon $start): void
     {
         $this->start = $start;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->repository->setUser($user);

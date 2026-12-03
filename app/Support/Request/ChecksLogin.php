@@ -36,6 +36,8 @@ trait ChecksLogin
 {
     /**
      * Verify the request.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function authorize(): bool
     {
@@ -76,6 +78,8 @@ trait ChecksLogin
      * Return the user group or NULL if none is set.
      * Will throw exception if invalid.
      * TODO duplicated in JSONAPI code.
+     *
+     * @return UserGroup|null The user group, or null when there is none.
      */
     public function getUserGroup(): ?UserGroup
     {
