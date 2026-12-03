@@ -34,11 +34,11 @@ use Illuminate\Support\Facades\Log;
 final class DeletedTagObserver
 {
     /**
-     * Deleting.
+     * Remove a tag's attachments and location records before deleting the tag.
      *
-     * @param Tag $tag Tag.
+     * @param Tag $tag Tag whose files and locations should be removed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; its files and location records are deleted.
      */
     public function deleting(Tag $tag): void
     {

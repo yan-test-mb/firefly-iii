@@ -59,11 +59,11 @@ final class RuleController extends Controller
     }
 
     /**
-     * Rules.
+     * Find automation rules for autocomplete.
      *
-     * @param AutocompleteApiRequest $request Request.
+     * @param AutocompleteApiRequest $request Rule search text and maximum number of matches.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Matching rule IDs, titles, descriptions, and active flags.
      */
     public function rules(AutocompleteApiRequest $request): JsonResponse
     {

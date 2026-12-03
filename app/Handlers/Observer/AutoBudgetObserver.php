@@ -32,11 +32,11 @@ use Illuminate\Support\Facades\Log;
 final class AutoBudgetObserver
 {
     /**
-     * Created.
+     * Update the primary-currency amount after an automatic budget is created.
      *
-     * @param AutoBudget $autoBudget Auto budget.
+     * @param AutoBudget $autoBudget New automatic budget and its configured amount.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted automatic budget amount is saved when applicable.
      */
     public function created(AutoBudget $autoBudget): void
     {
@@ -45,11 +45,11 @@ final class AutoBudgetObserver
     }
 
     /**
-     * Updated.
+     * Refresh the primary-currency amount when an automatic budget changes.
      *
-     * @param AutoBudget $autoBudget Auto budget.
+     * @param AutoBudget $autoBudget Updated automatic budget and its current configured amount.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the stored converted amount is refreshed when applicable.
      */
     public function updated(AutoBudget $autoBudget): void
     {

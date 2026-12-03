@@ -40,11 +40,13 @@ final class RemovesEmptyGroups extends Command
     protected $signature   = 'correction:empty-groups';
 
     /**
+     * Delete transaction groups that no longer contain journals.
+     *
      * Execute the console command.
      *
      * @throws Exception
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after checking and deleting empty groups.
      */
     public function handle(): int
     {

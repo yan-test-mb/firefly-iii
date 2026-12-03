@@ -61,14 +61,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * List available-to-budget amounts within a date range.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/available_budgets/getAvailableBudget
      *
      * Display a listing of the resource.
      *
-     * @param PaginationDateRangeRequest $request Request.
+     * @param PaginationDateRangeRequest $request Page, limit, and offset, plus start and end dates for filtering available amounts.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated available budget resources in the requested range.
      */
     public function index(PaginationDateRangeRequest $request): JsonResponse
     {
@@ -101,14 +103,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the available amount set aside for budgeting for one period.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/available_budgets/getAvailableBudget
      *
      * Display the specified resource.
      *
-     * @param AvailableBudget $availableBudget Available budget.
+     * @param AvailableBudget $availableBudget Available budget record selected by the route.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the selected period's available budget.
      */
     public function show(AvailableBudget $availableBudget): JsonResponse
     {

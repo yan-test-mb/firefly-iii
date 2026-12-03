@@ -52,14 +52,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete the specified recurring transaction definition.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/recurrences/deleteRecurrence
      *
      * Delete the resource.
      *
-     * @param Recurrence $recurrence Recurrence.
+     * @param Recurrence $recurrence Recurring transaction definition selected for deletion.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(Recurrence $recurrence): JsonResponse
     {

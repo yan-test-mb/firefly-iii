@@ -54,11 +54,13 @@ final class CorrectsAccountTypes extends Command
     private AccountRepositoryInterface $repository;
 
     /**
+     * Correct source and destination account types on journals with incompatible accounts.
+     *
      * Execute the console command.
      *
      * @throws FireflyException
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after checking and correcting journal account types.
      */
     public function handle(): int
     {

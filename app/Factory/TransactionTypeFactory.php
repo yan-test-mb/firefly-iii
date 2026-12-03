@@ -32,11 +32,11 @@ use FireflyIII\Models\TransactionType;
 final class TransactionTypeFactory
 {
     /**
-     * Find.
+     * Resolve a transaction type after capitalizing its first character.
      *
-     * @param string $type Type.
+     * @param string $type Transaction type name such as withdrawal, deposit, or transfer.
      *
-     * @return TransactionType|null The resulting TransactionType, or null when there is none.
+     * @return TransactionType|null Matching transaction type model, or null if the normalized name is unknown.
      */
     public function find(string $type): ?TransactionType
     {

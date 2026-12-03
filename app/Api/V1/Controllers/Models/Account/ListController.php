@@ -69,12 +69,12 @@ final class ListController extends Controller
     }
 
     /**
-     * Attachments.
+     * List the attachments linked to an account.
      *
-     * @param PaginationRequest $request Request.
-     * @param Account $account Account.
+     * @param PaginationRequest $request Page number, limit, and offset for slicing the attachments.
+     * @param Account $account Account whose linked files are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated attachment resources for the account.
      */
     public function attachments(PaginationRequest $request, Account $account): JsonResponse
     {
@@ -99,12 +99,12 @@ final class ListController extends Controller
     }
 
     /**
-     * Piggy banks.
+     * List the savings goals linked to an account.
      *
-     * @param PaginationRequest $request Request.
-     * @param Account $account Account.
+     * @param PaginationRequest $request Page number, limit, and offset for slicing the savings goals.
+     * @param Account $account Account whose linked piggy banks are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated piggy bank resources associated with the account.
      */
     public function piggyBanks(PaginationRequest $request, Account $account): JsonResponse
     {
@@ -140,12 +140,14 @@ final class ListController extends Controller
     }
 
     /**
+     * List transaction groups involving the specified account.
+     *
      * Show all transaction groups related to the account.
      *
-     * @param PaginationDateRangeRequest $request Request.
-     * @param Account $account Account.
+     * @param PaginationDateRangeRequest $request Page and limit, optional date range, and transaction type filter.
+     * @param Account $account Account to match against the groups' transactions.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated, enriched transaction groups involving the account.
      */
     public function transactions(PaginationDateRangeRequest $request, Account $account): JsonResponse
     {

@@ -62,14 +62,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * List links between journals, optionally selecting a link type by name.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/listTransactionLink
      *
      * List all transaction links there are.
      *
-     * @param Request $request Request.
+     * @param Request $request HTTP query with an optional link type name.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated journal link resources matching the selected type, when specified.
      */
     public function index(Request $request): JsonResponse
     {
@@ -102,14 +104,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the link connecting two journals.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/getTransactionLink
      *
      * List single resource.
      *
-     * @param TransactionJournalLink $journalLink Journal link.
+     * @param TransactionJournalLink $journalLink Journal link selected by the route.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource representing the link, including the journals it connects.
      */
     public function show(TransactionJournalLink $journalLink): JsonResponse
     {

@@ -44,11 +44,11 @@ final class ObjectTypeApiRequest extends ApiRequest
     private ?string $objectType = null;
 
     /**
-     * Handle config.
+     * Configure whether the types parameter refers to accounts or transactions.
      *
-     * @param array $config Config.
+     * @param array $config Subrequest options containing object_type and any inherited required setting.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the object type is stored on the request.
      */
     #[Override]
     public function handleConfig(array $config): void
@@ -63,9 +63,9 @@ final class ObjectTypeApiRequest extends ApiRequest
     }
 
     /**
-     * Rules.
+     * Select a types validator appropriate to the configured object class.
      *
-     * @return array The resulting array.
+     * @return array Types field rules for accounts or transactions, or an empty map when the class has no corresponding rule.
      */
     public function rules(): array
     {
@@ -85,11 +85,11 @@ final class ObjectTypeApiRequest extends ApiRequest
     }
 
     /**
-     * With validator.
+     * Convert the type selector into a list of account or transaction types usable by the API.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator that controls whether to parse the types selector after field validation.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the hook populates the raw type and expanded types attributes.
      */
     public function withValidator(Validator $validator): void
     {

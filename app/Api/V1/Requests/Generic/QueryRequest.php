@@ -35,9 +35,9 @@ final class QueryRequest extends ApiRequest
     use ConvertsDataTypes;
 
     /**
-     * Rules.
+     * Validate the query text accepted by generic API searches.
      *
-     * @return array The resulting array.
+     * @return array Query field rules with a 1,024-character maximum and configurable required status.
      */
     public function rules(): array
     {
@@ -45,11 +45,11 @@ final class QueryRequest extends ApiRequest
     }
 
     /**
-     * With validator.
+     * Normalize generic search text into an attribute for downstream handlers.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator whose field failures prevent query normalization.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the hook stores the converted query text.
      */
     public function withValidator(Validator $validator): void
     {

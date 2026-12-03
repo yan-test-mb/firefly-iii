@@ -55,6 +55,8 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete the selected transaction currency through the currency repository.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/deleteCurrency
      *
@@ -63,9 +65,9 @@ final class DestroyController extends Controller
      * @throws FireflyException
      * @throws ValidationException
      *
-     * @param TransactionCurrency $currency Currency.
+     * @param TransactionCurrency $currency Currency selected for deletion.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(TransactionCurrency $currency): JsonResponse
     {

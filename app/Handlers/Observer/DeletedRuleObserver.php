@@ -32,11 +32,11 @@ use Illuminate\Support\Facades\Log;
 final class DeletedRuleObserver
 {
     /**
-     * Deleting.
+     * Delete a rule's actions and triggers before removing the rule.
      *
-     * @param Rule $rule Rule.
+     * @param Rule $rule Rule whose configured actions and triggers should be removed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; its actions and triggers are deleted.
      */
     public function deleting(Rule $rule): void
     {

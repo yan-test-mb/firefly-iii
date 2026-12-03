@@ -39,9 +39,11 @@ final class DestroyRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Read the object class selected for bulk deletion.
+     *
      * Get all data from the request.
      *
-     * @return string The objects.
+     * @return string Requested deletion target token, or an empty string when it is absent.
      */
     public function getObjects(): string
     {
@@ -49,9 +51,11 @@ final class DestroyRequest extends FormRequest
     }
 
     /**
+     * Restrict bulk deletion to known object classes and an optional unused-only flag.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Rules for the required supported objects token and unused flag accepting true or false.
      */
     public function rules(): array
     {

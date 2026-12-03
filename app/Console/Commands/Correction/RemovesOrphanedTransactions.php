@@ -46,11 +46,13 @@ final class RemovesOrphanedTransactions extends Command
     protected $signature   = 'correction:orphaned-transactions';
 
     /**
+     * Remove transactions that no longer belong to a valid journal.
+     *
      * Execute the console command.
      *
      * @throws Exception
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after cleaning up orphaned transactions.
      */
     public function handle(): int
     {

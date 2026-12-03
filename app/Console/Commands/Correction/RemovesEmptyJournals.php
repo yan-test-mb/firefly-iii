@@ -44,9 +44,11 @@ final class RemovesEmptyJournals extends Command
     protected $signature   = 'correction:empty-journals';
 
     /**
+     * Remove empty and unbalanced transaction journals.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after checking and removing invalid journals.
      */
     public function handle(): int
     {

@@ -42,9 +42,9 @@ final class MoveTransactionsRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Get all.
+     * Extract integer account IDs for a bulk transaction move.
      *
-     * @return array The array all.
+     * @return array Original account ID to move from and destination account ID to move to.
      */
     public function getAll(): array
     {
@@ -52,9 +52,9 @@ final class MoveTransactionsRequest extends FormRequest
     }
 
     /**
-     * Rules.
+     * Validate both accounts before moving transactions in bulk.
      *
-     * @return array The resulting array.
+     * @return array Field rules for distinct IDs identifying the original and destination accounts.
      */
     public function rules(): array
     {
@@ -65,12 +65,14 @@ final class MoveTransactionsRequest extends FormRequest
     }
 
     /**
+     * Check that both accounts exist and that a bulk move preserves account type and currency.
+     *
      * Configure the validator instance with special rules for after the basic validation rules.
      * TODO this is duplicate.
      *
-     * @param FireflyValidator $validator Validator.
+     * @param FireflyValidator $validator Validator supplying both account IDs and receiving move compatibility errors.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the compatibility checks are registered on the validator.
      */
     public function withValidator(FireflyValidator $validator): void
     {

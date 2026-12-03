@@ -59,12 +59,14 @@ final class BillController extends Controller
     }
 
     /**
+     * Find subscriptions whose names match the autocomplete query.
+     *
      * Documentation for this endpoint is at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/autocomplete/getBillsAC
      *
-     * @param AutocompleteApiRequest $request Request.
+     * @param AutocompleteApiRequest $request Subscription search text and maximum number of matches.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Matching subscriptions with string IDs, names, and active flags.
      */
     public function bills(AutocompleteApiRequest $request): JsonResponse
     {

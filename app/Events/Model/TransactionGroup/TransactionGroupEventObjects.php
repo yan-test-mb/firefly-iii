@@ -48,7 +48,7 @@ final class TransactionGroupEventObjects
     public Collection $transactionJournals;
 
     /**
-     * Create a new TransactionGroupEventObjects instance.
+     * Initialize empty collections for groups, journals, accounts, budgets, categories, and tags.
      *
      */
     public function __construct()
@@ -62,11 +62,11 @@ final class TransactionGroupEventObjects
     }
 
     /**
-     * Collect from transaction group.
+     * Collect a transaction group's journals and related models into a new event payload.
      *
-     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param TransactionGroup $transactionGroup Transaction group whose journals and related models should be loaded.
      *
-     * @return self This instance, for method chaining.
+     * @return self New payload containing the group, journals, accounts, budgets, categories, and tags.
      */
     public static function collectFromTransactionGroup(TransactionGroup $transactionGroup): self
     {
@@ -78,11 +78,11 @@ final class TransactionGroupEventObjects
     }
 
     /**
-     * Append from transaction group.
+     * Merge a group's journals and related models into this payload, deduplicating each collection by model ID.
      *
-     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param TransactionGroup $transactionGroup Transaction group to add along with its journals, journal accounts, budgets, categories, and tags.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the collections on this payload are updated in place.
      */
     public function appendFromTransactionGroup(TransactionGroup $transactionGroup): void
     {
@@ -113,11 +113,11 @@ final class TransactionGroupEventObjects
     }
 
     /**
-     * Collect from collection.
+     * Populate this payload from groups and group IDs, skipping IDs that do not resolve.
      *
-     * @param Collection $collection Collection.
+     * @param Collection $collection Collection of transaction group models or arrays with an id field identifying a transaction group.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the collections on this payload are updated in place.
      */
     public function collectFromCollection(Collection $collection): void
     {

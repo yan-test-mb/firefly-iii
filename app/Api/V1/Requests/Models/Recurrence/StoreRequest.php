@@ -52,9 +52,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the schedule and transaction templates used to create a recurrence.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Recurrence settings, parsed transaction templates, and schedule repetition definitions.
      */
     public function getAll(): array
     {
@@ -75,9 +77,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the main settings of a new transaction recurrence.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for recurrence type, title, initial and repeat-until dates, limit, and rule and active flags.
      */
     public function rules(): array
     {
@@ -120,11 +124,13 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Check a recurrence's template, repetition schedule, account data, and currencies together.
+     *
      * Configure the validator instance.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator providing the nested recurrence data and receiving template or schedule errors.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the recurrence consistency checks are registered.
      */
     public function withValidator(Validator $validator): void
     {

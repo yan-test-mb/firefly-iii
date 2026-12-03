@@ -39,9 +39,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the attributes used to create a transaction category.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Category name, notes, display color, and optional object group ID or title.
      */
     public function getAll(): array
     {
@@ -55,9 +57,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate a new category and its optional object group assignment.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for category name, notes, color, and object group ID or title.
      */
     public function rules(): array
     {

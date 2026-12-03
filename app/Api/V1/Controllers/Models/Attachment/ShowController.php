@@ -66,6 +66,8 @@ final class ShowController extends Controller
     }
 
     /**
+     * Download a nonempty uploaded attachment for an eligible user.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/attachments/downloadAttachment
      *
@@ -73,9 +75,9 @@ final class ShowController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Attachment $attachment Attachment.
+     * @param Attachment $attachment Attachment record identifying the stored file and its download name.
      *
-     * @return LaravelResponse The resulting LaravelResponse.
+     * @return LaravelResponse Binary file response with download headers and the attachment's contents.
      */
     public function download(Attachment $attachment): LaravelResponse
     {
@@ -118,14 +120,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * List the available attachment records.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/attachments/listAttachment
      *
      * Display a listing of the resource.
      *
-     * @param PaginationRequest $request Request.
+     * @param PaginationRequest $request Page number, limit, and offset for slicing the attachment records.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated attachment metadata resources, not the uploaded file contents.
      */
     public function index(PaginationRequest $request): JsonResponse
     {
@@ -158,14 +162,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the metadata of a single attachment.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/attachments/getAttachment
      *
      * Display the specified resource.
      *
-     * @param Attachment $attachment Attachment.
+     * @param Attachment $attachment Attachment selected by the route.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Attachment metadata resource, without the file contents.
      */
     public function show(Attachment $attachment): JsonResponse
     {

@@ -44,9 +44,11 @@ final class UpgradesBudgetLimitPeriods extends Command
     protected $signature            = 'upgrade:550-budget-limit-periods {--F|force : Force the execution of this command.}';
 
     /**
+     * Backfill legacy budget limits with the period inferred from their dates.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after processing the limit periods or skipping an already completed upgrade.
      */
     public function handle(): int
     {

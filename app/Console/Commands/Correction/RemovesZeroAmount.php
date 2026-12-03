@@ -41,9 +41,11 @@ final class RemovesZeroAmount extends Command
     protected $signature   = 'correction:zero-amounts';
 
     /**
+     * Remove journals associated with zero-amount transactions.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after checking and deleting affected journals.
      */
     public function handle(): int
     {

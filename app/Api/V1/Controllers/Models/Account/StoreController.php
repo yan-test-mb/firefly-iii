@@ -57,14 +57,16 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a financial account and serialize the saved model.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/accounts/storeAccount
      *
      * Store a new instance.
      *
-     * @param StoreRequest $request Request.
+     * @param StoreRequest $request New account details including name, type, currency, balances, and type-specific metadata.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the newly stored account.
      */
     public function store(StoreRequest $request): JsonResponse
     {

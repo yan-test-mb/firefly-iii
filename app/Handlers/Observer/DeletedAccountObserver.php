@@ -36,11 +36,11 @@ use Illuminate\Support\Facades\Log;
 final class DeletedAccountObserver
 {
     /**
-     * Deleting.
+     * Remove an account's attachments, savings links, transaction records, notes, and locations before deletion.
      *
-     * @param Account $account Account.
+     * @param Account $account Account whose dependent rows and files are being removed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; related records and attachments are deleted.
      */
     public function deleting(Account $account): void
     {

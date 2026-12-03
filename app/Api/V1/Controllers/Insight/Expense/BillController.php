@@ -56,11 +56,13 @@ final class BillController extends Controller
     }
 
     /**
+     * Total withdrawals linked to selected subscriptions.
+     *
      * Expenses per bill, possibly filtered by bill and account.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range, source asset accounts, and subscriptions to include.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Amounts withdrawn per subscription and currency, with subscription IDs and names.
      */
     public function bill(GenericRequest $request): JsonResponse
     {
@@ -128,11 +130,13 @@ final class BillController extends Controller
     }
 
     /**
+     * Total withdrawals that are not linked to a subscription.
+     *
      * Expenses for no bill filtered by account.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range and source asset accounts.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Amounts withdrawn without a subscription, grouped by currency.
      */
     public function noBill(GenericRequest $request): JsonResponse
     {

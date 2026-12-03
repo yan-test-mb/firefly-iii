@@ -68,12 +68,14 @@ final class ListController extends Controller
     }
 
     /**
+     * List the files attached to a budget.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listAttachmentByBudget
      *
-     * @param Budget $budget Budget.
+     * @param Budget $budget Budget whose linked files are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated attachment resources for the budget.
      */
     public function attachments(Budget $budget): JsonResponse
     {
@@ -99,14 +101,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List the spending limits for a budget within the configured date range.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listBudgetLimitByBudget
      *
      * Display a listing of the resource.
      *
-     * @param Budget $budget Budget.
+     * @param Budget $budget Budget whose limit periods are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated limit resources for the budget and requested range.
      */
     public function budgetLimits(Budget $budget): JsonResponse
     {
@@ -136,15 +140,17 @@ final class ListController extends Controller
     }
 
     /**
+     * List transaction groups assigned to a budget.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listTransactionByBudget
      *
      * Show all transactions.
      *
-     * @param Request $request Request.
-     * @param Budget $budget Budget.
+     * @param Request $request HTTP request supplying an optional transaction type filter.
+     * @param Budget $budget Budget whose transactions are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated, enriched groups assigned to the budget.
      */
     public function transactions(Request $request, Budget $budget): JsonResponse
     {
@@ -201,14 +207,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List transaction groups with no budget assignment.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listTransactionWithoutBudget
      *
      * Show all transactions.
      *
-     * @param Request $request Request.
+     * @param Request $request HTTP request supplying an optional transaction type filter.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated, enriched transaction groups without a budget.
      */
     public function withoutBudget(Request $request): JsonResponse
     {

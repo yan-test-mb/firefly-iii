@@ -45,9 +45,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the submitted fields, conditions, and actions for a new automation rule.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Rule settings, group selection, trigger definitions, and action definitions.
      */
     public function getAll(): array
     {
@@ -70,9 +72,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate new automation rule metadata and execution options.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for rule title, group, trigger mode, strictness, active flag, order, and stop-processing option.
      */
     public function rules(): array
     {
@@ -105,11 +109,13 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Require a new automation rule to contain at least one active trigger and action.
+     *
      * Configure the validator instance.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator receiving errors for missing triggers or actions or when none are active.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the trigger and action checks are registered.
      */
     public function withValidator(Validator $validator): void
     {

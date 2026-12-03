@@ -32,11 +32,11 @@ use Illuminate\Support\Facades\Log;
 final class BudgetLimitObserver
 {
     /**
-     * Created.
+     * Update the primary-currency spending limit after a budget limit is created.
      *
-     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param BudgetLimit $budgetLimit New spending limit for a budget period.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted spending limit is saved when applicable.
      */
     public function created(BudgetLimit $budgetLimit): void
     {
@@ -45,11 +45,11 @@ final class BudgetLimitObserver
     }
 
     /**
-     * Updated.
+     * Refresh the primary-currency spending limit after a budget limit changes.
      *
-     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param BudgetLimit $budgetLimit Updated spending limit for a budget period.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted spending limit is refreshed when applicable.
      */
     public function updated(BudgetLimit $budgetLimit): void
     {

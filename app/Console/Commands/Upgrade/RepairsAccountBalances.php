@@ -42,9 +42,9 @@ final class RepairsAccountBalances extends Command
     protected $signature            = 'upgrade:610-account-balances {--F|force : Force the execution of this command.}';
 
     /**
-     * Handle.
+     * Rebuild recorded account balances if running balances are enabled and a repair is needed or forced.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after recalculating or skipping an unnecessary or disabled repair.
      */
     public function handle(): int
     {

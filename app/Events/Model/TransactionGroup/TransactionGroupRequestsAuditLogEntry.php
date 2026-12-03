@@ -33,13 +33,13 @@ final class TransactionGroupRequestsAuditLogEntry extends Event
     use SerializesModels;
 
     /**
-     * Create a new TransactionGroupRequestsAuditLogEntry instance.
+     * Request an audit record for a change to a transaction group or journal.
      *
-     * @param Model $changer Changer.
-     * @param Model $auditable Auditable.
-     * @param string $field Field.
-     * @param mixed $before Before.
-     * @param mixed $after After.
+     * @param Model $changer User or rule responsible for the change.
+     * @param Model $auditable Transaction group or journal affected by the change.
+     * @param string $field Audit action key identifying the operation, such as update_notes.
+     * @param mixed $before Previous value or null if the action has no applicable previous value.
+     * @param mixed $after New value or null if the action has no applicable new value.
      */
     public function __construct(
         public Model $changer,

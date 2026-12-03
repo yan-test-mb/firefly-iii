@@ -60,14 +60,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * List subscriptions with payment information for the requested date range.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/listBill
      *
      * Display a listing of the resource.
      *
-     * @param PaginationDateRangeRequest $request Request.
+     * @param PaginationDateRangeRequest $request Page, limit, and offset, plus the date range for subscription enrichment.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated subscription resources enriched for the requested period.
      */
     public function index(PaginationDateRangeRequest $request): JsonResponse
     {
@@ -99,15 +101,17 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the selected subscription with its payment information for a date range.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/getBill
      *
      * Show the specified bill.
      *
-     * @param DateRangeRequest $request Request.
-     * @param Bill $bill Bill.
+     * @param DateRangeRequest $request Start and end dates used to enrich the subscription.
+     * @param Bill $bill Subscription selected by the route.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Subscription resource with payment information for the requested period.
      */
     public function show(DateRangeRequest $request, Bill $bill): JsonResponse
     {

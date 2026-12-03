@@ -36,11 +36,11 @@ final class TransactionObserver
     public static bool $recalculate = true;
 
     /**
-     * Created.
+     * Update primary-currency amounts after creating a transaction entry.
      *
-     * @param Transaction $transaction Transaction.
+     * @param Transaction $transaction New entry with its main amount and optional foreign amount.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted amounts are saved when applicable.
      */
     public function created(Transaction $transaction): void
     {
@@ -49,11 +49,11 @@ final class TransactionObserver
     }
 
     /**
-     * Updated.
+     * Refresh primary-currency amounts after updating a transaction entry.
      *
-     * @param Transaction $transaction Transaction.
+     * @param Transaction $transaction Updated entry with its current main and optional foreign amounts.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted amounts are refreshed when applicable.
      */
     public function updated(Transaction $transaction): void
     {

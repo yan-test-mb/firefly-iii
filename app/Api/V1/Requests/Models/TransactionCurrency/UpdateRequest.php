@@ -42,9 +42,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize currency changes according to the signed-in user's privileges.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Map of submitted currency changes; only owners may change the name, code, symbol, decimal precision, or default flag.
      */
     public function getAll(): array
     {
@@ -70,9 +72,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate edits to a currency's identifiers, formatting, and status.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for currency name, code, symbol, decimal places, enabled status, and default flag.
      */
     public function rules(): array
     {

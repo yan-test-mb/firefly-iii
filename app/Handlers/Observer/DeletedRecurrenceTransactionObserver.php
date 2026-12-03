@@ -32,11 +32,11 @@ use Illuminate\Support\Facades\Log;
 final class DeletedRecurrenceTransactionObserver
 {
     /**
-     * Deleting.
+     * Delete the metadata for a recurrence transaction before removing it.
      *
-     * @param RecurrenceTransaction $transaction Transaction.
+     * @param RecurrenceTransaction $transaction Transaction definition within a recurrence whose metadata should be removed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; its metadata rows are deleted.
      */
     public function deleting(RecurrenceTransaction $transaction): void
     {

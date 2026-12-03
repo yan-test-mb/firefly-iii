@@ -49,9 +49,11 @@ final class UpgradesMultiPiggyBanks extends Command
     private PiggyBankRepositoryInterface $repository;
 
     /**
+     * Migrate single-account savings goals to support links to multiple accounts.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after migrating piggy banks or skipping an already completed upgrade.
      */
     public function handle(): int
     {

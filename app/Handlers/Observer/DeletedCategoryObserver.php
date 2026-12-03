@@ -34,11 +34,11 @@ use Illuminate\Support\Facades\Log;
 final class DeletedCategoryObserver
 {
     /**
-     * Deleting.
+     * Delete a category's attachments and notes before removing the category.
      *
-     * @param Category $category Category.
+     * @param Category $category Category whose attachments and notes should be removed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; related files and notes are deleted.
      */
     public function deleting(Category $category): void
     {

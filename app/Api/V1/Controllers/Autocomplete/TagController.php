@@ -59,11 +59,11 @@ final class TagController extends Controller
     }
 
     /**
-     * Tags.
+     * Find tags for autocomplete.
      *
-     * @param AutocompleteApiRequest $request Request.
+     * @param AutocompleteApiRequest $request Tag search text and maximum number of matches.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Matching tag IDs and labels, with each label exposed as both name and tag.
      */
     public function tags(AutocompleteApiRequest $request): JsonResponse
     {

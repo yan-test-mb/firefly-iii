@@ -44,9 +44,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize submitted changes to the relationship or its journal endpoints.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Map of supplied link type ID or name, inward and outward journal IDs, and notes.
      */
     public function getAll(): array
     {
@@ -62,9 +64,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate edits to a journal link's relationship type, endpoints, or notes.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for link type identifiers, inward and outward journal IDs, and notes.
      */
     public function rules(): array
     {
@@ -78,11 +82,13 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Ensure that a link update does not link a journal to itself or duplicate another link.
+     *
      * Configure the validator instance.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator providing any changed journal IDs and receiving self-link or duplicate-link errors.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the endpoint consistency checks are registered.
      */
     public function withValidator(Validator $validator): void
     {

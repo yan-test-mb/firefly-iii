@@ -39,9 +39,11 @@ final class CorrectsPreferences extends Command
     protected $signature   = 'correction:preferences';
 
     /**
+     * Associate selected user preferences with the user's administration.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after processing the user group IDs on preferences.
      */
     public function handle(): int
     {

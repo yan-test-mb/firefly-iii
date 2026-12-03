@@ -52,14 +52,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Remove the specified budget through the budget repository.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/deleteBudget
      *
      * Remove the specified resource from storage.
      *
-     * @param Budget $budget Budget.
+     * @param Budget $budget Budget selected for deletion.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(Budget $budget): JsonResponse
     {

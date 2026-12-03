@@ -67,14 +67,16 @@ final class ListController extends Controller
     use TransactionFilter;
 
     /**
+     * List accounts whose configured currency matches the selected currency.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listAccountByCurrency
      * Display a list of accounts.
      *
-     * @param Request $request Request.
-     * @param TransactionCurrency $currency Currency.
+     * @param Request $request HTTP request supplying an optional account type filter.
+     * @param TransactionCurrency $currency Currency used to match the accounts' currency IDs.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated account resources configured to use the currency.
      */
     public function accounts(Request $request, TransactionCurrency $currency): JsonResponse
     {
@@ -132,14 +134,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List available budget amounts denominated in the selected currency.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listAvailableBudgetByCurrency
      *
      * Display a listing of the resource.
      *
-     * @param TransactionCurrency $currency Currency.
+     * @param TransactionCurrency $currency Currency of the available amounts to retrieve.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated available budget resources in that currency.
      */
     public function availableBudgets(TransactionCurrency $currency): JsonResponse
     {
@@ -169,14 +173,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List subscriptions denominated in the selected currency.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listBillByCurrency
      *
      * List all bills
      *
-     * @param TransactionCurrency $currency Currency.
+     * @param TransactionCurrency $currency Currency used to match the subscriptions' currency IDs.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated subscription resources using that currency.
      */
     public function bills(TransactionCurrency $currency): JsonResponse
     {
@@ -216,14 +222,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List budget limits denominated in the selected currency within the configured dates.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listBudgetLimitByCurrency
      *
      * List all budget limits
      *
-     * @param TransactionCurrency $currency Currency.
+     * @param TransactionCurrency $currency Currency of the spending limits to retrieve.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated budget limit resources in that currency.
      */
     public function budgetLimits(TransactionCurrency $currency): JsonResponse
     {
@@ -256,14 +264,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List recurrences whose transaction templates use the currency as a main or foreign currency.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listRecurrenceByCurrency
      *
      * List all recurring transactions.
      *
-     * @param TransactionCurrency $currency Currency.
+     * @param TransactionCurrency $currency Currency to match against recurrence transaction templates.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated recurrence resources with at least one matching template transaction.
      */
     public function recurrences(TransactionCurrency $currency): JsonResponse
     {
@@ -312,14 +322,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List rules with a currency condition that matches the currency's name.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listRuleByCurrency
      *
      * List all of them.
      *
-     * @param TransactionCurrency $currency Currency.
+     * @param TransactionCurrency $currency Currency whose name should match a currency_is rule trigger.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated rule resources with the matching trigger.
      */
     public function rules(TransactionCurrency $currency): JsonResponse
     {
@@ -360,15 +372,17 @@ final class ListController extends Controller
     }
 
     /**
+     * List transaction groups that use the selected currency.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listTransactionByCurrency
      *
      * Show all transactions.
      *
-     * @param Request $request Request.
-     * @param TransactionCurrency $currency Currency.
+     * @param Request $request HTTP request supplying an optional transaction type filter.
+     * @param TransactionCurrency $currency Currency used to restrict the transaction collector.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated, enriched transaction groups that match the currency and active filters.
      */
     public function transactions(Request $request, TransactionCurrency $currency): JsonResponse
     {

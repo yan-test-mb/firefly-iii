@@ -43,9 +43,11 @@ final class OutputsInstructions extends Command
     protected $signature   = 'firefly-iii:instructions {task=install}';
 
     /**
+     * Print troubleshooting instructions for the selected install or update task.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after handling the task argument.
      */
     public function handle(): int
     {

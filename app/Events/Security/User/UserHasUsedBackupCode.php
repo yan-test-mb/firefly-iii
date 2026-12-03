@@ -37,9 +37,9 @@ final class UserHasUsedBackupCode extends Event
     public User $user;
 
     /**
-     * Create a new UserHasUsedBackupCode instance.
+     * Capture the use of a backup code in place of a multi-factor authentication token.
      *
-     * @param Authenticatable|User|null $user User.
+     * @param Authenticatable|User|null $user User model that used the backup code; other authenticatable values and null are rejected.
      */
     public function __construct(Authenticatable|User|null $user)
     {

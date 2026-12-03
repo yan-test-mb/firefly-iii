@@ -42,11 +42,11 @@ final class IntervalException extends Exception
     protected $message                     = 'The periodicity %s is unknown. Choose one of available periodicity: %s';
 
     /**
-     * Create a new IntervalException instance.
+     * Construct an interval exception with optional chained context.
      *
-     * @param string $message Message.
-     * @param int $code Code.
-     * @param Throwable|null $previous Previous.
+     * @param string $message Diagnostic text explaining the interval error.
+     * @param int $code Numeric exception code, defaulting to zero.
+     * @param Throwable|null $previous Previous error that caused this exception, or null when there is no underlying exception.
      */
     public function __construct(string $message = '', int $code = 0, ?Throwable $previous = null)
     {
@@ -54,14 +54,14 @@ final class IntervalException extends Exception
     }
 
     /**
-     * Unavailable.
+     * Build an exception describing an unsupported periodicity and listing the accepted choices.
      *
-     * @param Periodicity $periodicity Periodicity.
-     * @param array $intervals Intervals.
-     * @param int $code Code.
-     * @param Throwable|null $previous Previous.
+     * @param Periodicity $periodicity Requested periodicity not supported by the caller.
+     * @param array $intervals Supported periodicity labels to include in the exception message.
+     * @param int $code Numeric exception code, defaulting to zero.
+     * @param Throwable|null $previous Underlying error, or null if this is the originating exception.
      *
-     * @return self This instance, for method chaining.
+     * @return self New exception containing the rejected periodicity and the supported interval labels.
      */
     public static function unavailable(Periodicity $periodicity, array $intervals, int $code = 0, ?Throwable $previous = null): self
     {

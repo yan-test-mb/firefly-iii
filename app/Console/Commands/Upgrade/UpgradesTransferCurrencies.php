@@ -60,9 +60,11 @@ final class UpgradesTransferCurrencies extends Command
     private ?Transaction         $sourceTransaction      = null;
 
     /**
+     * Check and repair main and foreign currency information on transfer transactions.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after processing transfers or skipping an already completed upgrade.
      */
     public function handle(): int
     {

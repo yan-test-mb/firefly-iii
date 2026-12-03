@@ -54,9 +54,11 @@ final class SendTestEmail extends Command
                             {--token= : The user\'s access token.}';
 
     /**
+     * Send an owner a test email unless a recent test has already been sent.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 1 if the user is not an owner or is rate-limited; 0 after sending the test.
      */
     public function handle(): int
     {

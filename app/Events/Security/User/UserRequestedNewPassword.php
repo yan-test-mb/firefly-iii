@@ -34,9 +34,11 @@ final class UserRequestedNewPassword extends Event
     use SerializesModels;
 
     /**
-     * Create a new UserRequestedNewPassword instance.
+     * Capture a password reset request and the information needed to notify the user.
      *
-     * @param User $user User.
+     * @param User $user Account for which the reset was requested.
+     * @param string $token Password reset token used to build the user's reset link.
+     * @param string $ipAddress Client IP address recorded for the reset request.
      */
     public function __construct(
         public User $user,

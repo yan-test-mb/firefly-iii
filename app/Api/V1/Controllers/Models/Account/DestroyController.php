@@ -54,11 +54,13 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete an account through the account repository.
+     *
      * Remove the specified resource from storage.
      *
-     * @param Account $account Account.
+     * @param Account $account Account selected for removal.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(Account $account): JsonResponse
     {

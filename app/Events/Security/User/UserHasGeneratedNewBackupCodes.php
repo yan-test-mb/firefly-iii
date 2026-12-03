@@ -37,9 +37,9 @@ final class UserHasGeneratedNewBackupCodes extends Event
     public User $user;
 
     /**
-     * Create a new UserHasGeneratedNewBackupCodes instance.
+     * Capture which user replaced their multi-factor authentication backup codes.
      *
-     * @param Authenticatable|User|null $user User.
+     * @param Authenticatable|User|null $user User model that generated the replacement codes; other authenticatable values and null are rejected.
      */
     public function __construct(Authenticatable|User|null $user)
     {

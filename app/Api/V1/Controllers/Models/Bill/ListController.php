@@ -65,15 +65,17 @@ final class ListController extends Controller
     }
 
     /**
+     * List files attached to a subscription.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/listAttachmentByBill
      *
      * Display a listing of the resource.
      *
-     * @param PaginationRequest $request Request.
-     * @param Bill $bill Bill.
+     * @param PaginationRequest $request Page number, limit, and offset for slicing the attachments.
+     * @param Bill $bill Subscription whose files are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated attachment resources linked to the subscription.
      */
     public function attachments(PaginationRequest $request, Bill $bill): JsonResponse
     {
@@ -98,15 +100,17 @@ final class ListController extends Controller
     }
 
     /**
+     * List automation rules associated with a subscription.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/listRuleByBill
      *
      * List all of them.
      *
-     * @param PaginationRequest $request Request.
-     * @param Bill $bill Bill.
+     * @param PaginationRequest $request Page number, limit, and offset for slicing the matching rules.
+     * @param Bill $bill Subscription whose rules are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated rule resources associated with the subscription.
      */
     public function rules(PaginationRequest $request, Bill $bill): JsonResponse
     {
@@ -130,15 +134,17 @@ final class ListController extends Controller
     }
 
     /**
+     * List transaction groups linked to a subscription.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/listTransactionByBill
      *
      * Show all transactions.
      *
-     * @param PaginationDateRangeRequest $request Request.
-     * @param Bill $bill Bill.
+     * @param PaginationDateRangeRequest $request Pagination and optional dates and transaction types for restricting the groups.
+     * @param Bill $bill Subscription whose linked transactions are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated transaction group resources for the subscription.
      */
     public function transactions(PaginationDateRangeRequest $request, Bill $bill): JsonResponse
     {

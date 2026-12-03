@@ -44,9 +44,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize submitted piggy bank settings and linked account allocations.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Piggy bank changes including parsed account allocations and supplied dates, target, currency, or grouping.
      */
     public function getAll(): array
     {
@@ -70,9 +72,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate changes to the piggy bank's savings amounts, dates, and accounts.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for the savings goal's current and target amounts, dates, accounts, currency, and metadata.
      */
     public function rules(): array
     {

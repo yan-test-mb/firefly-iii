@@ -45,9 +45,11 @@ final class SingleDateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Parse the required single date, rejecting input that cannot produce a date.
+     *
      * Get all data from the request.
      *
-     * @return Carbon The date.
+     * @return Carbon Parsed date supplied by the date field; an unavailable date raises an exception.
      */
     public function getDate(): Carbon
     {
@@ -60,9 +62,11 @@ final class SingleDateRequest extends FormRequest
     }
 
     /**
+     * Require a valid single date within the supported bounds.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Date field rules requiring a date after January 2, 1970 and before January 17, 2038.
      */
     public function rules(): array
     {

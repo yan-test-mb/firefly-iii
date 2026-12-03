@@ -50,9 +50,11 @@ final class VerifiesDatabaseConnection extends Command
     protected $signature   = 'firefly-iii:verify-database-connection';
 
     /**
+     * Attempt a database connection and report whether it could be opened.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 if the database connection works; 1 if it cannot be opened.
      */
     public function handle(): int
     {

@@ -43,9 +43,11 @@ final class UpgradesRuleActions extends Command
     protected $signature            = 'upgrade:600-rule-actions {--F|force : Force the execution of this command.}';
 
     /**
+     * Migrate expression-based rule actions to the supported action representation.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after migrating or skipping when already complete or the expression engine is disabled.
      */
     public function handle(): int
     {

@@ -57,11 +57,11 @@ final class TransactionTypeController extends Controller
     }
 
     /**
-     * Transaction types.
+     * Find transaction types to populate an autocomplete menu.
      *
-     * @param AutocompleteApiRequest $request Request.
+     * @param AutocompleteApiRequest $request Transaction type search text and maximum number of matches.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Matching type IDs and type labels, with each label exposed as both name and type.
      */
     public function transactionTypes(AutocompleteApiRequest $request): JsonResponse
     {

@@ -49,7 +49,7 @@ final class DestroyController extends Controller
     private ExchangeRateRepositoryInterface $repository;
 
     /**
-     * Create a new DestroyController instance.
+     * Register middleware that scopes exchange-rate deletion to the validated user group.
      *
      */
     public function __construct()
@@ -64,13 +64,13 @@ final class DestroyController extends Controller
     }
 
     /**
-     * Destroy.
+     * Remove all stored exchange rates for the ordered currency pair and emit a deletion event.
      *
-     * @param DestroyRequest $request Request.
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
+     * @param DestroyRequest $request Request used to identify the user group for the deletion event.
+     * @param TransactionCurrency $from Currency converted from by the deleted rates.
+     * @param TransactionCurrency $to Currency converted to by the deleted rates.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after removing the rates.
      */
     public function destroy(DestroyRequest $request, TransactionCurrency $from, TransactionCurrency $to): JsonResponse
     {
@@ -82,14 +82,14 @@ final class DestroyController extends Controller
     }
 
     /**
-     * Destroy single by date.
+     * Remove the exchange rate for an ordered currency pair on a specified day.
      *
-     * @param Request $request Request.
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
-     * @param Carbon $date Date.
+     * @param Request $request Request used to identify the user group for the deletion event.
+     * @param TransactionCurrency $from Currency converted from by the rate.
+     * @param TransactionCurrency $to Currency converted to by the rate.
+     * @param Carbon $date Day on which the selected rate applies.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deleting the rate.
      */
     public function destroySingleByDate(Request $request, TransactionCurrency $from, TransactionCurrency $to, Carbon $date): JsonResponse
     {
@@ -106,12 +106,12 @@ final class DestroyController extends Controller
     }
 
     /**
-     * Destroy single by ID.
+     * Remove the route-bound exchange rate and dispatch a deletion event for its currency pair and date.
      *
-     * @param Request $request Request.
-     * @param CurrencyExchangeRate $exchangeRate Exchange rate.
+     * @param Request $request Request used to identify the user group for the deletion event.
+     * @param CurrencyExchangeRate $exchangeRate Exchange rate record selected for deletion.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deleting the record.
      */
     public function destroySingleById(Request $request, CurrencyExchangeRate $exchangeRate): JsonResponse
     {

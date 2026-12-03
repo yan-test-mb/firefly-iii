@@ -45,9 +45,11 @@ final class CorrectsTransactionTypes extends Command
     protected $signature   = 'correction:transaction-types';
 
     /**
+     * Correct journal types according to the source and destination accounts.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after validating and correcting the journal types.
      */
     public function handle(): int
     {

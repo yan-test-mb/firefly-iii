@@ -32,10 +32,12 @@ final class CreatedSingleTransactionGroup extends Event
     use SerializesModels;
 
     /**
+     * Capture the models and processing options for a newly created transaction group.
+     *
      * Create a new event instance.
      *
-     * @param TransactionGroupEventFlags $flags Flags.
-     * @param TransactionGroupEventObjects $objects Objects.
+     * @param TransactionGroupEventFlags $flags Switches for downstream work such as webhooks, recalculation, and batch processing.
+     * @param TransactionGroupEventObjects $objects Created group and the related models collected for listeners.
      */
     public function __construct(
         public TransactionGroupEventFlags $flags,

@@ -56,7 +56,7 @@ final class BalanceController extends Controller
     // private TransactionCurrency        $default;
 
     /**
-     * Create a new BalanceController instance.
+     * Register middleware that scopes the account repository and transaction collector to the requesting user and group.
      *
      */
     public function __construct()
@@ -76,6 +76,8 @@ final class BalanceController extends Controller
     }
 
     /**
+     * Chart the effect of transactions crossing the selected account set, grouped by currency and period.
+     *
      * The code is practically a duplicate of ReportController::operations.
      *
      * Currency is up to the account/transactions in question, but conversion to the default
@@ -86,9 +88,9 @@ final class BalanceController extends Controller
      *
      * @throws FireflyException
      *
-     * @param ChartRequest $request Request.
+     * @param ChartRequest $request Account selection, start and end dates, and preferred interval for grouping.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Cleaned account balance chart series grouped by currency and interval.
      */
     public function balance(ChartRequest $request): JsonResponse
     {

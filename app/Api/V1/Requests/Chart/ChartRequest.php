@@ -44,9 +44,9 @@ final class ChartRequest extends FormRequest
     protected array $acceptedRoles = [UserRoleEnum::READ_ONLY];
 
     /**
-     * Get parameters.
+     * Normalize the date range, account selection, and period used to build account charts.
      *
-     * @return array The parameters.
+     * @return array Start and end timestamps, preselection mode, chart interval (default 1M), and account IDs.
      */
     public function getParameters(): array
     {
@@ -60,9 +60,11 @@ final class ChartRequest extends FormRequest
     }
 
     /**
+     * Validate the dates, account selection, and grouping interval used for charts.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for start, end, preselected account mode, period, and each supplied account.
      */
     public function rules(): array
     {
@@ -77,11 +79,11 @@ final class ChartRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Reject a missing account selection when the chart preselection requires explicit accounts.
      *
-     * @param FireflyValidator $validator Validator.
+     * @param FireflyValidator $validator Validator that receives any error for the missing account selection.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the check is registered on the validator.
      */
     public function withValidator(FireflyValidator $validator): void
     {

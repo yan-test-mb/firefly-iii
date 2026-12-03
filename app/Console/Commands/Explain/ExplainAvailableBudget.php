@@ -57,9 +57,11 @@ final class ExplainAvailableBudget extends Command
    ';
 
     /**
+     * Explain how the available budget amount for the requested date was determined.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after printing the calculation explanation.
      */
     public function handle(): int
     {

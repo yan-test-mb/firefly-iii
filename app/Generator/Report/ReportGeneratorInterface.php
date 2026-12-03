@@ -32,72 +32,88 @@ use Illuminate\Support\Collection;
 interface ReportGeneratorInterface
 {
     /**
+     * Render the selected financial report for its configured period and selections.
+     *
      * Generate the report.
      *
-     * @return string The resulting string.
+     * @return string Rendered HTML for the configured financial report, or a diagnostic string if the view cannot be rendered.
      */
     public function generate(): string;
 
     /**
+     * Select the accounts whose activity is included.
+     *
      * Set the involved accounts.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Account models included in the report.
      *
-     * @return self This instance, for method chaining.
+     * @return self Same generator with this selection set for the configured financial report.
      */
     public function setAccounts(Collection $accounts): self;
 
     /**
+     * Select the budgets whose spending is reported.
+     *
      * Set the involved budgets.
      *
-     * @param Collection $budgets Budgets.
+     * @param Collection $budgets Budget models whose spending is included.
      *
-     * @return self This instance, for method chaining.
+     * @return self Same generator with this selection set for the configured financial report.
      */
     public function setBudgets(Collection $budgets): self;
 
     /**
+     * Select the categories whose activity is reported.
+     *
      * Set the involved categories.
      *
-     * @param Collection $categories Categories.
+     * @param Collection $categories Category models whose income or spending is included.
      *
-     * @return self This instance, for method chaining.
+     * @return self Same generator with this selection set for the configured financial report.
      */
     public function setCategories(Collection $categories): self;
 
     /**
+     * Set the final date covered by the report.
+     *
      * Set the end date.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date Carbon date marking the end of the report period.
      *
-     * @return self This instance, for method chaining.
+     * @return self Same generator with this selection set for the configured financial report.
      */
     public function setEndDate(Carbon $date): self;
 
     /**
+     * Select the counterpart accounts to compare against the primary accounts.
+     *
      * Set the expense accounts.
      *
-     * @param Collection $expense Expense.
+     * @param Collection $expense Counterpart account models, such as expense or revenue accounts.
      *
-     * @return self This instance, for method chaining.
+     * @return self Same generator with this selection set for the configured financial report.
      */
     public function setExpense(Collection $expense): self;
 
     /**
+     * Set the first date covered by the report.
+     *
      * Set the start date.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date Carbon date marking the start of the report period.
      *
-     * @return self This instance, for method chaining.
+     * @return self Same generator with this selection set for the configured financial report.
      */
     public function setStartDate(Carbon $date): self;
 
     /**
+     * Select the tags used to filter report activity.
+     *
      * Set the tags.
      *
-     * @param Collection $tags Tags.
+     * @param Collection $tags Tag models whose transactions are included.
      *
-     * @return self This instance, for method chaining.
+     * @return self Same generator with this selection set for the configured financial report.
      */
     public function setTags(Collection $tags): self;
 }

@@ -53,11 +53,11 @@ final class BatchController extends Controller
     }
 
     /**
-     * Finish batch.
+     * Finish processing pending transaction journals submitted in a batch.
      *
-     * @param Request $request Request.
+     * @param Request $request HTTP request with an apply_rules flag; the literal string true enables rule processing.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 whether the batch had work to process or no eligible groups remained.
      */
     public function finishBatch(Request $request): JsonResponse
     {

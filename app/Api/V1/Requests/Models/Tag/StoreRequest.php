@@ -42,9 +42,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize a new transaction tag's label, date, description, and location flag.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Tag creation attributes, including whether location data was supplied.
      */
     public function getAll(): array
     {
@@ -59,9 +61,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the label, description, and date for a new transaction tag.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for the tag name, description, and optional date.
      */
     public function rules(): array
     {

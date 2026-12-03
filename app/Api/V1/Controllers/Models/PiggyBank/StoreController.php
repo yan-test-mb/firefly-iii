@@ -56,6 +56,8 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a piggy bank with its savings target and linked accounts.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/piggy_banks/storePiggyBank
      *
@@ -63,9 +65,9 @@ final class StoreController extends Controller
      *
      * @throws FireflyException
      *
-     * @param StoreRequest $request Request.
+     * @param StoreRequest $request Name, currency, target amount and dates, linked accounts, and optional group or notes.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the newly stored savings goal.
      */
     public function store(StoreRequest $request): JsonResponse
     {

@@ -40,9 +40,9 @@ final class TriggerRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Get trigger parameters.
+     * Normalize filters for executing the active rules in a group.
      *
-     * @return array The trigger parameters.
+     * @return array Start and end dates and resolved account filters for rule group execution.
      */
     public function getTriggerParameters(): array
     {
@@ -50,9 +50,9 @@ final class TriggerRequest extends FormRequest
     }
 
     /**
-     * Rules.
+     * Validate the optional date range for running a rule group.
      *
-     * @return array The resulting array.
+     * @return array Rules for supported date boundaries and an end date on or after the start.
      */
     public function rules(): array
     {

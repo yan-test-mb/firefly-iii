@@ -53,10 +53,10 @@ final class TransactionFactory
      *
      * @throws FireflyException
      *
-     * @param string $amount Amount.
-     * @param string|null $foreignAmount Foreign amount.
+     * @param string $amount Decimal amount in the main transaction currency, stored with a negative sign.
+     * @param string|null $foreignAmount Optional decimal amount in the separately configured foreign currency, or null without a foreign amount.
      *
-     * @return Transaction The negative.
+     * @return Transaction Persisted source-side transaction with the negative main amount.
      */
     public function createNegative(string $amount, ?string $foreignAmount): Transaction
     {
@@ -75,10 +75,10 @@ final class TransactionFactory
      *
      * @throws FireflyException
      *
-     * @param string $amount Amount.
-     * @param string|null $foreignAmount Foreign amount.
+     * @param string $amount Decimal amount in the main transaction currency, stored with a positive sign.
+     * @param string|null $foreignAmount Optional decimal amount in the separately configured foreign currency, or null without a foreign amount.
      *
-     * @return Transaction The positive.
+     * @return Transaction Persisted destination-side transaction with the positive main amount.
      */
     public function createPositive(string $amount, ?string $foreignAmount): Transaction
     {
@@ -93,11 +93,11 @@ final class TransactionFactory
     }
 
     /**
-     * Set account.
+     * Select the account for the next transaction entry.
      *
-     * @param Account $account Account.
+     * @param Account $account Source or destination account to associate with the entry being created.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the account is retained for transaction creation.
      */
     public function setAccount(Account $account): void
     {
@@ -105,11 +105,11 @@ final class TransactionFactory
     }
 
     /**
-     * Set account information.
+     * Set the account information associated with the transaction being built.
      *
-     * @param array $accountInformation Account information.
+     * @param array $accountInformation Source or destination account data; an optional iban is validated before updating the account.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the transaction factory retains the supplied information.
      */
     public function setAccountInformation(array $accountInformation): void
     {
@@ -117,11 +117,11 @@ final class TransactionFactory
     }
 
     /**
-     * Set currency.
+     * Select the currency of the main transaction amount.
      *
-     * @param TransactionCurrency $currency Currency.
+     * @param TransactionCurrency $currency Currency model to associate with the amount field.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the main currency is configured on the factory.
      */
     public function setCurrency(TransactionCurrency $currency): void
     {
@@ -129,10 +129,11 @@ final class TransactionFactory
     }
 
     /**
-     * @param null|TransactionCurrency $foreignCurrency |null
+     * Select or clear the currency for the foreign amount.
      *
+     * @param null|TransactionCurrency $foreignCurrency Currency of the foreign amount, or null when it has no separate currency.
      *
-     * @return void Nothing is returned.
+     * @return void No value; subsequent entries use the configured foreign currency, if any.
      */
     public function setForeignCurrency(?TransactionCurrency $foreignCurrency): void
     {
@@ -140,11 +141,11 @@ final class TransactionFactory
     }
 
     /**
-     * Set journal.
+     * Select the journal that will contain the transaction entry.
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Journal that should own the source or destination entry.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the factory retains the owning journal.
      */
     public function setJournal(TransactionJournal $journal): void
     {
@@ -152,11 +153,11 @@ final class TransactionFactory
     }
 
     /**
-     * Set reconciled.
+     * Set the reconciliation state used on transaction entries.
      *
-     * @param bool $reconciled Reconciled.
+     * @param bool $reconciled True for a reconciled entry; false for an unreconciled entry.
      *
-     * @return void Nothing is returned.
+     * @return void No value; this reconciliation state is used for subsequent entries.
      */
     public function setReconciled(bool $reconciled): void
     {

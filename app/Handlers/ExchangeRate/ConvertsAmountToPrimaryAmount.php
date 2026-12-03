@@ -31,11 +31,11 @@ use Illuminate\Support\Facades\Log;
 final class ConvertsAmountToPrimaryAmount
 {
     /**
-     * Convert.
+     * Convert a stored amount to the administration's primary currency when conversion applies.
      *
-     * @param ConversionParameters $params Params.
+     * @param ConversionParameters $params Model, amount and destination field names, original currency, owning user, and exchange-rate date.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted amount is saved quietly, cleared when conversion is disabled, or left unchanged when the currency is missing or already primary.
      */
     public static function convert(ConversionParameters $params): void
     {

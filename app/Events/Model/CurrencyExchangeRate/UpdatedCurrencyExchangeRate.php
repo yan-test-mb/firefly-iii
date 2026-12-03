@@ -34,9 +34,9 @@ final class UpdatedCurrencyExchangeRate extends Event
     use SerializesModels;
 
     /**
-     * Create a new UpdatedCurrencyExchangeRate instance.
+     * Capture a change to a saved exchange rate.
      *
-     * @param CurrencyExchangeRate $rate Rate.
+     * @param CurrencyExchangeRate $rate Exchange rate with its updated values.
      */
     public function __construct(
         public CurrencyExchangeRate $rate

@@ -59,6 +59,8 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete the specified type of relationship between journals.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/deleteLinkType
      *
@@ -66,9 +68,9 @@ final class DestroyController extends Controller
      *
      * @throws FireflyException
      *
-     * @param LinkType $linkType Link type.
+     * @param LinkType $linkType Link type selected for deletion.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(LinkType $linkType): JsonResponse
     {

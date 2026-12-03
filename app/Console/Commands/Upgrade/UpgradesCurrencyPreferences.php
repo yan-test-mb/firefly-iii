@@ -49,9 +49,11 @@ final class UpgradesCurrencyPreferences extends Command
     protected $signature            = 'upgrade:610-currency-preferences {--F|force : Force the execution of this command.}';
 
     /**
+     * Migrate stored user currency preferences to the current format.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after migrating currency preferences or skipping an already completed upgrade.
      */
     public function handle(): int
     {

@@ -30,11 +30,11 @@ namespace FireflyIII\Console\Commands;
 trait ShowsFriendlyMessages
 {
     /**
-     * Friendly error.
+     * Print an indented console error prefixed with a failure marker.
      *
-     * @param string $message Message.
+     * @param string $message Error text to trim and write to the console.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the formatted error is printed.
      */
     public function friendlyError(string $message): void
     {
@@ -42,11 +42,11 @@ trait ShowsFriendlyMessages
     }
 
     /**
-     * Friendly info.
+     * Print an informational message using the neutral console style.
      *
-     * @param string $message Message.
+     * @param string $message Informational text to write to the console.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the message is printed with the neutral info marker.
      */
     public function friendlyInfo(string $message): void
     {
@@ -54,11 +54,11 @@ trait ShowsFriendlyMessages
     }
 
     /**
-     * Friendly line.
+     * Print an indented console line without a status marker.
      *
-     * @param string $message Message.
+     * @param string $message Line text to trim and indent.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the indented line is printed.
      */
     public function friendlyLine(string $message): void
     {
@@ -66,11 +66,11 @@ trait ShowsFriendlyMessages
     }
 
     /**
-     * Friendly neutral.
+     * Print an indented console line with an informational marker.
      *
-     * @param string $message Message.
+     * @param string $message Neutral status text to trim and prefix with the info marker.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the formatted information is printed.
      */
     public function friendlyNeutral(string $message): void
     {
@@ -78,11 +78,11 @@ trait ShowsFriendlyMessages
     }
 
     /**
-     * Friendly positive.
+     * Print a positive status message with a check mark.
      *
-     * @param string $message Message.
+     * @param string $message Success text to trim and write as console information.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the formatted success message is printed.
      */
     public function friendlyPositive(string $message): void
     {
@@ -90,11 +90,11 @@ trait ShowsFriendlyMessages
     }
 
     /**
-     * Friendly warning.
+     * Print an indented console warning with an exclamation marker.
      *
-     * @param string $message Message.
+     * @param string $message Warning text to trim and write in the warning style.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the formatted warning is printed.
      */
     public function friendlyWarning(string $message): void
     {

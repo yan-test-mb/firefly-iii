@@ -62,14 +62,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * List matching categories with transaction data for the requested period.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/listCategory
      *
      * Display a listing of the resource.
      *
-     * @param ShowRequest $request Request.
+     * @param ShowRequest $request Search and sort options, page, limit, offset, and start and end dates for enrichment.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated category resources enriched for the requested date range.
      */
     public function index(ShowRequest $request): JsonResponse
     {
@@ -121,14 +123,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the selected transaction category in API resource format.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/getCategory
      *
      * Show the category.
      *
-     * @param Category $category Category.
+     * @param Category $category Category selected by the route.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the specified category.
      */
     public function show(Category $category): JsonResponse
     {

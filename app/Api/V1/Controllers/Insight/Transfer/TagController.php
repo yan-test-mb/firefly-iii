@@ -56,11 +56,11 @@ final class TagController extends Controller
     }
 
     /**
-     * No tag.
+     * Total transfers with no tags into selected asset accounts.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range and destination asset accounts.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Untagged transfer totals grouped by currency.
      */
     public function noTag(GenericRequest $request): JsonResponse
     {
@@ -108,11 +108,13 @@ final class TagController extends Controller
     }
 
     /**
+     * Total transfers into selected asset accounts that carry the requested tags.
+     *
      * Transfers per tag, possibly filtered by tag and account.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range, destination asset accounts, and tags to include.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Transfer totals by tag and currency, with tag IDs and names on tagged entries.
      */
     public function tag(GenericRequest $request): JsonResponse
     {

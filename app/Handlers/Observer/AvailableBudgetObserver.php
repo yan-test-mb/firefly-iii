@@ -31,11 +31,11 @@ use FireflyIII\Models\AvailableBudget;
 final class AvailableBudgetObserver
 {
     /**
-     * Created.
+     * Update the primary-currency amount for a newly available budget.
      *
-     * @param AvailableBudget $availableBudget Available budget.
+     * @param AvailableBudget $availableBudget New available-budget record for the budget period.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted available amount is saved when applicable.
      */
     public function created(AvailableBudget $availableBudget): void
     {
@@ -43,11 +43,11 @@ final class AvailableBudgetObserver
     }
 
     /**
-     * Updated.
+     * Refresh the primary-currency amount when an available budget changes.
      *
-     * @param AvailableBudget $availableBudget Available budget.
+     * @param AvailableBudget $availableBudget Updated available-budget record for the budget period.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted available amount is refreshed when applicable.
      */
     public function updated(AvailableBudget $availableBudget): void
     {

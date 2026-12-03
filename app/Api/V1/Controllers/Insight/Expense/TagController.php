@@ -55,11 +55,13 @@ final class TagController extends Controller
     }
 
     /**
+     * Total withdrawals with no tags.
+     *
      * Expenses for no tag filtered by account.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range and source asset accounts.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Untagged withdrawal totals grouped by currency.
      */
     public function noTag(GenericRequest $request): JsonResponse
     {
@@ -114,11 +116,13 @@ final class TagController extends Controller
     }
 
     /**
+     * Total withdrawals carrying the selected tags.
+     *
      * Expenses per tag, possibly filtered by tag and account.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range, source asset accounts, and tags to include.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Amounts withdrawn by tag and currency, with tag IDs and names on tagged entries.
      */
     public function tag(GenericRequest $request): JsonResponse
     {

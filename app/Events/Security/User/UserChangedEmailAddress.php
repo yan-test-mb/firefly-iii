@@ -33,11 +33,13 @@ final class UserChangedEmailAddress extends Event
     use SerializesModels;
 
     /**
+     * Capture both email addresses after a user's sign-in address changes.
+     *
      * UserChangedEmail constructor.
      *
-     * @param User $user User.
-     * @param string $newEmail New email.
-     * @param string $oldEmail Old email.
+     * @param User $user User whose email address was changed.
+     * @param string $newEmail Address after the change.
+     * @param string $oldEmail Address before the change.
      */
     public function __construct(
         public User $user,

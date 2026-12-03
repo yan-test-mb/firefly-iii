@@ -40,9 +40,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize identifiers and formatting settings for a new currency.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Currency name, code, symbol, decimal precision, default flag, and enabled flag.
      */
     public function getAll(): array
     {
@@ -66,9 +68,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the identity, display formatting, and status of a new currency.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for currency name, code, symbol, decimal places, enabled status, and default flag.
      */
     public function rules(): array
     {

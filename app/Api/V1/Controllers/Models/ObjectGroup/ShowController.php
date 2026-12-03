@@ -59,12 +59,14 @@ final class ShowController extends Controller
     }
 
     /**
+     * List the object groups used to organize financial objects.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/object_groups/listObjectGroups
      *
      * Display a listing of the resource.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated object group resources for the current user.
      */
     public function index(): JsonResponse
     {
@@ -93,14 +95,16 @@ final class ShowController extends Controller
     }
 
     /**
+     * Show the object group selected by the route.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/object_groups/getObjectGroup
      *
      * Show single instance.
      *
-     * @param ObjectGroup $objectGroup Object group.
+     * @param ObjectGroup $objectGroup Object group whose title and order are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource representing the selected object group.
      */
     public function show(ObjectGroup $objectGroup): JsonResponse
     {

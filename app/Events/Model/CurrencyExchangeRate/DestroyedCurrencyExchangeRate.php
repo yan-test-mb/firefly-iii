@@ -36,12 +36,12 @@ final class DestroyedCurrencyExchangeRate extends Event
     use SerializesModels;
 
     /**
-     * Create a new DestroyedCurrencyExchangeRate instance.
+     * Identify an exchange rate after its deletion, without retaining the deleted model.
      *
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
-     * @param UserGroup $userGroup User group.
-     * @param Carbon $date Date.
+     * @param TransactionCurrency $from Source currency of the deleted rate.
+     * @param TransactionCurrency $to Target currency of the deleted rate.
+     * @param UserGroup $userGroup User group that owned the rate.
+     * @param Carbon $date Date on which the deleted rate applied.
      */
     public function __construct(
         public TransactionCurrency $from,

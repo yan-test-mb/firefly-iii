@@ -48,11 +48,13 @@ final class ForcesMigrations extends Command
                             {--token= : The user\'s access token.}';
 
     /**
+     * Run all migrations only after verifying the access token and receiving confirmation.
+     *
      * Execute the console command.
      *
      * @throws FireflyException
      *
-     * @return int The resulting int.
+     * @return int Exit status 1 for an invalid token; 0 after running migrations or declining confirmation.
      */
     public function handle(): int
     {

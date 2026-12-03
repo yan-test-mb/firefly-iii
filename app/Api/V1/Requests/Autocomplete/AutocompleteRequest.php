@@ -42,9 +42,9 @@ final class AutocompleteRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Get data.
+     * Parse the search text, comma-separated account type filters, and date used for autocomplete.
      *
-     * @return array The data.
+     * @return array Map with account type tokens, search text, and the balance date at end of day, defaulting to today.
      */
     public function getData(): array
     {
@@ -63,9 +63,9 @@ final class AutocompleteRequest extends FormRequest
     }
 
     /**
-     * Rules.
+     * Restrict the optional autocomplete balance date to the supported date range.
      *
-     * @return array The resulting array.
+     * @return array Rules requiring the date, when supplied, to be after January 2, 1970 and before January 17, 2038.
      */
     public function rules(): array
     {

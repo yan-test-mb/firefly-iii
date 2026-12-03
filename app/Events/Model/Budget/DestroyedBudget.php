@@ -33,7 +33,7 @@ final class DestroyedBudget extends Event
     use SerializesModels;
 
     /**
-     * Create a new DestroyedBudget instance.
+     * Signal that budget deletion has completed, without carrying the deleted model.
      *
      */
     public function __construct()

@@ -46,9 +46,11 @@ final class CorrectsGroupAccounts extends Command
     protected $signature   = 'correction:group-accounts';
 
     /**
+     * Unify the source or destination accounts of split transaction groups.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after processing candidate split groups.
      */
     public function handle(): int
     {

@@ -52,14 +52,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Remove the specified subscription through the bill repository.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/deleteBill
      *
      * Remove the specified resource from storage.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Subscription selected for deletion.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(Bill $bill): JsonResponse
     {

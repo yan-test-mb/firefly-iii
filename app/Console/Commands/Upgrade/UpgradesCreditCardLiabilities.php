@@ -46,11 +46,13 @@ final class UpgradesCreditCardLiabilities extends Command
     protected $signature            = 'upgrade:480-cc-liabilities {--F|force : Force the execution of this command.}';
 
     /**
+     * Convert legacy credit card liability accounts to generic debt liabilities.
+     *
      * Execute the console command.
      *
      * @throws FireflyException
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after conversion or when it is skipped because the required account type is absent or the upgrade ran already.
      */
     public function handle(): int
     {

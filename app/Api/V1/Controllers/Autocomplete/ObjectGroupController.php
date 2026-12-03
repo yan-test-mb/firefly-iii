@@ -59,12 +59,14 @@ final class ObjectGroupController extends Controller
     }
 
     /**
+     * Find object groups whose titles match the autocomplete query.
+     *
      * Documentation for this endpoint is at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/autocomplete/getObjectGroupsAC
      *
-     * @param AutocompleteGenericApiRequest $request Request.
+     * @param AutocompleteGenericApiRequest $request Object group search text and maximum number of matches.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Matching object groups with string IDs and titles exposed as both name and title.
      */
     public function objectGroups(AutocompleteGenericApiRequest $request): JsonResponse
     {

@@ -40,9 +40,11 @@ final class SetsLatestVersion extends Command
     protected $signature   = 'firefly-iii:set-latest-version {--james-is-cool}';
 
     /**
+     * Record the current application version in the database when the command's opt-in flag is present.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after updating the version or skipping when the opt-in is absent.
      */
     public function handle(): int
     {

@@ -58,15 +58,17 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Apply submitted changes to a transaction tag.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/tags/updateTag
      *
      * Update a rule.
      *
-     * @param UpdateRequest $request Request.
-     * @param Tag $tag Tag.
+     * @param UpdateRequest $request Tag label, date, and description changes.
+     * @param Tag $tag Tag selected for update.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the updated tag.
      */
     public function update(UpdateRequest $request, Tag $tag): JsonResponse
     {

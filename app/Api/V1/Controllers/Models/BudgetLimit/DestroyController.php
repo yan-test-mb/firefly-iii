@@ -57,6 +57,8 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Delete a spending limit after checking it belongs to the supplied budget.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/deleteBudgetLimit
      *
@@ -64,10 +66,10 @@ final class DestroyController extends Controller
      *
      * @throws FireflyException
      *
-     * @param Budget $budget Budget.
-     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param Budget $budget Budget expected to own the limit.
+     * @param BudgetLimit $budgetLimit Budget limit selected for deletion.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {

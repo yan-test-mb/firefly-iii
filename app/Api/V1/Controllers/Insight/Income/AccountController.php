@@ -63,11 +63,11 @@ final class AccountController extends Controller
     }
 
     /**
-     * Asset.
+     * Total deposits by the asset account that received the money.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range and destination asset account selection.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Deposit totals by destination account and currency, with account IDs and names.
      */
     public function asset(GenericRequest $request): JsonResponse
     {
@@ -94,11 +94,11 @@ final class AccountController extends Controller
     }
 
     /**
-     * Revenue.
+     * Total deposits by the revenue account the money came from.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range, destination asset accounts, and source revenue accounts.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Deposit totals by source revenue account and currency, with account IDs and names.
      */
     public function revenue(GenericRequest $request): JsonResponse
     {

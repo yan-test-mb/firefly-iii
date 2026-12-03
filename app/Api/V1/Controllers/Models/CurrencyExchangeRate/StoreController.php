@@ -55,7 +55,7 @@ final class StoreController extends Controller
     private ExchangeRateRepositoryInterface $repository;
 
     /**
-     * Create a new StoreController instance.
+     * Register middleware that scopes exchange-rate creation to the validated user group.
      *
      */
     public function __construct()
@@ -70,11 +70,11 @@ final class StoreController extends Controller
     }
 
     /**
-     * Store.
+     * Create or replace an exchange rate for one currency pair and date.
      *
-     * @param StoreRequest $request Request.
+     * @param StoreRequest $request Source and target currencies, effective date, and decimal conversion rate.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource representing the newly saved or updated exchange rate.
      */
     public function store(StoreRequest $request): JsonResponse
     {
@@ -103,13 +103,13 @@ final class StoreController extends Controller
     }
 
     /**
-     * Store by currencies.
+     * Create or update multiple dated rates for one ordered currency pair.
      *
-     * @param StoreByCurrenciesRequest $request Request.
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
+     * @param StoreByCurrenciesRequest $request Map from effective dates to decimal exchange rates.
+     * @param TransactionCurrency $from Source currency for every submitted rate.
+     * @param TransactionCurrency $to Target currency for every submitted rate.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Single-page list of the saved exchange-rate resources.
      */
     public function storeByCurrencies(StoreByCurrenciesRequest $request, TransactionCurrency $from, TransactionCurrency $to): JsonResponse
     {
@@ -141,12 +141,12 @@ final class StoreController extends Controller
     }
 
     /**
-     * Store by date.
+     * Create or update rates from one source currency to several targets on the same day.
      *
-     * @param StoreByDateRequest $request Request.
-     * @param Carbon $date Date.
+     * @param StoreByDateRequest $request Source currency and rates paired with their target currencies.
+     * @param Carbon $date Effective date for each submitted rate.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Single-page list of the saved exchange-rate resources.
      */
     public function storeByDate(StoreByDateRequest $request, Carbon $date): JsonResponse
     {

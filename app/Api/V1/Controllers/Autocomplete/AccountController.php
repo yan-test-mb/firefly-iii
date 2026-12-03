@@ -74,15 +74,17 @@ final class AccountController extends Controller
     }
 
     /**
+     * Find accounts for autocomplete and include balances for account types that display them.
+     *
      * Documentation for this endpoint:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/autocomplete/getAccountsAC
      *
      * @throws FireflyException
      * @throws FireflyException
      *
-     * @param AutocompleteApiRequest $request Request.
+     * @param AutocompleteApiRequest $request Search text, account type filters, result limit, and optional balance date (defaults to today).
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Matching account IDs, names, status, types, and display and original currencies; eligible labels include the end-of-day balance.
      */
     public function accounts(AutocompleteApiRequest $request): JsonResponse
     {

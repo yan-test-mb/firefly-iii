@@ -40,17 +40,17 @@ abstract class AggregateFormRequest extends ApiRequest
     protected array $requests      = [];
 
     /**
-     * Initialize.
+     * Initialize the HTTP request and share its input bags with each configured subrequest.
      *
-     * @param array $query Query.
-     * @param array $request Request.
-     * @param array $attributes Attributes.
-     * @param array $cookies Cookies.
-     * @param array $files Files.
-     * @param array $server Server.
-     * @param mixed $content Content.
+     * @param array $query URL query parameters.
+     * @param array $request Parsed request body parameters.
+     * @param array $attributes Route and other request attributes.
+     * @param array $cookies Cookies received with the request.
+     * @param array $files Files uploaded with the request.
+     * @param array $server Server and HTTP header variables.
+     * @param mixed $content Raw HTTP request body passed to the parent initializer, or null if not supplied.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the request bags and configured subrequests are initialized in place.
      */
     #[Override]
     public function initialize(
@@ -95,9 +95,9 @@ abstract class AggregateFormRequest extends ApiRequest
     }
 
     /**
-     * Rules.
+     * Combine the validation rules from the configured subrequests, keeping the first rule for duplicate fields.
      *
-     * @return array The resulting array.
+     * @return array Field-to-rule map assembled from subrequests that define rules.
      */
     public function rules(): array
     {
@@ -110,11 +110,11 @@ abstract class AggregateFormRequest extends ApiRequest
     }
 
     /**
-     * With validator.
+     * Register the validation hooks supplied by the configured subrequests.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Shared validator passed to each subrequest that defines a validation hook.
      *
-     * @return void Nothing is returned.
+     * @return void No value; subrequests register their hooks on the supplied validator.
      */
     public function withValidator(Validator $validator): void
     {

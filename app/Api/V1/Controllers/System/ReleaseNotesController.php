@@ -32,11 +32,13 @@ use Illuminate\Support\Facades\Storage;
 final class ReleaseNotesController extends Controller
 {
     /**
+     * Load and render release notes for the requested application version.
+     *
      * @throws FireflyException
      *
-     * @param string|null $version Version.
+     * @param string|null $version Version to look up, or null to use the current version.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Version identifier and release notes in rendered HTML and original Markdown.
      */
     public function index(?string $version = null): JsonResponse
     {

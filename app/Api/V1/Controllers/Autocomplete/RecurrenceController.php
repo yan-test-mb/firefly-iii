@@ -59,11 +59,11 @@ final class RecurrenceController extends Controller
     }
 
     /**
-     * Recurring.
+     * Find recurring transaction definitions for autocomplete.
      *
-     * @param AutocompleteApiRequest $request Request.
+     * @param AutocompleteApiRequest $request Recurrence search text and maximum number of matches.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Matching recurrence IDs, titles, descriptions, and active flags.
      */
     public function recurring(AutocompleteApiRequest $request): JsonResponse
     {

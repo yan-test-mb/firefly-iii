@@ -34,10 +34,10 @@ final class NewUserRegistered extends Event
     use SerializesModels;
 
     /**
-     * Create a new NewUserRegistered instance.
+     * Capture a registration and its system notification recipient.
      *
-     * @param OwnerNotifiable $owner Owner.
-     * @param User $user User.
+     * @param OwnerNotifiable $owner System owner to notify about the registration.
+     * @param User $user User who just registered.
      */
     public function __construct(
         public OwnerNotifiable $owner,

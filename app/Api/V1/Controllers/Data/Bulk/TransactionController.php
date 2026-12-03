@@ -50,7 +50,7 @@ final class TransactionController extends Controller
     private AccountRepositoryInterface $repository;
 
     /**
-     * Create a new TransactionController instance.
+     * Register middleware that validates the user group and scopes the account repository used for bulk moves.
      *
      */
     public function __construct()
@@ -67,11 +67,11 @@ final class TransactionController extends Controller
     }
 
     /**
-     * Update.
+     * Move transactions from the specified original account to the replacement account when the request specifies an account change.
      *
-     * @param TransactionRequest $request Request.
+     * @param TransactionRequest $request Bulk update query with the original account ID in where and the replacement account ID in update.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after handling the bulk update.
      */
     public function update(TransactionRequest $request): JsonResponse
     {

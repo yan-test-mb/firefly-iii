@@ -62,11 +62,11 @@ final class CategoryController extends Controller
     }
 
     /**
-     * Category.
+     * Total transfers attributable to each selected category.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range, asset accounts, and categories to include.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Transfer totals by category and currency, with category IDs and names.
      */
     public function category(GenericRequest $request): JsonResponse
     {
@@ -100,11 +100,11 @@ final class CategoryController extends Controller
     }
 
     /**
-     * No category.
+     * Total transfers with no assigned category.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range and asset account selection.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Uncategorized transfer totals grouped by currency.
      */
     public function noCategory(GenericRequest $request): JsonResponse
     {

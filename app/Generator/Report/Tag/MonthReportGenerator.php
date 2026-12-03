@@ -52,11 +52,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Render monthly tag activity for the selected accounts and tags.
+     *
      * Generate the report.
      *
      * @throws FireflyException
      *
-     * @return string The resulting string.
+     * @return string Rendered HTML for the tag report, or a diagnostic string if the view cannot be rendered.
      */
     #[Override]
     public function generate(): string
@@ -88,11 +90,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Select the accounts whose activity is included.
+     *
      * Set the accounts.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Account models included in the report.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator with this selection set for the tag report.
      */
     #[Override]
     public function setAccounts(Collection $accounts): ReportGeneratorInterface
@@ -103,11 +107,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the tag report.
+     *
      * Unused budget setter.
      *
-     * @param Collection $budgets Budgets.
+     * @param Collection $budgets Budget models whose spending is included for report types that use this option; ignored here.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator, unchanged because the tag report does not use this selection.
      */
     #[Override]
     public function setBudgets(Collection $budgets): ReportGeneratorInterface
@@ -116,11 +122,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the tag report.
+     *
      * Unused category setter.
      *
-     * @param Collection $categories Categories.
+     * @param Collection $categories Category models whose income or spending is included for report types that use this option; ignored here.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator, unchanged because the tag report does not use this selection.
      */
     #[Override]
     public function setCategories(Collection $categories): ReportGeneratorInterface
@@ -129,11 +137,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the final date covered by the report.
+     *
      * Set the end date of the report.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date Carbon date marking the end of the report period.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator with this selection set for the tag report.
      */
     #[Override]
     public function setEndDate(Carbon $date): ReportGeneratorInterface
@@ -144,11 +154,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the tag report.
+     *
      * Set the expenses in this report.
      *
-     * @param Collection $expense Expense.
+     * @param Collection $expense Counterpart account models, such as expense or revenue accounts for report types that use this option; ignored here.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator, unchanged because the tag report does not use this selection.
      */
     #[Override]
     public function setExpense(Collection $expense): ReportGeneratorInterface
@@ -157,11 +169,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the first date covered by the report.
+     *
      * Set the start date.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date Carbon date marking the start of the report period.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator with this selection set for the tag report.
      */
     #[Override]
     public function setStartDate(Carbon $date): ReportGeneratorInterface
@@ -172,11 +186,13 @@ class MonthReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Select the tags used to filter report activity.
+     *
      * Set the tags used in this report.
      *
-     * @param Collection $tags Tags.
+     * @param Collection $tags Tag models whose transactions are included.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator with this selection set for the tag report.
      */
     #[Override]
     public function setTags(Collection $tags): ReportGeneratorInterface

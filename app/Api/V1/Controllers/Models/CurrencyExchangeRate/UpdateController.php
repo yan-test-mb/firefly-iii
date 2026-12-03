@@ -50,7 +50,7 @@ final class UpdateController extends Controller
     private ExchangeRateRepositoryInterface $repository;
 
     /**
-     * Create a new UpdateController instance.
+     * Register middleware that scopes exchange-rate updates to the validated user group.
      *
      */
     public function __construct()
@@ -65,14 +65,14 @@ final class UpdateController extends Controller
     }
 
     /**
-     * Update by date.
+     * Find an exchange rate by currency pair and original date, then apply the submitted changes.
      *
-     * @param UpdateRequest $request Request.
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
-     * @param Carbon $date Date.
+     * @param UpdateRequest $request New decimal rate and effective date supplied for the update.
+     * @param TransactionCurrency $from Source currency of the original rate.
+     * @param TransactionCurrency $to Target currency of the original rate.
+     * @param Carbon $date Original effective date used to look up the rate.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Updated exchange-rate resource; a missing original rate raises a not-found exception.
      */
     public function updateByDate(UpdateRequest $request, TransactionCurrency $from, TransactionCurrency $to, Carbon $date): JsonResponse
     {
@@ -90,12 +90,12 @@ final class UpdateController extends Controller
     }
 
     /**
-     * Update by ID.
+     * Apply the submitted rate and effective date to the route-bound exchange rate.
      *
-     * @param UpdateRequest $request Request.
-     * @param CurrencyExchangeRate $exchangeRate Exchange rate.
+     * @param UpdateRequest $request New decimal rate and effective date supplied for the update.
+     * @param CurrencyExchangeRate $exchangeRate Existing exchange-rate record selected by ID.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource representing the updated rate.
      */
     public function updateById(UpdateRequest $request, CurrencyExchangeRate $exchangeRate): JsonResponse
     {

@@ -55,9 +55,11 @@ final class UpgradesVariousCurrencyInformation extends Command
     private JournalRepositoryInterface $journalRepos;
 
     /**
+     * Verify and repair currency metadata on existing transaction journals.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after processing journal currencies or skipping an already completed upgrade.
      */
     public function handle(): int
     {

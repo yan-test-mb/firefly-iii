@@ -43,11 +43,12 @@ final class CronController extends Controller
     use CronRunner;
 
     /**
-     * Cron.
+     * Run scheduled jobs for the user associated with the cron token or for all eligible users with the static token.
      *
-     * @param CronRequest $request Request.
+     * @param CronRequest $request Scheduled run date and whether to force the jobs to run.
+     * @param string $cliToken Cron authorization token belonging to a user, or the configured static token for all eligible users.
      *
-     * @return mixed The result of this call.
+     * @return JsonResponse Per-user job results grouped by task: recurrences, auto-budgets, exchange rates when enabled, subscription notices, and webhooks.
      */
     public function cron(CronRequest $request, #[SensitiveParameter] string $cliToken): JsonResponse
     {

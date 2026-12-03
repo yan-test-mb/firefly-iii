@@ -57,14 +57,16 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a transaction tag with its optional metadata.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/tags/storeTag
      *
      * Store new object.
      *
-     * @param StoreRequest $request Request.
+     * @param StoreRequest $request Tag label, date, description, and location data where supplied.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the newly stored tag.
      */
     public function store(StoreRequest $request): JsonResponse
     {

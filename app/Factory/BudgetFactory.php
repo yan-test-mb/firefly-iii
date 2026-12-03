@@ -34,12 +34,12 @@ final class BudgetFactory
     private User $user;
 
     /**
-     * Find.
+     * Find a budget by ID or fall back to its exact name.
      *
-     * @param int|null $budgetId Budget ID.
-     * @param string|null $budgetName Budget name.
+     * @param int|null $budgetId Positive budget ID to try first, or null when not supplied.
+     * @param string|null $budgetName Exact budget name to try if the ID does not resolve.
      *
-     * @return Budget|null The resulting Budget, or null when there is none.
+     * @return Budget|null Matching budget in the user's budgets, or null if neither identifier resolves.
      */
     public function find(?int $budgetId, ?string $budgetName): ?Budget
     {
@@ -70,11 +70,11 @@ final class BudgetFactory
     }
 
     /**
-     * Find by name.
+     * Find a budget in the user's budgets by exact name.
      *
-     * @param string $name Name.
+     * @param string $name Budget name to compare to the stored name.
      *
-     * @return Budget|null The Budget by name, or null when there is none.
+     * @return Budget|null First budget with the matching name, or null if there is none.
      */
     public function findByName(string $name): ?Budget
     {
@@ -83,11 +83,11 @@ final class BudgetFactory
     }
 
     /**
-     * Set user.
+     * Select whose budgets the factory may look up.
      *
-     * @param User $user User.
+     * @param User $user User who owns the candidate budgets.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the user is stored for lookups.
      */
     public function setUser(User $user): void
     {

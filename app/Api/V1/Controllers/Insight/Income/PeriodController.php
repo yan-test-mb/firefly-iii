@@ -38,11 +38,11 @@ use Illuminate\Http\JsonResponse;
 final class PeriodController extends Controller
 {
     /**
-     * Total.
+     * Total deposits into selected asset accounts during the period.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range and destination asset accounts.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Amounts deposited during the period, grouped by currency.
      */
     public function total(GenericRequest $request): JsonResponse
     {

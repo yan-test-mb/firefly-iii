@@ -62,11 +62,11 @@ final class BudgetController extends Controller
     }
 
     /**
-     * Budget.
+     * Total withdrawals attributable to each selected budget.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range, source asset accounts, and budgets to include.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Expense totals by budget and currency, with budget IDs and names.
      */
     public function budget(GenericRequest $request): JsonResponse
     {
@@ -100,11 +100,11 @@ final class BudgetController extends Controller
     }
 
     /**
-     * No budget.
+     * Total withdrawals that are not assigned to a budget.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range and source asset accounts.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Unbudgeted expense totals grouped by currency.
      */
     public function noBudget(GenericRequest $request): JsonResponse
     {

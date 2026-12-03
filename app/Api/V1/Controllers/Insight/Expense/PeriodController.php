@@ -38,11 +38,11 @@ use Illuminate\Support\Facades\Log;
 final class PeriodController extends Controller
 {
     /**
-     * Total.
+     * Total all withdrawals from the selected assets during the period.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range and source asset accounts.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Amounts withdrawn during the period, grouped by currency.
      */
     public function total(GenericRequest $request): JsonResponse
     {

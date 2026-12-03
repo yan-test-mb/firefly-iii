@@ -34,11 +34,11 @@ use FireflyIII\Support\Facades\Steam;
 final class AccountMetaFactory
 {
     /**
-     * Create.
+     * Insert a metadata row for an account.
      *
-     * @param array $data Data.
+     * @param array $data Insert attributes including the account ID, metadata field name, and stored value.
      *
-     * @return AccountMeta The resulting AccountMeta.
+     * @return AccountMeta Persisted account metadata row.
      */
     public function create(array $data): AccountMeta
     {
@@ -48,11 +48,11 @@ final class AccountMetaFactory
     /**
      * Create update or delete meta data.
      *
-     * @param Account $account Account.
-     * @param string $field Field.
-     * @param string $value Value.
+     * @param Account $account Account owning the metadata entry to modify.
+     * @param string $field Metadata key to match within the account's metadata.
+     * @param string $value New value after whitespace filtering, or an empty value to remove any existing entry.
      *
-     * @return AccountMeta|null The resulting AccountMeta, or null when there is none.
+     * @return AccountMeta|null Created or updated metadata row, or null when the value is empty and there is no row to keep.
      */
     public function crud(Account $account, string $field, string $value): ?AccountMeta
     {

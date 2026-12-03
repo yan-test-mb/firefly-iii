@@ -40,9 +40,9 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Get update data.
+     * Normalize the optional changes to an object group's title and display position.
      *
-     * @return array The update data.
+     * @return array Map with supplied title and integer order values.
      */
     public function getUpdateData(): array
     {
@@ -52,9 +52,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate edits to an object group's title and position.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for a unique nonempty title and permitted numeric order.
      */
     public function rules(): array
     {

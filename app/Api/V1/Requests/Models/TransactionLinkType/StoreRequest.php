@@ -39,9 +39,11 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the name and direction labels for a new journal link type.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Link type name and labels for the outward and inward directions.
      */
     public function getAll(): array
     {
@@ -49,9 +51,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate a new link type's name and its two direction labels.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for distinct inward and outward labels and uniqueness of the name and labels.
      */
     public function rules(): array
     {

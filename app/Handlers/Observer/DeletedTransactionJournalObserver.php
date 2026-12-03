@@ -36,11 +36,11 @@ use Illuminate\Support\Facades\Log;
 final class DeletedTransactionJournalObserver
 {
     /**
-     * Deleting.
+     * Clean up transactions, links, metadata, and other dependent records before journal deletion.
      *
-     * @param TransactionJournal $transactionJournal Transaction journal.
+     * @param TransactionJournal $transactionJournal Journal whose dependent data should be deleted or detached.
      *
-     * @return void Nothing is returned.
+     * @return void No value; dependencies are removed and piggy bank history is detached from the journal.
      */
     public function deleting(TransactionJournal $transactionJournal): void
     {

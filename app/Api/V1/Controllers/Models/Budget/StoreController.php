@@ -56,6 +56,8 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a budget with its settings for automatic allocation and webhooks.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/storeBudget
      *
@@ -63,9 +65,9 @@ final class StoreController extends Controller
      *
      * @throws FireflyException
      *
-     * @param StoreRequest $request Request.
+     * @param StoreRequest $request Budget name, notes, status, order, auto-budget settings, and webhook option.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the newly stored budget.
      */
     public function store(StoreRequest $request): JsonResponse
     {

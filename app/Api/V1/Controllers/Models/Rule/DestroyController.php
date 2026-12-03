@@ -56,14 +56,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Remove the specified automation rule.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/deleteRule
      *
      * Delete the resource.
      *
-     * @param Rule $rule Rule.
+     * @param Rule $rule Automation rule selected for deletion.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(Rule $rule): JsonResponse
     {

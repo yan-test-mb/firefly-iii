@@ -36,12 +36,12 @@ use Illuminate\Support\Facades\Log;
 final class PiggyBankEventFactory
 {
     /**
-     * Create.
+     * Record a savings-goal event for the journal when it changes the saved amount.
      *
-     * @param TransactionJournal $journal Journal.
-     * @param PiggyBank|null $piggyBank Piggy bank.
+     * @param TransactionJournal $journal Journal from which to derive the savings event amount and date.
+     * @param PiggyBank|null $piggyBank Savings goal affected by the journal, or null to skip recording the event.
      *
-     * @return void Nothing is returned.
+     * @return void No value; an event is saved only for a linked goal and nonzero amount.
      */
     public function create(TransactionJournal $journal, ?PiggyBank $piggyBank): void
     {

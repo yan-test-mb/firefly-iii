@@ -29,15 +29,17 @@ namespace FireflyIII\Generator\Chart\Basic;
 interface GeneratorInterface
 {
     /**
-     * Multi currency pie chart.
+     * Build a Chart.js pie dataset with per-slice currency symbols.
      *
-     * @param array $data Data.
+     * @param array $data Slice names mapped to records with amount and currency_symbol.
      *
-     * @return array The resulting array.
+     * @return array Chart labels and one dataset containing positive values, background colors, and currency symbols.
      */
     public function multiCurrencyPieChart(array $data): array;
 
     /**
+     * Build a Chart.js chart with multiple named series.
+     *
      * Will generate a Chart JS compatible array from the given input. Expects this format.
      *
      * Will take labels for all from first set.
@@ -65,33 +67,37 @@ interface GeneratorInterface
      *
      *  // it's five.
      *
-     * @param array $data Data.
-     * @param array $labels Labels.
+     * @param array $data Series with entries keyed by label and optional chart type, axis, fill, currency symbol, and color.
+     * @param array $labels Explicit category labels; an empty list derives labels from the first series.
      *
-     * @return array The resulting array.
+     * @return array Chart labels and formatted datasets, or an empty array when there are no series.
      */
     public function multiSet(array $data, array $labels = []): array;
 
     /**
+     * Build a single-currency Chart.js pie chart.
+     *
      * Expects data as:.
      *
      * key => value
      *
-     * @param array $data Data.
+     * @param array $data Slice names mapped to numeric amounts.
      *
-     * @return array The resulting array.
+     * @return array Chart labels and one dataset of positive slice amounts and background colors.
      */
     public function pieChart(array $data): array;
 
     /**
+     * Build a Chart.js chart with one named series.
+     *
      * Will generate a (ChartJS) compatible array from the given input. Expects this format:.
      *
      * 'label-of-entry' => value
      *
-     * @param string $setLabel Set label.
-     * @param array $data Data.
+     * @param string $setLabel Display name for the single dataset.
+     * @param array $data Category labels mapped to values in display order.
      *
-     * @return array The resulting array.
+     * @return array Chart labels and one named dataset containing the corresponding values.
      */
     public function singleSet(string $setLabel, array $data): array;
 }

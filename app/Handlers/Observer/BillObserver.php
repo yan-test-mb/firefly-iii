@@ -33,11 +33,11 @@ use FireflyIII\Models\Bill;
 final class BillObserver
 {
     /**
-     * Created.
+     * Update the primary-currency minimum and maximum for a new subscription.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill New subscription with its expected payment amount range.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted payment thresholds are saved when applicable.
      */
     public function created(Bill $bill): void
     {
@@ -45,11 +45,11 @@ final class BillObserver
     }
 
     /**
-     * Updated.
+     * Refresh the primary-currency payment thresholds when a subscription changes.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Updated subscription with its current minimum and maximum amounts.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted thresholds are refreshed when applicable.
      */
     public function updated(Bill $bill): void
     {

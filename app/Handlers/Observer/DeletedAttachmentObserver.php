@@ -32,11 +32,11 @@ use Illuminate\Support\Facades\Log;
 final class DeletedAttachmentObserver
 {
     /**
-     * Deleting.
+     * Delete the notes belonging to an attachment before deleting the attachment.
      *
-     * @param Attachment $attachment Attachment.
+     * @param Attachment $attachment Attachment whose notes should be removed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the notes are deleted from storage.
      */
     public function deleting(Attachment $attachment): void
     {

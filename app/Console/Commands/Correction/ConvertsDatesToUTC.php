@@ -44,9 +44,9 @@ final class ConvertsDatesToUTC extends Command
     protected $signature   = 'correction:convert-to-utc';
 
     /**
-     * Handle.
+     * Warn that date conversion is disabled in the standard locale; otherwise convert configured fields to UTC.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after skipping or completing the UTC conversion.
      */
     public function handle(): int
     {

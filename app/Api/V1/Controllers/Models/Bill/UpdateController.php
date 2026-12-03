@@ -56,15 +56,17 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Apply submitted changes to a subscription's details or schedule.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/updateBill
      *
      * Update a bill.
      *
-     * @param UpdateRequest $request Request.
-     * @param Bill $bill Bill.
+     * @param UpdateRequest $request Subscription fields to update, such as the amount bounds, currency, or payment dates.
+     * @param Bill $bill Subscription selected for update.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the updated subscription.
      */
     public function update(UpdateRequest $request, Bill $bill): JsonResponse
     {

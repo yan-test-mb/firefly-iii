@@ -41,9 +41,11 @@ final class CorrectsMetaDataFields extends Command
     private int $count     = 0;
 
     /**
+     * Rename legacy transaction metadata fields to their current names.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after processing metadata renames.
      */
     public function handle(): int
     {

@@ -77,6 +77,8 @@ final class StoreController extends Controller
     }
 
     /**
+     * Store a transaction group and its journals, then fetch the saved group for the response.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/storeTransaction
      *
@@ -84,9 +86,9 @@ final class StoreController extends Controller
      *
      * @throws FireflyException|GoneHttpException|ValidationException
      *
-     * @param StoreRequest $request Request.
+     * @param StoreRequest $request Group title, journal entries, duplicate handling, and options for rules, webhooks, and batch submission.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the newly stored transaction group and its journals.
      */
     public function store(StoreRequest $request): JsonResponse
     {

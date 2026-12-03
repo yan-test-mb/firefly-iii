@@ -57,9 +57,11 @@ final class CorrectsGroupInformation extends Command
     protected $signature   = 'correction:group-information';
 
     /**
+     * Backfill user group links so financial records belong to an administration.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after checking and repairing group associations.
      */
     public function handle(): int
     {

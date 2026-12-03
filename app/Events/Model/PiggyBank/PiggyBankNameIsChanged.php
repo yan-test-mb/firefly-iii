@@ -36,11 +36,11 @@ final class PiggyBankNameIsChanged extends Event
     use SerializesModels;
 
     /**
-     * Create a new PiggyBankNameIsChanged instance.
+     * Capture both labels when a piggy bank is renamed.
      *
-     * @param PiggyBank $piggyBank Piggy bank.
-     * @param string $oldName Old name.
-     * @param string $newName New name.
+     * @param PiggyBank $piggyBank Savings goal whose label changed.
+     * @param string $oldName Label before the rename.
+     * @param string $newName Label after the rename.
      */
     public function __construct(
         public PiggyBank $piggyBank,

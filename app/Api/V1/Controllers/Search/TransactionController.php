@@ -45,7 +45,7 @@ final class TransactionController extends Controller
     private JournalRepositoryInterface $repository;
 
     /**
-     * Create a new TransactionController instance.
+     * Register middleware that initializes the transaction journal repository for the authenticated scope.
      *
      */
     public function __construct()
@@ -63,12 +63,12 @@ final class TransactionController extends Controller
     }
 
     /**
-     * Count.
+     * Add up journal matches for each supplied identifier, reference, notes, or description filter.
      *
-     * @param CountRequest $request Request.
-     * @param SearchInterface $searcher Searcher.
+     * @param CountRequest $request Optional external identifier, internal reference, notes, or description and whether to include deleted records.
+     * @param SearchInterface $searcher Injected search service; this endpoint counts directly through the journal repository instead.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse JSON object with the sum of the individual filter counts, not a deduplicated count across filters.
      */
     public function count(CountRequest $request, SearchInterface $searcher): JsonResponse
     {
@@ -100,13 +100,15 @@ final class TransactionController extends Controller
     }
 
     /**
+     * Run a transaction search expression and enrich the matching groups.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/search/searchTransactions
      *
-     * @param TransactionSearchRequest $request Request.
-     * @param SearchInterface $searcher Searcher.
+     * @param TransactionSearchRequest $request Search expression, page number, and maximum results per page.
+     * @param SearchInterface $searcher Search engine that parses the expression and fetches the matching transaction groups.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated, enriched transaction group resources matching the expression.
      */
     public function search(TransactionSearchRequest $request, SearchInterface $searcher): JsonResponse
     {

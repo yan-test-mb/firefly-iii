@@ -47,9 +47,11 @@ trait VerifiesAccessToken
     abstract public function option($key = null);
 
     /**
+     * Resolve the user ID supplied in the command's user option.
+     *
      * @throws FireflyException
      *
-     * @return User The user.
+     * @return User User model matching the command-line ID; a missing user raises a Firefly exception.
      */
     public function getUser(): User
     {

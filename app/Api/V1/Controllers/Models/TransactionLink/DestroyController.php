@@ -57,14 +57,16 @@ final class DestroyController extends Controller
     }
 
     /**
+     * Remove the association between two transaction journals.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/deleteTransactionLink
      *
      * Delete the resource.
      *
-     * @param TransactionJournalLink $link Link.
+     * @param TransactionJournalLink $link Journal link selected for deletion.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after deletion.
      */
     public function destroy(TransactionJournalLink $link): JsonResponse
     {

@@ -33,9 +33,9 @@ final class AccountTypeApiRequest extends ApiRequest
     use AccountFilter;
 
     /**
-     * Rules.
+     * Restrict the singular account type filter to known API type selectors.
      *
-     * @return array The resulting array.
+     * @return array Rule for the type parameter, built from the accepted account selector names.
      */
     public function rules(): array
     {
@@ -43,11 +43,11 @@ final class AccountTypeApiRequest extends ApiRequest
     }
 
     /**
-     * With validator.
+     * Expand the singular account type selector into internal account type names.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator whose field failures prevent account type normalization.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the hook stores both the selector (default all) and mapped types.
      */
     public function withValidator(Validator $validator): void
     {

@@ -56,15 +56,17 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Apply submitted changes to an existing transaction category.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/updateCategory
      *
      * Update the category.
      *
-     * @param UpdateRequest $request Request.
-     * @param Category $category Category.
+     * @param UpdateRequest $request Changes to category name, color, notes, or object group assignment.
+     * @param Category $category Category selected for update.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the updated category.
      */
     public function update(UpdateRequest $request, Category $category): JsonResponse
     {

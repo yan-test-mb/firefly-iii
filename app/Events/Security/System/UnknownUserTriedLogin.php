@@ -31,9 +31,9 @@ final class UnknownUserTriedLogin
     use SerializesModels;
 
     /**
-     * Create a new UnknownUserTriedLogin instance.
+     * Capture a login attempt for an email address that does not identify a user.
      *
-     * @param string $address Address.
+     * @param string $address Email address submitted with the failed login attempt.
      */
     public function __construct(
         public string $address

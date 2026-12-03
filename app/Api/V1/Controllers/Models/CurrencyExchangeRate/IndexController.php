@@ -48,7 +48,7 @@ final class IndexController extends Controller
     private ExchangeRateRepositoryInterface $repository;
 
     /**
-     * Create a new IndexController instance.
+     * Register middleware that scopes exchange-rate listings to the validated user group.
      *
      */
     public function __construct()
@@ -63,9 +63,9 @@ final class IndexController extends Controller
     }
 
     /**
-     * Index.
+     * List stored exchange rates without filtering by currency pair.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated exchange-rate resources for the validated user group.
      */
     public function index(): JsonResponse
     {

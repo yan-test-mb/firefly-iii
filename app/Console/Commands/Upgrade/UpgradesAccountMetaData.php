@@ -44,11 +44,13 @@ final class UpgradesAccountMetaData extends Command
     protected $signature            = 'upgrade:480-account-meta {--F|force : Force the execution of this command.}';
 
     /**
+     * Rename legacy account metadata keys and remove rows with empty values under the new keys.
+     *
      * Execute the console command.
      *
      * @throws FireflyException
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after processing the metadata or skipping an already completed upgrade.
      */
     public function handle(): int
     {

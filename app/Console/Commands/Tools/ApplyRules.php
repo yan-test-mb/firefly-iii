@@ -71,11 +71,13 @@ final class ApplyRules extends Command
     private Carbon $startDate;
 
     /**
+     * Apply selected rules and rule groups to the requested transactions.
+     *
      * Execute the console command.
      *
      * @throws FireflyException
      *
-     * @return int The resulting int.
+     * @return int Exit status 1 for an invalid token or unsuccessful selection or execution; 0 after applying the rules.
      */
     public function handle(): int
     {

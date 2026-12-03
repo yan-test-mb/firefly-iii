@@ -39,11 +39,11 @@ final class FilterRequest extends ApiRequest
     private ?string $filterClass = null;
 
     /**
-     * Handle config.
+     * Configure the model class used for filtering, with Account as the default.
      *
-     * @param array $config Config.
+     * @param array $config Subrequest options containing the optional filter_class and inherited required setting.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the filter class is stored on the request.
      */
     #[Override]
     public function handleConfig(array $config): void
@@ -59,9 +59,9 @@ final class FilterRequest extends ApiRequest
     }
 
     /**
-     * Rules.
+     * Limit the optional text used as a resource filter.
      *
-     * @return array The resulting array.
+     * @return array Rules for the filter input.
      */
     public function rules(): array
     {
@@ -71,11 +71,11 @@ final class FilterRequest extends ApiRequest
     }
 
     /**
-     * With validator.
+     * Register a post-validation hook that exits on errors and currently performs no filter transformation.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator on which the filter hook is registered.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the hook does not change the filter attributes.
      */
     public function withValidator(Validator $validator): void
     {

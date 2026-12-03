@@ -43,9 +43,11 @@ final class Request extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the amount available for budgeting and its currency and dates.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Decimal amount, currency ID or code, and start and end of the availability period.
      */
     public function getAll(): array
     {
@@ -62,9 +64,11 @@ final class Request extends FormRequest
     }
 
     /**
+     * Validate a submitted funding amount and its availability period.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for currency identifiers, amount, and start and end dates.
      */
     public function rules(): array
     {
@@ -78,11 +82,13 @@ final class Request extends FormRequest
     }
 
     /**
+     * Reject an available-budget period whose end comes before its start.
+     *
      * Configure the validator instance with special rules for after the basic validation rules.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator providing the submitted range and receiving any end-date error.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the date-order check is registered on the validator.
      */
     public function withValidator(Validator $validator): void
     {

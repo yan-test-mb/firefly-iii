@@ -37,11 +37,11 @@ use Illuminate\Support\Facades\Log;
 final class PiggyBankObserver
 {
     /**
-     * Created.
+     * Update the primary-currency target for a newly created piggy bank.
      *
-     * @param PiggyBank $piggyBank Piggy bank.
+     * @param PiggyBank $piggyBank New savings goal with its target amount.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted target is saved when applicable.
      */
     public function created(PiggyBank $piggyBank): void
     {
@@ -50,11 +50,13 @@ final class PiggyBankObserver
     }
 
     /**
+     * Delete a piggy bank's attachments, events, repetitions, and notes before removing it.
+     *
      * Also delete related objects.
      *
-     * @param PiggyBank $piggyBank Piggy bank.
+     * @param PiggyBank $piggyBank Savings goal whose dependent records and files should be removed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; its dependent records and attachments are deleted.
      */
     public function deleting(PiggyBank $piggyBank): void
     {
@@ -75,11 +77,11 @@ final class PiggyBankObserver
     }
 
     /**
-     * Updated.
+     * Refresh the primary-currency target after a piggy bank changes.
      *
-     * @param PiggyBank $piggyBank Piggy bank.
+     * @param PiggyBank $piggyBank Updated savings goal and its current target amount.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the converted target is refreshed when applicable.
      */
     public function updated(PiggyBank $piggyBank): void
     {

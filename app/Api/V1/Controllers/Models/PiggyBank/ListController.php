@@ -60,14 +60,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List accounts linked to the specified piggy bank.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/piggy_banks/listAccountByPiggyBank
      *
      * List single resource.
      *
-     * @param PiggyBank $piggyBank Piggy bank.
+     * @param PiggyBank $piggyBank Savings goal whose linked accounts are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated account resources enriched for the savings goal's linked accounts.
      */
     public function accounts(PiggyBank $piggyBank): JsonResponse
     {
@@ -102,12 +104,14 @@ final class ListController extends Controller
     }
 
     /**
+     * List files attached to the specified piggy bank.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/piggy_banks/listAttachmentByPiggyBank
      *
-     * @param PiggyBank $piggyBank Piggy bank.
+     * @param PiggyBank $piggyBank Savings goal whose linked files are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated attachment resources for the piggy bank.
      */
     public function attachments(PiggyBank $piggyBank): JsonResponse
     {
@@ -133,14 +137,16 @@ final class ListController extends Controller
     }
 
     /**
+     * List recorded changes to the money saved toward a piggy bank.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/piggy_banks/listEventByPiggyBank
      *
      * List single resource.
      *
-     * @param PiggyBank $piggyBank Piggy bank.
+     * @param PiggyBank $piggyBank Savings goal whose event history is requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated resources for the piggy bank's recorded events.
      */
     public function piggyBankEvents(PiggyBank $piggyBank): JsonResponse
     {

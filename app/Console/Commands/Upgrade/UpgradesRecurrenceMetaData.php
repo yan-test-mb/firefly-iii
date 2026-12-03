@@ -47,9 +47,11 @@ final class UpgradesRecurrenceMetaData extends Command
     protected $signature            = 'upgrade:481-recurrence-meta {--F|force : Force the execution of this command.}';
 
     /**
+     * Move legacy recurrence metadata into the current recurrence data structures.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after processing recurrence metadata or skipping an already completed upgrade.
      */
     public function handle(): int
     {

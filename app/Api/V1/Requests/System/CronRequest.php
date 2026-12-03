@@ -36,9 +36,11 @@ final class CronRequest extends FormRequest
     use ConvertsDataTypes;
 
     /**
+     * Leave cron access authorization to the token checks outside this form request.
+     *
      * Verify the request.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool Always true; the form request itself does not check the cron token.
      */
     public function authorize(): bool
     {
@@ -46,9 +48,11 @@ final class CronRequest extends FormRequest
     }
 
     /**
+     * Normalize the scheduled job's effective date and force flag.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Boolean force flag defaulting to false and run date defaulting to the current time in the application timezone.
      */
     public function getAll(): array
     {
@@ -68,9 +72,11 @@ final class CronRequest extends FormRequest
     }
 
     /**
+     * Validate the options that change when scheduled jobs run.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for the true-or-false force option and the optional supported run date.
      */
     public function rules(): array
     {

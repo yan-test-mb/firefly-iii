@@ -46,9 +46,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize updates to an automation rule and any submitted triggers and actions.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Map of changed rule fields and any supplied trigger or action definitions.
      */
     public function getAll(): array
     {
@@ -77,9 +79,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate edits to a rule's metadata, group, and execution settings.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for rule title, group identifiers, trigger mode, strictness, status, order, and stop-processing changes.
      */
     public function rules(): array
     {
@@ -115,11 +119,13 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate the trigger and action sets supplied for a rule update.
+     *
      * Configure the validator instance.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator providing submitted triggers and actions and receiving missing or invalid definition errors.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the trigger and action checks are registered.
      */
     public function withValidator(Validator $validator): void
     {

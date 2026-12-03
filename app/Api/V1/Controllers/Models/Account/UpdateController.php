@@ -60,15 +60,17 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Apply the submitted changes to an existing financial account.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/accounts/updateAccount
      *
      * Update account.
      *
-     * @param UpdateRequest $request Request.
-     * @param Account $account Account.
+     * @param UpdateRequest $request Account fields to change, such as name, currency, balances, or liability settings.
+     * @param Account $account Account selected for update.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the account after the update.
      */
     public function update(UpdateRequest $request, Account $account): JsonResponse
     {

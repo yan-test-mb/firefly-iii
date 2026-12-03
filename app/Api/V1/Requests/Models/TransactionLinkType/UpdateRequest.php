@@ -41,9 +41,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the name and direction labels submitted for a journal link type update.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Submitted link type name and outward and inward labels.
      */
     public function getAll(): array
     {
@@ -51,9 +53,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate changes to a link type while excluding that record from uniqueness checks.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for unique names and direction labels, with different inward and outward labels.
      */
     public function rules(): array
     {

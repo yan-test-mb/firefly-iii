@@ -42,9 +42,11 @@ final class RepairsPostgresSequences extends Command
     protected $signature   = 'upgrade:600-pgsql-sequences';
 
     /**
+     * Check PostgreSQL table sequences and fix counters that conflict with existing IDs.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after checking sequences, or when the database driver is not PostgreSQL.
      */
     public function handle(): int
     {

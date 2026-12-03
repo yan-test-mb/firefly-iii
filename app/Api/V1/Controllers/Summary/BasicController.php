@@ -97,11 +97,11 @@ final class BasicController extends Controller
     }
 
     /**
-     * Basic.
+     * Summarize balances, subscriptions, spending allowance, and net worth for the requested period and currency.
      *
-     * @param BasicRequest $request Request.
+     * @param BasicRequest $request Start and end dates and the selected currency code.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Summary entries keyed by the measures computed for the requested period and currency.
      */
     public function basic(BasicRequest $request): JsonResponse
     {

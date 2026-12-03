@@ -46,9 +46,9 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Get all account data.
+     * Normalize account creation input for the repository.
      *
-     * @return array The array all account data.
+     * @return array Account data including name, type, currency, balances, bank identifiers, and type-specific settings.
      */
     public function getAllAccountData(): array
     {
@@ -97,9 +97,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the fields used to create a financial account.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for account identity, type, balances, currency, credit or liability metadata, and grouping.
      */
     public function rules(): array
     {

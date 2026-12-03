@@ -55,11 +55,11 @@ final class AccountController extends Controller
     }
 
     /**
-     * Asset.
+     * Total transfers involving the selected asset accounts.
      *
-     * @param GenericRequest $request Request.
+     * @param GenericRequest $request Reporting date range and asset account selection.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Transfer totals computed for the selected asset accounts during the period.
      */
     public function asset(GenericRequest $request): JsonResponse
     {

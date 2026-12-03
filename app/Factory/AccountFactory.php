@@ -73,11 +73,13 @@ final class AccountFactory
     }
 
     /**
+     * Reuse an account of the same name and type or create one for the configured user.
+     *
      * @throws FireflyException
      *
-     * @param array $data Data.
+     * @param array $data Account name and type ID or label, plus optional currency, balance, role, ordering, and metadata fields.
      *
-     * @return Account The resulting Account.
+     * @return Account Matching existing account or the newly created account model.
      */
     public function create(array $data): Account
     {
@@ -100,12 +102,12 @@ final class AccountFactory
     }
 
     /**
-     * Find.
+     * Look up an account by exact name and account type within the configured user's accounts.
      *
-     * @param string $accountName Account name.
-     * @param string $accountType Account type.
+     * @param string $accountName Exact account name to match.
+     * @param string $accountType Internal account type label, such as Asset account or Expense account.
      *
-     * @return Account|null The resulting Account, or null when there is none.
+     * @return Account|null Matching account model, or null if the user has no account with that name and type.
      */
     public function find(string $accountName, string $accountType): ?Account
     {
@@ -117,12 +119,14 @@ final class AccountFactory
     }
 
     /**
+     * Resolve an account by name and type, creating it with default settings if missing.
+     *
      * @throws FireflyException
      *
-     * @param string $accountName Account name.
-     * @param string $accountType Account type.
+     * @param string $accountName Account name to match or use when creating the account.
+     * @param string $accountType Internal account type label to resolve before lookup; unknown labels raise an exception.
      *
-     * @return Account The or create.
+     * @return Account Existing account of that name and type or a newly created account.
      */
     public function findOrCreate(string $accountName, string $accountType): Account
     {
@@ -154,11 +158,11 @@ final class AccountFactory
     }
 
     /**
-     * Set user.
+     * Configure account lookups and creation for a user and their administration.
      *
-     * @param User $user User.
+     * @param User $user User whose accounts the factory should search and create.
      *
-     * @return void Nothing is returned.
+     * @return void No value; ownership is set on the factory and its account repository.
      */
     public function setUser(User $user): void
     {
@@ -169,11 +173,11 @@ final class AccountFactory
     }
 
     /**
-     * Set user group.
+     * Override the administration passed to the account repository.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup Administration to use for subsequent account creation and repository operations.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the administration is stored on the factory and repository.
      */
     public function setUserGroup(UserGroup $userGroup): void
     {

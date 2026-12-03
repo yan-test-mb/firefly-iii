@@ -56,15 +56,17 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Apply submitted changes to a piggy bank or its linked accounts.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/piggy_banks/updatePiggyBank
      *
      * Update piggy bank.
      *
-     * @param UpdateRequest $request Request.
-     * @param PiggyBank $piggyBank Piggy bank.
+     * @param UpdateRequest $request Savings goal fields to update, such as saved amount, target amount, dates, or linked accounts.
+     * @param PiggyBank $piggyBank Savings goal selected for update.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the updated piggy bank.
      */
     public function update(UpdateRequest $request, PiggyBank $piggyBank): JsonResponse
     {

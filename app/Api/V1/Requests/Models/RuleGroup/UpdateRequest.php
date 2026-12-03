@@ -41,9 +41,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the submitted changes to a group of automation rules.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Map of changed title, description, active flag, and display order fields.
      */
     public function getAll(): array
     {
@@ -59,9 +61,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate changes to the details of an existing rule group.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for the updated group title, description, order, and active flag.
      */
     public function rules(): array
     {

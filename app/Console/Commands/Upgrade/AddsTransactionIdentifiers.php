@@ -49,6 +49,8 @@ final class AddsTransactionIdentifiers extends Command
     private int $count;
 
     /**
+     * Backfill transaction identifiers for split journals when the upgrade is needed or forced.
+     *
      * This method gives all transactions which are part of a split journal (so more than 2) a sort of "order" so they
      * are easier to easier to match to their counterpart. When a journal is split, it has two or three transactions:
      * -3, -4 and -5 for example.
@@ -58,7 +60,7 @@ final class AddsTransactionIdentifiers extends Command
      * When either of these are the same amount, FF3 can't keep them apart: +3/-3, +3/-3, +3/-3. This happens more
      * often than you would think. So each set gets a number (1,2,3) to keep them apart.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after checking or repairing split journal identifiers.
      */
     public function handle(): int
     {

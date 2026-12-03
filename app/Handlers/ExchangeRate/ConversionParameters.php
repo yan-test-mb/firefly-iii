@@ -39,7 +39,7 @@ final class ConversionParameters
     public Carbon $date;
 
     /**
-     * Create a new ConversionParameters instance.
+     * Default the exchange-rate lookup date to the time these conversion parameters are created.
      *
      */
     public function __construct()

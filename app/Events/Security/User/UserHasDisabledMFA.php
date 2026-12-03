@@ -37,9 +37,9 @@ final class UserHasDisabledMFA extends Event
     public User $user;
 
     /**
-     * Create a new UserHasDisabledMFA instance.
+     * Capture the account that disabled multi-factor authentication.
      *
-     * @param Authenticatable|User|null $user User.
+     * @param Authenticatable|User|null $user User model for the affected account; other authenticatable values and null are rejected.
      */
     public function __construct(Authenticatable|User|null $user)
     {

@@ -59,11 +59,11 @@ final class RuleGroupController extends Controller
     }
 
     /**
-     * Rule groups.
+     * Find automation rule groups for autocomplete.
      *
-     * @param AutocompleteApiRequest $request Request.
+     * @param AutocompleteApiRequest $request Rule group search text and maximum number of matches.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Matching rule group IDs, titles, descriptions, and active flags.
      */
     public function ruleGroups(AutocompleteApiRequest $request): JsonResponse
     {

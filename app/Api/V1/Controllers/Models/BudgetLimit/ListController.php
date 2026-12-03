@@ -45,15 +45,17 @@ final class ListController extends Controller
     use TransactionFilter;
 
     /**
+     * List budget transactions within the selected limit's start and end dates.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listTransactionByBudgetLimit
      * Show all transactions.
      *
-     * @param Request $request Request.
-     * @param Budget $budget Budget.
-     * @param BudgetLimit $budgetLimit Budget limit.
+     * @param Request $request HTTP request supplying an optional transaction type filter.
+     * @param Budget $budget Budget used to select transactions.
+     * @param BudgetLimit $budgetLimit Limit whose period bounds the query.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated transaction group resources within the limit period.
      */
     public function transactions(Request $request, Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {

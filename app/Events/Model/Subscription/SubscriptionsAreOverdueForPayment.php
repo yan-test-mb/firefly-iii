@@ -33,10 +33,10 @@ final class SubscriptionsAreOverdueForPayment extends Event
     use SerializesModels;
 
     /**
-     * Create a new SubscriptionsAreOverdueForPayment instance.
+     * Group a user's overdue subscriptions for a single payment reminder.
      *
-     * @param User $user User.
-     * @param array $overdue Overdue.
+     * @param User $user Owner of the overdue subscriptions.
+     * @param array $overdue List of bill-and-dates entries, with expected and actual payment dates for each overdue subscription.
      */
     public function __construct(
         public User $user,

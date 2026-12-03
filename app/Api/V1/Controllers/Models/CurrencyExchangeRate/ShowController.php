@@ -52,7 +52,7 @@ final class ShowController extends Controller
     private ExchangeRateRepositoryInterface $repository;
 
     /**
-     * Create a new ShowController instance.
+     * Register middleware that scopes exchange-rate lookups to the validated user group.
      *
      */
     public function __construct()
@@ -67,12 +67,12 @@ final class ShowController extends Controller
     }
 
     /**
-     * Show.
+     * List the stored rates for an ordered currency pair.
      *
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
+     * @param TransactionCurrency $from Currency converted from by the requested rates.
+     * @param TransactionCurrency $to Currency converted to by the requested rates.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated exchange-rate resources for the pair.
      */
     public function show(TransactionCurrency $from, TransactionCurrency $to): JsonResponse
     {
@@ -90,13 +90,13 @@ final class ShowController extends Controller
     }
 
     /**
-     * Show single by date.
+     * Look up the exchange rate for an ordered currency pair on a specified day.
      *
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
-     * @param Carbon $date Date.
+     * @param TransactionCurrency $from Currency converted from by the requested rate.
+     * @param TransactionCurrency $to Currency converted to by the requested rate.
+     * @param Carbon $date Day for which to find a rate.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Exchange-rate resource for the pair and date; a missing rate raises a not-found exception.
      */
     public function showSingleByDate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): JsonResponse
     {
@@ -112,11 +112,11 @@ final class ShowController extends Controller
     }
 
     /**
-     * Show single by ID.
+     * Show the details of the exchange rate identified by its route-bound ID.
      *
-     * @param CurrencyExchangeRate $exchangeRate Exchange rate.
+     * @param CurrencyExchangeRate $exchangeRate Exchange-rate record selected by the route.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource representing the specified exchange rate.
      */
     public function showSingleById(CurrencyExchangeRate $exchangeRate): JsonResponse
     {

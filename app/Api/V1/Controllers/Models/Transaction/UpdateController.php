@@ -70,15 +70,17 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Update a transaction group and return the enriched saved group.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/updateTransaction
      *
      * Update a transaction.
      *
-     * @param UpdateRequest $request Request.
-     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param UpdateRequest $request Submitted group and journal changes, plus processing options such as whether to apply rules.
+     * @param TransactionGroup $transactionGroup Transaction group selected for update.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the updated transaction group and its journals.
      */
     public function update(UpdateRequest $request, TransactionGroup $transactionGroup): JsonResponse
     {

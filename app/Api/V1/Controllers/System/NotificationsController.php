@@ -14,11 +14,11 @@ use Illuminate\Support\Facades\Log;
 final class NotificationsController extends Controller
 {
     /**
-     * Test notification.
+     * Test the selected delivery channel for an authorized user.
      *
-     * @param string $channel Channel.
+     * @param string $channel Notification channel identifier to test.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 after handling the test, regardless of a test failure reported via the session.
      */
     public function testNotification(string $channel): JsonResponse
     {

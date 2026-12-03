@@ -58,15 +58,17 @@ final class StoreController extends Controller
     }
 
     /**
+     * Add a spending limit to the supplied budget for a particular period.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/storeBudgetLimit
      *
      * Store a newly created resource in storage.
      *
-     * @param StoreRequest $request Request.
-     * @param Budget $budget Budget.
+     * @param StoreRequest $request Spending limit amount, currency, period bounds, notes, and webhook option.
+     * @param Budget $budget Budget that will own the new limit.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the newly stored budget limit.
      */
     public function store(StoreRequest $request, Budget $budget): JsonResponse
     {

@@ -75,11 +75,13 @@ final class AttachmentHelper implements AttachmentHelperInterface
     }
 
     /**
+     * Read and decrypt an attachment from the upload disk.
+     *
      * Returns the content of an attachment.
      *
-     * @param Attachment $attachment Attachment.
+     * @param Attachment $attachment Attachment record whose ID identifies the encrypted file.
      *
-     * @return string The attachment content.
+     * @return string Decrypted file bytes, or the stored bytes if decryption fails.
      */
     #[Override]
     public function getAttachmentContent(Attachment $attachment): string
@@ -97,11 +99,13 @@ final class AttachmentHelper implements AttachmentHelperInterface
     }
 
     /**
+     * Derive the stored attachment path from the attachment ID.
+     *
      * Returns the file path relative to upload disk for an attachment,
      *
-     * @param Attachment $attachment Attachment.
+     * @param Attachment $attachment Attachment record whose ID determines the filename.
      *
-     * @return string The attachment location.
+     * @return string Path rooted at the upload disk, not an absolute host filesystem path.
      */
     #[Override]
     public function getAttachmentLocation(Attachment $attachment): string
@@ -110,9 +114,11 @@ final class AttachmentHelper implements AttachmentHelperInterface
     }
 
     /**
+     * Retrieve the attachment models accumulated by the upload helper.
+     *
      * Get all attachments.
      *
-     * @return Collection The attachments.
+     * @return Collection<int,Attachment> Attachment models recorded by the helper during upload processing.
      */
     #[Override]
     public function getAttachments(): Collection
@@ -121,9 +127,11 @@ final class AttachmentHelper implements AttachmentHelperInterface
     }
 
     /**
+     * Retrieve the upload errors accumulated by the helper.
+     *
      * Get all errors.
      *
-     * @return MessageBag The errors.
+     * @return MessageBag Message bag containing errors recorded while processing uploads.
      */
     #[Override]
     public function getErrors(): MessageBag
@@ -132,9 +140,11 @@ final class AttachmentHelper implements AttachmentHelperInterface
     }
 
     /**
+     * Retrieve the upload messages accumulated by the helper.
+     *
      * Get all messages.
      *
-     * @return MessageBag The messages.
+     * @return MessageBag Message bag containing messages recorded while processing uploads.
      */
     #[Override]
     public function getMessages(): MessageBag
@@ -143,12 +153,14 @@ final class AttachmentHelper implements AttachmentHelperInterface
     }
 
     /**
+     * Validate and store raw API upload bytes for an existing attachment.
+     *
      * Uploads a file as a string.
      *
-     * @param Attachment $attachment Attachment.
-     * @param string $content Content.
+     * @param Attachment $attachment Existing attachment record to update with the uploaded file's metadata.
+     * @param string $content Raw file bytes from the API request body.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when the encrypted file is written and the attachment is updated; false for empty or disallowed content or a temporary file, MIME detection, or disk write failure.
      */
     #[Override]
     public function saveAttachmentFromApi(Attachment $attachment, string $content): bool
@@ -221,14 +233,16 @@ final class AttachmentHelper implements AttachmentHelperInterface
     }
 
     /**
+     * Process browser uploads and associate them with an Eloquent record.
+     *
      * Save attachments that get uploaded with models, through the app.
      *
      * @throws FireflyException
      *
-     * @param object $model Model.
-     * @param array|null $files Files.
+     * @param object $model Eloquent record receiving the attachments; other objects are rejected.
+     * @param array|null $files Uploaded files, with null entries skipped, or null when no files were submitted.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True after processing an Eloquent record even if no files were submitted; false when the object is not an Eloquent model.
      */
     #[Override]
     public function saveAttachmentsForModel(object $model, ?array $files): bool

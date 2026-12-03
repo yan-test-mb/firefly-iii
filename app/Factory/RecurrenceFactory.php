@@ -53,13 +53,15 @@ final class RecurrenceFactory
     }
 
     /**
+     * Create a recurring transaction definition and persist its repetition and transaction details.
+     *
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
      *
-     * @param array $data Data.
+     * @param array $data Recurrence settings including its type, title, dates and repetition count, plus the associated repetition and transaction definitions.
      *
-     * @return Recurrence The resulting Recurrence.
+     * @return Recurrence Persisted recurrence with the submitted schedule and transaction details.
      */
     public function create(array $data): Recurrence
     {
@@ -142,9 +144,9 @@ final class RecurrenceFactory
     }
 
     /**
-     * Get errors.
+     * Expose errors collected while handling recurrence data.
      *
-     * @return MessageBag The errors.
+     * @return MessageBag Message bag holding the recurrence factory's recorded errors.
      */
     public function getErrors(): MessageBag
     {
@@ -152,11 +154,11 @@ final class RecurrenceFactory
     }
 
     /**
-     * Set user.
+     * Select the owner of recurrence definitions created by the factory.
      *
-     * @param User $user User.
+     * @param User $user User and administration that will own the recurrence.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the user is retained for subsequent recurrence creation.
      */
     public function setUser(User $user): void
     {

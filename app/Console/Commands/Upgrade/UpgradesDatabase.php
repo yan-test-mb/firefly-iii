@@ -51,9 +51,11 @@ final class UpgradesDatabase extends Command
     protected $signature   = 'firefly-iii:upgrade-database {--F|force : Force all upgrades.}';
 
     /**
+     * Run the database upgrade command sequence and record the current application build time.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after invoking the upgrade commands and storing the build time.
      */
     public function handle(): int
     {

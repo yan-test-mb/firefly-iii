@@ -38,12 +38,14 @@ use League\Fractal\Resource\Item;
 final class AboutController extends Controller
 {
     /**
+     * Expose the application version and runtime information through the API.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/about/getAbout
      *
      * Returns system information.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Data object with the application and API versions, PHP version, operating system, and database driver.
      */
     public function about(): JsonResponse
     {
@@ -64,12 +66,14 @@ final class AboutController extends Controller
     }
 
     /**
+     * Show the user authenticated for the current request.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/about/getCurrentUser
      *
      * Returns information about the user.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource representing the currently authenticated user.
      */
     public function user(): JsonResponse
     {

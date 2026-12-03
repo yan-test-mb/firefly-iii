@@ -48,9 +48,9 @@ final class StoreByDateRequest extends FormRequest
     }
 
     /**
-     * Get from currency.
+     * Resolve the currency from which all rates for the requested date convert.
      *
-     * @return TransactionCurrency The TransactionCurrency from currency.
+     * @return TransactionCurrency Currency model identified by the from currency code.
      */
     public function getFromCurrency(): TransactionCurrency
     {
@@ -58,9 +58,11 @@ final class StoreByDateRequest extends FormRequest
     }
 
     /**
+     * Validate the source currency and rates submitted for one effective date.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for the source currency code, rates map, and individual rate values.
      */
     public function rules(): array
     {
@@ -72,11 +74,11 @@ final class StoreByDateRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Validate the rate map's target currencies and reject rates from a currency to itself.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator providing the target-code map and receiving errors for absent rates or invalid targets.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the target currency checks are registered.
      */
     public function withValidator(Validator $validator): void
     {

@@ -28,9 +28,9 @@ use Illuminate\Contracts\Validation\Validator;
 final class DateRangeRequest extends ApiRequest
 {
     /**
-     * Rules.
+     * Validate the optional start and end dates for a range-based request.
      *
-     * @return array The resulting array.
+     * @return array Validation rules for the supported date bounds and the relative order of start and end.
      */
     public function rules(): array
     {
@@ -41,11 +41,11 @@ final class DateRangeRequest extends ApiRequest
     }
 
     /**
-     * With validator.
+     * Store normalized optional range boundaries for downstream handlers.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator whose field failures determine whether the date attributes should be populated.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the hook writes the parsed start-of-day and end-of-day attributes.
      */
     public function withValidator(Validator $validator): void
     {

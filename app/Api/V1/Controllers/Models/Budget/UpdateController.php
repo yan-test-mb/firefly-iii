@@ -56,12 +56,12 @@ final class UpdateController extends Controller
     }
 
     /**
-     * Update.
+     * Apply submitted changes to a budget and its automatic allocation settings.
      *
-     * @param UpdateRequest $request Request.
-     * @param Budget $budget Budget.
+     * @param UpdateRequest $request Updated budget fields, including any auto-budget amount, period, type, and currency.
+     * @param Budget $budget Budget selected for update.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the updated budget.
      */
     public function update(UpdateRequest $request, Budget $budget): JsonResponse
     {

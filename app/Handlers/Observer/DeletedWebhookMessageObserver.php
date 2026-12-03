@@ -32,11 +32,11 @@ use Illuminate\Support\Facades\Log;
 final class DeletedWebhookMessageObserver
 {
     /**
-     * Deleting.
+     * Delete a webhook message's delivery attempts before removing it.
      *
-     * @param WebhookMessage $webhookMessage Webhook message.
+     * @param WebhookMessage $webhookMessage Webhook message whose attempt records should be removed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; its delivery attempts are deleted.
      */
     public function deleting(WebhookMessage $webhookMessage): void
     {

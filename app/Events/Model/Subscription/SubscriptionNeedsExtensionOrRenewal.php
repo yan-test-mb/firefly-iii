@@ -33,11 +33,11 @@ final class SubscriptionNeedsExtensionOrRenewal extends Event
     use SerializesModels;
 
     /**
-     * Create a new SubscriptionNeedsExtensionOrRenewal instance.
+     * Capture an upcoming subscription extension or end date for the reminder listener.
      *
-     * @param Bill $subscription Subscription.
-     * @param string $field Field.
-     * @param int $diff Diff.
+     * @param Bill $subscription Subscription nearing its extension or end date.
+     * @param string $field Subscription date field that triggered the warning: extension_date or end_date.
+     * @param int $diff Number of days from the reminder check to the relevant date.
      */
     public function __construct(
         public Bill $subscription,

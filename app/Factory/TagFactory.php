@@ -39,11 +39,11 @@ final class TagFactory
     private UserGroup $userGroup;
 
     /**
-     * Create.
+     * Persist a transaction tag and add its location when coordinates are provided.
      *
-     * @param array $data Data.
+     * @param array $data Tag text and optional date, description, latitude, longitude, and zoom level.
      *
-     * @return Tag|null The resulting Tag, or null when there is none.
+     * @return Tag|null Stored tag model, with location when applicable, or null if creation yields no tag.
      */
     public function create(array $data): ?Tag
     {
@@ -78,11 +78,11 @@ final class TagFactory
     }
 
     /**
-     * Find or create.
+     * Look up a tag by label or create it if absent.
      *
-     * @param string $tag Tag.
+     * @param string $tag Tag label to search for or store on a new tag.
      *
-     * @return Tag|null The or create, or null when there is none.
+     * @return Tag|null Existing or newly created tag, or null if creation does not produce a tag.
      */
     public function findOrCreate(string $tag): ?Tag
     {
@@ -115,11 +115,11 @@ final class TagFactory
     }
 
     /**
-     * Set user.
+     * Configure tag operations for the user and their administration.
      *
-     * @param User $user User.
+     * @param User $user User whose tags are queried and who owns newly created tags.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the current owner and administration are assigned.
      */
     public function setUser(User $user): void
     {
@@ -128,11 +128,11 @@ final class TagFactory
     }
 
     /**
-     * Set user group.
+     * Override the administration used to scope tag operations.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup Administration whose tag records the factory should use.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the administration is retained for later tag operations.
      */
     public function setUserGroup(UserGroup $userGroup): void
     {

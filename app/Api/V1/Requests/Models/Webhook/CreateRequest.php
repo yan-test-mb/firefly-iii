@@ -46,9 +46,9 @@ final class CreateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Get data.
+     * Normalize a new webhook's destination, trigger keys, response keys, and delivery keys.
      *
-     * @return array The data.
+     * @return array Webhook title, status, URL, and submitted lists of trigger, response, and delivery keys.
      */
     public function getData(): array
     {
@@ -70,9 +70,11 @@ final class CreateRequest extends FormRequest
     }
 
     /**
+     * Validate the webhook URL and the supported trigger, response, and delivery choices for a new webhook.
+     *
      * Rules for this request.
      *
-     * @return array The resulting array.
+     * @return array Field rules for the destination protocol, title, status, and accepted webhook option keys.
      */
     public function rules(): array
     {

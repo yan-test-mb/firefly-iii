@@ -37,9 +37,9 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Get date.
+     * Parse the effective date submitted with an exchange rate update.
      *
-     * @return Carbon|null The date, or null when there is none.
+     * @return Carbon|null New effective date, or null when omitted or unparseable.
      */
     public function getDate(): ?Carbon
     {
@@ -47,9 +47,9 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
-     * Get rate.
+     * Read the new conversion multiplier as a string.
      *
-     * @return string The rate.
+     * @return string Submitted decimal rate without a conversion to floating point.
      */
     public function getRate(): string
     {
@@ -57,9 +57,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate changes submitted for an existing exchange rate.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for effective date, decimal rate, and currency codes accepted by the request.
      */
     public function rules(): array
     {

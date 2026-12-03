@@ -34,11 +34,11 @@ use Illuminate\Support\Facades\Log;
 final class TransactionJournalMetaFactory
 {
     /**
-     * Update or create.
+     * Save or remove a journal metadata entry identified by its name.
      *
-     * @param array $data Data.
+     * @param array $data Owning journal, metadata name, and data to store, with date values formatted as strings.
      *
-     * @return TransactionJournalMeta|null The resulting TransactionJournalMeta, or null when there is none.
+     * @return TransactionJournalMeta|null Saved journal metadata row, or null when the value is empty and the row is absent or removed.
      */
     public function updateOrCreate(array $data): ?TransactionJournalMeta
     {

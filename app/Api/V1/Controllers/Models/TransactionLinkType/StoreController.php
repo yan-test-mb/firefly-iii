@@ -60,6 +60,8 @@ final class StoreController extends Controller
     }
 
     /**
+     * Create a new relationship type for links between journals.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/storeLinkType
      *
@@ -67,9 +69,9 @@ final class StoreController extends Controller
      *
      * @throws ValidationException
      *
-     * @param StoreRequest $request Request.
+     * @param StoreRequest $request Link type name and the labels for its inward and outward directions.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource representing the newly stored link type.
      */
     public function store(StoreRequest $request): JsonResponse
     {

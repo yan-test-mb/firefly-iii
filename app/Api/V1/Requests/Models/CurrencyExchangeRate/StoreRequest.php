@@ -39,9 +39,9 @@ final class StoreRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Get date.
+     * Parse the effective date of a new exchange rate.
      *
-     * @return Carbon|null The date, or null when there is none.
+     * @return Carbon|null Submitted rate date, or null when no date could be parsed.
      */
     public function getDate(): ?Carbon
     {
@@ -49,9 +49,9 @@ final class StoreRequest extends FormRequest
     }
 
     /**
-     * Get from currency.
+     * Resolve the exchange rate's source currency by its code.
      *
-     * @return TransactionCurrency The TransactionCurrency from currency.
+     * @return TransactionCurrency Currency model identified by the from field.
      */
     public function getFromCurrency(): TransactionCurrency
     {
@@ -59,9 +59,9 @@ final class StoreRequest extends FormRequest
     }
 
     /**
-     * Get rate.
+     * Read the submitted conversion multiplier without converting it to a float.
      *
-     * @return string The rate.
+     * @return string Decimal exchange rate as a string.
      */
     public function getRate(): string
     {
@@ -69,9 +69,9 @@ final class StoreRequest extends FormRequest
     }
 
     /**
-     * Get to currency.
+     * Resolve the exchange rate's target currency by its code.
      *
-     * @return TransactionCurrency The TransactionCurrency to currency.
+     * @return TransactionCurrency Currency model identified by the to field.
      */
     public function getToCurrency(): TransactionCurrency
     {
@@ -79,9 +79,11 @@ final class StoreRequest extends FormRequest
     }
 
     /**
+     * Validate the details needed to store one exchange rate.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for the effective date, conversion rate, and source and target currency codes.
      */
     public function rules(): array
     {

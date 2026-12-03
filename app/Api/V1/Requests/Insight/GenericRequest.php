@@ -54,9 +54,11 @@ final class GenericRequest extends FormRequest
     private Collection $tags;
 
     /**
+     * Parse the date range used by insight queries without moving its time boundaries.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Start and end dates from the insight request.
      */
     public function getAll(): array
     {
@@ -64,9 +66,9 @@ final class GenericRequest extends FormRequest
     }
 
     /**
-     * Get asset accounts.
+     * Select the resolved accounts usable as asset-side accounts in insight reports.
      *
-     * @return Collection The asset accounts.
+     * @return Collection Collection of matching asset and liability account models from the submitted account IDs.
      */
     public function getAssetAccounts(): Collection
     {
@@ -89,9 +91,9 @@ final class GenericRequest extends FormRequest
     }
 
     /**
-     * Get bills.
+     * Resolve subscription IDs submitted as insight filters.
      *
-     * @return Collection The bills.
+     * @return Collection Collection of subscription models found for the submitted IDs, skipping IDs not found.
      */
     public function getBills(): Collection
     {
@@ -101,9 +103,9 @@ final class GenericRequest extends FormRequest
     }
 
     /**
-     * Get budgets.
+     * Resolve budget IDs submitted as insight filters.
      *
-     * @return Collection The budgets.
+     * @return Collection Collection of budgets found for the submitted IDs, skipping IDs not found.
      */
     public function getBudgets(): Collection
     {
@@ -113,9 +115,9 @@ final class GenericRequest extends FormRequest
     }
 
     /**
-     * Get categories.
+     * Resolve category IDs submitted as insight filters.
      *
-     * @return Collection The categories.
+     * @return Collection Collection of categories found for the submitted IDs, skipping IDs not found.
      */
     public function getCategories(): Collection
     {
@@ -125,9 +127,9 @@ final class GenericRequest extends FormRequest
     }
 
     /**
-     * Get end.
+     * Normalize the insight range's last day to the close of that day.
      *
-     * @return Carbon The end.
+     * @return Carbon Parsed end date at the end of the day when available.
      */
     public function getEnd(): Carbon
     {
@@ -138,9 +140,9 @@ final class GenericRequest extends FormRequest
     }
 
     /**
-     * Get expense accounts.
+     * Select expense accounts from the account IDs submitted as insight filters.
      *
-     * @return Collection The expense accounts.
+     * @return Collection Collection of matching expense account models.
      */
     public function getExpenseAccounts(): Collection
     {
@@ -159,9 +161,9 @@ final class GenericRequest extends FormRequest
     }
 
     /**
-     * Get revenue accounts.
+     * Select revenue accounts from the account IDs submitted as insight filters.
      *
-     * @return Collection The revenue accounts.
+     * @return Collection Collection of matching revenue account models.
      */
     public function getRevenueAccounts(): Collection
     {
@@ -180,9 +182,9 @@ final class GenericRequest extends FormRequest
     }
 
     /**
-     * Get start.
+     * Normalize the insight range's first day to the beginning of that day.
      *
-     * @return Carbon The start.
+     * @return Carbon Parsed start date at the start of the day when available.
      */
     public function getStart(): Carbon
     {
@@ -193,9 +195,9 @@ final class GenericRequest extends FormRequest
     }
 
     /**
-     * Get tags.
+     * Resolve tag IDs submitted as insight filters.
      *
-     * @return Collection The tags.
+     * @return Collection Collection of tags found for the submitted IDs, skipping IDs not found.
      */
     public function getTags(): Collection
     {
@@ -205,9 +207,11 @@ final class GenericRequest extends FormRequest
     }
 
     /**
+     * Require the reporting dates for an insight query while permitting a single-day range.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules requiring two dates with the end on or after the start.
      */
     public function rules(): array
     {

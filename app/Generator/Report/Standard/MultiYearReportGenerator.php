@@ -46,11 +46,13 @@ final class MultiYearReportGenerator implements ReportGeneratorInterface
     private ?Carbon $start        = null;
 
     /**
+     * Render a multi-year overview for the selected accounts.
+     *
      * Generates the report.
      *
      * @throws FireflyException
      *
-     * @return string The resulting string.
+     * @return string Rendered HTML for the multi-year overview, or a diagnostic string if the view cannot be rendered.
      */
     #[Override]
     public function generate(): string
@@ -75,11 +77,13 @@ final class MultiYearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Select the accounts whose activity is included.
+     *
      * Sets the accounts used in the report.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection $accounts Account models included in the report.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator with this selection set for the multi-year overview.
      */
     #[Override]
     public function setAccounts(Collection $accounts): ReportGeneratorInterface
@@ -90,11 +94,13 @@ final class MultiYearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the multi-year overview.
+     *
      * Sets the budgets used in the report.
      *
-     * @param Collection $budgets Budgets.
+     * @param Collection $budgets Budget models whose spending is included for report types that use this option; ignored here.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator, unchanged because the multi-year overview does not use this selection.
      */
     #[Override]
     public function setBudgets(Collection $budgets): ReportGeneratorInterface
@@ -103,11 +109,13 @@ final class MultiYearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the multi-year overview.
+     *
      * Sets the categories used in the report.
      *
-     * @param Collection $categories Categories.
+     * @param Collection $categories Category models whose income or spending is included for report types that use this option; ignored here.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator, unchanged because the multi-year overview does not use this selection.
      */
     #[Override]
     public function setCategories(Collection $categories): ReportGeneratorInterface
@@ -116,11 +124,13 @@ final class MultiYearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the final date covered by the report.
+     *
      * Sets the end date used in the report.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date Carbon date marking the end of the report period.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator with this selection set for the multi-year overview.
      */
     #[Override]
     public function setEndDate(Carbon $date): ReportGeneratorInterface
@@ -131,11 +141,13 @@ final class MultiYearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the multi-year overview.
+     *
      * Unused setter for expenses.
      *
-     * @param Collection $expense Expense.
+     * @param Collection $expense Counterpart account models, such as expense or revenue accounts for report types that use this option; ignored here.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator, unchanged because the multi-year overview does not use this selection.
      */
     #[Override]
     public function setExpense(Collection $expense): ReportGeneratorInterface
@@ -144,11 +156,13 @@ final class MultiYearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Set the first date covered by the report.
+     *
      * Set the start date of the report.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date Carbon date marking the start of the report period.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator with this selection set for the multi-year overview.
      */
     #[Override]
     public function setStartDate(Carbon $date): ReportGeneratorInterface
@@ -159,11 +173,13 @@ final class MultiYearReportGenerator implements ReportGeneratorInterface
     }
 
     /**
+     * Accept the shared report option without applying it to the multi-year overview.
+     *
      * Set the tags for the report.
      *
-     * @param Collection $tags Tags.
+     * @param Collection $tags Tag models whose transactions are included for report types that use this option; ignored here.
      *
-     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
+     * @return ReportGeneratorInterface Same generator, unchanged because the multi-year overview does not use this selection.
      */
     #[Override]
     public function setTags(Collection $tags): ReportGeneratorInterface

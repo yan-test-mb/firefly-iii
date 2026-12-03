@@ -47,11 +47,13 @@ final class UpgradesBudgetLimits extends Command
     protected $signature            = 'upgrade:480-budget-limit-currencies {--F|force : Force the execution of this command.}';
 
     /**
+     * Assign currencies to legacy spending limits that lack them.
+     *
      * Execute the console command.
      *
      * @throws FireflyException
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after processing budget limits or skipping an already completed upgrade.
      */
     public function handle(): int
     {

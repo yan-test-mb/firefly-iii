@@ -40,9 +40,11 @@ final class ReportsIntegrity extends Command
     protected $signature   = 'firefly-iii:report-integrity';
 
     /**
+     * Run the database integrity reporting commands in sequence.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 1 if the users table is missing; 0 after invoking the report commands.
      */
     public function handle(): int
     {

@@ -29,10 +29,10 @@ use FireflyIII\Events\Event;
 final class UserRequestedBatchProcessing extends Event
 {
     /**
-     * Create a new UserRequestedBatchProcessing instance.
+     * Request that listeners process transaction group changes together.
      *
-     * @param TransactionGroupEventFlags $flags Flags.
-     * @param TransactionGroupEventObjects $objects Objects.
+     * @param TransactionGroupEventFlags $flags Switches governing how listeners process the batch, including recalculation and webhooks.
+     * @param TransactionGroupEventObjects $objects Affected transaction groups and the related journals, accounts, budgets, categories, and tags.
      */
     public function __construct(
         public TransactionGroupEventFlags $flags,

@@ -43,9 +43,11 @@ final class RestoresOAuthKeys extends Command
     protected $signature   = 'correction:restore-oauth-keys';
 
     /**
+     * Restore the application's generated OAuth key files if needed.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after processing the OAuth key restoration.
      */
     public function handle(): int
     {

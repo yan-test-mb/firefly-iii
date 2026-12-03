@@ -62,7 +62,7 @@ final class DestroyController extends Controller
     private bool $unused;
 
     /**
-     * Create a new DestroyController instance.
+     * Register user-group validation before allowing bulk data deletion.
      *
      */
     public function __construct()
@@ -76,11 +76,11 @@ final class DestroyController extends Controller
     }
 
     /**
-     * Destroy.
+     * Delete the requested class of financial objects and mark preferences for refresh.
      *
-     * @param DestroyRequest $request Request.
+     * @param DestroyRequest $request Object class to delete and the unused flag used to restrict applicable deletions.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Empty HTTP 204 response after the selected deletion completes.
      */
     public function destroy(DestroyRequest $request): JsonResponse
     {

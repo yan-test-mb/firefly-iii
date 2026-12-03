@@ -40,9 +40,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize supplied updates to a transaction category.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Map of changes to category name, color, notes, or object group.
      */
     public function getAll(): array
     {
@@ -58,9 +60,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate changes to a category's display details or group assignment.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for category name, notes, color, and object group updates.
      */
     public function rules(): array
     {

@@ -85,7 +85,7 @@ final class Handler extends ExceptionHandler
     /**
      * Register the exception handling callbacks for the application.
      *
-     * @return void Nothing is returned.
+     * @return void No value; this handler does not register additional callbacks.
      */
     #[Override]
     public function register(): void {}
@@ -95,15 +95,16 @@ final class Handler extends ExceptionHandler
      * Firefly III never crashes.
      *
      * @param Request $request
+     *     Request that failed, including whether it expects a JSON response.
      *
      * @throws Throwable
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
      *
-     * @param Throwable $e E.
+     * @param Throwable $e Exception raised while serving the current request.
      *
-     * @return Response The resulting Response.
+     * @return Response JSON error, redirect, or rendered error page selected for the exception and request, or Laravel's default response for delegated cases.
      */
     #[Override]
     public function render($request, Throwable $e): Response
@@ -229,9 +230,9 @@ final class Handler extends ExceptionHandler
      *
      * @throws Throwable
      *
-     * @param Throwable $e E.
+     * @param Throwable $e Exception to log and, when configured and reportable, include in an administrator email.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the exception is reported through Laravel and may also be mailed.
      */
     #[Override]
     public function report(Throwable $e): void

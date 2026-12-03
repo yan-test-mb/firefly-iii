@@ -36,11 +36,11 @@ final class PaginationRequest extends ApiRequest
     private ?string $sortClass = null;
 
     /**
-     * Handle config.
+     * Configure the model class used to interpret pagination sorting and filters.
      *
-     * @param array $config Config.
+     * @param array $config Subrequest configuration containing sort_class (which may explicitly be null) and inherited options.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the sort class is stored on the request.
      */
     #[Override]
     public function handleConfig(array $config): void
@@ -55,9 +55,9 @@ final class PaginationRequest extends ApiRequest
     }
 
     /**
-     * Rules.
+     * Validate list sorting, filtering, and pagination query parameters.
      *
-     * @return array The resulting array.
+     * @return array Field rules for sort, filter, page size limit, and page number.
      */
     public function rules(): array
     {
@@ -70,11 +70,11 @@ final class PaginationRequest extends ApiRequest
     }
 
     /**
-     * With validator.
+     * Populate pagination and optional sort and filter attributes after validation.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator providing page and limit input and determining whether normalization can run.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the hook writes the effective page, limit, offset, sort, and filter attributes.
      */
     public function withValidator(Validator $validator): void
     {

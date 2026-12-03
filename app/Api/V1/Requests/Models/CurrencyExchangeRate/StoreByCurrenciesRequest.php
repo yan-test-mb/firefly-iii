@@ -39,9 +39,9 @@ final class StoreByCurrenciesRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
-     * Get all.
+     * Extract the submitted exchange rates indexed by their dates.
      *
-     * @return array The array all.
+     * @return array Map from effective dates to rate values for the requested currency pair.
      */
     public function getAll(): array
     {
@@ -49,9 +49,11 @@ final class StoreByCurrenciesRequest extends FormRequest
     }
 
     /**
+     * Leave date-keyed exchange-rate validation to the post-validation hook.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Empty field-rule map because the request body uses dates as keys.
      */
     public function rules(): array
     {
@@ -59,11 +61,11 @@ final class StoreByCurrenciesRequest extends FormRequest
     }
 
     /**
-     * With validator.
+     * Check each submitted map key as a date and each value as an exchange rate.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator providing the date-to-rate map and receiving errors for invalid dates or rates.
      *
-     * @return void Nothing is returned.
+     * @return void No value; validation for the date-keyed payload is registered.
      */
     public function withValidator(Validator $validator): void
     {

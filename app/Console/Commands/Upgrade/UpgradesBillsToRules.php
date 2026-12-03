@@ -57,11 +57,13 @@ final class UpgradesBillsToRules extends Command
     private UserRepositoryInterface $userRepository;
 
     /**
+     * Create rule-based matching for legacy subscriptions that need it.
+     *
      * Execute the console command.
      *
      * @throws FireflyException
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after migrating subscriptions or skipping an already completed upgrade.
      */
     public function handle(): int
     {

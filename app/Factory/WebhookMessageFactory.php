@@ -31,12 +31,12 @@ use Illuminate\Support\Facades\Log;
 final class WebhookMessageFactory
 {
     /**
-     * Create.
+     * Create a stored message for a webhook with the supplied payload and UUID.
      *
-     * @param Webhook $webhook Webhook.
-     * @param array $data Data.
+     * @param Webhook $webhook Webhook that owns the message and determines its delivery configuration.
+     * @param array $data Payload array containing the uuid used to identify the stored message.
      *
-     * @return WebhookMessage The resulting WebhookMessage.
+     * @return WebhookMessage Persisted webhook message with the encoded payload.
      */
     public function create(Webhook $webhook, array $data): WebhookMessage
     {

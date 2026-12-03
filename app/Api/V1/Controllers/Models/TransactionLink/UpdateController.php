@@ -63,15 +63,17 @@ final class UpdateController extends Controller
     }
 
     /**
+     * Apply submitted changes to a link between transaction journals.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/updateTransactionLink
      *
      * Update object.
      *
-     * @param UpdateRequest $request Request.
-     * @param TransactionJournalLink $journalLink Journal link.
+     * @param UpdateRequest $request New endpoints, relationship type, or notes for the link.
+     * @param TransactionJournalLink $journalLink Journal link selected for update.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Resource for the updated journal link.
      */
     public function update(UpdateRequest $request, TransactionJournalLink $journalLink): JsonResponse
     {

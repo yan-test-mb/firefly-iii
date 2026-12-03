@@ -43,9 +43,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize the fields submitted for updating a transaction tag.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Map of supplied tag label, date, and description values.
      */
     public function getAll(): array
     {
@@ -57,9 +59,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate changes to a transaction tag's label and metadata.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for the new tag name, description, and date.
      */
     public function rules(): array
     {

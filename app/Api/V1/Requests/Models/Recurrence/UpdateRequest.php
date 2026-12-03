@@ -53,9 +53,11 @@ final class UpdateRequest extends FormRequest
     protected array $acceptedRoles = [];
 
     /**
+     * Normalize changes to a recurrence, its transaction templates, and any supplied repetitions.
+     *
      * Get all data from the request.
      *
-     * @return array The array all.
+     * @return array Recurrence field changes and transaction template updates, with repetition changes when provided.
      */
     public function getAll(): array
     {
@@ -82,9 +84,11 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Validate edits to the main settings of a transaction recurrence.
+     *
      * The rules that the incoming request must be matched against.
      *
-     * @return array The resulting array.
+     * @return array Field rules for title, description, dates, repetition limit, and rule and active flags.
      */
     public function rules(): array
     {
@@ -129,11 +133,13 @@ final class UpdateRequest extends FormRequest
     }
 
     /**
+     * Check that submitted template IDs belong to the recurrence and its changes are consistent.
+     *
      * Configure the validator instance.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator providing template and schedule updates and receiving ID, repetition, or currency errors.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the recurrence consistency checks are registered.
      */
     public function withValidator(Validator $validator): void
     {

@@ -37,9 +37,11 @@ final class TriggersCreditCalculation extends Command
     protected $signature   = 'correction:recalculates-liabilities';
 
     /**
+     * Run the credit recalculation service for liability accounts.
+     *
      * Execute the console command.
      *
-     * @return int The resulting int.
+     * @return int Exit status 0 after triggering the liability recalculation.
      */
     public function handle(): int
     {

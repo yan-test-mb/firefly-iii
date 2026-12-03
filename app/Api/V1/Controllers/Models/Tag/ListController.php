@@ -66,12 +66,14 @@ final class ListController extends Controller
     }
 
     /**
+     * List files attached to a transaction tag.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/tags/listAttachmentByTag
      *
-     * @param Tag $tag Tag.
+     * @param Tag $tag Tag whose linked files are requested.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated attachment resources for the tag.
      */
     public function attachments(Tag $tag): JsonResponse
     {
@@ -97,15 +99,17 @@ final class ListController extends Controller
     }
 
     /**
+     * List transaction groups carrying the specified tag.
+     *
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/tags/listTransactionByTag
      *
      * Show all transactions.
      *
-     * @param Request $request Request.
-     * @param Tag $tag Tag.
+     * @param Request $request HTTP request supplying an optional transaction type filter.
+     * @param Tag $tag Tag used to select transaction groups.
      *
-     * @return JsonResponse The resulting JsonResponse.
+     * @return JsonResponse Paginated, enriched transaction group resources for the tag.
      */
     public function transactions(Request $request, Tag $tag): JsonResponse
     {

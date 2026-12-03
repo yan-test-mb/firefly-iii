@@ -33,12 +33,14 @@ use Illuminate\Http\Request;
 final class ApiDemoUser
 {
     /**
+     * Block API requests by users who have the demo role.
+     *
      * Handle an incoming request.
      *
      * @return mixed
      *
-     * @param Request $request Request.
-     * @param Closure $next Next.
+     * @param Request $request Incoming HTTP request used to identify the authenticated user, if any.
+     * @param Closure $next Continuation that executes the remaining middleware and route when the request is allowed.
      */
     public function handle(Request $request, Closure $next)
     {

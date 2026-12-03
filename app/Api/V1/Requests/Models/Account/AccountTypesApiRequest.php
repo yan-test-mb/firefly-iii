@@ -34,9 +34,9 @@ final class AccountTypesApiRequest extends ApiRequest
     use AccountFilter;
 
     /**
-     * Rules.
+     * Validate a comma-separated account type selector list.
      *
-     * @return array The resulting array.
+     * @return array Rules for the types field, which uses the account type list validator.
      */
     public function rules(): array
     {
@@ -45,11 +45,11 @@ final class AccountTypesApiRequest extends ApiRequest
     }
 
     /**
-     * With validator.
+     * Expand a comma-separated list of account type selectors into internal account types.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator whose field failures prevent the selector list from being expanded.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the hook stores the merged list of mapped account types.
      */
     public function withValidator(Validator $validator): void
     {

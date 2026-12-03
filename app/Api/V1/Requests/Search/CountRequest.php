@@ -32,9 +32,9 @@ use Override;
 final class CountRequest extends AggregateFormRequest
 {
     /**
-     * Rules.
+     * Validate inputs used to count transactions by text or reference fields.
      *
-     * @return array The resulting array.
+     * @return array Field rules for notes, external identifier, description, internal reference, and include-deleted flag.
      */
     #[Override]
     public function rules(): array
@@ -49,11 +49,11 @@ final class CountRequest extends AggregateFormRequest
     }
 
     /**
-     * With validator.
+     * Store normalized transaction count filters as request attributes.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator Validator whose field failures prevent conversion of the text filters and include-deleted flag.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the hook writes the normalized count filters.
      */
     #[Override]
     public function withValidator(Validator $validator): void
