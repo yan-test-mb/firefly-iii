@@ -45,9 +45,9 @@ final class RuleActionFailed extends Notification
     private string $ruleTitle;
 
     /**
-     * Create a new RuleActionFailed instance.
+     * Capture the information used to report a rule action that could not be applied.
      *
-     * @param array $params Params.
+     * @param array{string, string, string, string, string} $params In order: failure message, transaction group title and URL, then rule title and URL.
      */
     public function __construct(array $params)
     {
@@ -60,11 +60,13 @@ final class RuleActionFailed extends Notification
     }
 
     /**
+     * Leave a rule action that could not be applied out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
@@ -82,11 +84,13 @@ final class RuleActionFailed extends Notification
     //    }
 
     /**
+     * Format a rule action that could not be applied for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return PushoverMessage The resulting PushoverMessage.
+     * @return PushoverMessage Pushover alert containing the failure message.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -94,11 +98,13 @@ final class RuleActionFailed extends Notification
     }
 
     /**
+     * Format a rule action that could not be applied for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return SlackMessage The resulting SlackMessage.
+     * @return SlackMessage Slack message containing the failure message and links to the transaction group and rule.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -119,11 +125,13 @@ final class RuleActionFailed extends Notification
     }
 
     /**
+     * Select the delivery channels for a rule action that could not be applied.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
      *
-     * @return array The resulting array.
+     * @return array<int, string> Available delivery channel names or classes with mail removed.
      */
     public function via(User $notifiable): array
     {

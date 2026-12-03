@@ -37,11 +37,11 @@ use Illuminate\Support\Facades\Mail;
 final class HandlesChangeOfUserEmailAddress implements ShouldQueue
 {
     /**
-     * Handle.
+     * Send the confirmation link to the new address and the undo link to the previous address.
      *
-     * @param UserChangedEmailAddress $event Event.
+     * @param UserChangedEmailAddress $event Email-address change event containing the user and the old and new addresses.
      *
-     * @return void Nothing is returned.
+     * @return void No value; both messages are sent independently.
      */
     public function handle(UserChangedEmailAddress $event): void
     {

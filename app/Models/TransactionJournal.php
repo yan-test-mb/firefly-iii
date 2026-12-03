@@ -80,10 +80,10 @@ final class TransactionJournal extends Model
     /**
      * Checks if tables are joined.
      *
-     * @param EloquentBuilder $query Query.
-     * @param string $table Table.
+     * @param EloquentBuilder $query Existing transaction journal builder whose underlying joins are inspected.
+     * @param string $table Exact table or table-and-alias expression to match in a join clause.
      *
-     * @return bool True if "is joined" applies, false otherwise.
+     * @return bool True if a join’s table expression equals the argument; false if no clause matches.
      */
     public static function isJoined(EloquentBuilder $query, string $table): bool
     {
@@ -98,13 +98,15 @@ final class TransactionJournal extends Model
     }
 
     /**
+     * Resolve the transaction journal from the current user’s journals.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a transaction journal ID as a string, or an already-bound transaction journal model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved transaction journal; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -130,9 +132,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Attachments.
+     * Define the link to attachments associated with this transaction journal.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this transaction journal.
      */
     public function attachments(): MorphMany
     {
@@ -140,9 +142,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Audit log entries.
+     * Define the link to audit entries associated with this transaction journal.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying audit entries associated with this transaction journal.
      */
     public function auditLogEntries(): MorphMany
     {
@@ -150,9 +152,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Bill.
+     * Define the link to the bill matched to this journal, if any.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the bill matched to this journal, if any.
      */
     public function bill(): BelongsTo
     {
@@ -160,9 +162,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Budgets.
+     * Define the link to budgets associated with this transaction journal.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying budgets associated with this transaction journal.
      */
     public function budgets(): BelongsToMany
     {
@@ -170,9 +172,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Categories.
+     * Define the link to categories associated with this transaction journal.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying categories associated with this transaction journal.
      */
     public function categories(): BelongsToMany
     {
@@ -180,9 +182,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Dest journal links.
+     * Define the link to links whose destination is this journal.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying links whose destination is this journal.
      */
     public function destJournalLinks(): HasMany
     {
@@ -190,9 +192,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Is transfer.
+     * Identify whether the transaction journal represents a transfer.
      *
-     * @return bool True if "is transfer" applies, false otherwise.
+     * @return bool True for a transfer; false for any other transaction type. Uses an already-selected type name when present, otherwise the journal’s type relation.
      */
     public function isTransfer(): bool
     {
@@ -204,9 +206,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Locations.
+     * Define the link to locations associated with this transaction journal.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying locations associated with this transaction journal.
      */
     public function locations(): MorphMany
     {
@@ -216,7 +218,7 @@ final class TransactionJournal extends Model
     /**
      * Get all the notes.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this transaction journal.
      */
     public function notes(): MorphMany
     {
@@ -224,9 +226,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Order.
+     * Normalize the transaction journal’s position in display order.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the integer display order.
      */
     public function order(): Attribute
     {
@@ -234,9 +236,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Piggy bank events.
+     * Define the link to recorded piggy-bank balance changes associated with this transaction journal.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying recorded piggy-bank balance changes associated with this transaction journal.
      */
     public function piggyBankEvents(): HasMany
     {
@@ -244,12 +246,12 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Scope after.
+     * Keep journals whose timestamp is at or after the supplied timestamp.
      *
-     * @param EloquentBuilder $query Query.
-     * @param Carbon $date Date.
+     * @param EloquentBuilder $query Journal builder to restrict.
+     * @param Carbon $date Inclusive date and time cutoff, formatted to seconds.
      *
-     * @return EloquentBuilder The resulting EloquentBuilder.
+     * @return EloquentBuilder Builder with the journal timestamp constraint applied.
      */
     public function scopeAfter(EloquentBuilder $query, Carbon $date): EloquentBuilder
     {
@@ -257,12 +259,12 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Scope before.
+     * Keep journals whose timestamp is at or before the supplied timestamp.
      *
-     * @param EloquentBuilder $query Query.
-     * @param Carbon $date Date.
+     * @param EloquentBuilder $query Journal builder to restrict.
+     * @param Carbon $date Inclusive date and time cutoff, formatted to seconds.
      *
-     * @return EloquentBuilder The resulting EloquentBuilder.
+     * @return EloquentBuilder Builder with the journal timestamp constraint applied.
      */
     public function scopeBefore(EloquentBuilder $query, Carbon $date): EloquentBuilder
     {
@@ -270,9 +272,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Source journal links.
+     * Define the link to links whose source is this journal.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying links whose source is this journal.
      */
     public function sourceJournalLinks(): HasMany
     {
@@ -280,9 +282,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Tags.
+     * Define the link to tags associated with this transaction journal.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying tags associated with this transaction journal.
      */
     public function tags(): BelongsToMany
     {
@@ -290,9 +292,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Transaction currency.
+     * Define the link to the currency in which this transaction journal records amounts.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the currency in which this transaction journal records amounts.
      */
     public function transactionCurrency(): BelongsTo
     {
@@ -300,9 +302,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Transaction group.
+     * Define the link to the transaction group referenced by this transaction journal.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the transaction group referenced by this transaction journal.
      */
     public function transactionGroup(): BelongsTo
     {
@@ -310,9 +312,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Transaction journal meta.
+     * Define the link to key/value journal metadata records associated with this transaction journal.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying key/value journal metadata records associated with this transaction journal.
      */
     public function transactionJournalMeta(): HasMany
     {
@@ -320,9 +322,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Transactions.
+     * Define the link to individual transaction postings associated with this transaction journal.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying individual transaction postings associated with this transaction journal.
      */
     public function transactions(): HasMany
     {
@@ -330,9 +332,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Transaction type.
+     * Define the link to the transaction type referenced by this transaction journal.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the transaction type referenced by this transaction journal.
      */
     public function transactionType(): BelongsTo
     {
@@ -340,9 +342,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Transaction type ID.
+     * Normalize the identifier of the transaction type on this transaction journal.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the transaction type as an integer.
      */
     public function transactionTypeId(): Attribute
     {
@@ -350,12 +352,12 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * Transaction types.
+     * Filter the query by the stored type names of the matching journals.
      *
-     * @param EloquentBuilder $query Query.
-     * @param array $types Types.
+     * @param EloquentBuilder $query Transaction journal query to join to transaction types if necessary and constrain.
+     * @param list<string> $types Stored transaction type names, such as Withdrawal, Deposit or Transfer.
      *
-     * @return void Nothing is returned.
+     * @return void No value; adds the transaction type filter to the supplied builder.
      */
     #[Scope]
     public function transactionTypes(EloquentBuilder $query, array $types): void
@@ -369,9 +371,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who owns this transaction journal.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who owns this transaction journal.
      */
     public function user(): BelongsTo
     {
@@ -379,9 +381,9 @@ final class TransactionJournal extends Model
     }
 
     /**
-     * User group.
+     * Define the link to the financial administration to which this transaction journal belongs.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the financial administration to which this transaction journal belongs.
      */
     public function userGroup(): BelongsTo
     {

@@ -40,11 +40,11 @@ use Illuminate\Support\Facades\Log;
 final class ProcessesBudgetLimits implements ShouldQueue
 {
     /**
-     * Handle.
+     * Recalculate available budgets for the affected period and optionally generate webhook messages.
      *
-     * @param CreatedBudgetLimit|DestroyedBudgetLimit|UpdatedBudgetLimit $event Event.
+     * @param CreatedBudgetLimit|DestroyedBudgetLimit|UpdatedBudgetLimit $event Saved limit or deletion context identifying the budget, period and whether to generate webhooks.
      *
-     * @return void Nothing is returned.
+     * @return void No value; creates or recalculates available-budget records and may generate messages.
      */
     public function handle(CreatedBudgetLimit|DestroyedBudgetLimit|UpdatedBudgetLimit $event): void
     {

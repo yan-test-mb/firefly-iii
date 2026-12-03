@@ -89,9 +89,11 @@ use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 final class FireflyServiceProvider extends ServiceProvider
 {
     /**
+     * Install Firefly III's custom resolver for Laravel validation.
+     *
      * Start provider.
      *
-     * @return void Nothing is returned.
+     * @return void No value; future validator resolutions construct FireflyValidator instances.
      */
     public function boot(): void
     {
@@ -99,11 +101,13 @@ final class FireflyServiceProvider extends ServiceProvider
     }
 
     /**
+     * Bind Firefly III's shared helpers, repositories, rule engine, report services and webhook services.
+     *
      * Register stuff.
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
      *
-     * @return void Nothing is returned.
+     * @return void No value; registers the implementations and expression-language singleton in the container.
      */
     #[Override]
     public function register(): void

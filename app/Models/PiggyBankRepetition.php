@@ -46,7 +46,7 @@ final class PiggyBankRepetition extends Model
     /**
      * Get the amount
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the amount saved in the repetition as a decimal string.
      */
     public function currentAmount(): Attribute
     {
@@ -54,13 +54,13 @@ final class PiggyBankRepetition extends Model
     }
 
     /**
-     * On dates.
+     * Match saving periods with the exact start and target dates.
      *
-     * @param EloquentBuilder $query Query.
-     * @param Carbon $start Start.
-     * @param Carbon $target Target.
+     * @param EloquentBuilder $query Builder for piggy-bank saving periods.
+     * @param Carbon $start Expected start date, compared as YYYY-MM-DD.
+     * @param Carbon $target Expected goal date, compared as YYYY-MM-DD.
      *
-     * @return EloquentBuilder The resulting EloquentBuilder.
+     * @return EloquentBuilder Builder restricted to both supplied dates.
      */
     #[Scope]
     public function onDates(EloquentBuilder $query, Carbon $start, Carbon $target): EloquentBuilder
@@ -69,9 +69,9 @@ final class PiggyBankRepetition extends Model
     }
 
     /**
-     * Piggy bank.
+     * Define the link to the piggy bank referenced by this piggy-bank saving period.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the piggy bank referenced by this piggy-bank saving period.
      */
     public function piggyBank(): BelongsTo
     {
@@ -79,9 +79,9 @@ final class PiggyBankRepetition extends Model
     }
 
     /**
-     * Piggy bank ID.
+     * Normalize the identifier of the piggy bank on this piggy-bank saving period.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the piggy bank as an integer.
      */
     public function piggyBankId(): Attribute
     {
@@ -89,10 +89,12 @@ final class PiggyBankRepetition extends Model
     }
 
     /**
+     * Match saving periods that cover a day, treating null dates as open boundaries.
+     *
      * @return EloquentBuilder
      *
-     * @param EloquentBuilder $query Query.
-     * @param Carbon $date Date.
+     * @param EloquentBuilder $query Builder for saving periods to filter.
+     * @param Carbon $date Reference day to compare against the inclusive start and target boundaries.
      */
     #[Scope]
     public function relevantOnDate(EloquentBuilder $query, Carbon $date)
@@ -107,10 +109,12 @@ final class PiggyBankRepetition extends Model
     }
 
     /**
+     * Store the amount saved during the piggy-bank period as a string.
+     *
      * @param mixed $value
      *
      *
-     * @return void Nothing is returned.
+     * @return void No value; updates the current_amount attribute on this model.
      */
     public function setCurrentAmountAttribute($value): void
     {

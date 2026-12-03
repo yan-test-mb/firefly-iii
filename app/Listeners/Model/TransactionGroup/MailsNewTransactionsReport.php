@@ -37,11 +37,11 @@ use Illuminate\Support\Facades\Log;
 final class MailsNewTransactionsReport implements ShouldQueue
 {
     /**
-     * Handle.
+     * Send a new-transaction report when the user has opted in and there are groups to report.
      *
-     * @param TransactionGroupsRequestedReporting $event Event.
+     * @param TransactionGroupsRequestedReporting $event Recipient user ID and the transaction groups to transform into the report.
      *
-     * @return void Nothing is returned.
+     * @return void No value; delivers the transformed groups through the notification sender.
      */
     public function handle(TransactionGroupsRequestedReporting $event): void
     {

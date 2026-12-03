@@ -57,9 +57,9 @@ final class RecurrenceTransaction extends Model
     protected $table    = 'recurrences_transactions';
 
     /**
-     * Amount.
+     * Read the recurring template’s amount in its transaction currency.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the amount of one generated transaction as a decimal string.
      */
     public function amount(): Attribute
     {
@@ -67,9 +67,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Destination account.
+     * Define the link to the account to receive the generated posting.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the account to receive the generated posting.
      */
     public function destinationAccount(): BelongsTo
     {
@@ -77,9 +77,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Destination ID.
+     * Normalize the account ID at the destination end.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the destination account ID as an integer.
      */
     public function destinationId(): Attribute
     {
@@ -87,9 +87,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Foreign amount.
+     * Read the recurring template’s optional foreign amount.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the amount in the template’s foreign currency as a string, empty if the stored value is null.
      */
     public function foreignAmount(): Attribute
     {
@@ -97,9 +97,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Foreign currency.
+     * Define the link to the currency of the template’s optional foreign amount.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the currency of the template’s optional foreign amount.
      */
     public function foreignCurrency(): BelongsTo
     {
@@ -107,9 +107,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Recurrence.
+     * Define the link to the recurring transaction definition referenced by this recurring transaction template.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the recurring transaction definition referenced by this recurring transaction template.
      */
     public function recurrence(): BelongsTo
     {
@@ -117,9 +117,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Recurrence ID.
+     * Normalize the identifier of the recurrence definition on this recurring transaction template.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the recurrence definition as an integer.
      */
     public function recurrenceId(): Attribute
     {
@@ -127,9 +127,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Recurrence transaction meta.
+     * Define the link to metadata records for recurring transaction templates associated with this recurring transaction template.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying metadata records for recurring transaction templates associated with this recurring transaction template.
      */
     public function recurrenceTransactionMeta(): HasMany
     {
@@ -137,9 +137,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Source account.
+     * Define the link to the account from which the generated posting originates.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the account from which the generated posting originates.
      */
     public function sourceAccount(): BelongsTo
     {
@@ -147,9 +147,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Source ID.
+     * Normalize the account ID at the source end.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the source account ID as an integer.
      */
     public function sourceId(): Attribute
     {
@@ -157,9 +157,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Transaction currency.
+     * Define the link to the currency of the template’s main amount.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the currency of the template’s main amount.
      */
     public function transactionCurrency(): BelongsTo
     {
@@ -167,9 +167,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Transaction currency ID.
+     * Normalize the identifier of the main transaction currency on this recurring transaction template.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the main transaction currency as an integer.
      */
     public function transactionCurrencyId(): Attribute
     {
@@ -177,9 +177,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * Transaction type.
+     * Define the link to the transaction type referenced by this recurring transaction template.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the transaction type referenced by this recurring transaction template.
      */
     public function transactionType(): BelongsTo
     {
@@ -187,9 +187,9 @@ final class RecurrenceTransaction extends Model
     }
 
     /**
-     * User ID.
+     * Normalize the identifier of the owning user on this recurring transaction template.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the owning user as an integer.
      */
     public function userId(): Attribute
     {

@@ -45,14 +45,14 @@ final class JournalServiceProvider extends ServiceProvider
     /**
      * Bootstrap the application services.
      *
-     * @return void Nothing is returned.
+     * @return void No value; this provider has no boot-time setup.
      */
     public function boot(): void {}
 
     /**
      * Register the application services.
      *
-     * @return void Nothing is returned.
+     * @return void No value; binds the transaction group collector and repositories for groups and general, API and CLI journal access.
      */
     #[Override]
     public function register(): void

@@ -41,9 +41,9 @@ final class Location extends Model
     /**
      * Add rules for locations.
      *
-     * @param array $rules Rules.
+     * @param array<string, mixed> $rules Existing request rules indexed by input field.
      *
-     * @return array The resulting array.
+     * @return array<string, mixed> Rule map with latitude, longitude and zoom_level constraints added or replaced.
      */
     public static function requestRules(array $rules): array
     {
@@ -55,9 +55,9 @@ final class Location extends Model
     }
 
     /**
-     * Accounts.
+     * Define the link to accounts associated with this location.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying accounts associated with this location.
      */
     public function accounts(): MorphMany
     {
@@ -67,7 +67,7 @@ final class Location extends Model
     /**
      * Get all the owning attachable models.
      *
-     * @return MorphTo The resulting MorphTo.
+     * @return MorphTo Polymorphic inverse relationship for querying the model that owns these coordinates.
      */
     public function locatable(): MorphTo
     {
@@ -75,9 +75,9 @@ final class Location extends Model
     }
 
     /**
-     * Locatable ID.
+     * Normalize the identifier of the model that owns the coordinates on this location.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the model that owns the coordinates as an integer.
      */
     public function locatableId(): Attribute
     {
@@ -85,9 +85,9 @@ final class Location extends Model
     }
 
     /**
-     * Transaction journals.
+     * Define the link to transaction journals associated with this location.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying transaction journals associated with this location.
      */
     public function transactionJournals(): MorphMany
     {

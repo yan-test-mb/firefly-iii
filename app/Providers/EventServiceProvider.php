@@ -53,7 +53,7 @@ final class EventServiceProvider extends ServiceProvider
     /**
      * Register any events for your application.
      *
-     * @return void Nothing is returned.
+     * @return void No value; this override adds no boot-time behavior to the provider's event configuration.
      */
     #[Override]
     public function boot(): void {}

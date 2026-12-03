@@ -43,9 +43,9 @@ final class PeriodStatistic extends Model
     use ReturnsIntegerUserIdTrait;
 
     /**
-     * Count.
+     * Read the aggregate item count for the period.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the number of records represented by the statistic as an integer.
      */
     public function count(): Attribute
     {
@@ -53,9 +53,9 @@ final class PeriodStatistic extends Model
     }
 
     /**
-     * Primary statable.
+     * Define the link to the primary model represented in this statistic.
      *
-     * @return MorphTo The resulting MorphTo.
+     * @return MorphTo Polymorphic inverse relationship for querying the primary model represented in this statistic.
      */
     public function primaryStatable(): MorphTo
     {
@@ -63,9 +63,9 @@ final class PeriodStatistic extends Model
     }
 
     /**
-     * Secondary statable.
+     * Define the link to the optional second model represented in this statistic.
      *
-     * @return MorphTo The resulting MorphTo.
+     * @return MorphTo Polymorphic inverse relationship for querying the optional second model represented in this statistic.
      */
     public function secondaryStatable(): MorphTo
     {
@@ -73,9 +73,9 @@ final class PeriodStatistic extends Model
     }
 
     /**
-     * Tertiary statable.
+     * Define the link to the optional third model represented in this statistic.
      *
-     * @return MorphTo The resulting MorphTo.
+     * @return MorphTo Polymorphic inverse relationship for querying the optional third model represented in this statistic.
      */
     public function tertiaryStatable(): MorphTo
     {
@@ -83,9 +83,9 @@ final class PeriodStatistic extends Model
     }
 
     /**
-     * User group.
+     * Define the link to the financial administration to which this period statistic belongs.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the financial administration to which this period statistic belongs.
      */
     public function userGroup(): BelongsTo
     {

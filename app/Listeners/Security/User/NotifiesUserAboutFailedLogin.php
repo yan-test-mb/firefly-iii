@@ -32,11 +32,11 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 final class NotifiesUserAboutFailedLogin implements ShouldQueue
 {
     /**
-     * Handle.
+     * Notify a known user of a failed attempt to log in to their account.
      *
-     * @param UserFailedLoginAttempt $event Event.
+     * @param UserFailedLoginAttempt $event Failed-login event identifying the account holder to alert.
      *
-     * @return void Nothing is returned.
+     * @return void No value; sends a failed-login notification rather than reporting login status.
      */
     public function handle(UserFailedLoginAttempt $event): void
     {

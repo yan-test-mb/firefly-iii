@@ -44,9 +44,11 @@ final class ReportNewJournalsMail extends Mailable
     public array $transformed;
 
     /**
+     * Prepare a report of newly created transaction groups.
+     *
      * ConfirmEmailChangeMail constructor.
      *
-     * @param Collection $groups Groups.
+     * @param Collection<int, TransactionGroup> $groups Groups whose transactions are transformed into the report contents.
      */
     public function __construct(
         public Collection $groups

@@ -48,11 +48,13 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
     use UserGroupTrait;
 
     /**
+     * Remove a stored attachment file and delete its record.
+     *
      * @throws Exception
      *
-     * @param Attachment $attachment Attachment.
+     * @param Attachment $attachment Attachment whose storage path and database record should be removed.
      *
-     * @return bool True on success, false otherwise.
+     * @return true True after deleting the model; failure to delete the upload file is caught without changing the return value.
      */
     #[Override]
     public function destroy(Attachment $attachment): bool
@@ -73,11 +75,11 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
     }
 
     /**
-     * Exists.
+     * Check the upload disk for the attachment’s stored file.
      *
-     * @param Attachment $attachment Attachment.
+     * @param Attachment $attachment Attachment whose generated storage filename is checked.
      *
-     * @return bool True if "exists" applies, false otherwise.
+     * @return bool True if the file exists on the upload disk, false if it does not.
      */
     #[Override]
     public function exists(Attachment $attachment): bool
@@ -89,9 +91,9 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
     }
 
     /**
-     * Get.
+     * List attachment records belonging to the repository user.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Attachment> User-owned attachment records, regardless of whether the upload is present on disk.
      */
     #[Override]
     public function get(): Collection
@@ -100,11 +102,11 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
     }
 
     /**
-     * Get content.
+     * Read the upload and decrypt it when it was stored encrypted.
      *
-     * @param Attachment $attachment Attachment.
+     * @param Attachment $attachment Attachment identifying the file to open on the upload disk.
      *
-     * @return string The content.
+     * @return string File bytes, decrypted when possible, as originally stored if decryption fails, or an empty string when the file is absent.
      */
     #[Override]
     public function getContent(Attachment $attachment): string
@@ -131,9 +133,9 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
     /**
      * Get attachment note text or empty string.
      *
-     * @param Attachment $attachment Attachment.
+     * @param Attachment $attachment Attachment whose notes relationship is queried.
      *
-     * @return string|null The note text, or null when there is none.
+     * @return string|null Text of the first note, or null if the attachment has no note.
      */
     #[Override]
     public function getNoteText(Attachment $attachment): ?string
@@ -147,11 +149,13 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
     }
 
     /**
+     * Create the metadata record for an attachment owned by the repository user.
+     *
      * @throws FireflyException
      *
-     * @param array $data Data.
+     * @param array<string, mixed> $data Attachment metadata including title, filename, attachable model type and ID, and optional notes.
      *
-     * @return Attachment The resulting Attachment.
+     * @return Attachment Newly saved attachment record; the file contents are not returned.
      */
     #[Override]
     public function store(array $data): Attachment
@@ -164,12 +168,12 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
     }
 
     /**
-     * Update.
+     * Update attachment metadata and its optional note.
      *
-     * @param Attachment $attachment Attachment.
-     * @param array $data Data.
+     * @param Attachment $attachment Persisted attachment to change.
+     * @param array<string, mixed> $data Changes to title, nonempty filename, attachable_type and attachable_id together, or notes.
      *
-     * @return Attachment The resulting Attachment.
+     * @return Attachment Refreshed attachment after saving the supplied fields.
      */
     #[Override]
     public function update(Attachment $attachment, array $data): Attachment
@@ -198,12 +202,12 @@ final class AttachmentRepository implements AttachmentRepositoryInterface, UserG
     }
 
     /**
-     * Update note.
+     * Save or clear the first note attached to a file record.
      *
-     * @param Attachment $attachment Attachment.
-     * @param string $note Note.
+     * @param Attachment $attachment Attachment whose note should be created, updated or removed.
+     * @param string $note Replacement note text, trimmed on save; an empty string requests deletion.
      *
-     * @return bool True on success, false otherwise.
+     * @return true True after the note operation; a caught deletion LogicException does not change the return value.
      */
     public function updateNote(Attachment $attachment, string $note): bool
     {

@@ -49,11 +49,11 @@ interface OperationsRepositoryInterface
      * which have the specified accounts. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always negative.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection $accounts Accounts.
+     * @param Carbon $start Start of the withdrawal query range.
+     * @param Carbon $end End of the withdrawal query range.
+     * @param Collection<int, Account> $accounts Accounts passed to the collector’s two-sided account filter.
      *
-     * @return array The expenses.
+     * @return array Currency-ID keyed groups containing currency details and journal-ID keyed withdrawal rows with negative amounts and account, budget, category and tag information.
      */
     public function listExpenses(Carbon $start, Carbon $end, Collection $accounts): array;
 
@@ -62,11 +62,11 @@ interface OperationsRepositoryInterface
      * which have the specified accounts. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always positive.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
+     * @param Carbon $start Start of the deposit query range.
+     * @param Carbon $end End of the deposit query range.
+     * @param Collection<int, Account> $accounts Accounts passed to the collector’s two-sided account filter; the current implementation requires a collection despite the nullable signature.
      *
-     * @return array The income.
+     * @return array Currency-ID keyed groups containing currency details and journal-ID keyed deposit rows with positive amounts and account, budget, category and tag information.
      */
     public function listIncome(Carbon $start, Carbon $end, ?Collection $accounts = null): array;
 
@@ -75,13 +75,13 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param Collection|null $expense Expense.
-     * @param TransactionCurrency|null $currency Currency.
+     * @param Carbon $start First day to include, adjusted to its start.
+     * @param Carbon $end Last day to include, adjusted to its end.
+     * @param Collection<int, Account>|null $accounts Source accounts to restrict withdrawals to; null does not restrict the source.
+     * @param Collection<int, Account>|null $expense Expense destination accounts to include; null does not restrict the destination.
+     * @param TransactionCurrency|null $currency Currency to match against the main or foreign currency, or null to include all currencies.
      *
-     * @return array The resulting array.
+     * @return array Currency-ID keyed totals of negative withdrawal amounts with currency metadata.
      */
     public function sumExpenses(
         Carbon $start,
@@ -97,13 +97,13 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param Collection|null $expense Expense.
-     * @param TransactionCurrency|null $currency Currency.
+     * @param Carbon $start First day to include, adjusted to its start.
+     * @param Carbon $end Last day to include, adjusted to its end.
+     * @param Collection<int, Account>|null $accounts Source accounts to include, or null for unrestricted sources.
+     * @param Collection<int, Account>|null $expense Expense destination accounts to include, or null for unrestricted destinations.
+     * @param TransactionCurrency|null $currency Currency to match against the main or foreign currency, or null for all currencies.
      *
-     * @return array The resulting array.
+     * @return array Negative totals grouped by expense destination account and currency, with account names and currency details.
      */
     public function sumExpensesByDestination(
         Carbon $start,
@@ -119,13 +119,13 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param Collection|null $expense Expense.
-     * @param TransactionCurrency|null $currency Currency.
+     * @param Carbon $start First day to include, adjusted to its start.
+     * @param Carbon $end Last day to include, adjusted to its end.
+     * @param Collection<int, Account>|null $accounts Source accounts to include, or null for unrestricted sources.
+     * @param Collection<int, Account>|null $expense Expense destination accounts to include, or null for unrestricted destinations.
+     * @param TransactionCurrency|null $currency Currency to match against the main or foreign currency, or null for all currencies.
      *
-     * @return array The resulting array.
+     * @return array Negative totals grouped by source account and currency, with account names and currency details.
      */
     public function sumExpensesBySource(
         Carbon $start,
@@ -140,13 +140,13 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param Collection|null $revenue Revenue.
-     * @param TransactionCurrency|null $currency Currency.
+     * @param Carbon $start First day to include, adjusted to its start.
+     * @param Carbon $end Last day to include, adjusted to its end.
+     * @param Collection<int, Account>|null $accounts Destination accounts to include, or null for unrestricted destinations.
+     * @param Collection<int, Account>|null $revenue Revenue source accounts to include, or null for unrestricted sources.
+     * @param TransactionCurrency|null $currency Currency to match against the main or foreign currency, or null for all currencies.
      *
-     * @return array The resulting array.
+     * @return array Currency-ID keyed totals of positive deposit amounts with currency metadata.
      */
     public function sumIncome(
         Carbon $start,
@@ -162,13 +162,13 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param Collection|null $revenue Revenue.
-     * @param TransactionCurrency|null $currency Currency.
+     * @param Carbon $start First day to include, adjusted to its start.
+     * @param Carbon $end Last day to include, adjusted to its end.
+     * @param Collection<int, Account>|null $accounts Destination accounts to include, or null for unrestricted destinations.
+     * @param Collection<int, Account>|null $revenue Revenue source accounts to include, or null for unrestricted sources.
+     * @param TransactionCurrency|null $currency Currency to match against the main or foreign currency, or null for all currencies.
      *
-     * @return array The resulting array.
+     * @return array Positive totals grouped by destination account and currency, with account names and currency details.
      */
     public function sumIncomeByDestination(
         Carbon $start,
@@ -184,13 +184,13 @@ interface OperationsRepositoryInterface
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param Collection|null $revenue Revenue.
-     * @param TransactionCurrency|null $currency Currency.
+     * @param Carbon $start First day to include, adjusted to its start.
+     * @param Carbon $end Last day to include, adjusted to its end.
+     * @param Collection<int, Account>|null $accounts Destination accounts to include, or null for unrestricted destinations.
+     * @param Collection<int, Account>|null $revenue Revenue source accounts to include, or null for unrestricted sources.
+     * @param TransactionCurrency|null $currency Currency to match against the main or foreign currency, or null for all currencies.
      *
-     * @return array The resulting array.
+     * @return array Positive totals grouped by revenue source account and currency, with account names and currency details.
      */
     public function sumIncomeBySource(
         Carbon $start,
@@ -203,12 +203,12 @@ interface OperationsRepositoryInterface
     /**
      * Sum of transfers in period for a set of accounts, grouped per currency. Amounts are always positive.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param TransactionCurrency|null $currency Currency.
+     * @param Carbon $start First day to include, adjusted to its start.
+     * @param Carbon $end Last day to include, adjusted to its end.
+     * @param Collection<int, Account>|null $accounts Accounts to match on either side of the main-currency lookup; null omits that filter.
+     * @param TransactionCurrency|null $currency Currency to match against main or foreign currency, or null to leave the currency unrestricted.
      *
-     * @return array The resulting array.
+     * @return array List of account/currency rows containing deposit-side in, withdrawal-side out, net difference and float versions of those amounts.
      */
     public function sumTransfers(Carbon $start, Carbon $end, ?Collection $accounts = null, ?TransactionCurrency $currency = null): array;
 }

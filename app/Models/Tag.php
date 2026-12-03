@@ -56,13 +56,15 @@ final class Tag extends Model
     protected $hidden   = ['zoomLevel', 'zoom_level', 'latitude', 'longitude'];
 
     /**
+     * Resolve the tag from the current user’s tags.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a tag ID as a string, or an already-bound tag model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved tag; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -88,9 +90,9 @@ final class Tag extends Model
     }
 
     /**
-     * Attachments.
+     * Define the link to attachments associated with this tag.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this tag.
      */
     public function attachments(): MorphMany
     {
@@ -98,9 +100,9 @@ final class Tag extends Model
     }
 
     /**
-     * Locations.
+     * Define the link to locations associated with this tag.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying locations associated with this tag.
      */
     public function locations(): MorphMany
     {
@@ -108,9 +110,9 @@ final class Tag extends Model
     }
 
     /**
-     * Primary period statistics.
+     * Define the link to statistics where this tag is the primary object.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying statistics where this tag is the primary object.
      */
     public function primaryPeriodStatistics(): MorphMany
     {
@@ -118,9 +120,9 @@ final class Tag extends Model
     }
 
     /**
-     * Transaction journals.
+     * Define the link to transaction journals associated with this tag.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying transaction journals associated with this tag.
      */
     public function transactionJournals(): BelongsToMany
     {
@@ -128,9 +130,9 @@ final class Tag extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who owns this tag.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who owns this tag.
      */
     public function user(): BelongsTo
     {

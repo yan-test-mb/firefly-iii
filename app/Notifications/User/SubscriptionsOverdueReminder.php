@@ -38,20 +38,22 @@ final class SubscriptionsOverdueReminder extends Notification
     use Queueable;
 
     /**
-     * Create a new SubscriptionsOverdueReminder instance.
+     * Capture the information used to report overdue subscription payments.
      *
-     * @param array $overdue Overdue.
+     * @param list<array{bill: Bill, dates: array<string, mixed>}> $overdue Overdue subscriptions and their schedule data, including the expected payment dates.
      */
     public function __construct(
         private array $overdue
     ) {}
 
     /**
+     * Leave overdue subscription payments out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
@@ -59,11 +61,13 @@ final class SubscriptionsOverdueReminder extends Notification
     }
 
     /**
+     * Format overdue subscription payments for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return MailMessage The resulting MailMessage.
+     * @return MailMessage Email containing the subscriptions and their formatted payment dates.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -97,11 +101,13 @@ final class SubscriptionsOverdueReminder extends Notification
     //    }
 
     /**
+     * Format overdue subscription payments for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return PushoverMessage The resulting PushoverMessage.
+     * @return PushoverMessage Pushover alert containing an overdue-payment subject and an action prompt.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -109,11 +115,13 @@ final class SubscriptionsOverdueReminder extends Notification
     }
 
     /**
+     * Format overdue subscription payments for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return SlackMessage The resulting SlackMessage.
+     * @return SlackMessage Slack message containing an overdue-payment subject and a link to the subscription list.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -129,11 +137,13 @@ final class SubscriptionsOverdueReminder extends Notification
     }
 
     /**
+     * Select the delivery channels for overdue subscription payments.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
      *
-     * @return array The resulting array.
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
      */
     public function via(User $notifiable): array
     {

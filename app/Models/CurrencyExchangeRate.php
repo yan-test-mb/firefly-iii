@@ -48,9 +48,9 @@ final class CurrencyExchangeRate extends Model
     protected $fillable = ['user_id', 'user_group_id', 'from_currency_id', 'to_currency_id', 'date', 'date_tz', 'rate'];
 
     /**
-     * From currency.
+     * Define the link to the base currency being converted.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the base currency being converted.
      */
     public function fromCurrency(): BelongsTo
     {
@@ -58,9 +58,9 @@ final class CurrencyExchangeRate extends Model
     }
 
     /**
-     * From currency ID.
+     * Normalize the identifier of the base currency on this exchange rate.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the base currency as an integer.
      */
     public function fromCurrencyId(): Attribute
     {
@@ -68,9 +68,9 @@ final class CurrencyExchangeRate extends Model
     }
 
     /**
-     * Rate.
+     * Read the exchange rate from the base currency to the target currency.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the recorded conversion factor as a decimal string.
      */
     public function rate(): Attribute
     {
@@ -78,9 +78,9 @@ final class CurrencyExchangeRate extends Model
     }
 
     /**
-     * To currency.
+     * Define the link to the currency obtained by converting from the base currency.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the currency obtained by converting from the base currency.
      */
     public function toCurrency(): BelongsTo
     {
@@ -88,9 +88,9 @@ final class CurrencyExchangeRate extends Model
     }
 
     /**
-     * To currency ID.
+     * Normalize the identifier of the target currency on this exchange rate.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the target currency as an integer.
      */
     public function toCurrencyId(): Attribute
     {
@@ -98,9 +98,9 @@ final class CurrencyExchangeRate extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who owns this exchange rate.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who owns this exchange rate.
      */
     public function user(): BelongsTo
     {
@@ -108,9 +108,9 @@ final class CurrencyExchangeRate extends Model
     }
 
     /**
-     * User group.
+     * Define the link to the financial administration to which this exchange rate belongs.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the financial administration to which this exchange rate belongs.
      */
     public function userGroup(): BelongsTo
     {
@@ -118,9 +118,9 @@ final class CurrencyExchangeRate extends Model
     }
 
     /**
-     * User rate.
+     * Read the user-specific rate without converting it to a float.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the user-provided conversion factor as a string, empty if the stored value is null.
      */
     public function userRate(): Attribute
     {

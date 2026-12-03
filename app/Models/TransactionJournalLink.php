@@ -40,13 +40,15 @@ final class TransactionJournalLink extends Model
     protected $table = 'journal_links';
 
     /**
+     * Resolve the journal link only when both linked journals belong to the current user.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a journal link ID as a string, or an already-bound journal link model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved journal link; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -74,9 +76,9 @@ final class TransactionJournalLink extends Model
     }
 
     /**
-     * Destination.
+     * Define the link to the transaction journal referenced by this journal link.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the transaction journal referenced by this journal link.
      */
     public function destination(): BelongsTo
     {
@@ -84,9 +86,9 @@ final class TransactionJournalLink extends Model
     }
 
     /**
-     * Destination ID.
+     * Normalize the journal ID at the destination end.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the destination journal ID as an integer.
      */
     public function destinationId(): Attribute
     {
@@ -94,9 +96,9 @@ final class TransactionJournalLink extends Model
     }
 
     /**
-     * Link type.
+     * Define the link to the journal link type referenced by this journal link.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the journal link type referenced by this journal link.
      */
     public function linkType(): BelongsTo
     {
@@ -104,9 +106,9 @@ final class TransactionJournalLink extends Model
     }
 
     /**
-     * Link type ID.
+     * Normalize the identifier of the journal link type on this journal link.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the journal link type as an integer.
      */
     public function linkTypeId(): Attribute
     {
@@ -116,7 +118,7 @@ final class TransactionJournalLink extends Model
     /**
      * Get all of the notes.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this journal link.
      */
     public function notes(): MorphMany
     {
@@ -124,9 +126,9 @@ final class TransactionJournalLink extends Model
     }
 
     /**
-     * Source.
+     * Define the link to the transaction journal referenced by this journal link.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the transaction journal referenced by this journal link.
      */
     public function source(): BelongsTo
     {
@@ -134,9 +136,9 @@ final class TransactionJournalLink extends Model
     }
 
     /**
-     * Source ID.
+     * Normalize the journal ID at the source end.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the source journal ID as an integer.
      */
     public function sourceId(): Attribute
     {

@@ -37,20 +37,22 @@ final class TransactionCreation extends Notification
     use Queueable;
 
     /**
-     * Create a new TransactionCreation instance.
+     * Capture the information used to report newly created transaction groups.
      *
-     * @param array $collection Collection.
+     * @param list<array<string, mixed>> $collection Transformed transaction groups, including the transactions rendered in the report.
      */
     public function __construct(
         private array $collection
     ) {}
 
     /**
+     * Leave newly created transaction groups out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
@@ -58,11 +60,13 @@ final class TransactionCreation extends Notification
     }
 
     /**
+     * Format newly created transaction groups for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return MailMessage The resulting MailMessage.
+     * @return MailMessage Email containing the transformed transaction groups and a subject based on their count.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -73,11 +77,13 @@ final class TransactionCreation extends Notification
     }
 
     /**
+     * Select the delivery channels for newly created transaction groups.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice for whom channels are selected; this method does not inspect recipient fields.
      *
-     * @return array The resulting array.
+     * @return list<string> The mail channel only.
      */
     public function via(User $notifiable): array
     {

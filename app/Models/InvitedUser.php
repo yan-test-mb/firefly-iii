@@ -47,11 +47,13 @@ final class InvitedUser extends Model
     protected $fillable = ['user_group_id', 'user_id', 'email', 'invite_code', 'expires', 'expires_tz', 'redeemed'];
 
     /**
+     * Resolve the invitation by record ID after checking authentication.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a invitation ID as a string, or an already-bound invitation model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved invitation; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -74,9 +76,9 @@ final class InvitedUser extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who created this invitation.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who created this invitation.
      */
     public function user(): BelongsTo
     {

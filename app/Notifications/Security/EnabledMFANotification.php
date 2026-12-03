@@ -39,20 +39,22 @@ final class EnabledMFANotification extends Notification
     use Queueable;
 
     /**
-     * Create a new EnabledMFANotification instance.
+     * Capture the information used to report multi-factor authentication being enabled.
      *
-     * @param User $user User.
+     * @param User $user Account whose multi-factor authentication was enabled.
      */
     public function __construct(
         private User $user
     ) {}
 
     /**
+     * Leave multi-factor authentication being enabled out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
@@ -60,11 +62,13 @@ final class EnabledMFANotification extends Notification
     }
 
     /**
+     * Format multi-factor authentication being enabled for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return MailMessage The resulting MailMessage.
+     * @return MailMessage Email containing the affected user and request details.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -98,11 +102,13 @@ final class EnabledMFANotification extends Notification
     //    }
 
     /**
+     * Format multi-factor authentication being enabled for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return PushoverMessage The resulting PushoverMessage.
+     * @return PushoverMessage Pushover alert containing the affected email address.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -112,11 +118,13 @@ final class EnabledMFANotification extends Notification
     }
 
     /**
+     * Format multi-factor authentication being enabled for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return SlackMessage The resulting SlackMessage.
+     * @return SlackMessage Slack message containing the affected email address.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -126,11 +134,13 @@ final class EnabledMFANotification extends Notification
     }
 
     /**
+     * Select the delivery channels for multi-factor authentication being enabled.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
      *
-     * @return array The resulting array.
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
      */
     public function via(User $notifiable): array
     {

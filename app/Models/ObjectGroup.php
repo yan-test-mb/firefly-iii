@@ -44,13 +44,15 @@ final class ObjectGroup extends Model
     protected $fillable = ['title', 'order', 'user_id', 'user_group_id'];
 
     /**
+     * Resolve the object group from the current user’s object groups.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a object group ID as a string, or an already-bound object group model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved object group; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -97,9 +99,9 @@ final class ObjectGroup extends Model
     }
 
     /**
-     * Order.
+     * Normalize the object group’s position in display order.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the integer display order.
      */
     public function order(): Attribute
     {
@@ -115,9 +117,9 @@ final class ObjectGroup extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who owns this object group.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who owns this object group.
      */
     public function user(): BelongsTo
     {

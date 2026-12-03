@@ -33,11 +33,11 @@ use Illuminate\Support\Facades\Log;
 final class CreatesPiggyBankEventForChangedAmount implements ShouldQueue
 {
     /**
-     * Handle.
+     * Record a piggy-bank balance change once per piggy bank and linked journal.
      *
-     * @param PiggyBankAmountIsChanged $event Event.
+     * @param PiggyBankAmountIsChanged $event Piggy bank, amount change and optional journal or transaction group used to determine the journal and date.
      *
-     * @return void Nothing is returned.
+     * @return void No value; persists the change unless it was already recorded for that journal.
      */
     public function handle(PiggyBankAmountIsChanged $event): void
     {

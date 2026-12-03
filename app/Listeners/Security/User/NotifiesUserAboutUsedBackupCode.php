@@ -33,11 +33,11 @@ use Illuminate\Support\Facades\Log;
 final class NotifiesUserAboutUsedBackupCode implements ShouldQueue
 {
     /**
-     * Handle.
+     * Notify the account holder that a multi-factor backup code was used.
      *
-     * @param UserHasUsedBackupCode $event Event.
+     * @param UserHasUsedBackupCode $event Backup-code usage event identifying the user who receives the alert.
      *
-     * @return void Nothing is returned.
+     * @return void No value; sends a usage notice without returning the code.
      */
     public function handle(UserHasUsedBackupCode $event): void
     {

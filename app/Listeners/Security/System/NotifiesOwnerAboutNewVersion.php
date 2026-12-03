@@ -34,11 +34,11 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 final class NotifiesOwnerAboutNewVersion implements ShouldQueue
 {
     /**
-     * Handle.
+     * Send the version-check message to the instance owner if update notifications are enabled.
      *
-     * @param SystemFoundNewVersionOnline $event Event.
+     * @param SystemFoundNewVersionOnline $event Version-check event containing the message to deliver.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the configuration determines whether to send the notice.
      */
     public function handle(SystemFoundNewVersionOnline $event): void
     {

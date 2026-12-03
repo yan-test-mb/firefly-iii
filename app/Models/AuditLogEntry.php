@@ -37,9 +37,9 @@ final class AuditLogEntry extends Model
     use SoftDeletes;
 
     /**
-     * Auditable.
+     * Define the link to the model whose change this entry records.
      *
-     * @return MorphTo The resulting MorphTo.
+     * @return MorphTo Polymorphic inverse relationship for querying the model whose change this entry records.
      */
     public function auditable(): MorphTo
     {
@@ -47,9 +47,9 @@ final class AuditLogEntry extends Model
     }
 
     /**
-     * Auditable ID.
+     * Normalize the identifier of the model changed in the audit entry on this audit entry.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the model changed in the audit entry as an integer.
      */
     public function auditableId(): Attribute
     {
@@ -57,9 +57,9 @@ final class AuditLogEntry extends Model
     }
 
     /**
-     * Changer.
+     * Define the link to the model recorded as the actor that made the change.
      *
-     * @return MorphTo The resulting MorphTo.
+     * @return MorphTo Polymorphic inverse relationship for querying the model recorded as the actor that made the change.
      */
     public function changer(): MorphTo
     {
@@ -67,9 +67,9 @@ final class AuditLogEntry extends Model
     }
 
     /**
-     * Changer ID.
+     * Normalize the identifier of the actor associated with the audit entry on this audit entry.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the actor associated with the audit entry as an integer.
      */
     public function changerId(): Attribute
     {

@@ -37,11 +37,13 @@ final class UserRegistration extends Notification
     use Queueable;
 
     /**
+     * Leave registration of the recipient’s account out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
@@ -49,11 +51,13 @@ final class UserRegistration extends Notification
     }
 
     /**
+     * Format registration of the recipient’s account for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return MailMessage The resulting MailMessage.
+     * @return MailMessage Email containing the localized registration subject and a link to the instance.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -64,11 +68,13 @@ final class UserRegistration extends Notification
     }
 
     /**
+     * Select the delivery channels for registration of the recipient’s account.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice for whom channels are selected; this method does not inspect recipient fields.
      *
-     * @return array The resulting array.
+     * @return list<string> The mail channel only.
      */
     public function via(User $notifiable): array
     {

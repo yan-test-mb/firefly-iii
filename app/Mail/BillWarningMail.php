@@ -38,11 +38,13 @@ final class BillWarningMail extends Mailable
     use SerializesModels;
 
     /**
+     * Prepare the bill warning with the date field that supplies its subject.
+     *
      * ConfirmEmailChangeMail constructor.
      *
-     * @param Bill $bill Bill.
-     * @param string $field Field.
-     * @param int $diff Diff.
+     * @param Bill $bill Bill whose name and schedule are shown in the warning.
+     * @param string $field Bill date field being warned about: end_date or extension_date.
+     * @param int $diff Days until the relevant date; zero selects the subject for a date that falls today.
      */
     public function __construct(
         public Bill $bill,

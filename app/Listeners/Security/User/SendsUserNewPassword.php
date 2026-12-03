@@ -32,11 +32,11 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 final class SendsUserNewPassword implements ShouldQueue
 {
     /**
-     * Handle.
+     * Notify a user with the link they need to reset their password.
      *
-     * @param UserRequestedNewPassword $event Event.
+     * @param UserRequestedNewPassword $event Password-reset request containing the recipient and the token used in the reset route.
      *
-     * @return void Nothing is returned.
+     * @return void No value; sends the reset link without changing the password.
      */
     public function handle(UserRequestedNewPassword $event): void
     {

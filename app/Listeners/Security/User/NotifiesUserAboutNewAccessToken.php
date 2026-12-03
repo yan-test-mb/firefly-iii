@@ -32,11 +32,11 @@ use Laravel\Passport\Events\AccessTokenCreated;
 final class NotifiesUserAboutNewAccessToken
 {
     /**
-     * Handle.
+     * Notify the owner of a newly issued access token if that user can be found.
      *
-     * @param AccessTokenCreated $event Event.
+     * @param AccessTokenCreated $event Passport token-creation event whose user ID identifies the notification recipient.
      *
-     * @return void Nothing is returned.
+     * @return void No value; skips notification when the user lookup finds no record.
      */
     public function handle(AccessTokenCreated $event): void
     {

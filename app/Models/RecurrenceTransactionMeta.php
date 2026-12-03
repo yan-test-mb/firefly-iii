@@ -43,9 +43,9 @@ final class RecurrenceTransactionMeta extends Model
     protected $table    = 'rt_meta';
 
     /**
-     * Recurrence transaction.
+     * Define the link to the recurring transaction template referenced by this template metadata record.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the recurring transaction template referenced by this template metadata record.
      */
     public function recurrenceTransaction(): BelongsTo
     {
@@ -53,9 +53,9 @@ final class RecurrenceTransactionMeta extends Model
     }
 
     /**
-     * Rt ID.
+     * Normalize the identifier of the parent recurring transaction template on this template metadata record.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the parent recurring transaction template as an integer.
      */
     public function rtId(): Attribute
     {

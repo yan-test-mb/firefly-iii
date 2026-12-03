@@ -36,11 +36,11 @@ use Illuminate\Support\Facades\Log;
 final class UpdatesRulesForChangedBill implements ShouldQueue
 {
     /**
-     * Handle.
+     * Update rule triggers and actions when a bill's name changes.
      *
-     * @param UpdatedExistingBill $event Event.
+     * @param UpdatedExistingBill $event Updated bill and its previous attributes, including the name used in existing rule references.
      *
-     * @return void Nothing is returned.
+     * @return void No value; matching rules are updated only if the name changed.
      */
     public function handle(UpdatedExistingBill $event): void
     {

@@ -21,11 +21,11 @@ use Illuminate\Support\Facades\Log;
 final class UpdatesAccountInformation implements ShouldQueue
 {
     /**
-     * Handle.
+     * Recalculate credit and refresh the virtual balance after an account is saved.
      *
-     * @param CreatedNewAccount|UpdatedExistingAccount $event Event.
+     * @param CreatedNewAccount|UpdatedExistingAccount $event Event with the saved account and, on updates, its previous data for renaming rule references.
      *
-     * @return void Nothing is returned.
+     * @return void No value; changes are applied to the affected account and rules.
      */
     public function handle(CreatedNewAccount|UpdatedExistingAccount $event): void
     {

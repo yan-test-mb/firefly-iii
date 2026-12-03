@@ -45,9 +45,11 @@ final class AppServiceProvider extends ServiceProvider
     private const array PUBLIC_APP_KEYS = ['SomeRandomStringOf32CharsExactly'];
 
     /**
+     * Configure the schema defaults, API JSON response macro, and Passport and remote-user authentication integration.
+     *
      * Bootstrap any application services.
      *
-     * @return void Nothing is returned.
+     * @return void No value; applies startup configuration after checking that web requests use a non-example application key.
      */
     public function boot(): void
     {
@@ -82,7 +84,7 @@ final class AppServiceProvider extends ServiceProvider
     /**
      * Register any application services.
      *
-     * @return void Nothing is returned.
+     * @return void No value; this provider has no registration-time bindings.
      */
     #[Override]
     public function register(): void

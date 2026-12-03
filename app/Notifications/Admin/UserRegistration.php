@@ -44,20 +44,22 @@ final class UserRegistration extends Notification
     use Queueable;
 
     /**
-     * Create a new UserRegistration instance.
+     * Capture the information used to report a new user registration.
      *
-     * @param User $user User.
+     * @param User $user Newly registered user whose address and ID identify the registration.
      */
     public function __construct(
         private User $user
     ) {}
 
     /**
+     * Leave a new user registration out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -65,11 +67,13 @@ final class UserRegistration extends Notification
     }
 
     /**
+     * Format a new user registration for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
      *
-     * @return MailMessage The resulting MailMessage.
+     * @return MailMessage Email containing the new user’s email and ID and request details.
      */
     public function toMail(OwnerNotifiable $notifiable): MailMessage
     {
@@ -107,11 +111,13 @@ final class UserRegistration extends Notification
     //    }
 
     /**
+     * Format a new user registration for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
      *
-     * @return PushoverMessage The resulting PushoverMessage.
+     * @return PushoverMessage Pushover alert containing the new user’s email address.
      */
     public function toPushover(OwnerNotifiable $notifiable): PushoverMessage
     {
@@ -124,11 +130,13 @@ final class UserRegistration extends Notification
     }
 
     /**
+     * Format a new user registration for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
      *
-     * @return SlackMessage The resulting SlackMessage.
+     * @return SlackMessage Slack message containing the new user’s email address and ID.
      */
     public function toSlack(OwnerNotifiable $notifiable): SlackMessage
     {
@@ -136,11 +144,13 @@ final class UserRegistration extends Notification
     }
 
     /**
+     * Select the delivery channels for a new user registration.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice for whom channels are selected; this method does not inspect recipient fields.
      *
-     * @return array The resulting array.
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

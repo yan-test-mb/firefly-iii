@@ -39,20 +39,22 @@ final class NewBackupCodesNotification extends Notification
     use Queueable;
 
     /**
-     * Create a new NewBackupCodesNotification instance.
+     * Capture the information used to report the generation of new multi-factor backup codes.
      *
-     * @param User $user User.
+     * @param User $user Account whose multi-factor backup codes were regenerated.
      */
     public function __construct(
         private User $user
     ) {}
 
     /**
+     * Leave the generation of new multi-factor backup codes out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
@@ -60,11 +62,13 @@ final class NewBackupCodesNotification extends Notification
     }
 
     /**
+     * Format the generation of new multi-factor backup codes for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return MailMessage The resulting MailMessage.
+     * @return MailMessage Email containing the affected user and request details, but not the codes.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -98,11 +102,13 @@ final class NewBackupCodesNotification extends Notification
     //    }
 
     /**
+     * Format the generation of new multi-factor backup codes for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return PushoverMessage The resulting PushoverMessage.
+     * @return PushoverMessage Pushover alert containing the account address, but not the codes.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -112,11 +118,13 @@ final class NewBackupCodesNotification extends Notification
     }
 
     /**
+     * Format the generation of new multi-factor backup codes for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return SlackMessage The resulting SlackMessage.
+     * @return SlackMessage Slack message containing the account address, but not the codes.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -126,11 +134,13 @@ final class NewBackupCodesNotification extends Notification
     }
 
     /**
+     * Select the delivery channels for the generation of new multi-factor backup codes.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
      *
-     * @return array The resulting array.
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
      */
     public function via(User $notifiable): array
     {

@@ -38,11 +38,13 @@ final class OwnerTestNotificationEmail extends Notification
     use Queueable;
 
     /**
+     * Leave a Email delivery test out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -50,11 +52,13 @@ final class OwnerTestNotificationEmail extends Notification
     }
 
     /**
+     * Format a Email delivery test for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
      *
-     * @return MailMessage The resulting MailMessage.
+     * @return MailMessage Email containing the configured owner address and an instance link.
      */
     public function toMail(OwnerNotifiable $notifiable): MailMessage
     {
@@ -68,11 +72,13 @@ final class OwnerTestNotificationEmail extends Notification
     }
 
     /**
+     * Select the delivery channels for a Email delivery test.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice for whom channels are selected; this method does not inspect recipient fields.
      *
-     * @return array The resulting array.
+     * @return list<string> The mail channel only, or an empty list on demo sites.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

@@ -61,12 +61,12 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     use UserGroupTrait;
 
     /**
-     * Bill ends with.
+     * Search active bill names by suffix.
      *
-     * @param string $query Query.
-     * @param int $limit Limit.
+     * @param string $query Search suffix passed to the database LIKE pattern; empty matches all active bills.
+     * @param int $limit Maximum number of bills to return.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Bill> Matching active bills in name order.
      */
     #[Override]
     public function billEndsWith(string $query, int $limit): Collection
@@ -81,12 +81,12 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Bill starts with.
+     * Search active bill names by prefix.
      *
-     * @param string $query Query.
-     * @param int $limit Limit.
+     * @param string $query Search prefix passed to the database LIKE pattern; empty matches all active bills.
+     * @param int $limit Maximum number of bills to return.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Bill> Matching active bills in name order.
      */
     #[Override]
     public function billStartsWith(string $query, int $limit): Collection
@@ -103,7 +103,7 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Correct order of piggies in case of issues.
      *
-     * @return void Nothing is returned.
+     * @return void No value; quietly saves corrected order values on affected bills.
      */
     #[Override]
     public function correctOrder(): void
@@ -120,9 +120,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Correct transfers.
+     * Remove bill references from journals that are not withdrawals.
      *
-     * @return void Nothing is returned.
+     * @return void No value; clears bill IDs on matching user journals if the withdrawal type exists.
      */
     #[Override]
     public function correctTransfers(): void
@@ -136,11 +136,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Destroy.
+     * Remove a bill through the bill destruction service.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Bill to remove.
      *
-     * @return bool True on success, false otherwise.
+     * @return true True after the destruction service completes; it does not return false on failure.
      */
     #[Override]
     public function destroy(Bill $bill): bool
@@ -153,9 +153,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Destroy all.
+     * Delete all bills associated with the repository user.
      *
-     * @return void Nothing is returned.
+     * @return void No value; invokes deletion across the user’s bills.
      */
     #[Override]
     public function destroyAll(): void
@@ -167,9 +167,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Find a bill by ID.
      *
-     * @param int $billId Bill ID.
+     * @param int $billId Database bill ID to resolve.
      *
-     * @return Bill|null The resulting Bill, or null when there is none.
+     * @return Bill|null Matching user-owned bill, or null when no such bill exists.
      */
     #[Override]
     public function find(int $billId): ?Bill
@@ -181,10 +181,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Find bill by parameters.
      *
-     * @param int|null $billId Bill ID.
-     * @param string|null $billName Bill name.
+     * @param int|null $billId Optional bill ID to try first; null skips the ID lookup.
+     * @param string|null $billName Optional bill name for the fallback lookup when no bill was found by ID.
      *
-     * @return Bill|null The bill, or null when there is none.
+     * @return Bill|null Bill found by ID or name, or null if neither lookup matches.
      */
     #[Override]
     public function findBill(?int $billId, ?string $billName): ?Bill
@@ -213,9 +213,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Find a bill by name.
      *
-     * @param string $name Name.
+     * @param string $name Stored bill name to match.
      *
-     * @return Bill|null The Bill by name, or null when there is none.
+     * @return Bill|null First matching bill, including inactive bills, or null when there is no match.
      */
     #[Override]
     public function findByName(string $name): ?Bill
@@ -225,9 +225,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Get active bills.
+     * List the active bills owned by the repository user.
      *
-     * @return Collection The active bills.
+     * @return Collection<int, Bill> Active bill records with their configured order applied.
      */
     #[Override]
     public function getActiveBills(): Collection
@@ -242,9 +242,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Get all attachments.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Bill whose polymorphic attachments are queried.
      *
-     * @return Collection The attachments.
+     * @return Collection<int, Attachment> Linked attachments with file-existence status and the first note’s text.
      */
     #[Override]
     public function getAttachments(Bill $bill): Collection
@@ -262,9 +262,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Get bills.
+     * List the repository user’s subscriptions regardless of activity.
      *
-     * @return Collection The bills.
+     * @return Collection<int, Bill> The user’s active and inactive bill records.
      */
     #[Override]
     public function getBills(): Collection
@@ -278,11 +278,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Get bills for accounts.
+     * Find bills paid by postings from the supplied accounts.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection<int, Account> $accounts Accounts whose IDs are compared with the accounts on negative postings.
      *
-     * @return Collection The bills for accounts.
+     * @return Collection<int, Bill> Distinct user bills with a linked non-deleted journal and a negative posting to one of the accounts.
      */
     #[Override]
     public function getBillsForAccounts(Collection $accounts): Collection
@@ -324,9 +324,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Get all bills with these ID's.
      *
-     * @param array $billIds Bill ids.
+     * @param list<int> $billIds Database IDs of bills to include; an empty list matches none.
      *
-     * @return Collection The Collection by ids.
+     * @return Collection<int, Bill> Bills whose IDs match and which are owned by the repository user.
      */
     #[Override]
     public function getByIds(array $billIds): Collection
@@ -337,9 +337,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Get text or return empty string.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Bill whose notes are queried.
      *
-     * @return string The note text.
+     * @return string Note text, or the empty string when no note exists.
      */
     #[Override]
     public function getNoteText(Bill $bill): string
@@ -351,11 +351,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Get overall average.
+     * Aggregate all linked bill payments by transaction currency.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Bill whose linked journals and negative postings are used.
      *
-     * @return array The overall average.
+     * @return array Currency-ID keyed rows with currency metadata, payment counts, signed sums and averages in transaction and primary currency.
      */
     #[Override]
     public function getOverallAverage(Bill $bill): array
@@ -407,11 +407,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Get paginator.
+     * Paginate the repository user’s bills, active first and then by name.
      *
-     * @param int $size Size.
+     * @param int $size Number of bill records per page.
      *
-     * @return LengthAwarePaginator The paginator.
+     * @return LengthAwarePaginator Paginator for the current page of user bills, with a total count and page metadata.
      */
     #[Override]
     public function getPaginator(int $size): LengthAwarePaginator
@@ -422,11 +422,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * The "paid dates" list is a list of dates of transaction journals that are linked to this bill.
      *
-     * @param Bill $bill Bill.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Bill $bill Bill whose associated payment journals are searched.
+     * @param Carbon $start Inclusive lower journal timestamp.
+     * @param Carbon $end Inclusive upper journal timestamp.
      *
-     * @return Collection The paid dates in range.
+     * @return Collection<int, TransactionJournal> Projected journal rows for positive postings, with dates, group IDs, amounts and main/foreign currency information.
      */
     #[Override]
     public function getPaidDatesInRange(Bill $bill, Carbon $start, Carbon $end): Collection
@@ -462,11 +462,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Between start and end, tells you on which date(s) the bill is expected to hit.
      *
-     * @param Bill $bill Bill.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Bill $bill Bill supplying the recurrence anchor, frequency and skip interval.
+     * @param Carbon $start Earliest scheduled timestamp to include.
+     * @param Carbon $end Latest scheduled timestamp to include.
      *
-     * @return Collection The pay dates in range.
+     * @return Collection<int, Carbon> Scheduled payment dates in order; empty if no occurrence falls in the range.
      */
     #[Override]
     public function getPayDatesInRange(Bill $bill, Carbon $start, Carbon $end): Collection
@@ -499,9 +499,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Return all rules for one bill
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Bill providing the action value to match.
      *
-     * @return Collection The rules for bill.
+     * @return Collection<int, Rule> User rules with an action matching the bill name.
      */
     #[Override]
     public function getRulesForBill(Bill $bill): Collection
@@ -520,9 +520,9 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
      *
      * 5 => [['id' => 1, 'title' => 'Some rule'],['id' => 2, 'title' => 'Some other rule']]
      *
-     * @param Collection $collection Collection.
+     * @param Collection<int, Bill> $collection Bills whose names identify the link actions.
      *
-     * @return array The rules for bills.
+     * @return array Bill-ID keyed arrays of matching rule IDs, titles and active flags, with empty arrays for bills without links.
      */
     #[Override]
     public function getRulesForBills(Collection $collection): array
@@ -548,12 +548,12 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Get year average.
+     * Aggregate a bill’s linked payments for a single calendar year.
      *
-     * @param Bill $bill Bill.
-     * @param Carbon $date Date.
+     * @param Bill $bill Bill whose linked payment journals are used.
+     * @param Carbon $date Date whose calendar year determines the January-through-December range.
      *
-     * @return array The year average.
+     * @return array Currency-ID keyed rows with counts, currency metadata, and signed sums and averages in transaction and primary currency.
      */
     #[Override]
     public function getYearAverage(Bill $bill, Carbon $date): array
@@ -615,10 +615,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Link a set of journals to a bill.
      *
-     * @param Bill $bill Bill.
-     * @param array $transactions Transactions.
+     * @param Bill $bill Bill to link to the journals.
+     * @param list<array{transaction_journal_id: int|string, ...}> $transactions Transaction rows carrying the IDs of existing journals owned by the bill’s user.
      *
-     * @return void Nothing is returned.
+     * @return void No value; writes the bill ID onto each referenced journal.
      */
     #[Override]
     public function linkCollectionToBill(Bill $bill, array $transactions): void
@@ -636,10 +636,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
      * Given a bill and a date, this method will tell you at which moment this bill expects its next
      * transaction. Whether or not it is there already, is not relevant.
      *
-     * @param Bill $bill Bill.
-     * @param Carbon $date Date.
+     * @param Bill $bill Bill supplying the schedule anchor, recurrence frequency and skipped intervals.
+     * @param Carbon $date Earliest timestamp to accept in the recurrence.
      *
-     * @return Carbon The resulting Carbon.
+     * @return Carbon The matching scheduled date, even if the bill was already paid in that period.
      */
     #[Override]
     public function nextDateMatch(Bill $bill, Carbon $date): Carbon
@@ -665,10 +665,10 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     /**
      * Given the date in $date, this method will return a moment in the future where the bill is expected to be paid.
      *
-     * @param Bill $bill Bill.
-     * @param Carbon $date Date.
+     * @param Bill $bill Bill supplying the recurrence schedule and linked payment journals.
+     * @param Carbon $date Reference timestamp from which to look for an expected payment.
      *
-     * @return Carbon The resulting Carbon.
+     * @return Carbon Start of the matched period, or the end of that period if any payment journal is already linked inside it.
      */
     #[Override]
     public function nextExpectedMatch(Bill $bill, Carbon $date): Carbon
@@ -712,11 +712,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Remove object group.
+     * Detach the bill from all object groups.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Bill whose grouping links should be removed.
      *
-     * @return Bill The resulting Bill.
+     * @return Bill Same bill model after its group relationship has been cleared.
      */
     #[Override]
     public function removeObjectGroup(Bill $bill): Bill
@@ -727,12 +727,12 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Search bill.
+     * Find bills whose names contain the search text, regardless of activity.
      *
-     * @param string $query Query.
-     * @param int $limit Limit.
+     * @param string $query Text placed between SQL LIKE wildcards to match within the name.
+     * @param int $limit Maximum number of bills to fetch.
      *
-     * @return Collection The bill.
+     * @return Collection<int, Bill> Matching user bills sorted by name, including inactive bills.
      */
     #[Override]
     public function searchBill(string $query, int $limit): Collection
@@ -748,12 +748,12 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Set object group.
+     * Assign the bill to the named object group.
      *
-     * @param Bill $bill Bill.
-     * @param string $objectGroupTitle Object group title.
+     * @param Bill $bill Bill to associate with an object group.
+     * @param string $objectGroupTitle Title of the group to find or create.
      *
-     * @return Bill The resulting Bill.
+     * @return Bill Same bill model, whose group links are replaced if a group was resolved.
      */
     #[Override]
     public function setObjectGroup(Bill $bill, string $objectGroupTitle): Bill
@@ -767,12 +767,12 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Set order.
+     * Persist the bill’s display position without firing model events.
      *
-     * @param Bill $bill Bill.
-     * @param int $order Order.
+     * @param Bill $bill Bill whose position is being adjusted.
+     * @param int $order Integer display position to save.
      *
-     * @return void Nothing is returned.
+     * @return void No value; quietly saves the supplied order.
      */
     #[Override]
     public function setOrder(Bill $bill, int $order): void
@@ -782,11 +782,13 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
+     * Create a bill for the repository user through the bill factory.
+     *
      * @throws FireflyException
      *
-     * @param array $data Data.
+     * @param array<string, mixed> $data Bill attributes such as name, minimum and maximum payment, first due date, recurrence frequency, currency, and optional lifecycle dates, notes and object group.
      *
-     * @return Bill The resulting Bill.
+     * @return Bill Bill model returned by the factory.
      */
     #[Override]
     public function store(array $data): Bill
@@ -799,12 +801,12 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Sum paid in range.
+     * Sum journal amounts for active bills paid inside the date range.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Carbon $start Inclusive lower bound for linked journal timestamps.
+     * @param Carbon $end Inclusive upper bound for linked journal timestamps.
      *
-     * @return array The resulting array.
+     * @return array List of nonzero payment totals with currency ID, code, name, symbol and decimal places.
      */
     #[Override]
     public function sumPaidInRange(Carbon $start, Carbon $end): array
@@ -864,12 +866,12 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Sum unpaid in range.
+     * Estimate outstanding payments from scheduled dates not covered by linked journals.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Carbon $start Start of the expected-payment range.
+     * @param Carbon $end End of the expected-payment range.
      *
-     * @return array The resulting array.
+     * @return array Currency-ID keyed estimates with currency metadata, based on missing payments and the midpoint of each bill’s configured amount range.
      */
     #[Override]
     public function sumUnpaidInRange(Carbon $start, Carbon $end): array
@@ -913,11 +915,11 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
-     * Unlink all.
+     * Clear the bill association on journals owned by the repository user.
      *
-     * @param Bill $bill Bill.
+     * @param Bill $bill Bill whose ID identifies the journal links to clear.
      *
-     * @return void Nothing is returned.
+     * @return void No value; sets bill_id to null on the matching journals.
      */
     #[Override]
     public function unlinkAll(Bill $bill): void
@@ -926,12 +928,14 @@ final class BillRepository implements BillRepositoryInterface, UserGroupInterfac
     }
 
     /**
+     * Apply changes to an existing bill through the bill update service.
+     *
      * @throws FireflyException
      *
-     * @param Bill $bill Bill.
-     * @param array $data Data.
+     * @param Bill $bill Bill to update.
+     * @param array<string, mixed> $data Changes keyed by bill field, such as name, payment bounds, currency, schedule, activity, notes and group.
      *
-     * @return Bill The resulting Bill.
+     * @return Bill Bill model after the requested changes are applied.
      */
     #[Override]
     public function update(Bill $bill, array $data): Bill

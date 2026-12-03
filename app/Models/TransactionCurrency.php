@@ -48,13 +48,15 @@ final class TransactionCurrency extends Model
     protected $fillable            = ['name', 'code', 'symbol', 'decimal_places', 'enabled'];
 
     /**
+     * Resolve the currency by record ID and refresh its enabled and primary flags for the current user.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a currency ID as a string, or an already-bound currency model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved currency; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -77,9 +79,9 @@ final class TransactionCurrency extends Model
     }
 
     /**
-     * Budget limits.
+     * Define the link to budget limits associated with this currency.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying budget limits associated with this currency.
      */
     public function budgetLimits(): HasMany
     {
@@ -87,9 +89,9 @@ final class TransactionCurrency extends Model
     }
 
     /**
-     * Decimal places.
+     * Read the number of fractional digits configured for the currency.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the display precision for this currency as an integer.
      */
     public function decimalPlaces(): Attribute
     {
@@ -97,11 +99,11 @@ final class TransactionCurrency extends Model
     }
 
     /**
-     * Refresh for user.
+     * Refresh the currency’s in-memory enabled and primary flags for a financial administration.
      *
-     * @param User $user User.
+     * @param User $user User whose administration determines which currencies are enabled and which is primary.
      *
-     * @return void Nothing is returned.
+     * @return void No value; sets the userGroupEnabled and userGroupNative flags on this instance.
      */
     public function refreshForUser(User $user): void
     {
@@ -117,9 +119,9 @@ final class TransactionCurrency extends Model
     }
 
     /**
-     * Transaction journals.
+     * Define the link to transaction journals associated with this currency.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying transaction journals associated with this currency.
      */
     public function transactionJournals(): HasMany
     {
@@ -127,9 +129,9 @@ final class TransactionCurrency extends Model
     }
 
     /**
-     * Transactions.
+     * Define the link to individual transaction postings associated with this currency.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying individual transaction postings associated with this currency.
      */
     public function transactions(): HasMany
     {
@@ -139,7 +141,7 @@ final class TransactionCurrency extends Model
     /**
      * Link to user groups
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying administrations using this currency, with their group_default flag and pivot timestamps.
      */
     public function userGroups(): BelongsToMany
     {
@@ -149,7 +151,7 @@ final class TransactionCurrency extends Model
     /**
      * Link to users
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying users associated with this currency, with their user_default flag and pivot timestamps.
      */
     public function users(): BelongsToMany
     {

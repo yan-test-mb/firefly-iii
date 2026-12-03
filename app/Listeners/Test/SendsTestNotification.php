@@ -38,11 +38,11 @@ use Illuminate\Support\Facades\Log;
 final class SendsTestNotification
 {
     /**
-     * Handle.
+     * Send a test email, Slack message or Pushover alert to a user or instance owner.
      *
-     * @param OwnerTestsNotificationChannel|UserTestsNotificationChannel $event Event.
+     * @param OwnerTestsNotificationChannel|UserTestsNotificationChannel $event Test request containing the recipient and selected channel; the event type selects owner or user settings.
      *
-     * @return void Nothing is returned.
+     * @return void No value; unsupported recipient/channel combinations are logged and skipped.
      */
     public function handle(OwnerTestsNotificationChannel|UserTestsNotificationChannel $event): void
     {

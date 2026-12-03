@@ -35,7 +35,7 @@ final class AuthServiceProvider extends ServiceProvider
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @return void Nothing is returned.
+     * @return void No value; this provider does not override Passport token lifetimes or perform other boot-time setup.
      */
     public function boot(): void
     {

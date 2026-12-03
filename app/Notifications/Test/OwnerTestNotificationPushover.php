@@ -41,11 +41,13 @@ final class OwnerTestNotificationPushover extends Notification
     use Queueable;
 
     /**
+     * Leave a Pushover delivery test out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -53,11 +55,13 @@ final class OwnerTestNotificationPushover extends Notification
     }
 
     /**
+     * Format a Pushover delivery test for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
      *
-     * @return PushoverMessage The resulting PushoverMessage.
+     * @return PushoverMessage Pushover alert containing the test title and a body naming Pushover.
      */
     public function toPushover(OwnerNotifiable $notifiable): PushoverMessage
     {
@@ -69,11 +73,13 @@ final class OwnerTestNotificationPushover extends Notification
     }
 
     /**
+     * Select the delivery channels for a Pushover delivery test.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice for whom channels are selected; this method does not inspect recipient fields.
      *
-     * @return array The resulting array.
+     * @return list<class-string<PushoverChannel>> The Pushover channel class only.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

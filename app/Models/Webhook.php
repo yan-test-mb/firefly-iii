@@ -49,9 +49,9 @@ final class Webhook extends Model
     use SoftDeletes;
 
     /**
-     * Get deliveries.
+     * List the webhook deliveries enumerated by the application.
      *
-     * @return array The deliveries.
+     * @return array<int, string> Webhook deliveries enum case names indexed by their integer values.
      */
     public static function getDeliveries(): array
     {
@@ -68,9 +68,9 @@ final class Webhook extends Model
     protected $fillable = ['active', 'trigger', 'response', 'delivery', 'user_id', 'user_group_id', 'url', 'title', 'secret'];
 
     /**
-     * Get deliveries for validation.
+     * Build a lookup for accepting either enum names or IDs as webhook deliveries.
      *
-     * @return array The deliveries for validation.
+     * @return array<int|string, int> Maps each webhook deliveries enum name and integer value to its integer value.
      */
     public static function getDeliveriesForValidation(): array
     {
@@ -85,9 +85,9 @@ final class Webhook extends Model
     }
 
     /**
-     * Get responses.
+     * List the webhook responses enumerated by the application.
      *
-     * @return array The responses.
+     * @return array<int, string> Webhook responses enum case names indexed by their integer values.
      */
     public static function getResponses(): array
     {
@@ -101,9 +101,9 @@ final class Webhook extends Model
     }
 
     /**
-     * Get responses for validation.
+     * Build a lookup for accepting either enum names or IDs as webhook responses.
      *
-     * @return array The responses for validation.
+     * @return array<int|string, int> Maps each webhook responses enum name and integer value to its integer value.
      */
     public static function getResponsesForValidation(): array
     {
@@ -118,9 +118,9 @@ final class Webhook extends Model
     }
 
     /**
-     * Get triggers.
+     * List the webhook triggers enumerated by the application.
      *
-     * @return array The triggers.
+     * @return array<int, string> Webhook triggers enum case names indexed by their integer values.
      */
     public static function getTriggers(): array
     {
@@ -134,9 +134,9 @@ final class Webhook extends Model
     }
 
     /**
-     * Get triggers for validation.
+     * Build a lookup for accepting either enum names or IDs as webhook triggers.
      *
-     * @return array The triggers for validation.
+     * @return array<int|string, int> Maps each webhook triggers enum name and integer value to its integer value.
      */
     public static function getTriggersForValidation(): array
     {
@@ -151,13 +151,15 @@ final class Webhook extends Model
     }
 
     /**
+     * Resolve the webhook from the authenticated user’s webhooks.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route ID as a string or a webhook model whose ID is rechecked for access.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved webhook; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -181,9 +183,9 @@ final class Webhook extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who owns this webhook.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who owns this webhook.
      */
     public function user(): BelongsTo
     {
@@ -191,9 +193,9 @@ final class Webhook extends Model
     }
 
     /**
-     * Webhook deliveries.
+     * Define the link to configured webhook delivery options associated with this webhook.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying configured webhook delivery options associated with this webhook.
      */
     public function webhookDeliveries(): BelongsToMany
     {
@@ -201,9 +203,9 @@ final class Webhook extends Model
     }
 
     /**
-     * Webhook messages.
+     * Define the link to webhook messages associated with this webhook.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying webhook messages associated with this webhook.
      */
     public function webhookMessages(): HasMany
     {
@@ -211,9 +213,9 @@ final class Webhook extends Model
     }
 
     /**
-     * Webhook responses.
+     * Define the link to configured webhook payload options associated with this webhook.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying configured webhook payload options associated with this webhook.
      */
     public function webhookResponses(): BelongsToMany
     {
@@ -221,9 +223,9 @@ final class Webhook extends Model
     }
 
     /**
-     * Webhook triggers.
+     * Define the link to configured webhook event triggers associated with this webhook.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying configured webhook event triggers associated with this webhook.
      */
     public function webhookTriggers(): BelongsToMany
     {

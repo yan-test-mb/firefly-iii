@@ -54,13 +54,15 @@ final class TransactionGroup extends Model
     protected $fillable = ['user_id', 'user_group_id', 'title'];
 
     /**
+     * Resolve the transaction group from the current user’s transaction groups.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a transaction group ID as a string, or an already-bound transaction group model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved transaction group; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -96,9 +98,9 @@ final class TransactionGroup extends Model
     }
 
     /**
-     * Transaction journals.
+     * Define the link to transaction journals associated with this transaction group.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying transaction journals associated with this transaction group.
      */
     public function transactionJournals(): HasMany
     {
@@ -106,9 +108,9 @@ final class TransactionGroup extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who owns this transaction group.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who owns this transaction group.
      */
     public function user(): BelongsTo
     {
@@ -116,9 +118,9 @@ final class TransactionGroup extends Model
     }
 
     /**
-     * User group.
+     * Define the link to the financial administration to which this transaction group belongs.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the financial administration to which this transaction group belongs.
      */
     public function userGroup(): BelongsTo
     {

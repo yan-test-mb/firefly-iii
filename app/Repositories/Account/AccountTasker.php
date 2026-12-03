@@ -45,13 +45,15 @@ final class AccountTasker implements AccountTaskerInterface, UserGroupInterface
     use UserGroupTrait;
 
     /**
+     * Compare account balances immediately before the period and at the end of its final day.
+     *
      * @throws FireflyException
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Collection<int, Account> $accounts Accounts to include in the balance report.
+     * @param Carbon $start First report day; the opening snapshot is taken at the end of the previous day.
+     * @param Carbon $end Final report day; the method adjusts this Carbon instance to the end of that day.
      *
-     * @return array The account report.
+     * @return array Report with accounts keyed by account ID, and sums keyed by currency ID containing opening balance, closing balance and difference.
      */
     #[Override]
     public function getAccountReport(Collection $accounts, Carbon $start, Carbon $end): array
@@ -122,13 +124,15 @@ final class AccountTasker implements AccountTaskerInterface, UserGroupInterface
     }
 
     /**
+     * Report withdrawals and outgoing transfers from the selected accounts to accounts outside the selection.
+     *
      * @throws FireflyException
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection $accounts Accounts.
+     * @param Carbon $start Lower bound of the reporting range.
+     * @param Carbon $end Upper bound of the reporting range.
+     * @param Collection<int, Account> $accounts Source accounts to include and to exclude as destinations.
      *
-     * @return array The expense report.
+     * @return array Spending report with destination-account rows sorted by amount and aggregate totals by currency.
      */
     #[Override]
     public function getExpenseReport(Carbon $start, Carbon $end, Collection $accounts): array
@@ -160,13 +164,15 @@ final class AccountTasker implements AccountTaskerInterface, UserGroupInterface
     }
 
     /**
+     * Report deposits and incoming transfers into the selected accounts from accounts outside the selection.
+     *
      * @throws FireflyException
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection $accounts Accounts.
+     * @param Carbon $start Lower bound of the reporting range.
+     * @param Carbon $end Upper bound of the reporting range.
+     * @param Collection<int, Account> $accounts Destination accounts to include and to exclude as sources.
      *
-     * @return array The income report.
+     * @return array Income report with source-account rows and aggregate totals by currency.
      */
     #[Override]
     public function getIncomeReport(Carbon $start, Carbon $end, Collection $accounts): array

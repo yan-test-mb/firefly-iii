@@ -40,13 +40,15 @@ final class LinkType extends Model
     protected $fillable = ['name', 'inward', 'outward', 'editable'];
 
     /**
+     * Resolve the journal link type by record ID after checking authentication.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a journal link type ID as a string, or an already-bound journal link type model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved journal link type; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -67,9 +69,9 @@ final class LinkType extends Model
     }
 
     /**
-     * Transaction journal links.
+     * Define the link to journal links associated with this journal link type.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying journal links associated with this journal link type.
      */
     public function transactionJournalLinks(): HasMany
     {

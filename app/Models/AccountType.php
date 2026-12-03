@@ -33,9 +33,9 @@ final class AccountType extends Model
     use ReturnsIntegerIdTrait;
 
     /**
-     * Accounts.
+     * Define the link to accounts classified under this account type.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying accounts classified under this account type.
      */
     public function accounts(): HasMany
     {

@@ -34,11 +34,11 @@ use Illuminate\Support\Facades\Log;
 final class StoresNewIpAddress implements ShouldQueue
 {
     /**
-     * Handle.
+     * Maintain a non-demo user's login IP history and flag previously unseen addresses when alerts are enabled.
      *
-     * @param UserSuccessfullyLoggedIn $event Event.
+     * @param UserSuccessfullyLoggedIn $event Successful-login event identifying the user; the address comes from the current HTTP request.
      *
-     * @return void Nothing is returned.
+     * @return void No value; saves the updated history and may dispatch a new-IP event.
      */
     public function handle(UserSuccessfullyLoggedIn $event): void
     {

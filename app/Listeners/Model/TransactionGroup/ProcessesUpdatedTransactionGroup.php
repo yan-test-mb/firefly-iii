@@ -38,11 +38,11 @@ final class ProcessesUpdatedTransactionGroup
     use SupportsGroupProcessingTrait;
 
     /**
-     * Handle.
+     * Process account unification, rules, webhooks and balance changes after updating a transaction group.
      *
-     * @param UpdatedSingleTransactionGroup $event Event.
+     * @param UpdatedSingleTransactionGroup $event Updated transaction context with affected objects and flags governing which operations to run.
      *
-     * @return void Nothing is returned.
+     * @return void No value; invalidates period statistics and recalculates affected balances when needed.
      */
     public function handle(UpdatedSingleTransactionGroup $event): void
     {

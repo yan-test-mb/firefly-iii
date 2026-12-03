@@ -44,9 +44,9 @@ final class Configuration extends Model
     protected $table = 'configuration';
 
     /**
-     * Data.
+     * Convert configuration values between PHP and JSON storage.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the JSON-decoded configuration value on read and its encoded form on write.
      */
     public function data(): Attribute
     {

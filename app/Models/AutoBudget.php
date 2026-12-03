@@ -43,9 +43,9 @@ final class AutoBudget extends Model
     use SoftDeletes;
 
     /**
-     * Amount.
+     * Read the automatic budget allocation without floating-point conversion.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the amount automatically allocated per period as a decimal string.
      */
     public function amount(): Attribute
     {
@@ -56,9 +56,9 @@ final class AutoBudget extends Model
     protected $fillable = ['budget_id', 'amount', 'period', 'native_amount'];
 
     /**
-     * Budget.
+     * Define the link to the budget referenced by this automatic budget rule.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the budget referenced by this automatic budget rule.
      */
     public function budget(): BelongsTo
     {
@@ -66,9 +66,9 @@ final class AutoBudget extends Model
     }
 
     /**
-     * Budget ID.
+     * Normalize the identifier of the budget on this automatic budget rule.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the budget as an integer.
      */
     public function budgetId(): Attribute
     {
@@ -76,9 +76,9 @@ final class AutoBudget extends Model
     }
 
     /**
-     * Transaction currency.
+     * Define the link to the currency in which this automatic budget rule records amounts.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the currency in which this automatic budget rule records amounts.
      */
     public function transactionCurrency(): BelongsTo
     {
@@ -86,9 +86,9 @@ final class AutoBudget extends Model
     }
 
     /**
-     * Transaction currency ID.
+     * Normalize the identifier of the main transaction currency on this automatic budget rule.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the main transaction currency as an integer.
      */
     public function transactionCurrencyId(): Attribute
     {

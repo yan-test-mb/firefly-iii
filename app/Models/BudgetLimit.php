@@ -53,13 +53,15 @@ final class BudgetLimit extends Model
     protected $fillable = ['budget_id', 'start_date', 'end_date', 'start_date_tz', 'end_date_tz', 'amount', 'transaction_currency_id', 'native_amount'];
 
     /**
+     * Resolve the budget limit from budgets owned by the current user.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a budget limit ID as a string, or an already-bound budget limit model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved budget limit; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -86,7 +88,7 @@ final class BudgetLimit extends Model
     /**
      * Get the amount
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the budget cap for the period as a decimal string.
      */
     public function amount(): Attribute
     {
@@ -94,9 +96,9 @@ final class BudgetLimit extends Model
     }
 
     /**
-     * Budget.
+     * Define the link to the budget referenced by this budget limit.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the budget referenced by this budget limit.
      */
     public function budget(): BelongsTo
     {
@@ -104,9 +106,9 @@ final class BudgetLimit extends Model
     }
 
     /**
-     * Budget ID.
+     * Normalize the identifier of the budget on this budget limit.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the budget as an integer.
      */
     public function budgetId(): Attribute
     {
@@ -116,7 +118,7 @@ final class BudgetLimit extends Model
     /**
      * Get all the notes.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this budget limit.
      */
     public function notes(): MorphMany
     {
@@ -124,9 +126,9 @@ final class BudgetLimit extends Model
     }
 
     /**
-     * Transaction currency.
+     * Define the link to the currency in which this budget limit records amounts.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the currency in which this budget limit records amounts.
      */
     public function transactionCurrency(): BelongsTo
     {
@@ -134,9 +136,9 @@ final class BudgetLimit extends Model
     }
 
     /**
-     * Transaction currency ID.
+     * Normalize the identifier of the main transaction currency on this budget limit.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the main transaction currency as an integer.
      */
     public function transactionCurrencyId(): Attribute
     {

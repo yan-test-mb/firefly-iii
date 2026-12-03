@@ -53,13 +53,15 @@ final class Category extends Model
     protected $hidden   = ['encrypted'];
 
     /**
+     * Resolve the category from the current user’s categories.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a category ID as a string, or an already-bound category model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved category; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -85,9 +87,9 @@ final class Category extends Model
     }
 
     /**
-     * Attachments.
+     * Define the link to attachments associated with this category.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this category.
      */
     public function attachments(): MorphMany
     {
@@ -97,7 +99,7 @@ final class Category extends Model
     /**
      * Get all the category's notes.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this category.
      */
     public function notes(): MorphMany
     {
@@ -105,9 +107,9 @@ final class Category extends Model
     }
 
     /**
-     * Object groups.
+     * Define the link to object groups associated with this category.
      *
-     * @return MorphToMany The resulting MorphToMany.
+     * @return MorphToMany Polymorphic many-to-many relationship for querying object groups associated with this category.
      */
     public function objectGroups(): MorphToMany
     {
@@ -115,9 +117,9 @@ final class Category extends Model
     }
 
     /**
-     * Primary period statistics.
+     * Define the link to cached date-range statistics associated with this category.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying cached date-range statistics associated with this category.
      */
     public function primaryPeriodStatistics(): MorphMany
     {
@@ -125,9 +127,9 @@ final class Category extends Model
     }
 
     /**
-     * Transaction journals.
+     * Define the link to transaction journals associated with this category.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying transaction journals associated with this category.
      */
     public function transactionJournals(): BelongsToMany
     {
@@ -135,9 +137,9 @@ final class Category extends Model
     }
 
     /**
-     * Transactions.
+     * Define the link to individual transaction postings associated with this category.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying individual transaction postings associated with this category.
      */
     public function transactions(): BelongsToMany
     {
@@ -145,9 +147,9 @@ final class Category extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who owns this category.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who owns this category.
      */
     public function user(): BelongsTo
     {

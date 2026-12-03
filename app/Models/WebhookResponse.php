@@ -37,7 +37,7 @@ final class WebhookResponse extends Model
      *
      * @SuppressWarnings("PHPMD.ShortMethodName")
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the integer enum key for this webhook response option.
      */
     public function key(): Attribute
     {

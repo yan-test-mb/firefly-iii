@@ -33,11 +33,11 @@ use Illuminate\Support\Facades\Log;
 final class NotifiesUserAboutNoCodesLeft implements ShouldQueue
 {
     /**
-     * Handle.
+     * Alert a user that all their multi-factor backup codes have been used.
      *
-     * @param UserHasNoMFABackupCodesLeft $event Event.
+     * @param UserHasNoMFABackupCodesLeft $event Backup-code exhaustion event identifying the notification recipient.
      *
-     * @return void Nothing is returned.
+     * @return void No value; sends the exhaustion notice to that user.
      */
     public function handle(UserHasNoMFABackupCodesLeft $event): void
     {

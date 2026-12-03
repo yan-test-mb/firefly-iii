@@ -39,11 +39,11 @@ use Illuminate\Support\Facades\Log;
 final class ProcessesExchangeRates
 {
     /**
-     * Handle.
+     * Invalidate caches and process both currencies after a rate changes.
      *
-     * @param CreatedCurrencyExchangeRate|DestroyedCurrencyExchangeRate|UpdatedCurrencyExchangeRate $event Event.
+     * @param CreatedCurrencyExchangeRate|DestroyedCurrencyExchangeRate|UpdatedCurrencyExchangeRate $event Saved exchange rate or deletion context containing the currency pair, user group and effective date.
      *
-     * @return void Nothing is returned.
+     * @return void No value; applies the updates for both sides of the currency pair.
      */
     public function handle(CreatedCurrencyExchangeRate|DestroyedCurrencyExchangeRate|UpdatedCurrencyExchangeRate $event): void
     {

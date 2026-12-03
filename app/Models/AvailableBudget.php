@@ -65,13 +65,15 @@ final class AvailableBudget extends Model
     ];
 
     /**
+     * Resolve the available-budget period from the current user’s available-budget records.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a available-budget period ID as a string, or an already-bound available-budget period model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved available-budget period; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -97,9 +99,9 @@ final class AvailableBudget extends Model
     }
 
     /**
-     * Amount.
+     * Read the amount available for budgeting in the period’s currency.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the funds available to budget for this period as a decimal string.
      */
     public function amount(): Attribute
     {
@@ -107,9 +109,9 @@ final class AvailableBudget extends Model
     }
 
     /**
-     * End date.
+     * Convert the period’s closing date between Carbon and database storage.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the last day of the available-budget period as Carbon, persisted in YYYY-MM-DD format.
      */
     public function endDate(): Attribute
     {
@@ -120,9 +122,9 @@ final class AvailableBudget extends Model
     }
 
     /**
-     * Start date.
+     * Convert the period’s opening date between Carbon and database storage.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the first day of the available-budget period as Carbon, persisted in YYYY-MM-DD format.
      */
     public function startDate(): Attribute
     {
@@ -133,9 +135,9 @@ final class AvailableBudget extends Model
     }
 
     /**
-     * Transaction currency.
+     * Define the link to the currency in which this available-budget period records amounts.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the currency in which this available-budget period records amounts.
      */
     public function transactionCurrency(): BelongsTo
     {
@@ -143,9 +145,9 @@ final class AvailableBudget extends Model
     }
 
     /**
-     * Transaction currency ID.
+     * Normalize the identifier of the main transaction currency on this available-budget period.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the main transaction currency as an integer.
      */
     public function transactionCurrencyId(): Attribute
     {
@@ -153,9 +155,9 @@ final class AvailableBudget extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who owns this available-budget period.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who owns this available-budget period.
      */
     public function user(): BelongsTo
     {

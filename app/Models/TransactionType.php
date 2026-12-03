@@ -38,13 +38,15 @@ final class TransactionType extends Model
     use SoftDeletes;
 
     /**
+     * Resolve the transaction type by record ID after checking authentication.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a transaction type ID as a string, or an already-bound transaction type model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved transaction type; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -66,9 +68,9 @@ final class TransactionType extends Model
     protected $fillable = ['type'];
 
     /**
-     * Is deposit.
+     * Identify whether the transaction type represents a deposit.
      *
-     * @return bool True if "is deposit" applies, false otherwise.
+     * @return bool True for a deposit; false for any other transaction type. Compares the stored type name with the deposit enum value.
      */
     public function isDeposit(): bool
     {
@@ -76,9 +78,9 @@ final class TransactionType extends Model
     }
 
     /**
-     * Is opening balance.
+     * Identify whether the transaction type represents a opening balance.
      *
-     * @return bool True if "is opening balance" applies, false otherwise.
+     * @return bool True for a opening balance; false for any other transaction type. Compares the stored type name with the opening balance enum value.
      */
     public function isOpeningBalance(): bool
     {
@@ -86,9 +88,9 @@ final class TransactionType extends Model
     }
 
     /**
-     * Is transfer.
+     * Identify whether the transaction type represents a transfer.
      *
-     * @return bool True if "is transfer" applies, false otherwise.
+     * @return bool True for a transfer; false for any other transaction type. Compares the stored type name with the transfer enum value.
      */
     public function isTransfer(): bool
     {
@@ -96,9 +98,9 @@ final class TransactionType extends Model
     }
 
     /**
-     * Is withdrawal.
+     * Identify whether the transaction type represents a withdrawal.
      *
-     * @return bool True if "is withdrawal" applies, false otherwise.
+     * @return bool True for a withdrawal; false for any other transaction type. Compares the stored type name with the withdrawal enum value.
      */
     public function isWithdrawal(): bool
     {
@@ -106,9 +108,9 @@ final class TransactionType extends Model
     }
 
     /**
-     * Transaction journals.
+     * Define the link to transaction journals associated with this transaction type.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying transaction journals associated with this transaction type.
      */
     public function transactionJournals(): HasMany
     {

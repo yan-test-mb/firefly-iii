@@ -36,12 +36,12 @@ use Illuminate\Support\Facades\Notification as NotificationFacade;
 final class NotificationSender
 {
     /**
-     * Send.
+     * Deliver a Laravel notification in the recipient's language and log delivery errors.
      *
-     * @param OwnerNotifiable|User $user User.
-     * @param Notification $notification Notification.
+     * @param OwnerNotifiable|User $user User receiving the message, or the instance-owner recipient; users use their language preference and the owner uses the default locale.
+     * @param Notification $notification Notification payload whose channel methods determine how it is delivered.
      *
-     * @return void Nothing is returned.
+     * @return void No value; uses the notification facade and logs caught delivery errors.
      */
     public static function send(OwnerNotifiable|User $user, Notification $notification): void
     {

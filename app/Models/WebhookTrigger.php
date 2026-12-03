@@ -37,7 +37,7 @@ final class WebhookTrigger extends Model
      *
      * @SuppressWarnings("PHPMD.ShortMethodName")
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the integer enum key for this webhook trigger option.
      */
     public function key(): Attribute
     {

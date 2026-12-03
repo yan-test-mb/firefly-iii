@@ -33,11 +33,11 @@ use Illuminate\Support\Facades\Log;
 final class StoresAuditLogEntry implements ShouldQueue
 {
     /**
-     * Handle.
+     * Persist a transaction change in the audit log when its before and after values differ.
      *
-     * @param TransactionGroupRequestsAuditLogEntry $event Event.
+     * @param TransactionGroupRequestsAuditLogEntry $event Auditable object, actor, changed field and its previous and replacement values.
      *
-     * @return void Nothing is returned.
+     * @return void No value; skips empty or unchanged values and stores equivalent Carbon fields as ISO 8601 strings when recording a change.
      */
     public function handle(TransactionGroupRequestsAuditLogEntry $event): void
     {

@@ -37,9 +37,9 @@ final class RuleTrigger extends Model
     protected $fillable = ['rule_id', 'trigger_type', 'trigger_value', 'order', 'active', 'stop_processing'];
 
     /**
-     * Order.
+     * Normalize the rule trigger’s position in execution order.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the integer execution order.
      */
     public function order(): Attribute
     {
@@ -47,9 +47,9 @@ final class RuleTrigger extends Model
     }
 
     /**
-     * Rule.
+     * Define the link to the rule referenced by this rule trigger.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the rule referenced by this rule trigger.
      */
     public function rule(): BelongsTo
     {
@@ -57,9 +57,9 @@ final class RuleTrigger extends Model
     }
 
     /**
-     * Rule ID.
+     * Normalize the identifier of the rule that this component belongs to on this rule trigger.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the rule that this component belongs to as an integer.
      */
     public function ruleId(): Attribute
     {

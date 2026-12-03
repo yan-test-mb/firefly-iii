@@ -37,9 +37,9 @@ final class UserRole extends Model
     protected $fillable = ['title'];
 
     /**
-     * Group memberships.
+     * Define the link to member records linking users to an administration role associated with this administration role.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying member records linking users to an administration role associated with this administration role.
      */
     public function groupMemberships(): HasMany
     {

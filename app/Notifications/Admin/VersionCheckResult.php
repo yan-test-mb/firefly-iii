@@ -41,20 +41,22 @@ final class VersionCheckResult extends Notification
     use Queueable;
 
     /**
-     * Create a new VersionCheckResult instance.
+     * Capture the information used to report a Firefly III release check.
      *
-     * @param string $message Message.
+     * @param string $message Version-check text to show to the instance owner.
      */
     public function __construct(
         private string $message
     ) {}
 
     /**
+     * Leave a Firefly III release check out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -62,11 +64,13 @@ final class VersionCheckResult extends Notification
     }
 
     /**
+     * Format a Firefly III release check for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
      *
-     * @return MailMessage The resulting MailMessage.
+     * @return MailMessage Email containing the supplied version-check message.
      */
     public function toMail(OwnerNotifiable $notifiable): MailMessage
     {
@@ -92,11 +96,13 @@ final class VersionCheckResult extends Notification
     //    }
 
     /**
+     * Format a Firefly III release check for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
      *
-     * @return PushoverMessage The resulting PushoverMessage.
+     * @return PushoverMessage Pushover alert containing the supplied version-check message.
      */
     public function toPushover(OwnerNotifiable $notifiable): PushoverMessage
     {
@@ -106,11 +112,13 @@ final class VersionCheckResult extends Notification
     }
 
     /**
+     * Format a Firefly III release check for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
      *
-     * @return SlackMessage The resulting SlackMessage.
+     * @return SlackMessage Slack message containing the version-check message and a link to the release list.
      */
     public function toSlack(OwnerNotifiable $notifiable): SlackMessage
     {
@@ -123,11 +131,13 @@ final class VersionCheckResult extends Notification
     }
 
     /**
+     * Select the delivery channels for a Firefly III release check.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice for whom channels are selected; this method does not inspect recipient fields.
      *
-     * @return array The resulting array.
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

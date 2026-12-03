@@ -45,13 +45,15 @@ final class WebhookMessage extends Model
     use ReturnsIntegerIdTrait;
 
     /**
+     * Resolve the webhook message only when it belongs to the authenticated user’s webhook.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route ID as a string or a webhook message model whose ID is rechecked for access.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved webhook message; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -77,9 +79,11 @@ final class WebhookMessage extends Model
     }
 
     /**
+     * Read the flag used to exclude messages already marked for sending.
+     *
      * Get the amount
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores whether the stored sent flag is truthy.
      */
     public function sent(): Attribute
     {
@@ -87,9 +91,9 @@ final class WebhookMessage extends Model
     }
 
     /**
-     * Webhook.
+     * Define the link to the webhook referenced by this webhook message.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the webhook referenced by this webhook message.
      */
     public function webhook(): BelongsTo
     {
@@ -97,9 +101,9 @@ final class WebhookMessage extends Model
     }
 
     /**
-     * Webhook attempts.
+     * Define the link to recorded delivery attempts associated with this webhook message.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying recorded delivery attempts associated with this webhook message.
      */
     public function webhookAttempts(): HasMany
     {
@@ -107,9 +111,9 @@ final class WebhookMessage extends Model
     }
 
     /**
-     * Webhook ID.
+     * Normalize the identifier of the webhook that generated this message on this webhook message.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the webhook that generated this message as an integer.
      */
     public function webhookId(): Attribute
     {

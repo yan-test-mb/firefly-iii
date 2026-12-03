@@ -50,13 +50,15 @@ final class Budget extends Model
     protected $hidden   = ['encrypted'];
 
     /**
+     * Resolve the budget from the current user’s budgets.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a budget ID as a string, or an already-bound budget model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved budget; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -82,9 +84,9 @@ final class Budget extends Model
     }
 
     /**
-     * Attachments.
+     * Define the link to attachments associated with this budget.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this budget.
      */
     public function attachments(): MorphMany
     {
@@ -92,9 +94,9 @@ final class Budget extends Model
     }
 
     /**
-     * Auto budgets.
+     * Define the link to automatic funding rules associated with this budget.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying automatic funding rules associated with this budget.
      */
     public function autoBudgets(): HasMany
     {
@@ -102,9 +104,9 @@ final class Budget extends Model
     }
 
     /**
-     * Budgetlimits.
+     * Define the link to budget limits associated with this budget.
      *
-     * @return HasMany The resulting HasMany.
+     * @return HasMany One-to-many relationship for querying budget limits associated with this budget.
      */
     public function budgetlimits(): HasMany
     {
@@ -114,7 +116,7 @@ final class Budget extends Model
     /**
      * Get all of the notes.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this budget.
      */
     public function notes(): MorphMany
     {
@@ -122,9 +124,9 @@ final class Budget extends Model
     }
 
     /**
-     * Order.
+     * Normalize the budget’s position in display order.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the integer display order.
      */
     public function order(): Attribute
     {
@@ -132,9 +134,9 @@ final class Budget extends Model
     }
 
     /**
-     * Primary period statistics.
+     * Define the link to cached date-range statistics associated with this budget.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying cached date-range statistics associated with this budget.
      */
     public function primaryPeriodStatistics(): MorphMany
     {
@@ -142,9 +144,9 @@ final class Budget extends Model
     }
 
     /**
-     * Transaction journals.
+     * Define the link to transaction journals associated with this budget.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying transaction journals associated with this budget.
      */
     public function transactionJournals(): BelongsToMany
     {
@@ -152,9 +154,9 @@ final class Budget extends Model
     }
 
     /**
-     * Transactions.
+     * Define the link to individual transaction postings associated with this budget.
      *
-     * @return BelongsToMany The resulting BelongsToMany.
+     * @return BelongsToMany Many-to-many relationship for querying individual transaction postings associated with this budget.
      */
     public function transactions(): BelongsToMany
     {
@@ -162,9 +164,9 @@ final class Budget extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who owns this budget.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who owns this budget.
      */
     public function user(): BelongsTo
     {

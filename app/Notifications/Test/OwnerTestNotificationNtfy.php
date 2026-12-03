@@ -38,11 +38,13 @@ final class OwnerTestNotificationNtfy extends Notification
     use Queueable;
 
     /**
+     * Leave a Ntfy delivery test out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param OwnerNotifiable $notifiable Notifiable.
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {

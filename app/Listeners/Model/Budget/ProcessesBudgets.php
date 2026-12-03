@@ -36,11 +36,11 @@ use Illuminate\Support\Facades\Log;
 final class ProcessesBudgets implements ShouldQueue
 {
     /**
-     * Handle.
+     * Generate webhook messages for a budget creation, update or deletion.
      *
-     * @param CreatedBudget|DestroyingBudget|UpdatedBudget $event Event.
+     * @param CreatedBudget|DestroyingBudget|UpdatedBudget $event Affected budget and lifecycle event, which determine the webhook owner, payload and trigger.
      *
-     * @return void Nothing is returned.
+     * @return void No value; messages are generated through the webhook engine.
      */
     public function handle(CreatedBudget|DestroyingBudget|UpdatedBudget $event): void
     {

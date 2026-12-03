@@ -61,13 +61,15 @@ final class Attachment extends Model
     ];
 
     /**
+     * Resolve the attachment from the current user’s attachments.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
      *
-     * @param self|string $value Value.
+     * @param self|string $value Route parameter containing a attachment ID as a string, or an already-bound attachment model.
      *
-     * @return self This instance, for method chaining.
+     * @return self Resolved attachment; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -96,7 +98,7 @@ final class Attachment extends Model
     /**
      * Get all of the owning attachable models.
      *
-     * @return MorphTo The resulting MorphTo.
+     * @return MorphTo Polymorphic inverse relationship for querying the model to which this file is attached.
      */
     public function attachable(): MorphTo
     {
@@ -104,9 +106,9 @@ final class Attachment extends Model
     }
 
     /**
-     * Attachable ID.
+     * Normalize the identifier of the attached-to model on this attachment.
      *
-     * @return Attribute The resulting Attribute.
+     * @return Attribute Eloquent attribute that yields or stores the ID of the attached-to model as an integer.
      */
     public function attachableId(): Attribute
     {
@@ -116,7 +118,7 @@ final class Attachment extends Model
     /**
      * Returns the expected filename for this attachment.
      *
-     * @return string The resulting string.
+     * @return string Storage name in the format at-{id}.data, distinct from the original upload name.
      */
     public function fileName(): string
     {
@@ -126,7 +128,7 @@ final class Attachment extends Model
     /**
      * Get all the notes.
      *
-     * @return MorphMany The resulting MorphMany.
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this attachment.
      */
     public function notes(): MorphMany
     {
@@ -134,9 +136,9 @@ final class Attachment extends Model
     }
 
     /**
-     * User.
+     * Define the link to the user who owns this attachment.
      *
-     * @return BelongsTo The resulting BelongsTo.
+     * @return BelongsTo Inverse relationship for querying the user who owns this attachment.
      */
     public function user(): BelongsTo
     {

@@ -40,20 +40,20 @@ final class UserFailedLoginAttempt extends Notification
     use Queueable;
 
     /**
-     * Create a new UserFailedLoginAttempt instance.
+     * Capture the information used to report a failed sign-in to a known account.
      *
-     * @param User $user User.
+     * @param User $user Account targeted by the unsuccessful login attempt.
      */
     public function __construct(
         private User $user
     ) {}
 
     /**
-     * To array.
+     * Leave a failed sign-in to a known account out of the array notification payload.
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
      *
-     * @return array The resulting array.
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
@@ -61,11 +61,13 @@ final class UserFailedLoginAttempt extends Notification
     }
 
     /**
+     * Format a failed sign-in to a known account for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return MailMessage The resulting MailMessage.
+     * @return MailMessage Email containing the affected user, request details and an instance link.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -102,11 +104,13 @@ final class UserFailedLoginAttempt extends Notification
     //    }
 
     /**
+     * Format a failed sign-in to a known account for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return PushoverMessage The resulting PushoverMessage.
+     * @return PushoverMessage Pushover alert containing the account email and client IP.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -118,11 +122,13 @@ final class UserFailedLoginAttempt extends Notification
     }
 
     /**
+     * Format a failed sign-in to a known account for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
      *
-     * @return SlackMessage The resulting SlackMessage.
+     * @return SlackMessage Slack message containing the account email and client IP.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -133,11 +139,13 @@ final class UserFailedLoginAttempt extends Notification
     }
 
     /**
+     * Select the delivery channels for a failed sign-in to a known account.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param User $notifiable Notifiable.
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
      *
-     * @return array The resulting array.
+     * @return array<int, string> Available delivery channel names or classes, with mail removed on demo sites.
      */
     public function via(User $notifiable): array
     {

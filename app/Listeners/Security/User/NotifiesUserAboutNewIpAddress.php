@@ -33,11 +33,11 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 final class NotifiesUserAboutNewIpAddress implements ShouldQueue
 {
     /**
-     * Handle.
+     * Notify non-demo users about unreported login IPs and mark their IP history entries as notified.
      *
-     * @param UserLoggedInFromNewIpAddress $event Event.
+     * @param UserLoggedInFromNewIpAddress $event New-IP login event identifying the user whose saved IP history should be checked.
      *
-     * @return void Nothing is returned.
+     * @return void No value; updates the user's notification markers in preferences.
      */
     public function handle(UserLoggedInFromNewIpAddress $event): void
     {

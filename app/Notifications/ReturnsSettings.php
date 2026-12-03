@@ -33,13 +33,13 @@ use Illuminate\Support\Facades\Log;
 final class ReturnsSettings
 {
     /**
-     * Get settings.
+     * Load ntfy settings for a recipient and apply them to the notification channel configuration.
      *
-     * @param string $channel Channel.
-     * @param string $type Type.
-     * @param User|null $user User.
+     * @param string $channel Notification channel key; only ntfy is supported and other keys raise FireflyException.
+     * @param string $type Settings scope: user for account preferences or owner for instance settings; otherwise uses defaults.
+     * @param User|null $user Account whose encrypted preferences to read in user scope; null leaves defaults in user scope.
      *
-     * @return array The settings.
+     * @return array{ntfy_server: mixed, ntfy_topic: mixed, ntfy_auth: mixed, ntfy_user: mixed, ntfy_pass: mixed} Server, topic, authentication flag and credentials resolved for the requested scope.
      */
     public static function getSettings(string $channel, string $type, ?User $user): array
     {
