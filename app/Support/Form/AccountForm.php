@@ -46,11 +46,11 @@ final class AccountForm
     /**
      * Grouped dropdown list of all accounts that are valid as the destination of a withdrawal.
      *
-     * @param string $name Name.
-     * @param mixed $value Value.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param mixed $value The value that is selected or filled in, or null to use old input.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function activeDepositDestinations(string $name, mixed $value = null, ?array $options = null): string
     {
@@ -73,11 +73,11 @@ final class AccountForm
     /**
      * Grouped dropdown list of all accounts that are valid as the destination of a withdrawal.
      *
-     * @param string $name Name.
-     * @param mixed $value Value.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param mixed $value The value that is selected or filled in, or null to use old input.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function activeWithdrawalDestinations(string $name, mixed $value = null, ?array $options = null): string
     {
@@ -103,10 +103,10 @@ final class AccountForm
      *
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function assetAccountCheckList(string $name, ?array $options = null): string
     {
@@ -152,10 +152,10 @@ final class AccountForm
      *
      * @param mixed $value
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function assetAccountList(string $name, $value = null, ?array $options = null): string
     {
@@ -170,10 +170,10 @@ final class AccountForm
      *
      * @param mixed $value
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function assetLiabilityMultiAccountList(string $name, $value = null, ?array $options = null): string
     {
@@ -194,10 +194,10 @@ final class AccountForm
      *
      * @param mixed $value
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function longAccountList(string $name, $value = null, ?array $options = null): string
     {

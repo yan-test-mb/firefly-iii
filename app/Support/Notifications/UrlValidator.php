@@ -30,11 +30,11 @@ namespace FireflyIII\Support\Notifications;
 final class UrlValidator
 {
     /**
-     * Is valid webhook url.
+     * Tells whether a URL is a Slack or Discord webhook URL.
      *
-     * @param string $url Url.
+     * @param string $url The URL to check.
      *
-     * @return bool True if "is valid webhook url" applies, false otherwise.
+     * @return bool True when it is a hooks.slack.com, discord.com or discordapp.com webhook URL or ends with "/slack"; false otherwise.
      */
     public static function isValidWebhookURL(string $url): bool
     {

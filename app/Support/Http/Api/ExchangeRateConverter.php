@@ -49,7 +49,7 @@ final class ExchangeRateConverter
     private UserGroup $userGroup;
 
     /**
-     * Create a new ExchangeRateConverter instance.
+     * Creates the converter for the logged-in user's financial administration, if anyone is logged in.
      *
      */
     public function __construct()
@@ -62,12 +62,12 @@ final class ExchangeRateConverter
     /**
      * @throws FireflyException
      *
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
-     * @param Carbon $date Date.
-     * @param string $amount Amount.
+     * @param TransactionCurrency $from The currency of the amount.
+     * @param TransactionCurrency $to The currency to convert to.
+     * @param Carbon $date The date whose exchange rate is used.
+     * @param string $amount The amount to convert.
      *
-     * @return string The resulting string.
+     * @return string The converted amount rounded to the decimal places of the target currency; the amount unchanged when exchange rates are disabled.
      */
     public function convert(TransactionCurrency $from, TransactionCurrency $to, Carbon $date, string $amount): string
     {
@@ -82,9 +82,9 @@ final class ExchangeRateConverter
     }
 
     /**
-     * Enabled.
+     * Tells whether exchange rates are used, by the enable_exchange_rates setting or because settings are ignored.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when amounts are converted; false otherwise.
      */
     public function enabled(): bool
     {
@@ -94,11 +94,11 @@ final class ExchangeRateConverter
     /**
      * @throws FireflyException
      *
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
-     * @param Carbon $date Date.
+     * @param TransactionCurrency $from The currency to convert from.
+     * @param TransactionCurrency $to The currency to convert to.
+     * @param Carbon $date The date whose exchange rate is used.
      *
-     * @return string The currency rate.
+     * @return string The exchange rate as a string; "1" when exchange rates are disabled, the currencies are the same or no rate is known.
      */
     public function getCurrencyRate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): string
     {
@@ -118,9 +118,9 @@ final class ExchangeRateConverter
     }
 
     /**
-     * Set ignore settings.
+     * Makes the converter work even when exchange rates are disabled in the settings.
      *
-     * @param bool $ignoreSettings Ignore settings.
+     * @param bool $ignoreSettings True to convert regardless of the enable_exchange_rates setting.
      *
      * @return void Nothing is returned.
      */
@@ -130,9 +130,9 @@ final class ExchangeRateConverter
     }
 
     /**
-     * Set user group.
+     * Sets the financial administration whose exchange rates are used.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration.
      *
      * @return void Nothing is returned.
      */
@@ -142,7 +142,7 @@ final class ExchangeRateConverter
     }
 
     /**
-     * Summarize.
+     * Logs how many database queries the converter ran; does nothing when exchange rates are disabled.
      *
      * @return void Nothing is returned.
      */

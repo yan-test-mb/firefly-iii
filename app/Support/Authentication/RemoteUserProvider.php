@@ -42,11 +42,11 @@ final class RemoteUserProvider implements UserProvider
     use HandlesUserRegistrationTrait;
 
     /**
-     * Rehash password if required.
+     * Not implemented; always throws a FireflyException.
      *
-     * @param Authenticatable $user User.
-     * @param array $credentials Credentials.
-     * @param bool $force Force.
+     * @param Authenticatable $user The user whose password would be rehashed.
+     * @param array $credentials The submitted credentials; not used.
+     * @param bool $force Whether to rehash even when not needed; not used.
      *
      * @return void Nothing is returned.
      */
@@ -63,9 +63,9 @@ final class RemoteUserProvider implements UserProvider
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param array $credentials Credentials.
+     * @param array $credentials The submitted credentials; not used.
      *
-     * @return Authenticatable|null The resulting Authenticatable, or null when there is none.
+     * @return Authenticatable|null Never returns; a FireflyException is always thrown.
      */
     #[Override]
     public function retrieveByCredentials(array $credentials): ?Authenticatable
@@ -81,7 +81,7 @@ final class RemoteUserProvider implements UserProvider
      * @throws FireflyException
      *
      *
-     * @return User The resulting User.
+     * @return User The user with that e-mail address; a new user is created (as owner when it is the first) when none exists.
      */
     #[Override]
     public function retrieveById($identifier): User
@@ -108,15 +108,15 @@ final class RemoteUserProvider implements UserProvider
     }
 
     /**
-     * @param mixed $identifier
-     * @param mixed $token
+     * @param mixed $identifier The user ID from the remember-me cookie; not used.
+     * @param mixed $token The remember-me token; not used.
      *
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
      *
-     * @return mixed The result of this call.
+     * @return Authenticatable|null Never returns: remember-me tokens are not supported, so a FireflyException is always thrown.
      */
     #[Override]
     public function retrieveByToken($identifier, #[SensitiveParameter] $token): ?Authenticatable
@@ -129,13 +129,11 @@ final class RemoteUserProvider implements UserProvider
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param mixed $token
+     * @param mixed $token The new remember-me token; not stored, because a FireflyException is always thrown.
      *
      * @throws FireflyException
      *
-     * @param Authenticatable $user User.
-     *
-     * @return mixed The result of this call.
+     * @param Authenticatable $user The user whose remember-me token would be updated.
      */
     #[Override]
     public function updateRememberToken(Authenticatable $user, #[SensitiveParameter] $token): void
@@ -150,10 +148,10 @@ final class RemoteUserProvider implements UserProvider
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param Authenticatable $user User.
-     * @param array $credentials Credentials.
+     * @param Authenticatable $user The user to check; not used.
+     * @param array $credentials The submitted credentials; not used.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool Never returns; a FireflyException is always thrown.
      */
     #[Override]
     public function validateCredentials(Authenticatable $user, array $credentials): bool

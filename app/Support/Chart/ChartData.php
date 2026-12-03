@@ -36,7 +36,7 @@ final class ChartData
     /**
      * @throws FireflyException
      *
-     * @param array $data Data.
+     * @param array<string, mixed> $data The series, which needs start, date, end and entries keys; a FireflyException is thrown when one is missing.
      *
      * @return void Nothing is returned.
      */
@@ -59,9 +59,9 @@ final class ChartData
     }
 
     /**
-     * Render.
+     * Returns all chart series added so far.
      *
-     * @return array The resulting array.
+     * @return array<int, array<string, mixed>> The series; a FireflyException is thrown when none were added.
      */
     public function render(): array
     {

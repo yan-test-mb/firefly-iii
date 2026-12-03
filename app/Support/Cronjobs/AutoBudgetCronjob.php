@@ -39,7 +39,7 @@ use Override;
 final class AutoBudgetCronjob extends AbstractCronjob
 {
     /**
-     * Fire.
+     * Creates or updates the auto budgets of each user, unless that ran less than 12 hours ago and the job is not forced by an owner.
      *
      * @return void Nothing is returned.
      */

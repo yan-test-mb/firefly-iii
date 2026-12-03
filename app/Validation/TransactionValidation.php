@@ -49,9 +49,9 @@ trait TransactionValidation
      *
      * Inclusion of user and/or group is optional.
      *
-     * @param Validator $validator Validator.
-     * @param User|null $user User.
-     * @param UserGroup|null $userGroup User group.
+     * @param Validator $validator The validator of the request; errors are added to it.
+     * @param User|null $user The user whose accounts are checked.
+     * @param UserGroup|null $userGroup The financial administration whose accounts are checked.
      *
      * @return void Nothing is returned.
      */
@@ -86,8 +86,8 @@ trait TransactionValidation
      *
      * @throws FireflyException
      *
-     * @param Validator $validator Validator.
-     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param Validator $validator The validator of the request; errors are added to it.
+     * @param TransactionGroup $transactionGroup The transaction group being updated.
      *
      * @return void Nothing is returned.
      */
@@ -117,7 +117,7 @@ trait TransactionValidation
     /**
      * Adds an error to the validator when there are no transactions in the array of data.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */
@@ -135,7 +135,7 @@ trait TransactionValidation
     /**
      * Adds an error to the validator when there are no transactions in the array of data.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */
@@ -159,9 +159,9 @@ trait TransactionValidation
     }
 
     /**
-     * Validate transaction array.
+     * Checks that the transactions are a list with numeric keys; does nothing when other errors were already found.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */
@@ -184,7 +184,7 @@ trait TransactionValidation
     /**
      * All types of splits must be equal.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */
@@ -215,7 +215,7 @@ trait TransactionValidation
     /**
      * All types of splits must be equal.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */

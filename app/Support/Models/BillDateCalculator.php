@@ -40,14 +40,14 @@ final class BillDateCalculator
      *
      * @SuppressWarnings("PHPMD.ExcessiveParameterList")
      *
-     * @param Carbon $earliest Earliest.
-     * @param Carbon $latest Latest.
-     * @param Carbon $billStart Bill start.
-     * @param string $period Period.
-     * @param int $skip Skip.
-     * @param Carbon|null $lastPaid Last paid.
+     * @param Carbon $earliest The first date of the range.
+     * @param Carbon $latest The last date of the range.
+     * @param Carbon $billStart The date the subscription started.
+     * @param string $period The repeat frequency, such as "monthly" or "yearly".
+     * @param int $skip The number of periods skipped between payments.
+     * @param Carbon|null $lastPaid The date the subscription was last paid, or null.
      *
-     * @return array The pay dates.
+     * @return string[] The expected pay dates in the range as "Y-m-d" strings.
      */
     public function getPayDates(Carbon $earliest, Carbon $latest, Carbon $billStart, string $period, int $skip, ?Carbon $lastPaid): array
     {

@@ -41,6 +41,7 @@ final class CLIToken implements BinderInterface
     /**
      * Finds the user whose stored access_token preference equals the given token.
      *
+     * @param string $token The command-line access token to look up.
      * @return User|null The user with that access token, or null when no user has it.
      */
     public static function findUserByToken(#[SensitiveParameter] string $token): ?User
@@ -65,6 +66,8 @@ final class CLIToken implements BinderInterface
     /**
      * Checks that the route's command-line token is the static cron token or a user's access token.
      *
+     * @param string $value The token from the route.
+     * @param Route $route The current route; not used.
      * @return string The same token when it is valid; an AuthenticationException is thrown otherwise.
      */
     #[Override]

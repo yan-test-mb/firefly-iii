@@ -58,7 +58,7 @@ final class SearchRuleEngine implements RuleEngineInterface
     private User $user;
 
     /**
-     * Create a new SearchRuleEngine instance.
+     * Creates the engine with no rules, rule groups or operators.
      *
      */
     public function __construct()
@@ -68,9 +68,9 @@ final class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * Add operator.
+     * Adds a search operator that every rule's triggers are combined with.
      *
-     * @param array $operator Operator.
+     * @param array{type: string, value: string $operator } The operator, such as a date range.
      *
      * @return void Nothing is returned.
      */
@@ -82,9 +82,9 @@ final class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * Find.
+     * Finds the transactions that match the rules and rule groups without changing them.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, array> The matching journals as arrays from the group collector, without duplicates.
      */
     #[Override]
     public function find(): Collection
@@ -154,7 +154,7 @@ final class SearchRuleEngine implements RuleEngineInterface
     /**
      * Return the number of changed transactions from the previous "fire" action.
      *
-     * @return int The results.
+     * @return int The number of different journals the rules were applied to.
      */
     #[Override]
     public function getResults(): int
@@ -163,9 +163,9 @@ final class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * Remove operator.
+     * Removes all search operators of one type.
      *
-     * @param string $type Type.
+     * @param string $type The operator type to remove, such as "date_after".
      *
      * @return void Nothing is returned.
      */
@@ -185,9 +185,9 @@ final class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * Set refresh triggers.
+     * Sets whether the rules' triggers are reloaded from the database before they are used.
      *
-     * @param bool $refreshTriggers Refresh triggers.
+     * @param bool $refreshTriggers True to reload the triggers.
      *
      * @return void Nothing is returned.
      */
@@ -198,9 +198,9 @@ final class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * Set rule groups.
+     * Adds rule groups whose active rules are used.
      *
-     * @param Collection $ruleGroups Rule groups.
+     * @param Collection<int, RuleGroup> $ruleGroups The rule groups; other objects are ignored.
      *
      * @return void Nothing is returned.
      */
@@ -217,9 +217,9 @@ final class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * Set rules.
+     * Adds the rules to use.
      *
-     * @param Collection $rules Rules.
+     * @param Collection<int, Rule> $rules The rules; other objects are ignored.
      *
      * @return void Nothing is returned.
      */
@@ -236,9 +236,9 @@ final class SearchRuleEngine implements RuleEngineInterface
     }
 
     /**
-     * Set user.
+     * Sets the user whose transactions are searched, and clears the operators.
      *
-     * @param User $user User.
+     * @param User $user The owner of the rules and transactions.
      *
      * @return void Nothing is returned.
      */

@@ -37,10 +37,10 @@ final class Balance
      *
      * @deprecated
      *
-     * @param Collection $accounts Accounts.
-     * @param Carbon $date Date.
+     * @param Collection<int, Account> $accounts The accounts to look up.
+     * @param Carbon $date The date for which the balances are taken.
      *
-     * @return array The account balances.
+     * @return array<int, array<int, array{currency: TransactionCurrency, balance: string, date: Carbon >>} Per account ID and currency ID, the currency, the running balance and the date of that transaction.
      */
     public function getAccountBalances(Collection $accounts, Carbon $date): array
     {

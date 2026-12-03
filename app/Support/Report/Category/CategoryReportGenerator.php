@@ -52,9 +52,9 @@ final class CategoryReportGenerator
     }
 
     /**
-     * Get report.
+     * Returns the category report built by operations().
      *
-     * @return array The report.
+     * @return array<string, array> "categories" with the sum, spent and earned amounts per category and currency, and "sums" with those totals per currency.
      */
     public function getReport(): array
     {
@@ -88,9 +88,9 @@ final class CategoryReportGenerator
     }
 
     /**
-     * Set accounts.
+     * Sets the accounts the report covers.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection<int, Account> $accounts The asset accounts to report on.
      *
      * @return void Nothing is returned.
      */
@@ -100,9 +100,9 @@ final class CategoryReportGenerator
     }
 
     /**
-     * Set end.
+     * Sets the last day of the report.
      *
-     * @param Carbon $end End.
+     * @param Carbon $end The end date of the report.
      *
      * @return void Nothing is returned.
      */
@@ -112,9 +112,9 @@ final class CategoryReportGenerator
     }
 
     /**
-     * Set start.
+     * Sets the first day of the report.
      *
-     * @param Carbon $start Start.
+     * @param Carbon $start The start date of the report.
      *
      * @return void Nothing is returned.
      */
@@ -124,9 +124,9 @@ final class CategoryReportGenerator
     }
 
     /**
-     * Set user.
+     * Sets the user whose categories are reported, and passes the user to the repository.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the categories.
      *
      * @return void Nothing is returned.
      */

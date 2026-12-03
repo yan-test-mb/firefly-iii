@@ -85,9 +85,9 @@ final class FrontpageChartGenerator
     }
 
     /**
-     * Set end.
+     * Sets the end of the period shown in the chart.
      *
-     * @param Carbon $end End.
+     * @param Carbon $end The last day of the chart.
      *
      * @return void Nothing is returned.
      */
@@ -97,9 +97,9 @@ final class FrontpageChartGenerator
     }
 
     /**
-     * Set start.
+     * Sets the start of the period shown in the chart.
      *
-     * @param Carbon $start Start.
+     * @param Carbon $start The first day of the chart.
      *
      * @return void Nothing is returned.
      */
@@ -111,7 +111,7 @@ final class FrontpageChartGenerator
     /**
      * A basic setter for the user. Also updates the repositories with the right user.
      *
-     * @param User $user User.
+     * @param User $user The user whose budgets are shown; also sets the repositories, locale and primary-currency settings.
      *
      * @return void Nothing is returned.
      */

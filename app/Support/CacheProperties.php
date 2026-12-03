@@ -41,7 +41,7 @@ final class CacheProperties
     private Collection $properties;
 
     /**
-     * Create a new CacheProperties instance.
+     * Creates the cache key builder, starting with the logged-in user's ID, last activity and anonymous setting.
      *
      */
     public function __construct()
@@ -74,9 +74,9 @@ final class CacheProperties
     }
 
     /**
-     * Get hash.
+     * Returns the cache key built from the added properties.
      *
-     * @return string The hash.
+     * @return string The SHA-256 hash used as cache key; empty until has() or store() calculated it.
      */
     public function getHash(): string
     {
@@ -84,9 +84,9 @@ final class CacheProperties
     }
 
     /**
-     * Has.
+     * Tells whether a value is cached for the added properties.
      *
-     * @return bool True if "has" applies, false otherwise.
+     * @return bool True when the cache holds a value for them; always false in the testing environment.
      */
     public function has(): bool
     {

@@ -35,7 +35,7 @@ interface RuleEngineInterface
     /**
      * Add operators added to each search by the rule engine.
      *
-     * @param array $operator Operator.
+     * @param array{type: string, value: string $operator } The operator, such as a date range.
      *
      * @return void Nothing is returned.
      */
@@ -44,7 +44,7 @@ interface RuleEngineInterface
     /**
      * Find all transactions only, dont apply anything.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, array> The matching journals as arrays from the group collector, without duplicates.
      */
     public function find(): Collection;
 
@@ -58,23 +58,23 @@ interface RuleEngineInterface
     /**
      * Return the number of changed transactions from the previous "fire" action.
      *
-     * @return int The results.
+     * @return int The number of different journals the rules were applied to.
      */
     public function getResults(): int;
 
     /**
-     * Remove operator.
+     * Removes all search operators of one type.
      *
-     * @param string $type Type.
+     * @param string $type The operator type to remove, such as "date_after".
      *
      * @return void Nothing is returned.
      */
     public function removeOperator(string $type): void;
 
     /**
-     * Set refresh triggers.
+     * Sets whether the rules' triggers are reloaded from the database before they are used.
      *
-     * @param bool $refreshTriggers Refresh triggers.
+     * @param bool $refreshTriggers True to reload the triggers.
      *
      * @return void Nothing is returned.
      */
@@ -83,7 +83,7 @@ interface RuleEngineInterface
     /**
      * Add entire rule groups for the engine to execute.
      *
-     * @param Collection $ruleGroups Rule groups.
+     * @param Collection<int, RuleGroup> $ruleGroups The rule groups; other objects are ignored.
      *
      * @return void Nothing is returned.
      */
@@ -92,16 +92,16 @@ interface RuleEngineInterface
     /**
      * Add rules for the engine to execute.
      *
-     * @param Collection $rules Rules.
+     * @param Collection<int, Rule> $rules The rules; other objects are ignored.
      *
      * @return void Nothing is returned.
      */
     public function setRules(Collection $rules): void;
 
     /**
-     * Set user.
+     * Sets the user whose transactions are searched, and clears the operators.
      *
-     * @param User $user User.
+     * @param User $user The owner of the rules and transactions.
      *
      * @return void Nothing is returned.
      */

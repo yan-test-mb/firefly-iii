@@ -49,7 +49,7 @@ final class OAuthKeys
     private const string PUBLIC_KEY  = 'oauth_public_key';
 
     /**
-     * Generate keys.
+     * Generates new OAuth (Passport) key files.
      *
      * @return void Nothing is returned.
      */
@@ -62,9 +62,9 @@ final class OAuthKeys
     }
 
     /**
-     * Has key files.
+     * Tells whether both OAuth key files exist on disk.
      *
-     * @return bool True if "has key files" applies, false otherwise.
+     * @return bool True when the private and public key files exist; false otherwise.
      */
     public static function hasKeyFiles(): bool
     {
@@ -84,9 +84,9 @@ final class OAuthKeys
     }
 
     /**
-     * Keys in database.
+     * Tells whether both OAuth keys are stored in the database.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when both stored keys can be read and are not empty; false otherwise.
      */
     public static function keysInDatabase(): bool
     {
@@ -131,7 +131,7 @@ final class OAuthKeys
      * @throws NotFoundExceptionInterface
      * @throws FilesystemException
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when both keys were decrypted and written to the key files; false when a key is missing or cannot be decrypted.
      */
     public static function restoreKeysFromDB(): bool
     {
@@ -179,7 +179,7 @@ final class OAuthKeys
     }
 
     /**
-     * Store keys in db.
+     * Stores the OAuth key files in the database, encrypted.
      *
      * @return void Nothing is returned.
      */
@@ -207,7 +207,7 @@ final class OAuthKeys
     }
 
     /**
-     * Verify keys routine.
+     * Makes sure OAuth keys exist: creates and stores them when there are none, or restores the key files from the database when only those are missing.
      *
      * @return void Nothing is returned.
      */

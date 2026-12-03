@@ -37,9 +37,9 @@ final class Timer
     }
 
     /**
-     * Get instance.
+     * Returns the shared timer, creating it the first time.
      *
-     * @return self This instance, for method chaining.
+     * @return self The single Timer instance.
      */
     public static function getInstance(): self
     {
@@ -51,9 +51,9 @@ final class Timer
     }
 
     /**
-     * Start.
+     * Starts measuring time under a title.
      *
-     * @param string $title Title.
+     * @param string $title The name of the measurement.
      *
      * @return void Nothing is returned.
      */
@@ -63,9 +63,9 @@ final class Timer
     }
 
     /**
-     * Stop.
+     * Stops a measurement and logs how long it took.
      *
-     * @param string $title Title.
+     * @param string $title The name used when the measurement was started.
      *
      * @return void Nothing is returned.
      */

@@ -41,10 +41,10 @@ final class PiggyBankForm
      *
      * @param mixed $value
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function piggyBankList(string $name, $value = null, ?array $options = null): string
     {

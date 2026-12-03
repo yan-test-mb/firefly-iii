@@ -41,7 +41,7 @@ trait RecurrenceValidation
     /**
      * Adds an error to the validator when there are no repetitions in the array of data.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */
@@ -58,7 +58,7 @@ trait RecurrenceValidation
     /**
      * Adds an error to the validator when there are no repetitions in the array of data.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */
@@ -79,7 +79,7 @@ trait RecurrenceValidation
      * Validates that the recurrence has valid repetition information. It either doesn't stop,
      * or stops after X times or at X date. Not both of them.,
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */
@@ -96,9 +96,9 @@ trait RecurrenceValidation
     }
 
     /**
-     * Validate recurring config.
+     * Checks that a recurrence has either a number of repetitions or an end date, not both.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */
@@ -121,9 +121,9 @@ trait RecurrenceValidation
     }
 
     /**
-     * Validate repetition moment.
+     * Checks that the moment of each repetition fits its type, such as a day of the month for monthly repetitions.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */
@@ -188,7 +188,7 @@ trait RecurrenceValidation
      *
      * TODO Must always trigger when the type of the recurrence changes.
      *
-     * @param Validator $validator Validator.
+     * @param Validator $validator The validator of the request; errors are added to it.
      *
      * @return void Nothing is returned.
      */

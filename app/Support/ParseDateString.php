@@ -53,11 +53,11 @@ final class ParseDateString
     ];
 
     /**
-     * Is date range.
+     * Tells whether a date has "xx" placeholders, such as "2026-xx-01", which make it a range.
      *
-     * @param string $date Date.
+     * @param string $date The date text to check.
      *
-     * @return bool True if "is date range" applies, false otherwise.
+     * @return bool True for a 10-character date with "xx" in it, other than "xxxx-xx-xx"; false otherwise.
      */
     public function isDateRange(string $date): bool
     {
@@ -81,9 +81,9 @@ final class ParseDateString
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
      *
-     * @param string $date Date.
+     * @param string $date A date such as "2026-03-01", a keyword such as "today" or "start of this month", or a relative date such as "+3d".
      *
-     * @return Carbon The date.
+     * @return Carbon The parsed date; a FireflyException is thrown when the text cannot be parsed.
      */
     public function parseDate(string $date): Carbon
     {
@@ -131,11 +131,11 @@ final class ParseDateString
     }
 
     /**
-     * Parse range.
+     * Turns a date with "xx" placeholders into the search fields it stands for.
      *
-     * @param string $date Date.
+     * @param string $date The date text, such as "xxxx-03-xx" or "2026-xx-xx".
      *
-     * @return array The range.
+     * @return array<string, Carbon|string> Fields such as day, month or year for the parts that are filled in; "exact" 1984-09-17 when the text is not a range.
      */
     public function parseRange(string $date): array
     {

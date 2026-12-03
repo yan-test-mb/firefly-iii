@@ -48,12 +48,12 @@ final class Amount
      * string $sign = $localeconv['negative_sign']
      * bool $csPrecedes = $localeconv['n_cs_precedes'].
      *
-     * @param bool $sepBySpace Sep by space.
-     * @param int $signPosn Sign posn.
-     * @param string $sign Sign.
-     * @param bool $csPrecedes Cs precedes.
+     * @param bool $sepBySpace Whether a space separates the currency symbol from the amount.
+     * @param int $signPosn Where the sign goes, as in localeconv(): 0 for parentheses, 1 before everything, 2 after everything, 3 before and 4 after the symbol.
+     * @param string $sign The sign to show, such as "-".
+     * @param bool $csPrecedes Whether the currency symbol comes before the amount.
      *
-     * @return string The amount js config.
+     * @return string A JavaScript format pattern with "%s" for the symbol and "%v" for the amount, such as "-%s %v".
      */
     public static function getAmountJsConfig(bool $sepBySpace, int $signPosn, string $sign, bool $csPrecedes): string
     {
@@ -120,11 +120,11 @@ final class Amount
     }
 
     /**
-     * Convert to primary.
+     * Tells whether amounts should be shown converted to the primary currency (the "convert_to_primary" preference), using a cached value when available.
      *
-     * @param User|null $user User.
+     * @param User|null $user The user whose preference is read, or null for the logged-in user.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when amounts should be converted to the primary currency; false otherwise.
      */
     public function convertToPrimary(?User $user = null): bool
     {
@@ -162,11 +162,11 @@ final class Amount
      *
      * @throws FireflyException
      *
-     * @param TransactionCurrency $format Format.
-     * @param string $amount Amount.
-     * @param bool|null $coloured Coloured.
+     * @param TransactionCurrency $format The currency whose symbol and decimal places are used.
+     * @param string $amount The amount to format.
+     * @param bool|null $coloured Whether to wrap the amount in a green, red or neutral HTML span depending on its sign; null means true.
      *
-     * @return string The anything.
+     * @return string The formatted amount, as HTML when coloured; "0" is shown when amounts are hidden.
      */
     public function formatAnything(TransactionCurrency $format, string $amount, ?bool $coloured = null): string
     {
@@ -174,13 +174,13 @@ final class Amount
     }
 
     /**
-     * Format by currency ID.
+     * Formats an amount in the currency with the given ID.
      *
-     * @param int $currencyId Currency ID.
-     * @param string $amount Amount.
-     * @param bool|null $coloured Coloured.
+     * @param int $currencyId The ID of the currency whose symbol and decimal places are used.
+     * @param string $amount The amount to format.
+     * @param bool|null $coloured Whether to wrap the amount in a green, red or neutral HTML span depending on its sign; null means true.
      *
-     * @return string The string by currency ID.
+     * @return string The formatted amount, as HTML when coloured; "0" is shown when amounts are hidden.
      */
     public function formatByCurrencyId(int $currencyId, string $amount, ?bool $coloured = null): string
     {
@@ -195,12 +195,12 @@ final class Amount
      *
      * @throws FireflyException
      *
-     * @param string $symbol Symbol.
-     * @param int $decimalPlaces Decimal places.
-     * @param string $amount Amount.
-     * @param bool|null $coloured Coloured.
+     * @param string $symbol The currency symbol to show.
+     * @param int $decimalPlaces The number of decimal places to show.
+     * @param string $amount The amount to format.
+     * @param bool|null $coloured Whether to wrap the amount in a green, red or neutral HTML span depending on its sign; null means true.
      *
-     * @return string The flat.
+     * @return string The amount formatted for the user's locale, wrapped in an HTML span when coloured; "0" is shown when amounts are hidden.
      */
     public function formatFlat(string $symbol, int $decimalPlaces, string $amount, ?bool $coloured = null): string
     {
@@ -230,9 +230,9 @@ final class Amount
     }
 
     /**
-     * Get all currencies.
+     * Returns every currency, enabled or not.
      *
-     * @return Collection The Collection all currencies.
+     * @return Collection<int, TransactionCurrency> All currencies, ordered by code.
      */
     public function getAllCurrencies(): Collection
     {
@@ -243,9 +243,9 @@ final class Amount
      * Experimental function to see if we can quickly and quietly get the amount from a journal.
      * This depends on the user's default currency and the wish to have it converted.
      *
-     * @param array $journal Journal.
+     * @param array $journal A journal array from the group collector, with amount, pc_amount, currency and foreign amount fields.
      *
-     * @return string The amount from journal.
+     * @return string The amount to show: the converted or foreign amount in the primary currency when converting, otherwise the normal amount; "0" when it is missing.
      */
     public function getAmountFromJournal(array $journal): string
     {
@@ -268,10 +268,10 @@ final class Amount
      * Experimental function to see if we can quickly and quietly get the amount from a journal.
      * This depends on the user's default currency and the wish to have it converted.
      *
-     * @param TransactionJournal $journal Journal.
-     * @param bool $forceNormalAmount Force normal amount.
+     * @param TransactionJournal $journal The journal whose amount is read.
+     * @param bool $forceNormalAmount True to always use the amount in the journal's own currency.
      *
-     * @return string The amount from journal object.
+     * @return string The source transaction's amount: in the primary currency when converting, the foreign amount when that is in the primary currency, otherwise the normal amount; "0" without a source transaction.
      */
     public function getAmountFromJournalObject(TransactionJournal $journal, bool $forceNormalAmount = false): string
     {
@@ -300,9 +300,9 @@ final class Amount
     }
 
     /**
-     * Get currencies.
+     * Returns the currencies the logged-in user has enabled.
      *
-     * @return Collection The currencies.
+     * @return Collection<int, TransactionCurrency> The user's enabled currencies, ordered by code.
      */
     public function getCurrencies(): Collection
     {
@@ -313,11 +313,11 @@ final class Amount
     }
 
     /**
-     * Get currency from journal.
+     * Returns the currency of a journal's first transaction.
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal The journal whose currency is read.
      *
-     * @return TransactionCurrency The currency from journal.
+     * @return TransactionCurrency The currency of the first transaction, or the primary currency when the journal has no transactions.
      */
     public function getCurrencyFromJournal(TransactionJournal $journal): TransactionCurrency
     {
@@ -338,7 +338,7 @@ final class Amount
      *
      * @throws FireflyException
      *
-     * @return array The js config.
+     * @return array{mon_decimal_point: string, mon_thousands_sep: string, format: array{pos: string, neg: string, zero: string }} The locale's decimal point and thousands separator plus JavaScript patterns for positive, negative and zero amounts.
      */
     public function getJsConfig(): array
     {
@@ -354,9 +354,9 @@ final class Amount
     }
 
     /**
-     * Get primary currency.
+     * Returns the primary currency of the logged-in user's financial administration.
      *
-     * @return TransactionCurrency The primary currency.
+     * @return TransactionCurrency The primary currency, or the system currency (EUR) when nobody is logged in.
      */
     public function getPrimaryCurrency(): TransactionCurrency
     {
@@ -372,11 +372,11 @@ final class Amount
     }
 
     /**
-     * Get primary currency by user group.
+     * Returns the primary currency of a financial administration, and caches it.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration.
      *
-     * @return TransactionCurrency The primary currency by user group.
+     * @return TransactionCurrency The administration's primary currency; when none is set, EUR is made its primary currency and returned.
      */
     public function getPrimaryCurrencyByUserGroup(UserGroup $userGroup): TransactionCurrency
     {
@@ -402,9 +402,9 @@ final class Amount
     }
 
     /**
-     * Get system currency.
+     * Returns the EUR currency, used as the default currency.
      *
-     * @return TransactionCurrency The system currency.
+     * @return TransactionCurrency The EUR currency; a FireflyException is thrown when it does not exist.
      */
     public function getSystemCurrency(): TransactionCurrency
     {
@@ -417,11 +417,11 @@ final class Amount
     }
 
     /**
-     * Get transaction currency by code.
+     * Finds a currency by its code, and caches it.
      *
-     * @param string $code Code.
+     * @param string $code The currency code, such as "EUR".
      *
-     * @return TransactionCurrency The transaction currency by code.
+     * @return TransactionCurrency The currency with that code; a FireflyException is thrown when it does not exist.
      */
     public function getTransactionCurrencyByCode(string $code): TransactionCurrency
     {
@@ -446,11 +446,11 @@ final class Amount
     }
 
     /**
-     * Get transaction currency by ID.
+     * Finds a currency by its ID, and caches it.
      *
-     * @param int $currencyId Currency ID.
+     * @param int $currencyId The currency ID.
      *
-     * @return TransactionCurrency The transaction currency by ID.
+     * @return TransactionCurrency The currency with that ID; a FireflyException is thrown when the ID is 0 or the currency does not exist.
      */
     public function getTransactionCurrencyById(int $currencyId): TransactionCurrency
     {

@@ -36,7 +36,7 @@ final class UpdateCheckCronjob extends AbstractCronjob
     use UpdateTrait;
 
     /**
-     * Fire.
+     * Checks for a new Firefly III version when the update check is allowed and the last check is old enough, or when forced.
      *
      * @return void Nothing is returned.
      */

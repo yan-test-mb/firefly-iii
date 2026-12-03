@@ -31,7 +31,7 @@ return new class extends Migration {
     private array $tables;
 
     /**
-     * Create a new object instance.
+     * Lists the tables and date columns that get a matching time zone column.
      *
      */
     public function __construct()

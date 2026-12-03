@@ -39,10 +39,10 @@ trait DateCalculation
      * If both are in the past OR both are in the future, simply return the number of days in the period with a minimum
      * of 1
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Carbon $start The first day of the period.
+     * @param Carbon $end The last day of the period.
      *
-     * @return int The resulting int.
+     * @return int The number of days left in the period, counting from today when today is in it and otherwise all days; never less than 1.
      */
     public function activeDaysLeft(Carbon $start, Carbon $end): int
     {

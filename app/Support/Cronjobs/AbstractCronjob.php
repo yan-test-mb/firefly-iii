@@ -51,16 +51,16 @@ abstract class AbstractCronjob
     }
 
     /**
-     * Fire.
+     * Runs the job and records whether it fired, succeeded or failed, with a message.
      *
      * @return void Nothing is returned.
      */
     abstract public function fire(): void;
 
     /**
-     * Set date.
+     * Sets the date the job runs for.
      *
-     * @param Carbon $date Date.
+     * @param Carbon $date The date to use; it is copied.
      *
      * @return void Nothing is returned.
      */
@@ -71,9 +71,9 @@ abstract class AbstractCronjob
     }
 
     /**
-     * Set force.
+     * Sets whether the job runs even when it ran less than 12 hours ago.
      *
-     * @param bool $force Force.
+     * @param bool $force True to run the job anyway.
      *
      * @return void Nothing is returned.
      */
@@ -83,9 +83,9 @@ abstract class AbstractCronjob
     }
 
     /**
-     * Set users.
+     * Sets the users the job runs for.
      *
-     * @param Collection $users Users.
+     * @param Collection<int, User> $users The users whose data is processed.
      *
      * @return void Nothing is returned.
      */

@@ -30,7 +30,7 @@ use Override;
 final class Preferences extends Facade
 {
     /**
-     * Create a new Preferences instance.
+     * Creates the facade for the Preferences service.
      *
      */
     public function __construct()

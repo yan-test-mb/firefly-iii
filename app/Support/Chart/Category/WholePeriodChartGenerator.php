@@ -41,13 +41,13 @@ final class WholePeriodChartGenerator
     public bool $convertToPrimary;
 
     /**
-     * Generate.
+     * Builds the chart of money spent and earned in one category, per step (day, week, month or year) of a period.
      *
-     * @param Category $category Category.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Category $category The category to show.
+     * @param Carbon $start The first day of the chart.
+     * @param Carbon $end The last day of the chart.
      *
-     * @return array The resulting array.
+     * @return array<string, array<string, mixed>> Series keyed by "spent-in-<currency code>" and "earned-in-<currency code>", each with a label, currency fields and amounts per period label.
      */
     public function generate(Category $category, Carbon $start, Carbon $end): array
     {

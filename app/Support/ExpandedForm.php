@@ -42,10 +42,10 @@ final class ExpandedForm
      *
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function amountNoCurrency(string $name, $value = null, ?array $options = null): string
     {
@@ -84,11 +84,11 @@ final class ExpandedForm
      *
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param int|null $value Value.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param int|null $value The value that is selected or filled in, or null to use old input.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function checkbox(string $name, ?int $value = null, $checked = null, ?array $options = null): string
     {
@@ -133,10 +133,10 @@ final class ExpandedForm
      *
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function date(string $name, $value = null, ?array $options = null): string
     {
@@ -161,10 +161,10 @@ final class ExpandedForm
     /**
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function file(string $name, ?array $options = null): string
     {
@@ -188,10 +188,10 @@ final class ExpandedForm
     /**
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param mixed $value Value.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param mixed $value The value that is selected or filled in, or null to use old input.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function hidden(string $name, mixed $value): string
     {
@@ -212,10 +212,10 @@ final class ExpandedForm
      *
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function integer(string $name, $value = null, ?array $options = null): string
     {
@@ -249,10 +249,10 @@ final class ExpandedForm
      *
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function location(string $name, $value = null, ?array $options = null): string
     {
@@ -281,11 +281,11 @@ final class ExpandedForm
     }
 
     /**
-     * Make select list with empty.
+     * Turns a set of models into select-list choices, with a "(none)" choice first.
      *
-     * @param Collection $set Set.
+     * @param Collection<int, Model> $set The models to list, such as budgets or categories.
      *
-     * @return array The select list with empty.
+     * @return array<int, string|null> Choices keyed by model ID, labelled with the model's title, name or description; key 0 is "(none)".
      */
     public function makeSelectListWithEmpty(Collection $set): array
     {
@@ -315,9 +315,9 @@ final class ExpandedForm
      *
      * @throws FireflyException
      *
-     * @param array|null $options Options.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function objectGroup($value = null, ?array $options = null): string
     {
@@ -353,10 +353,10 @@ final class ExpandedForm
     /**
      * @throws FireflyException
      *
-     * @param string $type Type.
-     * @param string $name Name.
+     * @param string $type The kind of form the options are for, such as "create" or "update".
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function optionsList(string $type, string $name): string
     {
@@ -375,10 +375,10 @@ final class ExpandedForm
     /**
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function password(string $name, ?array $options = null): string
     {
@@ -401,11 +401,11 @@ final class ExpandedForm
     /**
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param string $value Value.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param string $value The value that is selected or filled in, or null to use old input.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function passwordWithValue(string $name, string $value, ?array $options = null): string
     {
@@ -438,10 +438,10 @@ final class ExpandedForm
      *
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function percentage(string $name, $value = null, ?array $options = null): string
     {
@@ -475,10 +475,10 @@ final class ExpandedForm
      *
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function staticText(string $name, $value, ?array $options = null): string
     {
@@ -503,10 +503,10 @@ final class ExpandedForm
      *
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function text(string $name, $value = null, ?array $options = null): string
     {
@@ -532,10 +532,10 @@ final class ExpandedForm
      *
      * @throws FireflyException
      *
-     * @param string $name Name.
-     * @param array|null $options Options.
+     * @param string $name The name of the form field, also used to find its label, old input and errors.
+     * @param array|null $options Extra settings for the field, such as label, helpText, placeholder and HTML attributes.
      *
-     * @return string The resulting string.
+     * @return string The HTML of the form field.
      */
     public function textarea(string $name, $value = null, ?array $options = null): string
     {

@@ -29,9 +29,9 @@ namespace FireflyIII\Support;
 final class Domain
 {
     /**
-     * Get bindables.
+     * Returns the route parameters and the classes that bind them.
      *
-     * @return array The bindables.
+     * @return array<string, string> Binder classes keyed by route parameter, from config bindables.bindables.
      */
     public static function getBindables(): array
     {
@@ -39,9 +39,9 @@ final class Domain
     }
 
     /**
-     * Get rule actions.
+     * Returns the available rule actions.
      *
-     * @return array The rule actions.
+     * @return array<string, string> Action classes keyed by action type, from config firefly.rule-actions.
      */
     public static function getRuleActions(): array
     {
@@ -49,9 +49,9 @@ final class Domain
     }
 
     /**
-     * Get rule triggers.
+     * Returns the available rule triggers.
      *
-     * @return array The rule triggers.
+     * @return string[] The names of the search operators that can be used as rule triggers.
      */
     public static function getRuleTriggers(): array
     {

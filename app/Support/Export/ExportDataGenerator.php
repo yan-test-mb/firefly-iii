@@ -94,7 +94,7 @@ final class ExportDataGenerator
     // private UserGroup $userGroup;
 
     /**
-     * Create a new ExportDataGenerator instance.
+     * Creates the generator with no accounts and a date range from one year ago until today.
      *
      */
     public function __construct()
@@ -112,7 +112,7 @@ final class ExportDataGenerator
      * @throws FireflyException
      * @throws NotFoundExceptionInterface
      *
-     * @return array The resulting array.
+     * @return array<string, string> CSV text per exported kind, keyed by "accounts", "bills", "budgets", "categories", "piggies", "recurrences", "rules", "tags" or "transactions"; only the kinds that are switched on are included.
      */
     public function export(): array
     {
@@ -151,10 +151,10 @@ final class ExportDataGenerator
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param string $key Key.
-     * @param mixed $default Default.
+     * @param string $key The name of the request field; ignored.
+     * @param mixed $default The default value; ignored.
      *
-     * @return mixed The resulting mixed.
+     * @return mixed Always null, because this class does not read a request.
      */
     #[Override]
     public function get(string $key, mixed $default = null): mixed
@@ -165,9 +165,9 @@ final class ExportDataGenerator
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param mixed $key Key.
+     * @param mixed $key The name of the request field; ignored.
      *
-     * @return mixed True if "has" applies, false otherwise.
+     * @return mixed Always null, because this class does not read a request.
      */
     #[Override]
     public function has(mixed $key): mixed
@@ -176,9 +176,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set accounts.
+     * Sets the accounts whose transactions are exported.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection<int, Account> $accounts The asset accounts to export transactions for.
      *
      * @return void Nothing is returned.
      */
@@ -188,9 +188,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set end.
+     * Sets the last day of the exported transactions.
      *
-     * @param Carbon $end End.
+     * @param Carbon $end The end date, inclusive.
      *
      * @return void Nothing is returned.
      */
@@ -200,9 +200,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set export accounts.
+     * Switches the export of accounts on or off.
      *
-     * @param bool $exportAccounts Export accounts.
+     * @param bool $exportAccounts True to include accounts in the export.
      *
      * @return void Nothing is returned.
      */
@@ -212,9 +212,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set export bills.
+     * Switches the export of subscriptions (bills) on or off.
      *
-     * @param bool $exportBills Export bills.
+     * @param bool $exportBills True to include subscriptions (bills) in the export.
      *
      * @return void Nothing is returned.
      */
@@ -224,9 +224,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set export budgets.
+     * Switches the export of budgets on or off.
      *
-     * @param bool $exportBudgets Export budgets.
+     * @param bool $exportBudgets True to include budgets in the export.
      *
      * @return void Nothing is returned.
      */
@@ -236,9 +236,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set export categories.
+     * Switches the export of categories on or off.
      *
-     * @param bool $exportCategories Export categories.
+     * @param bool $exportCategories True to include categories in the export.
      *
      * @return void Nothing is returned.
      */
@@ -248,9 +248,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set export piggies.
+     * Switches the export of piggy banks on or off.
      *
-     * @param bool $exportPiggies Export piggies.
+     * @param bool $exportPiggies True to include piggy banks in the export.
      *
      * @return void Nothing is returned.
      */
@@ -260,9 +260,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set export recurring.
+     * Switches the export of recurring transactions on or off.
      *
-     * @param bool $exportRecurring Export recurring.
+     * @param bool $exportRecurring True to include recurring transactions in the export.
      *
      * @return void Nothing is returned.
      */
@@ -272,9 +272,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set export rules.
+     * Switches the export of rules on or off.
      *
-     * @param bool $exportRules Export rules.
+     * @param bool $exportRules True to include rules in the export.
      *
      * @return void Nothing is returned.
      */
@@ -284,9 +284,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set export tags.
+     * Switches the export of tags on or off.
      *
-     * @param bool $exportTags Export tags.
+     * @param bool $exportTags True to include tags in the export.
      *
      * @return void Nothing is returned.
      */
@@ -296,9 +296,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set export transactions.
+     * Switches the export of transactions on or off.
      *
-     * @param bool $exportTransactions Export transactions.
+     * @param bool $exportTransactions True to include transactions in the export.
      *
      * @return void Nothing is returned.
      */
@@ -308,9 +308,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set start.
+     * Sets the first day of the exported transactions.
      *
-     * @param Carbon $start Start.
+     * @param Carbon $start The start date, inclusive.
      *
      * @return void Nothing is returned.
      */
@@ -320,9 +320,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set user.
+     * Sets the user whose data is exported.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the data.
      *
      * @return void Nothing is returned.
      */
@@ -332,9 +332,9 @@ final class ExportDataGenerator
     }
 
     /**
-     * Set user group.
+     * Does nothing; the financial administration is not used by the export yet.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration; ignored.
      *
      * @return void Nothing is returned.
      */

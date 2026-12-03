@@ -31,9 +31,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 final class AccountFactory extends Factory
 {
     /**
-     * Definition.
+     * Returns the default fields of a test account.
      *
-     * @return array The resulting array.
+     * @return array{name: string, active: bool } A random name and active set to true.
      */
     #[\Override]
     public function definition(): array
@@ -42,11 +42,11 @@ final class AccountFactory extends Factory
     }
 
     /**
-     * With type.
+     * Gives the test account the account type of the given kind.
      *
-     * @param AccountTypeEnum $type Type.
+     * @param AccountTypeEnum $type The account type, such as asset or expense.
      *
-     * @return static This instance, for method chaining.
+     * @return static The factory, for chaining.
      */
     public function withType(AccountTypeEnum $type): static
     {

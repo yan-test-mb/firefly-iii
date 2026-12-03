@@ -37,9 +37,9 @@ final class TransactionSummarizer
     private User $user;
 
     /**
-     * Create a new TransactionSummarizer instance.
+     * Creates the summarizer, optionally for a user.
      *
-     * @param User|null $user User.
+     * @param User|null $user The user whose primary currency and conversion preference are used, or null to set it later.
      */
     public function __construct(?User $user = null)
     {
@@ -49,13 +49,13 @@ final class TransactionSummarizer
     }
 
     /**
-     * Group by currency ID.
+     * Sums journal amounts per currency, converting to the primary currency when that is switched on.
      *
-     * @param array $journals Journals.
-     * @param string $method Method.
-     * @param bool $includeForeign Include foreign.
+     * @param array<int, array<string, mixed>> $journals Journal arrays from the group collector.
+     * @param string $method "negative" to sum the amounts as negative numbers or "positive" to sum them as positive numbers.
+     * @param bool $includeForeign Whether foreign amounts are added to the total of their own currency.
      *
-     * @return array The resulting array.
+     * @return array<int, array<string, mixed>> Per currency ID, the sum plus the currency ID, name, symbol, code and decimal places.
      */
     public function groupByCurrencyId(array $journals, string $method = 'negative', bool $includeForeign = true): array
     {
@@ -166,13 +166,13 @@ final class TransactionSummarizer
     }
 
     /**
-     * Group by direction.
+     * Sums journal amounts per source or destination account and currency.
      *
-     * @param array $journals Journals.
-     * @param string $method Method.
-     * @param string $direction Direction.
+     * @param array<int, array<string, mixed>> $journals Journal arrays from the group collector.
+     * @param string $method "negative" to sum the amounts as negative numbers or "positive" to sum them as positive numbers.
+     * @param string $direction "source" or "destination": which account the amounts are grouped by.
      *
-     * @return array The resulting array.
+     * @return array<string, array<string, mixed>> Keyed by "<account ID>-<currency ID>", the account ID and name, the sum and the currency fields.
      */
     public function groupByDirection(array $journals, string $method, string $direction): array
     {
@@ -256,9 +256,9 @@ final class TransactionSummarizer
     }
 
     /**
-     * Set convert to primary.
+     * Sets whether amounts are converted to the primary currency.
      *
-     * @param bool $convertToPrimary Convert to primary.
+     * @param bool $convertToPrimary True to sum amounts in the primary currency.
      *
      * @return void Nothing is returned.
      */
@@ -269,9 +269,9 @@ final class TransactionSummarizer
     }
 
     /**
-     * Set user.
+     * Sets the user whose primary currency and conversion preference are used.
      *
-     * @param User $user User.
+     * @param User $user The user whose transactions are summarized.
      *
      * @return void Nothing is returned.
      */

@@ -50,9 +50,9 @@ if (!function_exists('limitStringLength')) {
     /**
      * Cuts away the middle of a string when it's very long.
      *
-     * @param string $string String.
+     * @param string $string The text to show in a breadcrumb.
      *
-     * @return string The resulting string.
+     * @return string The text, with its middle replaced by " ... " when it is longer than 35 characters.
      */
     function limitStringLength(string $string): string
     {

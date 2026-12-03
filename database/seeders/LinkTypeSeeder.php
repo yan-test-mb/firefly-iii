@@ -34,7 +34,7 @@ use PDOException;
 final class LinkTypeSeeder extends Seeder
 {
     /**
-     * Run.
+     * Creates the default transaction link types, such as "Related" and "Refund", that do not exist yet.
      *
      * @return void Nothing is returned.
      */

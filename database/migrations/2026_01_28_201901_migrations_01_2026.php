@@ -40,7 +40,7 @@ return new class extends Migration {
     public function down(): void {}
 
     /**
-     * Up.
+     * Adds indexes to the transactions, tag_transaction_journal and transaction_journals tables, skipping indexes that cannot be created.
      *
      * @return void Nothing is returned.
      */

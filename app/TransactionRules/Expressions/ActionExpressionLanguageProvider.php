@@ -34,9 +34,9 @@ use Symfony\Component\ExpressionLanguage\ExpressionFunctionProviderInterface;
 final class ActionExpressionLanguageProvider implements ExpressionFunctionProviderInterface
 {
     /**
-     * Get functions.
+     * Returns the extra functions available in rule action expressions.
      *
-     * @return array The functions.
+     * @return ExpressionFunction[] The functions "constant" and "constant2".
      */
     #[Override]
     public function getFunctions(): array

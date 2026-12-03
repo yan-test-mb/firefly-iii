@@ -103,9 +103,9 @@ final class BudgetReportGenerator
     }
 
     /**
-     * Get report.
+     * Returns the budget report built by the other methods of this class.
      *
-     * @return array The report.
+     * @return array<int|string, mixed> Spending per account and currency keyed by account ID, "budgets" with each budget's limits and spent and budgeted percentages, and "sums" with totals per currency.
      */
     public function getReport(): array
     {
@@ -113,9 +113,9 @@ final class BudgetReportGenerator
     }
 
     /**
-     * Set accounts.
+     * Sets the accounts the report covers.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection<int, Account> $accounts The asset accounts to report on.
      *
      * @return void Nothing is returned.
      */
@@ -125,9 +125,9 @@ final class BudgetReportGenerator
     }
 
     /**
-     * Set budgets.
+     * Sets the budgets the report covers.
      *
-     * @param Collection $budgets Budgets.
+     * @param Collection<int, Budget> $budgets The budgets to report on.
      *
      * @return void Nothing is returned.
      */
@@ -137,9 +137,9 @@ final class BudgetReportGenerator
     }
 
     /**
-     * Set end.
+     * Sets the last day of the report.
      *
-     * @param Carbon $end End.
+     * @param Carbon $end The end date of the report.
      *
      * @return void Nothing is returned.
      */
@@ -149,9 +149,9 @@ final class BudgetReportGenerator
     }
 
     /**
-     * Set start.
+     * Sets the first day of the report.
      *
-     * @param Carbon $start Start.
+     * @param Carbon $start The start date of the report.
      *
      * @return void Nothing is returned.
      */
@@ -161,9 +161,9 @@ final class BudgetReportGenerator
     }
 
     /**
-     * Set user.
+     * Sets the user whose budgets are reported, and passes the user to the repositories.
      *
-     * @param User $user User.
+     * @param User $user The user who owns the budgets.
      *
      * @return void Nothing is returned.
      */

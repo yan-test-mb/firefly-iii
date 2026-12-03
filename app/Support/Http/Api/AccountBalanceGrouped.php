@@ -51,7 +51,7 @@ final class AccountBalanceGrouped
     private Carbon $start;
 
     /**
-     * Create a new AccountBalanceGrouped instance.
+     * Creates the grouper with an exchange-rate converter for amounts in other currencies.
      *
      */
     public function __construct()
@@ -62,7 +62,7 @@ final class AccountBalanceGrouped
     /**
      * Convert the given input to a chart compatible array.
      *
-     * @return array The array to chart data.
+     * @return array<int, array<string, mixed>> Two chart series per currency, "earned" and "spent", each with currency fields, period, start and end dates and entries keyed by period in the currency and in the primary currency.
      */
     public function convertToChartData(): array
     {
@@ -154,9 +154,9 @@ final class AccountBalanceGrouped
     }
 
     /**
-     * Set accounts.
+     * Sets the accounts whose income and expenses are grouped.
      *
-     * @param Collection $accounts Accounts.
+     * @param Collection<int, Account> $accounts The accounts to show in the chart.
      *
      * @return void Nothing is returned.
      */
@@ -166,9 +166,9 @@ final class AccountBalanceGrouped
     }
 
     /**
-     * Set end.
+     * Sets the end date of the chart.
      *
-     * @param Carbon $end End.
+     * @param Carbon $end The last day of the chart.
      *
      * @return void Nothing is returned.
      */
@@ -178,9 +178,9 @@ final class AccountBalanceGrouped
     }
 
     /**
-     * Set journals.
+     * Sets the transactions to group.
      *
-     * @param array $journals Journals.
+     * @param array<int, array<string, mixed>> $journals Journal arrays from the group collector.
      *
      * @return void Nothing is returned.
      */
@@ -190,9 +190,9 @@ final class AccountBalanceGrouped
     }
 
     /**
-     * Set preferred range.
+     * Sets the period length used to group the transactions.
      *
-     * @param string $preferredRange Preferred range.
+     * @param string $preferredRange The period, such as "1D", "1M" or "1Y".
      *
      * @return void Nothing is returned.
      */
@@ -203,9 +203,9 @@ final class AccountBalanceGrouped
     }
 
     /**
-     * Set primary.
+     * Sets the primary currency that amounts are converted to.
      *
-     * @param TransactionCurrency $primary Primary.
+     * @param TransactionCurrency $primary The user's primary currency.
      *
      * @return void Nothing is returned.
      */
@@ -229,9 +229,9 @@ final class AccountBalanceGrouped
     }
 
     /**
-     * Set start.
+     * Sets the start date of the chart.
      *
-     * @param Carbon $start Start.
+     * @param Carbon $start The first day of the chart.
      *
      * @return void Nothing is returned.
      */

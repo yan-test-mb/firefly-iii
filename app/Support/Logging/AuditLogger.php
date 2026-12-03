@@ -36,7 +36,7 @@ final class AuditLogger
     /**
      * Customize the given logger instance.
      *
-     * @param Logger $logger Logger.
+     * @param Logger $logger The audit log channel; its handlers get a line formatter and the audit processor.
      *
      * @return void Nothing is returned.
      */

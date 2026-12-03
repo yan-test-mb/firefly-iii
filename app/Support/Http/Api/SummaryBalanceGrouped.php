@@ -40,7 +40,7 @@ final class SummaryBalanceGrouped
     private array $keys       = [self::SUM];
 
     /**
-     * Create a new SummaryBalanceGrouped instance.
+     * Creates the grouper with a currency repository to look up currencies.
      *
      */
     public function __construct()
@@ -49,9 +49,9 @@ final class SummaryBalanceGrouped
     }
 
     /**
-     * Group data.
+     * Returns the grouped amounts, per key and per currency, for the summary API.
      *
-     * @return array The resulting array.
+     * @return array<int, array<string, string>> Entries with key (such as "spent-in-pc" or "earned-in-EUR"), value and currency fields: first the totals in the primary currency, then per currency.
      */
     public function groupData(): array
     {
@@ -107,10 +107,10 @@ final class SummaryBalanceGrouped
     }
 
     /**
-     * Group transactions.
+     * Adds the amounts of a set of transactions to the totals for one key, per currency and converted to the primary currency.
      *
-     * @param string $key Key.
-     * @param array $journals Journals.
+     * @param string $key The kind of amounts: "income", "expense" or "sum"; income amounts are made positive.
+     * @param array<int, array<string, mixed>> $journals Journal arrays from the group collector with amount, currency_id and date.
      *
      * @return void Nothing is returned.
      */
@@ -151,9 +151,9 @@ final class SummaryBalanceGrouped
     }
 
     /**
-     * Set default.
+     * Sets the primary currency that amounts are converted to.
      *
-     * @param TransactionCurrency $default Default.
+     * @param TransactionCurrency $default The user's primary currency.
      *
      * @return void Nothing is returned.
      */

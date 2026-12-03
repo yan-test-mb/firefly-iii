@@ -35,7 +35,7 @@ use PDOException;
 final class TransactionTypeSeeder extends Seeder
 {
     /**
-     * Run.
+     * Creates every transaction type that does not exist yet.
      *
      * @return void Nothing is returned.
      */

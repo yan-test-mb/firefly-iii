@@ -36,9 +36,9 @@ final class PreferencesSingleton
     }
 
     /**
-     * Get instance.
+     * Returns the shared preference cache for this request, creating it the first time.
      *
-     * @return self This instance, for method chaining.
+     * @return self The single PreferencesSingleton instance.
      */
     public static function getInstance(): self
     {
@@ -50,11 +50,11 @@ final class PreferencesSingleton
     }
 
     /**
-     * Get preference.
+     * Returns a value cached during this request.
      *
-     * @param string $key Key.
+     * @param string $key The cache key, such as "locale".
      *
-     * @return mixed The preference.
+     * @return mixed The cached value, or null when nothing is cached under the key.
      */
     public function getPreference(string $key): mixed
     {
@@ -62,7 +62,7 @@ final class PreferencesSingleton
     }
 
     /**
-     * Reset preferences.
+     * Removes all values cached during this request.
      *
      * @return void Nothing is returned.
      */
@@ -72,10 +72,10 @@ final class PreferencesSingleton
     }
 
     /**
-     * Set preference.
+     * Caches a value for the rest of this request.
      *
-     * @param string $key Key.
-     * @param mixed $value Value.
+     * @param string $key The cache key, such as "locale".
+     * @param mixed $value The value to cache.
      *
      * @return void Nothing is returned.
      */

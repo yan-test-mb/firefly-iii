@@ -46,7 +46,7 @@ final class AvailableBudgetCalculator
     private BudgetLimitRepositoryInterface $blRepository;
 
     /**
-     * Create a new AvailableBudgetCalculator instance.
+     * Creates an empty calculator; set the user, currency and dates before use.
      *
      */
     public function __construct()
@@ -55,7 +55,7 @@ final class AvailableBudgetCalculator
     }
 
     /**
-     * Recalculate by range.
+     * Creates or updates the available budgets for every view-range period between the start and end dates, for at most 40 years.
      *
      * @return void Nothing is returned.
      */
@@ -95,9 +95,9 @@ final class AvailableBudgetCalculator
     }
 
     /**
-     * Set create.
+     * Sets whether missing available budgets are created.
      *
-     * @param bool $create Create.
+     * @param bool $create True to create available budgets that do not exist yet.
      *
      * @return void Nothing is returned.
      */
@@ -107,9 +107,9 @@ final class AvailableBudgetCalculator
     }
 
     /**
-     * Set currency.
+     * Sets the currency of the available budgets.
      *
-     * @param TransactionCurrency $currency Currency.
+     * @param TransactionCurrency $currency The currency to recalculate.
      *
      * @return void Nothing is returned.
      */
@@ -119,9 +119,9 @@ final class AvailableBudgetCalculator
     }
 
     /**
-     * Set end.
+     * Sets the end of the date range.
      *
-     * @param Carbon $end End.
+     * @param Carbon $end The last date to recalculate.
      *
      * @return void Nothing is returned.
      */
@@ -131,9 +131,9 @@ final class AvailableBudgetCalculator
     }
 
     /**
-     * Set start.
+     * Sets the start of the date range.
      *
-     * @param Carbon $start Start.
+     * @param Carbon $start The first date to recalculate.
      *
      * @return void Nothing is returned.
      */
@@ -143,9 +143,9 @@ final class AvailableBudgetCalculator
     }
 
     /**
-     * Set user.
+     * Sets the user whose available budgets are recalculated.
      *
-     * @param User $user User.
+     * @param User $user The owner of the available budgets.
      *
      * @return void Nothing is returned.
      */

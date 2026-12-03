@@ -41,11 +41,11 @@ trait UserGroupTrait
     protected ?UserGroup $userGroup = null;
 
     /**
-     * Check user group access.
+     * Checks that the repository user has a role in the current financial administration.
      *
-     * @param UserRoleEnum $role Role.
+     * @param UserRoleEnum $role The role required, such as read-only or full access.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when the user has that role, or the owner or full role, in the administration; false otherwise.
      */
     public function checkUserGroupAccess(UserRoleEnum $role): bool
     {
@@ -61,9 +61,9 @@ trait UserGroupTrait
     }
 
     /**
-     * Get user.
+     * Returns the user the repository works for.
      *
-     * @return User|null The user, or null when there is none.
+     * @return User|null The user, or null when none is set.
      */
     public function getUser(): ?User
     {
@@ -71,9 +71,9 @@ trait UserGroupTrait
     }
 
     /**
-     * Get user group.
+     * Returns the financial administration the repository works in.
      *
-     * @return UserGroup|null The user group, or null when there is none.
+     * @return UserGroup|null The administration, or null when none is set.
      */
     public function getUserGroup(): ?UserGroup
     {
@@ -83,7 +83,7 @@ trait UserGroupTrait
     /**
      * @throws FireflyException
      *
-     * @param Authenticatable|User|null $user User.
+     * @param Authenticatable|User|null $user The user; a FireflyException is thrown when it is not a User or has no administration.
      *
      * @return void Nothing is returned.
      */
@@ -106,7 +106,7 @@ trait UserGroupTrait
     /**
      * TODO This method does not check if the user has access to this particular user group.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration.
      *
      * @return void Nothing is returned.
      */
@@ -121,7 +121,7 @@ trait UserGroupTrait
     /**
      * @throws FireflyException
      *
-     * @param int $userGroupId User group ID.
+     * @param int $userGroupId The ID of the administration; a FireflyException is thrown when the user is not a member or it does not exist.
      *
      * @return void Nothing is returned.
      */

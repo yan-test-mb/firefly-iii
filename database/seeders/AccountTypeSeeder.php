@@ -35,7 +35,7 @@ use PDOException;
 final class AccountTypeSeeder extends Seeder
 {
     /**
-     * Run.
+     * Creates every account type that does not exist yet.
      *
      * @return void Nothing is returned.
      */

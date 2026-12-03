@@ -70,9 +70,9 @@ final class AccountValidator
     }
 
     /**
-     * Get source.
+     * Returns the source account found by validateSource().
      *
-     * @return Account|null The source, or null when there is none.
+     * @return Account|null The source account, or null when none was found.
      */
     public function getSource(): ?Account
     {
@@ -80,9 +80,9 @@ final class AccountValidator
     }
 
     /**
-     * Set destination.
+     * Sets the destination account found during validation.
      *
-     * @param Account|null $account Account.
+     * @param Account|null $account The destination account, or null.
      *
      * @return void Nothing is returned.
      */
@@ -98,9 +98,9 @@ final class AccountValidator
     }
 
     /**
-     * Set source.
+     * Sets the source account found during validation.
      *
-     * @param Account|null $account Account.
+     * @param Account|null $account The source account, or null.
      *
      * @return void Nothing is returned.
      */
@@ -116,9 +116,9 @@ final class AccountValidator
     }
 
     /**
-     * Set transaction type.
+     * Sets the transaction type that decides which accounts are valid.
      *
-     * @param string $transactionType Transaction type.
+     * @param string $transactionType The type, such as "withdrawal" or "transfer"; the first letter is capitalised.
      *
      * @return void Nothing is returned.
      */
@@ -129,9 +129,9 @@ final class AccountValidator
     }
 
     /**
-     * Set user.
+     * Sets the user whose accounts are searched.
      *
-     * @param User $user User.
+     * @param User $user The owner of the accounts.
      *
      * @return void Nothing is returned.
      */
@@ -141,9 +141,9 @@ final class AccountValidator
     }
 
     /**
-     * Set user group.
+     * Sets the financial administration whose accounts are searched.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup The financial administration.
      *
      * @return void Nothing is returned.
      */
@@ -153,11 +153,11 @@ final class AccountValidator
     }
 
     /**
-     * Validate destination.
+     * Checks the destination account of a transaction for the transaction type.
      *
-     * @param array $array Array.
+     * @param array<string, mixed> $array The submitted account fields, such as id, name, iban and number.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when the destination is valid; false otherwise, with the reason in destError (also when no source was validated first).
      */
     public function validateDestination(array $array): bool
     {
@@ -213,11 +213,11 @@ final class AccountValidator
     }
 
     /**
-     * Validate source.
+     * Checks the source account of a transaction for the transaction type.
      *
-     * @param array $array Array.
+     * @param array<string, mixed> $array The submitted account fields, such as id, name, iban and number.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True when the source is valid; false otherwise, with the reason in sourceError.
      */
     public function validateSource(array $array): bool
     {
