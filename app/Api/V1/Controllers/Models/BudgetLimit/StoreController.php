@@ -62,6 +62,11 @@ final class StoreController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/storeBudgetLimit
      *
      * Store a newly created resource in storage.
+     *
+     * @param StoreRequest $request Request.
+     * @param Budget $budget Budget.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function store(StoreRequest $request, Budget $budget): JsonResponse
     {

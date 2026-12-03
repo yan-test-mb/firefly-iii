@@ -35,6 +35,14 @@ use Illuminate\Support\Facades\Log;
  */
 final class PiggyBankEventFactory
 {
+    /**
+     * Create.
+     *
+     * @param TransactionJournal $journal Journal.
+     * @param PiggyBank|null $piggyBank Piggy bank.
+     *
+     * @return void Nothing is returned.
+     */
     public function create(TransactionJournal $journal, ?PiggyBank $piggyBank): void
     {
         Log::debug(sprintf('Now in PiggyBankEventCreate for a %s', $journal->transactionType->type));

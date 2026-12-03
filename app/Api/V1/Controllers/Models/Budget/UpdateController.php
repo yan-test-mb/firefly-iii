@@ -55,6 +55,14 @@ final class UpdateController extends Controller
         });
     }
 
+    /**
+     * Update.
+     *
+     * @param UpdateRequest $request Request.
+     * @param Budget $budget Budget.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function update(UpdateRequest $request, Budget $budget): JsonResponse
     {
         $data        = $request->getAll();

@@ -54,6 +54,8 @@ final class PreferencesController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/listPreference
      *
      * List all of them.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -82,6 +84,10 @@ final class PreferencesController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/getPreference
      *
      * Return a single preference by name.
+     *
+     * @param Preference $preference Preference.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(Preference $preference): JsonResponse
     {
@@ -108,6 +114,13 @@ final class PreferencesController extends Controller
         return response()->json($manager->createData($resource)->toArray())->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * Show list.
+     *
+     * @param Collection $preferenceList Preference list.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function showList(Collection $preferenceList): JsonResponse
     {
         $manager     = $this->getManager();
@@ -132,6 +145,10 @@ final class PreferencesController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/storePreference
      *
      * @throws FireflyException
+     *
+     * @param PreferenceStoreRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function store(PreferenceStoreRequest $request): JsonResponse
     {
@@ -170,6 +187,11 @@ final class PreferencesController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/preferences/updatePreference
      *
      * @throws FireflyException
+     *
+     * @param PreferenceUpdateRequest $request Request.
+     * @param Preference $preference Preference.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(PreferenceUpdateRequest $request, Preference $preference): JsonResponse
     {

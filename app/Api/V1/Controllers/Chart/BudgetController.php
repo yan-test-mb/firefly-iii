@@ -62,6 +62,10 @@ final class BudgetController extends Controller
     private array $currencies      = [];
     private BudgetRepositoryInterface $repository;
 
+    /**
+     * Create a new BudgetController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -83,6 +87,10 @@ final class BudgetController extends Controller
 
     /**
      * @throws FireflyException
+     *
+     * @param DateRangeRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function overview(DateRangeRequest $request): JsonResponse
     {
@@ -107,6 +115,10 @@ final class BudgetController extends Controller
 
     /**
      * @throws FireflyException
+     *
+     * @param MandatoryDateRangeRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function overviewWithBudgetLimits(MandatoryDateRangeRequest $request): JsonResponse
     {

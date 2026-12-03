@@ -68,6 +68,10 @@ final class UpdateController extends Controller
      * Disable a currency.
      *
      * @throws FireflyException
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function disable(TransactionCurrency $currency): JsonResponse
     {
@@ -100,6 +104,10 @@ final class UpdateController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/enableCurrency
      *
      * Enable a currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function enable(TransactionCurrency $currency): JsonResponse
     {
@@ -120,6 +128,13 @@ final class UpdateController extends Controller
         return response()->json($manager->createData($resource)->toArray())->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * Make primary.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The primary.
+     */
     public function makePrimary(TransactionCurrency $currency): JsonResponse
     {
         /** @var User $user */
@@ -148,6 +163,11 @@ final class UpdateController extends Controller
      * Update a currency.
      *
      * @throws FireflyException
+     *
+     * @param UpdateRequest $request Request.
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, TransactionCurrency $currency): JsonResponse
     {

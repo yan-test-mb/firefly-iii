@@ -74,6 +74,10 @@ final class AccountFactory
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Account The resulting Account.
      */
     public function create(array $data): Account
     {
@@ -95,6 +99,14 @@ final class AccountFactory
         return $return;
     }
 
+    /**
+     * Find.
+     *
+     * @param string $accountName Account name.
+     * @param string $accountType Account type.
+     *
+     * @return Account|null The resulting Account, or null when there is none.
+     */
     public function find(string $accountName, string $accountType): ?Account
     {
         Log::debug(sprintf('Now in AccountFactory::find("%s", "%s")', $accountName, $accountType));
@@ -106,6 +118,11 @@ final class AccountFactory
 
     /**
      * @throws FireflyException
+     *
+     * @param string $accountName Account name.
+     * @param string $accountType Account type.
+     *
+     * @return Account The or create.
      */
     public function findOrCreate(string $accountName, string $accountType): Account
     {
@@ -136,6 +153,13 @@ final class AccountFactory
         return $return;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user      = $user;
@@ -144,6 +168,13 @@ final class AccountFactory
         $this->accountRepository->setUserGroup($this->userGroup);
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

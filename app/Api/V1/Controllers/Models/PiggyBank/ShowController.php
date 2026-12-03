@@ -62,6 +62,8 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/piggy_banks/listPiggyBank
      *
      * List all of them.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -100,6 +102,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/piggy_banks/getPiggyBank
      *
      * List single resource.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(PiggyBank $piggyBank): JsonResponse
     {

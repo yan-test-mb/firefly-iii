@@ -62,6 +62,11 @@ final class UpdateController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rule_groups/updateRuleGroup
      *
      * Update a rule group.
+     *
+     * @param UpdateRequest $request Request.
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, RuleGroup $ruleGroup): JsonResponse
     {

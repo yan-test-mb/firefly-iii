@@ -67,6 +67,13 @@ final class TransactionController extends Controller
         });
     }
 
+    /**
+     * Transactions.
+     *
+     * @param AutocompleteTransactionApiRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function transactions(AutocompleteTransactionApiRequest $request): JsonResponse
     {
         $result   = $this->repository->searchJournalDescriptions($request->attributes->get('query'), $request->attributes->get('limit'));
@@ -88,6 +95,13 @@ final class TransactionController extends Controller
         return response()->api($array);
     }
 
+    /**
+     * Transactions with meta.
+     *
+     * @param AutocompleteTransactionApiRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function transactionsWithMeta(AutocompleteTransactionApiRequest $request): JsonResponse
     {
         $query  = $request->attributes->get('query');

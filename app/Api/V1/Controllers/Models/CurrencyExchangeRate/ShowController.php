@@ -51,6 +51,10 @@ final class ShowController extends Controller
     protected array $acceptedRoles   = [UserRoleEnum::OWNER];
     private ExchangeRateRepositoryInterface $repository;
 
+    /**
+     * Create a new ShowController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -62,6 +66,14 @@ final class ShowController extends Controller
         });
     }
 
+    /**
+     * Show.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function show(TransactionCurrency $from, TransactionCurrency $to): JsonResponse
     {
         $pageSize    = $this->parameters->get('limit');
@@ -77,6 +89,15 @@ final class ShowController extends Controller
         return response()->json($this->jsonApiList(self::RESOURCE_KEY, $paginator, $transformer))->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * Show single by date.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     * @param Carbon $date Date.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function showSingleByDate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): JsonResponse
     {
         $transformer  = new ExchangeRateTransformer();
@@ -90,6 +111,13 @@ final class ShowController extends Controller
         return response()->api($this->jsonApiObject(self::RESOURCE_KEY, $exchangeRate, $transformer))->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * Show single by ID.
+     *
+     * @param CurrencyExchangeRate $exchangeRate Exchange rate.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function showSingleById(CurrencyExchangeRate $exchangeRate): JsonResponse
     {
         $transformer = new ExchangeRateTransformer();

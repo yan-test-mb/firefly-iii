@@ -40,6 +40,8 @@ final class DestroyRequest extends FormRequest
 
     /**
      * Get all data from the request.
+     *
+     * @return string The objects.
      */
     public function getObjects(): string
     {
@@ -48,6 +50,8 @@ final class DestroyRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

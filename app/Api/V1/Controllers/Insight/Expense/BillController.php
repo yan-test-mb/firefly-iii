@@ -57,6 +57,10 @@ final class BillController extends Controller
 
     /**
      * Expenses per bill, possibly filtered by bill and account.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function bill(GenericRequest $request): JsonResponse
     {
@@ -125,6 +129,10 @@ final class BillController extends Controller
 
     /**
      * Expenses for no bill filtered by account.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function noBill(GenericRequest $request): JsonResponse
     {

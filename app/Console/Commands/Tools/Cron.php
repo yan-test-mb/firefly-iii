@@ -63,6 +63,11 @@ final class Cron extends Command
 
     private Collection $users;
 
+    /**
+     * Handle.
+     *
+     * @return int The resulting int.
+     */
     public function handle(): int
     {
         /** @var UserRepositoryInterface $repository */

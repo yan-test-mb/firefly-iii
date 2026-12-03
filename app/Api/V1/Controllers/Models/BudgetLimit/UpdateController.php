@@ -68,6 +68,12 @@ final class UpdateController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/updateBudgetLimit
      *
      * @throws FireflyException
+     *
+     * @param UpdateRequest $request Request.
+     * @param Budget $budget Budget.
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {

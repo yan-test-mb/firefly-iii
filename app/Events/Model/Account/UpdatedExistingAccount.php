@@ -34,6 +34,9 @@ final class UpdatedExistingAccount extends Event
 
     /**
      * Create a new event instance.
+     *
+     * @param Account $account Account.
+     * @param array $oldData Old data.
      */
     public function __construct(
         public Account $account,

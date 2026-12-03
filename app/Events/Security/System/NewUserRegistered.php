@@ -33,6 +33,12 @@ final class NewUserRegistered extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new NewUserRegistered instance.
+     *
+     * @param OwnerNotifiable $owner Owner.
+     * @param User $user User.
+     */
     public function __construct(
         public OwnerNotifiable $owner,
         public User $user

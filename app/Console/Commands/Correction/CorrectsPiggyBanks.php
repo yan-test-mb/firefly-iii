@@ -41,6 +41,8 @@ final class CorrectsPiggyBanks extends Command
 
     /**
      * Execute the console command.
+     *
+     * @return int The resulting int.
      */
     public function handle(): int
     {

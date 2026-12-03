@@ -40,6 +40,11 @@ final class UpdateRequest extends FormRequest
     // because the clankers keep complaining about this impossible to reach endpoint:
     protected array $acceptedRoles = [UserRoleEnum::FULL];
 
+    /**
+     * Get data.
+     *
+     * @return array The data.
+     */
     public function getData(): array
     {
         $fields = [
@@ -53,6 +58,8 @@ final class UpdateRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

@@ -28,6 +28,12 @@ use FireflyIII\Events\Event;
 
 final class UserRequestedBatchProcessing extends Event
 {
+    /**
+     * Create a new UserRequestedBatchProcessing instance.
+     *
+     * @param TransactionGroupEventFlags $flags Flags.
+     * @param TransactionGroupEventObjects $objects Objects.
+     */
     public function __construct(
         public TransactionGroupEventFlags $flags,
         public TransactionGroupEventObjects $objects

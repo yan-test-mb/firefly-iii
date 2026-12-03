@@ -52,6 +52,13 @@ final class BatchController extends Controller
         });
     }
 
+    /**
+     * Finish batch.
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function finishBatch(Request $request): JsonResponse
     {
         Log::debug('

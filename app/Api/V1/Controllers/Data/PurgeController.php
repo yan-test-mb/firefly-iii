@@ -51,6 +51,10 @@ final class PurgeController extends Controller
     #[Override]
     protected array $acceptedRoles = [UserRoleEnum::FULL];
 
+    /**
+     * Create a new PurgeController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -63,6 +67,8 @@ final class PurgeController extends Controller
 
     /**
      * TODO cleanup and use repositories.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function purge(): JsonResponse
     {

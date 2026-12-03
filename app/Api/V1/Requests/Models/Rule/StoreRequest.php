@@ -46,6 +46,8 @@ final class StoreRequest extends FormRequest
 
     /**
      * Get all data from the request.
+     *
+     * @return array The array all.
      */
     public function getAll(): array
     {
@@ -69,6 +71,8 @@ final class StoreRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -102,6 +106,10 @@ final class StoreRequest extends FormRequest
 
     /**
      * Configure the validator instance.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function withValidator(Validator $validator): void
     {

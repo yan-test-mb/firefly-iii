@@ -36,6 +36,11 @@ final class UserSuccessfullyLoggedIn extends Event
 
     public User $user;
 
+    /**
+     * Create a new UserSuccessfullyLoggedIn instance.
+     *
+     * @param Authenticatable|User|null $user User.
+     */
     public function __construct(Authenticatable|User|null $user)
     {
         if ($user instanceof User) {

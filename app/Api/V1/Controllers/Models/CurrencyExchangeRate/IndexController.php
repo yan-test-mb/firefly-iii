@@ -47,6 +47,10 @@ final class IndexController extends Controller
     protected array $acceptedRoles   = [UserRoleEnum::OWNER];
     private ExchangeRateRepositoryInterface $repository;
 
+    /**
+     * Create a new IndexController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -58,6 +62,11 @@ final class IndexController extends Controller
         });
     }
 
+    /**
+     * Index.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function index(): JsonResponse
     {
         $entries     = $this->repository->getAll();

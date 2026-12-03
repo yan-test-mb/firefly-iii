@@ -30,6 +30,11 @@ final class UnknownUserTriedLogin
 {
     use SerializesModels;
 
+    /**
+     * Create a new UnknownUserTriedLogin instance.
+     *
+     * @param string $address Address.
+     */
     public function __construct(
         public string $address
     ) {}

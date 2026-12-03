@@ -63,6 +63,8 @@ final class ShowController extends Controller
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rule_groups/listRuleGroup
      * List all of them.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -94,6 +96,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rule_groups/getRuleGroup
      *
      * List single resource.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(RuleGroup $ruleGroup): JsonResponse
     {

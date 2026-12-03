@@ -58,6 +58,13 @@ final class RuleController extends Controller
         });
     }
 
+    /**
+     * Rules.
+     *
+     * @param AutocompleteApiRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function rules(AutocompleteApiRequest $request): JsonResponse
     {
         $rules    = $this->repository->searchRule($request->attributes->get('query'), $request->attributes->get('limit'));

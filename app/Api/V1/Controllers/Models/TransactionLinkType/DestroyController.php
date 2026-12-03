@@ -65,6 +65,10 @@ final class DestroyController extends Controller
      * Delete the resource.
      *
      * @throws FireflyException
+     *
+     * @param LinkType $linkType Link type.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destroy(LinkType $linkType): JsonResponse
     {

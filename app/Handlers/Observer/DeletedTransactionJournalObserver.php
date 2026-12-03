@@ -35,6 +35,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedTransactionJournalObserver
 {
+    /**
+     * Deleting.
+     *
+     * @param TransactionJournal $transactionJournal Transaction journal.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleting(TransactionJournal $transactionJournal): void
     {
         Log::debug('Observe "deleting" of a transaction journal.');

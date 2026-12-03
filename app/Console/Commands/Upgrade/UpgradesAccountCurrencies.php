@@ -56,6 +56,8 @@ final class UpgradesAccountCurrencies extends Command
     /**
      * Each (asset) account must have a reference to a preferred currency. If the account does not have one, it's
      * forced upon the account.
+     *
+     * @return int The resulting int.
      */
     public function handle(): int
     {

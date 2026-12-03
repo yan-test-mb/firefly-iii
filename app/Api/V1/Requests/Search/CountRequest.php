@@ -31,6 +31,11 @@ use Override;
 
 final class CountRequest extends AggregateFormRequest
 {
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function rules(): array
     {
@@ -43,6 +48,13 @@ final class CountRequest extends AggregateFormRequest
         ];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function withValidator(Validator $validator): void
     {

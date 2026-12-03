@@ -38,6 +38,13 @@ final class TagFactory
     private User $user;
     private UserGroup $userGroup;
 
+    /**
+     * Create.
+     *
+     * @param array $data Data.
+     *
+     * @return Tag|null The resulting Tag, or null when there is none.
+     */
     public function create(array $data): ?Tag
     {
         $zoomLevel = 0 === (int) $data['zoom_level'] ? null : (int) $data['zoom_level'];
@@ -70,6 +77,13 @@ final class TagFactory
         return $tag;
     }
 
+    /**
+     * Find or create.
+     *
+     * @param string $tag Tag.
+     *
+     * @return Tag|null The or create, or null when there is none.
+     */
     public function findOrCreate(string $tag): ?Tag
     {
         $tag    = trim($tag);
@@ -100,12 +114,26 @@ final class TagFactory
         return $newTag;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user      = $user;
         $this->userGroup = $user->userGroup;
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

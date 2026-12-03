@@ -64,6 +64,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/listBill
      *
      * Display a listing of the resource.
+     *
+     * @param PaginationDateRangeRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(PaginationDateRangeRequest $request): JsonResponse
     {
@@ -99,6 +103,11 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/getBill
      *
      * Show the specified bill.
+     *
+     * @param DateRangeRequest $request Request.
+     * @param Bill $bill Bill.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(DateRangeRequest $request, Bill $bill): JsonResponse
     {

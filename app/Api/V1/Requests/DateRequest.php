@@ -28,11 +28,23 @@ use Illuminate\Contracts\Validation\Validator;
 
 final class DateRequest extends ApiRequest
 {
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return ['date' => 'date|after:1970-01-02|before:2038-01-17|'.$this->required];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

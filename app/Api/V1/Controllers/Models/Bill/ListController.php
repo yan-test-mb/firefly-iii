@@ -69,6 +69,11 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/listAttachmentByBill
      *
      * Display a listing of the resource.
+     *
+     * @param PaginationRequest $request Request.
+     * @param Bill $bill Bill.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function attachments(PaginationRequest $request, Bill $bill): JsonResponse
     {
@@ -97,6 +102,11 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/listRuleByBill
      *
      * List all of them.
+     *
+     * @param PaginationRequest $request Request.
+     * @param Bill $bill Bill.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function rules(PaginationRequest $request, Bill $bill): JsonResponse
     {
@@ -124,6 +134,11 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/bills/listTransactionByBill
      *
      * Show all transactions.
+     *
+     * @param PaginationDateRangeRequest $request Request.
+     * @param Bill $bill Bill.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function transactions(PaginationDateRangeRequest $request, Bill $bill): JsonResponse
     {

@@ -45,6 +45,11 @@ final class StoreRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get all account data.
+     *
+     * @return array The array all account data.
+     */
     public function getAllAccountData(): array
     {
         $active          = true;
@@ -93,6 +98,8 @@ final class StoreRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

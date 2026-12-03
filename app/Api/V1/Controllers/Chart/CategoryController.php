@@ -57,6 +57,10 @@ final class CategoryController extends Controller
     private AccountRepositoryInterface $accountRepos;
     private CurrencyRepositoryInterface $currencyRepos;
 
+    /**
+     * Create a new CategoryController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -80,6 +84,10 @@ final class CategoryController extends Controller
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param DateRangeRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function overview(DateRangeRequest $request): JsonResponse
     {

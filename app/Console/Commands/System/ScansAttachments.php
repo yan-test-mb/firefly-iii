@@ -57,6 +57,8 @@ final class ScansAttachments extends Command
      * @throws FilesystemException
      * @throws StringsException
      * @throws FileinfoException
+     *
+     * @return int The resulting int.
      */
     public function handle(): int
     {

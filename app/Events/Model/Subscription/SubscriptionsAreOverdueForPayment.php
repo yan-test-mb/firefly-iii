@@ -32,6 +32,12 @@ final class SubscriptionsAreOverdueForPayment extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new SubscriptionsAreOverdueForPayment instance.
+     *
+     * @param User $user User.
+     * @param array $overdue Overdue.
+     */
     public function __construct(
         public User $user,
         public array $overdue

@@ -43,6 +43,8 @@ final class ConfigurationController extends Controller
 {
     /**
      * @throws FireflyException
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -77,6 +79,10 @@ final class ConfigurationController extends Controller
     /**
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/configuration/getSingleConfiguration
+     *
+     * @param string $configKey Config key.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(string $configKey): JsonResponse
     {
@@ -119,6 +125,11 @@ final class ConfigurationController extends Controller
      *
      * @throws FireflyException
      * @throws ValidationException
+     *
+     * @param UpdateRequest $request Request.
+     * @param string $name Name.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, string $name): JsonResponse
     {

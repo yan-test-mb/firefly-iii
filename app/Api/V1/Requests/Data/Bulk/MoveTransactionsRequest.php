@@ -41,11 +41,21 @@ final class MoveTransactionsRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get all.
+     *
+     * @return array The array all.
+     */
     public function getAll(): array
     {
         return ['original_account' => $this->convertInteger('original_account'), 'destination_account' => $this->convertInteger('destination_account')];
     }
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return [
@@ -57,6 +67,10 @@ final class MoveTransactionsRequest extends FormRequest
     /**
      * Configure the validator instance with special rules for after the basic validation rules.
      * TODO this is duplicate.
+     *
+     * @param FireflyValidator $validator Validator.
+     *
+     * @return void Nothing is returned.
      */
     public function withValidator(FireflyValidator $validator): void
     {

@@ -32,11 +32,25 @@ use FireflyIII\Models\Bill;
  */
 final class BillObserver
 {
+    /**
+     * Created.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return void Nothing is returned.
+     */
     public function created(Bill $bill): void
     {
         $this->updatePrimaryCurrencyAmount($bill);
     }
 
+    /**
+     * Updated.
+     *
+     * @param Bill $bill Bill.
+     *
+     * @return void Nothing is returned.
+     */
     public function updated(Bill $bill): void
     {
         //        Log::debug('Observe "updated" of a bill.');

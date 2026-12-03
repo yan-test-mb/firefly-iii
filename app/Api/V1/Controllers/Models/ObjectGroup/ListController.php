@@ -65,6 +65,10 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/object_groups/listBillByObjectGroup
      *
      * List all bills in this object group
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function bills(ObjectGroup $objectGroup): JsonResponse
     {
@@ -104,6 +108,10 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/object_groups/listPiggyBankByObjectGroup
      *
      * List all piggies under the object group.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function piggyBanks(ObjectGroup $objectGroup): JsonResponse
     {

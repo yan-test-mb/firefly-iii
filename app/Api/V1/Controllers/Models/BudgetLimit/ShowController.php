@@ -72,6 +72,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listBudgetLimitByBudget
      *
      * Display a listing of the budget limits for this budget.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(Budget $budget): JsonResponse
     {
@@ -117,6 +121,10 @@ final class ShowController extends Controller
      * Display a listing of the budget limits for this budget.
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param DateRangeRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function indexAll(DateRangeRequest $request): JsonResponse
     {
@@ -151,6 +159,11 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/getBudgetLimit
      *
      * @throws FireflyException
+     *
+     * @param Budget $budget Budget.
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {

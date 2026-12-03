@@ -33,6 +33,10 @@ final class ReleaseNotesController extends Controller
 {
     /**
      * @throws FireflyException
+     *
+     * @param string|null $version Version.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(?string $version = null): JsonResponse
     {

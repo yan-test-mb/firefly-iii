@@ -56,6 +56,10 @@ final class AccountController extends Controller
     /**
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/search/searchAccounts
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse|Response The resulting JsonResponse|Response.
      */
     public function search(Request $request): JsonResponse|Response
     {

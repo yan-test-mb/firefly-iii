@@ -29,11 +29,23 @@ use FireflyIII\Validation\FireflyValidator;
 
 final class CurrencyCodeRequest extends ApiRequest
 {
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return ['code' => sprintf('exists:transaction_currencies,code|%s', $this->required)];
     }
 
+    /**
+     * With validator.
+     *
+     * @param FireflyValidator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(FireflyValidator $validator): void
     {
         $validator->after(function (FireflyValidator $validator): void {

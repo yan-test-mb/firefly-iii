@@ -34,11 +34,23 @@ final class QueryRequest extends ApiRequest
     use ChecksLogin;
     use ConvertsDataTypes;
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return ['query' => sprintf('min:0|max:1024|%s', $this->required)];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

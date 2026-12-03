@@ -57,6 +57,10 @@ final class TagController extends Controller
 
     /**
      * Expenses for no tag filtered by account.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function noTag(GenericRequest $request): JsonResponse
     {
@@ -105,6 +109,10 @@ final class TagController extends Controller
 
     /**
      * Expenses per tag, possibly filtered by tag and account.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function tag(GenericRequest $request): JsonResponse
     {

@@ -31,12 +31,26 @@ use Illuminate\Support\Facades\Log;
 
 final class BudgetLimitObserver
 {
+    /**
+     * Created.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return void Nothing is returned.
+     */
     public function created(BudgetLimit $budgetLimit): void
     {
         Log::debug('Observe "created" of a budget limit.');
         $this->updatePrimaryCurrencyAmount($budgetLimit);
     }
 
+    /**
+     * Updated.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return void Nothing is returned.
+     */
     public function updated(BudgetLimit $budgetLimit): void
     {
         Log::debug('Observe "updated" of a budget limit.');

@@ -34,6 +34,8 @@ final class CreatedNewAccount extends Event
 
     /**
      * Create a new event instance.
+     *
+     * @param Account $account Account.
      */
     public function __construct(
         public Account $account

@@ -66,6 +66,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/listCategory
      *
      * Display a listing of the resource.
+     *
+     * @param ShowRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(ShowRequest $request): JsonResponse
     {
@@ -121,6 +125,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/getCategory
      *
      * Show the category.
+     *
+     * @param Category $category Category.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(Category $category): JsonResponse
     {

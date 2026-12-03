@@ -33,6 +33,14 @@ final class BudgetFactory
 {
     private User $user;
 
+    /**
+     * Find.
+     *
+     * @param int|null $budgetId Budget ID.
+     * @param string|null $budgetName Budget name.
+     *
+     * @return Budget|null The resulting Budget, or null when there is none.
+     */
     public function find(?int $budgetId, ?string $budgetName): ?Budget
     {
         $budgetId   = (int) $budgetId;
@@ -61,12 +69,26 @@ final class BudgetFactory
         return null;
     }
 
+    /**
+     * Find by name.
+     *
+     * @param string $name Name.
+     *
+     * @return Budget|null The Budget by name, or null when there is none.
+     */
     public function findByName(string $name): ?Budget
     {
         /** @var null|Budget */
         return $this->user->budgets()->where('name', $name)->first();
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;

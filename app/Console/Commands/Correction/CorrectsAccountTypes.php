@@ -57,6 +57,8 @@ final class CorrectsAccountTypes extends Command
      * Execute the console command.
      *
      * @throws FireflyException
+     *
+     * @return int The resulting int.
      */
     public function handle(): int
     {

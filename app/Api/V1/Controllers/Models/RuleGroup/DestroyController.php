@@ -60,6 +60,10 @@ final class DestroyController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rule_groups/deleteRuleGroup
      *
      * Delete the resource.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destroy(RuleGroup $ruleGroup): JsonResponse
     {

@@ -62,6 +62,13 @@ final class AccountController extends Controller
         });
     }
 
+    /**
+     * Asset.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function asset(GenericRequest $request): JsonResponse
     {
         $start         = $request->getStart();
@@ -86,6 +93,13 @@ final class AccountController extends Controller
         return response()->json($result);
     }
 
+    /**
+     * Revenue.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function revenue(GenericRequest $request): JsonResponse
     {
         $start           = $request->getStart();

@@ -39,6 +39,11 @@ final class UpdateRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get update data.
+     *
+     * @return array The update data.
+     */
     public function getUpdateData(): array
     {
         $fields = ['title' => ['title', 'convertString'], 'order' => ['order', 'convertInteger']];
@@ -48,6 +53,8 @@ final class UpdateRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

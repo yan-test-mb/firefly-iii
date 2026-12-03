@@ -28,6 +28,11 @@ use Illuminate\Contracts\Validation\Validator;
 
 final class MandatoryDateRangeRequest extends ApiRequest
 {
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return [
@@ -36,6 +41,13 @@ final class MandatoryDateRangeRequest extends ApiRequest
         ];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

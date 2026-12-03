@@ -55,6 +55,10 @@ final class DestroyController extends Controller
 
     /**
      * Remove the specified resource from storage.
+     *
+     * @param Account $account Account.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destroy(Account $account): JsonResponse
     {

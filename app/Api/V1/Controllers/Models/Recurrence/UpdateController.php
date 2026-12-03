@@ -60,6 +60,11 @@ final class UpdateController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/recurrences/updateRecurrence
      *
      * Update single recurrence.
+     *
+     * @param UpdateRequest $request Request.
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, Recurrence $recurrence): JsonResponse
     {

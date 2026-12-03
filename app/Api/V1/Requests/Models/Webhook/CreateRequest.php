@@ -45,6 +45,11 @@ final class CreateRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get data.
+     *
+     * @return array The data.
+     */
     public function getData(): array
     {
         $fields               = ['title' => ['title', 'convertString'], 'active' => ['active', 'boolean'], 'url' => ['url', 'convertString']];
@@ -66,6 +71,8 @@ final class CreateRequest extends FormRequest
 
     /**
      * Rules for this request.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

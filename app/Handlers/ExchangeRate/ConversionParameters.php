@@ -38,6 +38,10 @@ final class ConversionParameters
     public string $primaryAmountField;
     public Carbon $date;
 
+    /**
+     * Create a new ConversionParameters instance.
+     *
+     */
     public function __construct()
     {
         $this->date = now();

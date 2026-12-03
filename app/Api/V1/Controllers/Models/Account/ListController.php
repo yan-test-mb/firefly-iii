@@ -68,6 +68,14 @@ final class ListController extends Controller
         });
     }
 
+    /**
+     * Attachments.
+     *
+     * @param PaginationRequest $request Request.
+     * @param Account $account Account.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function attachments(PaginationRequest $request, Account $account): JsonResponse
     {
         $manager                                                  = $this->getManager();
@@ -90,6 +98,14 @@ final class ListController extends Controller
         return response()->json($manager->createData($resource)->toArray())->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * Piggy banks.
+     *
+     * @param PaginationRequest $request Request.
+     * @param Account $account Account.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function piggyBanks(PaginationRequest $request, Account $account): JsonResponse
     {
         // create some objects:
@@ -125,6 +141,11 @@ final class ListController extends Controller
 
     /**
      * Show all transaction groups related to the account.
+     *
+     * @param PaginationDateRangeRequest $request Request.
+     * @param Account $account Account.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function transactions(PaginationDateRangeRequest $request, Account $account): JsonResponse
     {

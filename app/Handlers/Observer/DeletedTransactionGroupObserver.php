@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedTransactionGroupObserver
 {
+    /**
+     * Deleting.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleting(TransactionGroup $transactionGroup): void
     {
         Log::debug('Observe "deleting" of a transaction group.');

@@ -54,6 +54,10 @@ final class StoreController extends Controller
     protected array $acceptedRoles   = [UserRoleEnum::OWNER];
     private ExchangeRateRepositoryInterface $repository;
 
+    /**
+     * Create a new StoreController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -65,6 +69,13 @@ final class StoreController extends Controller
         });
     }
 
+    /**
+     * Store.
+     *
+     * @param StoreRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function store(StoreRequest $request): JsonResponse
     {
         $date        = $request->getDate();
@@ -91,6 +102,15 @@ final class StoreController extends Controller
         return response()->api($this->jsonApiObject(self::RESOURCE_KEY, $rate, $transformer))->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * Store by currencies.
+     *
+     * @param StoreByCurrenciesRequest $request Request.
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function storeByCurrencies(StoreByCurrenciesRequest $request, TransactionCurrency $from, TransactionCurrency $to): JsonResponse
     {
         $data        = $request->getAll();
@@ -120,6 +140,14 @@ final class StoreController extends Controller
         return response()->json($this->jsonApiList(self::RESOURCE_KEY, $paginator, $transformer))->header('Content-Type', self::CONTENT_TYPE);
     }
 
+    /**
+     * Store by date.
+     *
+     * @param StoreByDateRequest $request Request.
+     * @param Carbon $date Date.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function storeByDate(StoreByDateRequest $request, Carbon $date): JsonResponse
     {
         $data        = $request->getAll();

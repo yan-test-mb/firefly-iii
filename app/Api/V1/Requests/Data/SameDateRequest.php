@@ -44,6 +44,8 @@ final class SameDateRequest extends FormRequest
 
     /**
      * Get all data from the request.
+     *
+     * @return array The array all.
      */
     public function getAll(): array
     {
@@ -52,6 +54,8 @@ final class SameDateRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

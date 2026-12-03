@@ -33,6 +33,11 @@ final class UserGroupChangedPrimaryCurrency extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new UserGroupChangedPrimaryCurrency instance.
+     *
+     * @param UserGroup $userGroup User group.
+     */
     public function __construct(
         public UserGroup $userGroup
     ) {

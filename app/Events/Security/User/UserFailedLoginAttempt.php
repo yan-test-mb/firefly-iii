@@ -36,6 +36,11 @@ final class UserFailedLoginAttempt extends Event
 
     public User $user;
 
+    /**
+     * Create a new UserFailedLoginAttempt instance.
+     *
+     * @param Authenticatable|User|null $user User.
+     */
     public function __construct(Authenticatable|User|null $user)
     {
         if ($user instanceof User) {

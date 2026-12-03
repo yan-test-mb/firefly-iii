@@ -66,6 +66,10 @@ final class ExportController extends Controller
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Request.
+     *
+     * @return LaravelResponse The resulting LaravelResponse.
      */
     public function accounts(ExportRequest $request): LaravelResponse
     {
@@ -79,6 +83,10 @@ final class ExportController extends Controller
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Request.
+     *
+     * @return LaravelResponse The resulting LaravelResponse.
      */
     public function bills(ExportRequest $request): LaravelResponse
     {
@@ -92,6 +100,10 @@ final class ExportController extends Controller
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Request.
+     *
+     * @return LaravelResponse The resulting LaravelResponse.
      */
     public function budgets(ExportRequest $request): LaravelResponse
     {
@@ -105,6 +117,10 @@ final class ExportController extends Controller
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Request.
+     *
+     * @return LaravelResponse The resulting LaravelResponse.
      */
     public function categories(ExportRequest $request): LaravelResponse
     {
@@ -118,6 +134,10 @@ final class ExportController extends Controller
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Request.
+     *
+     * @return LaravelResponse The resulting LaravelResponse.
      */
     public function piggyBanks(ExportRequest $request): LaravelResponse
     {
@@ -131,6 +151,10 @@ final class ExportController extends Controller
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Request.
+     *
+     * @return LaravelResponse The resulting LaravelResponse.
      */
     public function recurring(ExportRequest $request): LaravelResponse
     {
@@ -144,6 +168,10 @@ final class ExportController extends Controller
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Request.
+     *
+     * @return LaravelResponse The resulting LaravelResponse.
      */
     public function rules(ExportRequest $request): LaravelResponse
     {
@@ -157,6 +185,10 @@ final class ExportController extends Controller
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param ExportRequest $request Request.
+     *
+     * @return LaravelResponse The resulting LaravelResponse.
      */
     public function tags(ExportRequest $request): LaravelResponse
     {
@@ -168,6 +200,10 @@ final class ExportController extends Controller
     /**
      * @throws DatetimeException
      * @throws FireflyException
+     *
+     * @param ExportRequest $request Request.
+     *
+     * @return LaravelResponse The resulting LaravelResponse.
      */
     public function transactions(ExportRequest $request): LaravelResponse
     {

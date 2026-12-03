@@ -65,6 +65,10 @@ final class StoreController extends Controller
      * Store a bill.
      *
      * @throws FireflyException
+     *
+     * @param StoreRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function store(StoreRequest $request): JsonResponse
     {

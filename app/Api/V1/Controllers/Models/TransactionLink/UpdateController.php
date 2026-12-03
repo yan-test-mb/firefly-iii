@@ -67,6 +67,11 @@ final class UpdateController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/updateTransactionLink
      *
      * Update object.
+     *
+     * @param UpdateRequest $request Request.
+     * @param TransactionJournalLink $journalLink Journal link.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, TransactionJournalLink $journalLink): JsonResponse
     {

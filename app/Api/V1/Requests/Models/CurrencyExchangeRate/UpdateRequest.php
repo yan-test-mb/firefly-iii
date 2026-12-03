@@ -36,11 +36,21 @@ final class UpdateRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get date.
+     *
+     * @return Carbon|null The date, or null when there is none.
+     */
     public function getDate(): ?Carbon
     {
         return $this->getCarbonDate('date');
     }
 
+    /**
+     * Get rate.
+     *
+     * @return string The rate.
+     */
     public function getRate(): string
     {
         return (string) $this->get('rate');
@@ -48,6 +58,8 @@ final class UpdateRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

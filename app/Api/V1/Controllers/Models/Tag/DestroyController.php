@@ -60,6 +60,10 @@ final class DestroyController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/tags/deleteTag
      *
      * Delete the resource.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destroy(Tag $tag): JsonResponse
     {

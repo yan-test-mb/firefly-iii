@@ -31,6 +31,11 @@ final class SystemFoundNewVersionOnline extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new SystemFoundNewVersionOnline instance.
+     *
+     * @param string $message Message.
+     */
     public function __construct(
         public string $message
     ) {}

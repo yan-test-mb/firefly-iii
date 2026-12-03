@@ -30,11 +30,25 @@ use FireflyIII\Models\AvailableBudget;
 
 final class AvailableBudgetObserver
 {
+    /**
+     * Created.
+     *
+     * @param AvailableBudget $availableBudget Available budget.
+     *
+     * @return void Nothing is returned.
+     */
     public function created(AvailableBudget $availableBudget): void
     {
         $this->updatePrimaryCurrencyAmount($availableBudget);
     }
 
+    /**
+     * Updated.
+     *
+     * @param AvailableBudget $availableBudget Available budget.
+     *
+     * @return void Nothing is returned.
+     */
     public function updated(AvailableBudget $availableBudget): void
     {
         $this->updatePrimaryCurrencyAmount($availableBudget);

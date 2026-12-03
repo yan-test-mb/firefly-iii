@@ -35,6 +35,13 @@ use Illuminate\Support\Facades\Log;
 
 final class DeletedAccountObserver
 {
+    /**
+     * Deleting.
+     *
+     * @param Account $account Account.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleting(Account $account): void
     {
         Log::debug('Observe "deleting" of an account.');

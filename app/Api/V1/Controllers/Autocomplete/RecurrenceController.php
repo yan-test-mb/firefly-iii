@@ -58,6 +58,13 @@ final class RecurrenceController extends Controller
         });
     }
 
+    /**
+     * Recurring.
+     *
+     * @param AutocompleteApiRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function recurring(AutocompleteApiRequest $request): JsonResponse
     {
         $recurrences = $this->repository->searchRecurrence($request->attributes->get('query'), $request->attributes->get('limit'));

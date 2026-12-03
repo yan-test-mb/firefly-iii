@@ -61,6 +61,13 @@ final class BudgetController extends Controller
         });
     }
 
+    /**
+     * Budget.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function budget(GenericRequest $request): JsonResponse
     {
         $start         = $request->getStart();
@@ -92,6 +99,13 @@ final class BudgetController extends Controller
         return response()->json($result);
     }
 
+    /**
+     * No budget.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function noBudget(GenericRequest $request): JsonResponse
     {
         $start         = $request->getStart();

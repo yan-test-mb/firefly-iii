@@ -40,6 +40,10 @@ final class AttachmentFactory
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Attachment The resulting Attachment.
      */
     public function create(array $data): Attachment
     {
@@ -83,6 +87,13 @@ final class AttachmentFactory
         return $attachment;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return static This instance, for method chaining.
+     */
     public function setUser(User $user): static
     {
         $this->user = $user;

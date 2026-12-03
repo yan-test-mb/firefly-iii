@@ -70,6 +70,11 @@ final class ListController extends Controller
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listAccountByCurrency
      * Display a list of accounts.
+     *
+     * @param Request $request Request.
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function accounts(Request $request, TransactionCurrency $currency): JsonResponse
     {
@@ -131,6 +136,10 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listAvailableBudgetByCurrency
      *
      * Display a listing of the resource.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function availableBudgets(TransactionCurrency $currency): JsonResponse
     {
@@ -164,6 +173,10 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listBillByCurrency
      *
      * List all bills
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function bills(TransactionCurrency $currency): JsonResponse
     {
@@ -207,6 +220,10 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listBudgetLimitByCurrency
      *
      * List all budget limits
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function budgetLimits(TransactionCurrency $currency): JsonResponse
     {
@@ -243,6 +260,10 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listRecurrenceByCurrency
      *
      * List all recurring transactions.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function recurrences(TransactionCurrency $currency): JsonResponse
     {
@@ -295,6 +316,10 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listRuleByCurrency
      *
      * List all of them.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function rules(TransactionCurrency $currency): JsonResponse
     {
@@ -339,6 +364,11 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listTransactionByCurrency
      *
      * Show all transactions.
+     *
+     * @param Request $request Request.
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function transactions(Request $request, TransactionCurrency $currency): JsonResponse
     {

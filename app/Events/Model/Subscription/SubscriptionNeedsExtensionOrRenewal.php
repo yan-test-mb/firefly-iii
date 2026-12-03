@@ -32,6 +32,13 @@ final class SubscriptionNeedsExtensionOrRenewal extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new SubscriptionNeedsExtensionOrRenewal instance.
+     *
+     * @param Bill $subscription Subscription.
+     * @param string $field Field.
+     * @param int $diff Diff.
+     */
     public function __construct(
         public Bill $subscription,
         public string $field,

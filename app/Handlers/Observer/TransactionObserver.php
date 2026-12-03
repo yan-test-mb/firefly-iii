@@ -35,12 +35,26 @@ final class TransactionObserver
 {
     public static bool $recalculate = true;
 
+    /**
+     * Created.
+     *
+     * @param Transaction $transaction Transaction.
+     *
+     * @return void Nothing is returned.
+     */
     public function created(Transaction $transaction): void
     {
         Log::debug(sprintf('Observed creation of Transaction #%d.', $transaction->id));
         $this->updatePrimaryCurrencyAmount($transaction);
     }
 
+    /**
+     * Updated.
+     *
+     * @param Transaction $transaction Transaction.
+     *
+     * @return void Nothing is returned.
+     */
     public function updated(Transaction $transaction): void
     {
         $this->updatePrimaryCurrencyAmount($transaction);

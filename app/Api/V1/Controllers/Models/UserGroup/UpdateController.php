@@ -52,6 +52,14 @@ final class UpdateController extends Controller
         });
     }
 
+    /**
+     * Update.
+     *
+     * @param UpdateRequest $request Request.
+     * @param UserGroup $userGroup User group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function update(UpdateRequest $request, UserGroup $userGroup): JsonResponse
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

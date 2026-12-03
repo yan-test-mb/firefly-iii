@@ -64,6 +64,10 @@ final class StoreController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/storeCurrency
      *
      * Store new currency.
+     *
+     * @param StoreRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function store(StoreRequest $request): JsonResponse
     {

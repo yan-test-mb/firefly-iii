@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedCategoryObserver
 {
+    /**
+     * Deleting.
+     *
+     * @param Category $category Category.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleting(Category $category): void
     {
         Log::debug('Observe "deleting" of a category.');

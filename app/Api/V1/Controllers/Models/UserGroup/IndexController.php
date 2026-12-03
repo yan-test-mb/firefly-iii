@@ -50,6 +50,13 @@ final class IndexController extends Controller
         });
     }
 
+    /**
+     * Index.
+     *
+     * @param PaginationRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function index(PaginationRequest $request): JsonResponse
     {
         $administrations                                          = $this->repository->get();

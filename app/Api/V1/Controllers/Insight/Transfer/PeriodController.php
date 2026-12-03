@@ -37,6 +37,13 @@ use Illuminate\Http\JsonResponse;
  */
 final class PeriodController extends Controller
 {
+    /**
+     * Total.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function total(GenericRequest $request): JsonResponse
     {
         $accounts         = $request->getAssetAccounts();

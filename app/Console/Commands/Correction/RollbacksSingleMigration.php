@@ -51,6 +51,8 @@ final class RollbacksSingleMigration extends Command
 
     /**
      * Execute the console command.
+     *
+     * @return int The resulting int.
      */
     public function handle(): int
     {

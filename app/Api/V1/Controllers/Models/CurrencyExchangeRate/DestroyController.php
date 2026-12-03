@@ -48,6 +48,10 @@ final class DestroyController extends Controller
     protected array $acceptedRoles   = [UserRoleEnum::OWNER];
     private ExchangeRateRepositoryInterface $repository;
 
+    /**
+     * Create a new DestroyController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -59,6 +63,15 @@ final class DestroyController extends Controller
         });
     }
 
+    /**
+     * Destroy.
+     *
+     * @param DestroyRequest $request Request.
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function destroy(DestroyRequest $request, TransactionCurrency $from, TransactionCurrency $to): JsonResponse
     {
         $first = Carbon::create(1970, 1, 1);
@@ -68,6 +81,16 @@ final class DestroyController extends Controller
         return response()->json([], 204);
     }
 
+    /**
+     * Destroy single by date.
+     *
+     * @param Request $request Request.
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     * @param Carbon $date Date.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function destroySingleByDate(Request $request, TransactionCurrency $from, TransactionCurrency $to, Carbon $date): JsonResponse
     {
         $exchangeRate = $this->repository->getSpecificRateOnDate($from, $to, $date);
@@ -82,6 +105,14 @@ final class DestroyController extends Controller
         return response()->json([], 204);
     }
 
+    /**
+     * Destroy single by ID.
+     *
+     * @param Request $request Request.
+     * @param CurrencyExchangeRate $exchangeRate Exchange rate.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function destroySingleById(Request $request, CurrencyExchangeRate $exchangeRate): JsonResponse
     {
         $from = $exchangeRate->fromCurrency;

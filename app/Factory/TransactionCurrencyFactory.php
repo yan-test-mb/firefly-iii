@@ -37,6 +37,10 @@ final class TransactionCurrencyFactory
 {
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return TransactionCurrency The resulting TransactionCurrency.
      */
     public function create(array $data): TransactionCurrency
     {
@@ -73,6 +77,14 @@ final class TransactionCurrencyFactory
         return $result;
     }
 
+    /**
+     * Find.
+     *
+     * @param int|null $currencyId Currency ID.
+     * @param string|null $currencyCode Currency code.
+     *
+     * @return TransactionCurrency|null The resulting TransactionCurrency, or null when there is none.
+     */
     public function find(?int $currencyId, ?string $currencyCode): ?TransactionCurrency
     {
         $currencyCode = e($currencyCode);

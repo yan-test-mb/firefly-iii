@@ -64,6 +64,8 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/tags/listTag
      *
      * List all of them.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -95,6 +97,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/tags/getTag
      *
      * List single resource.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(Tag $tag): JsonResponse
     {

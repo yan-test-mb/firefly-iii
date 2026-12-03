@@ -33,6 +33,11 @@ final class UserRequestedNewPassword extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new UserRequestedNewPassword instance.
+     *
+     * @param User $user User.
+     */
     public function __construct(
         public User $user,
         #[SensitiveParameter]

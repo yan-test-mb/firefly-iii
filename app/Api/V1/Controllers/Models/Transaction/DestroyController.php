@@ -67,6 +67,10 @@ final class DestroyController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/deleteTransaction
      *
      * Remove the specified resource from storage.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destroy(TransactionGroup $transactionGroup): JsonResponse
     {
@@ -82,6 +86,10 @@ final class DestroyController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/deleteTransactionJournal
      *
      * Remove the specified resource from storage.
+     *
+     * @param TransactionJournal $transactionJournal Transaction journal.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destroyJournal(TransactionJournal $transactionJournal): JsonResponse
     {

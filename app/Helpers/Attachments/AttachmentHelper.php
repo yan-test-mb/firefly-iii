@@ -76,6 +76,10 @@ final class AttachmentHelper implements AttachmentHelperInterface
 
     /**
      * Returns the content of an attachment.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return string The attachment content.
      */
     #[Override]
     public function getAttachmentContent(Attachment $attachment): string
@@ -94,6 +98,10 @@ final class AttachmentHelper implements AttachmentHelperInterface
 
     /**
      * Returns the file path relative to upload disk for an attachment,
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return string The attachment location.
      */
     #[Override]
     public function getAttachmentLocation(Attachment $attachment): string
@@ -103,6 +111,8 @@ final class AttachmentHelper implements AttachmentHelperInterface
 
     /**
      * Get all attachments.
+     *
+     * @return Collection The attachments.
      */
     #[Override]
     public function getAttachments(): Collection
@@ -112,6 +122,8 @@ final class AttachmentHelper implements AttachmentHelperInterface
 
     /**
      * Get all errors.
+     *
+     * @return MessageBag The errors.
      */
     #[Override]
     public function getErrors(): MessageBag
@@ -121,6 +133,8 @@ final class AttachmentHelper implements AttachmentHelperInterface
 
     /**
      * Get all messages.
+     *
+     * @return MessageBag The messages.
      */
     #[Override]
     public function getMessages(): MessageBag
@@ -130,6 +144,11 @@ final class AttachmentHelper implements AttachmentHelperInterface
 
     /**
      * Uploads a file as a string.
+     *
+     * @param Attachment $attachment Attachment.
+     * @param string $content Content.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function saveAttachmentFromApi(Attachment $attachment, string $content): bool
@@ -205,6 +224,11 @@ final class AttachmentHelper implements AttachmentHelperInterface
      * Save attachments that get uploaded with models, through the app.
      *
      * @throws FireflyException
+     *
+     * @param object $model Model.
+     * @param array|null $files Files.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function saveAttachmentsForModel(object $model, ?array $files): bool

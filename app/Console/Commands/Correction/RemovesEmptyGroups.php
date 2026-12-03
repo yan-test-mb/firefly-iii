@@ -43,6 +43,8 @@ final class RemovesEmptyGroups extends Command
      * Execute the console command.
      *
      * @throws Exception
+     *
+     * @return int The resulting int.
      */
     public function handle(): int
     {

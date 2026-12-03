@@ -38,6 +38,11 @@ final class PreferenceUpdateRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get all.
+     *
+     * @return array The array all.
+     */
     public function getAll(): array
     {
         $array = [
@@ -57,6 +62,11 @@ final class PreferenceUpdateRequest extends FormRequest
         return $array;
     }
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return [

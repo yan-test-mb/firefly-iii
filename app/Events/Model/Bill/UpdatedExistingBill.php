@@ -34,6 +34,9 @@ final class UpdatedExistingBill extends Event
 
     /**
      * Create a new event instance.
+     *
+     * @param Bill $bill Bill.
+     * @param array $oldData Old data.
      */
     public function __construct(
         public Bill $bill,

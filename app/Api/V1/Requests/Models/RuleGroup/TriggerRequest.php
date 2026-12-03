@@ -39,11 +39,21 @@ final class TriggerRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get trigger parameters.
+     *
+     * @return array The trigger parameters.
+     */
     public function getTriggerParameters(): array
     {
         return ['start' => $this->getDate('start'), 'end' => $this->getDate('end'), 'accounts' => $this->getAccounts()];
     }
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return [

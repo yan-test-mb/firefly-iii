@@ -43,6 +43,13 @@ final class ObjectTypeApiRequest extends ApiRequest
 
     private ?string $objectType = null;
 
+    /**
+     * Handle config.
+     *
+     * @param array $config Config.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function handleConfig(array $config): void
     {
@@ -55,6 +62,11 @@ final class ObjectTypeApiRequest extends ApiRequest
         }
     }
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         $rule  = null;
@@ -72,6 +84,13 @@ final class ObjectTypeApiRequest extends ApiRequest
         return $rules;
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

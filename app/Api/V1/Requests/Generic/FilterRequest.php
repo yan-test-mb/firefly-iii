@@ -38,6 +38,13 @@ final class FilterRequest extends ApiRequest
 
     private ?string $filterClass = null;
 
+    /**
+     * Handle config.
+     *
+     * @param array $config Config.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function handleConfig(array $config): void
     {
@@ -51,6 +58,11 @@ final class FilterRequest extends ApiRequest
         }
     }
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return [
@@ -58,6 +70,13 @@ final class FilterRequest extends ApiRequest
         ];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

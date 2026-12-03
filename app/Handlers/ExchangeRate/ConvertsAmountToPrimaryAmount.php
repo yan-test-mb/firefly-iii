@@ -30,6 +30,13 @@ use Illuminate\Support\Facades\Log;
 
 final class ConvertsAmountToPrimaryAmount
 {
+    /**
+     * Convert.
+     *
+     * @param ConversionParameters $params Params.
+     *
+     * @return void Nothing is returned.
+     */
     public static function convert(ConversionParameters $params): void
     {
         $amountField                          = $params->amountField;

@@ -38,6 +38,11 @@ final class StoreByCurrenciesRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get all.
+     *
+     * @return array The array all.
+     */
     public function getAll(): array
     {
         return $this->all();
@@ -45,12 +50,21 @@ final class StoreByCurrenciesRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
         return ['*' => ['required', 'numeric', 'min:0.0000000001']];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(static function (Validator $validator): void {

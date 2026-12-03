@@ -35,6 +35,13 @@ final class PiggyBankNameIsChanged extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new PiggyBankNameIsChanged instance.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param string $oldName Old name.
+     * @param string $newName New name.
+     */
     public function __construct(
         public PiggyBank $piggyBank,
         public string $oldName,

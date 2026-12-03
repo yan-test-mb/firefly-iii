@@ -52,6 +52,10 @@ final class PiggyBankFactory
     private CurrencyRepositoryInterface $currencyRepository;
     private PiggyBankRepositoryInterface $piggyBankRepository;
 
+    /**
+     * Create a new PiggyBankFactory instance.
+     *
+     */
     public function __construct()
     {
         $this->currencyRepository  = app(CurrencyRepositoryInterface::class);
@@ -59,6 +63,14 @@ final class PiggyBankFactory
         $this->piggyBankRepository = app(PiggyBankRepositoryInterface::class);
     }
 
+    /**
+     * Find.
+     *
+     * @param int|null $piggyBankId Piggy bank ID.
+     * @param string|null $piggyBankName Piggy bank name.
+     *
+     * @return PiggyBank|null The resulting PiggyBank, or null when there is none.
+     */
     public function find(?int $piggyBankId, ?string $piggyBankName): ?PiggyBank
     {
         $piggyBankId   = (int) $piggyBankId;
@@ -91,6 +103,13 @@ final class PiggyBankFactory
         return null;
     }
 
+    /**
+     * Find by name.
+     *
+     * @param string $name Name.
+     *
+     * @return PiggyBank|null The PiggyBank by name, or null when there is none.
+     */
     public function findByName(string $name): ?PiggyBank
     {
         return PiggyBank::leftJoin('account_piggy_bank', 'account_piggy_bank.piggy_bank_id', '=', 'piggy_banks.id')
@@ -101,6 +120,14 @@ final class PiggyBankFactory
         ;
     }
 
+    /**
+     * Link to account ids.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param array $accounts Accounts.
+     *
+     * @return void Nothing is returned.
+     */
     public function linkToAccountIds(PiggyBank $piggyBank, array $accounts): void
     {
         Log::debug(sprintf('Linking piggy bank #%d to %d accounts.', $piggyBank->id, count($accounts)), $accounts);
@@ -198,6 +225,11 @@ final class PiggyBankFactory
         }
     }
 
+    /**
+     * Reset order.
+     *
+     * @return void Nothing is returned.
+     */
     public function resetOrder(): void
     {
         // TODO duplicate code
@@ -219,6 +251,13 @@ final class PiggyBankFactory
         }
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;
@@ -229,6 +268,10 @@ final class PiggyBankFactory
 
     /**
      * Store a piggy bank or come back with an exception.
+     *
+     * @param array $data Data.
+     *
+     * @return PiggyBank The resulting PiggyBank.
      */
     public function store(array $data): PiggyBank
     {

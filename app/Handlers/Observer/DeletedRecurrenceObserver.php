@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedRecurrenceObserver
 {
+    /**
+     * Deleting.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleting(Recurrence $recurrence): void
     {
         Log::debug('Observe "deleting" of a recurrence.');

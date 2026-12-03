@@ -43,6 +43,11 @@ final class ChartRequest extends FormRequest
 
     protected array $acceptedRoles = [UserRoleEnum::READ_ONLY];
 
+    /**
+     * Get parameters.
+     *
+     * @return array The parameters.
+     */
     public function getParameters(): array
     {
         return [
@@ -56,6 +61,8 @@ final class ChartRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -69,6 +76,13 @@ final class ChartRequest extends FormRequest
         ];
     }
 
+    /**
+     * With validator.
+     *
+     * @param FireflyValidator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(FireflyValidator $validator): void
     {
         $validator->after(static function (FireflyValidator $validator): void {

@@ -42,6 +42,8 @@ final class AboutController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/about/getAbout
      *
      * Returns system information.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function about(): JsonResponse
     {
@@ -66,6 +68,8 @@ final class AboutController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/about/getCurrentUser
      *
      * Returns information about the user.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function user(): JsonResponse
     {

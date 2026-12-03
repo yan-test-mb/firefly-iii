@@ -36,6 +36,13 @@ class ApiRequest extends FormRequest
 
     protected string $required     = '';
 
+    /**
+     * Handle config.
+     *
+     * @param array $config Config.
+     *
+     * @return void Nothing is returned.
+     */
     public function handleConfig(array $config): void
     {
         if (in_array('required', $config, strict: true)) {

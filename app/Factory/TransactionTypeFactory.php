@@ -31,6 +31,13 @@ use FireflyIII\Models\TransactionType;
  */
 final class TransactionTypeFactory
 {
+    /**
+     * Find.
+     *
+     * @param string $type Type.
+     *
+     * @return TransactionType|null The resulting TransactionType, or null when there is none.
+     */
     public function find(string $type): ?TransactionType
     {
         return TransactionType::whereType(ucfirst($type))->first();

@@ -31,12 +31,26 @@ use Illuminate\Support\Facades\Log;
 
 final class PiggyBankEventObserver
 {
+    /**
+     * Created.
+     *
+     * @param PiggyBankEvent $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function created(PiggyBankEvent $event): void
     {
         Log::debug('Observe "created" of a piggy bank event.');
         $this->updatePrimaryCurrencyAmount($event);
     }
 
+    /**
+     * Updated.
+     *
+     * @param PiggyBankEvent $event Event.
+     *
+     * @return void Nothing is returned.
+     */
     public function updated(PiggyBankEvent $event): void
     {
         Log::debug('Observe "updated" of a piggy bank event.');

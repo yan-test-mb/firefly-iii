@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedAttachmentObserver
 {
+    /**
+     * Deleting.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleting(Attachment $attachment): void
     {
         Log::debug('Observe "deleting" of an attachment.');

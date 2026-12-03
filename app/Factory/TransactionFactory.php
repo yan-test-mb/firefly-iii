@@ -52,6 +52,11 @@ final class TransactionFactory
      * Create transaction with negative amount (for source accounts).
      *
      * @throws FireflyException
+     *
+     * @param string $amount Amount.
+     * @param string|null $foreignAmount Foreign amount.
+     *
+     * @return Transaction The negative.
      */
     public function createNegative(string $amount, ?string $foreignAmount): Transaction
     {
@@ -69,6 +74,11 @@ final class TransactionFactory
      * Create transaction with positive amount (for destination accounts).
      *
      * @throws FireflyException
+     *
+     * @param string $amount Amount.
+     * @param string|null $foreignAmount Foreign amount.
+     *
+     * @return Transaction The positive.
      */
     public function createPositive(string $amount, ?string $foreignAmount): Transaction
     {
@@ -82,16 +92,37 @@ final class TransactionFactory
         return $this->create(Steam::positive($amount), $foreignAmount);
     }
 
+    /**
+     * Set account.
+     *
+     * @param Account $account Account.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccount(Account $account): void
     {
         $this->account = $account;
     }
 
+    /**
+     * Set account information.
+     *
+     * @param array $accountInformation Account information.
+     *
+     * @return void Nothing is returned.
+     */
     public function setAccountInformation(array $accountInformation): void
     {
         $this->accountInformation = $accountInformation;
     }
 
+    /**
+     * Set currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return void Nothing is returned.
+     */
     public function setCurrency(TransactionCurrency $currency): void
     {
         $this->currency = $currency;
@@ -99,17 +130,34 @@ final class TransactionFactory
 
     /**
      * @param null|TransactionCurrency $foreignCurrency |null
+     *
+     *
+     * @return void Nothing is returned.
      */
     public function setForeignCurrency(?TransactionCurrency $foreignCurrency): void
     {
         $this->foreignCurrency = $foreignCurrency;
     }
 
+    /**
+     * Set journal.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return void Nothing is returned.
+     */
     public function setJournal(TransactionJournal $journal): void
     {
         $this->journal = $journal;
     }
 
+    /**
+     * Set reconciled.
+     *
+     * @param bool $reconciled Reconciled.
+     *
+     * @return void Nothing is returned.
+     */
     public function setReconciled(bool $reconciled): void
     {
         $this->reconciled = $reconciled;

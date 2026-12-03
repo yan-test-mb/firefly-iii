@@ -60,6 +60,11 @@ final class UpdateController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/updateCategory
      *
      * Update the category.
+     *
+     * @param UpdateRequest $request Request.
+     * @param Category $category Category.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, Category $category): JsonResponse
     {

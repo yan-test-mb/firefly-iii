@@ -34,36 +34,60 @@ interface AttachmentHelperInterface
 {
     /**
      * Get content of an attachment.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return string The attachment content.
      */
     public function getAttachmentContent(Attachment $attachment): string;
 
     /**
      * Get the location of an attachment.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return string The attachment location.
      */
     public function getAttachmentLocation(Attachment $attachment): string;
 
     /**
      * Get all attachments.
+     *
+     * @return Collection The attachments.
      */
     public function getAttachments(): Collection;
 
     /**
      * Get all errors.
+     *
+     * @return MessageBag The errors.
      */
     public function getErrors(): MessageBag;
 
     /**
      * Get all messages/
+     *
+     * @return MessageBag The messages.
      */
     public function getMessages(): MessageBag;
 
     /**
      * Uploads a file as a string.
+     *
+     * @param Attachment $attachment Attachment.
+     * @param string $content Content.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function saveAttachmentFromApi(Attachment $attachment, string $content): bool;
 
     /**
      * Save attachments that got uploaded.
+     *
+     * @param object $model Model.
+     * @param array|null $files Files.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function saveAttachmentsForModel(object $model, ?array $files): bool;
 }

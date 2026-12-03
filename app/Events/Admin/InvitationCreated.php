@@ -40,6 +40,8 @@ final class InvitationCreated extends Event
 
     /**
      * Create a new event instance.
+     *
+     * @param InvitedUser $invitee Invitee.
      */
     public function __construct(
         public InvitedUser $invitee

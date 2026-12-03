@@ -43,6 +43,11 @@ final class PiggyBankAmountIsChanged extends Event
 
     /**
      * Create a new event instance.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param string $amount Amount.
+     * @param TransactionJournal|null $transactionJournal Transaction journal.
+     * @param TransactionGroup|null $transactionGroup Transaction group.
      */
     public function __construct(
         PiggyBank $piggyBank,

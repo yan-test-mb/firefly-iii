@@ -43,6 +43,11 @@ final class ConvertsDatesToUTC extends Command
     #[Override]
     protected $signature   = 'correction:convert-to-utc';
 
+    /**
+     * Handle.
+     *
+     * @return int The resulting int.
+     */
     public function handle(): int
     {
         $this->friendlyWarning('Please do not use this command right now.');

@@ -39,11 +39,21 @@ final class TestRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get test parameters.
+     *
+     * @return array The test parameters.
+     */
     public function getTestParameters(): array
     {
         return ['page' => $this->getPage(), 'start' => $this->getDate('start'), 'end' => $this->getDate('end'), 'accounts' => $this->getAccounts()];
     }
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return [

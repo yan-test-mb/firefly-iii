@@ -35,6 +35,13 @@ final class RuleActionFailedOnArray
 {
     use SerializesModels;
 
+    /**
+     * Create a new RuleActionFailedOnArray instance.
+     *
+     * @param RuleAction $ruleAction Rule action.
+     * @param array $journal Journal.
+     * @param string $error Error.
+     */
     public function __construct(
         public RuleAction $ruleAction,
         public array $journal,

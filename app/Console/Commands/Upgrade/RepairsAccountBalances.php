@@ -41,6 +41,11 @@ final class RepairsAccountBalances extends Command
     #[Override]
     protected $signature            = 'upgrade:610-account-balances {--F|force : Force the execution of this command.}';
 
+    /**
+     * Handle.
+     *
+     * @return int The resulting int.
+     */
     public function handle(): int
     {
         if ($this->isExecuted() && true !== $this->option('force')) {

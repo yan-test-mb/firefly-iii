@@ -63,6 +63,8 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/object_groups/listObjectGroups
      *
      * Display a listing of the resource.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -95,6 +97,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/object_groups/getObjectGroup
      *
      * Show single instance.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(ObjectGroup $objectGroup): JsonResponse
     {

@@ -36,6 +36,12 @@ final class UserHasFewMFABackupCodesLeft extends Event
 
     public User $user;
 
+    /**
+     * Create a new UserHasFewMFABackupCodesLeft instance.
+     *
+     * @param Authenticatable|User|null $user User.
+     * @param int $count Count.
+     */
     public function __construct(
         Authenticatable|User|null $user,
         public int $count

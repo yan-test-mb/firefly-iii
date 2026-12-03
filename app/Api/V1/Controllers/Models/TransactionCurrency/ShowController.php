@@ -66,6 +66,8 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/listCurrency
      *
      * Display a listing of the resource.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -94,6 +96,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/currencies/getCurrency
      *
      * Show a currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(TransactionCurrency $currency): JsonResponse
     {
@@ -116,6 +122,8 @@ final class ShowController extends Controller
 
     /**
      * Show a currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function showPrimary(): JsonResponse
     {

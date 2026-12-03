@@ -39,6 +39,8 @@ final class ValidatesEnvironmentVariables extends Command
 
     /**
      * Execute the console command.
+     *
+     * @return int The resulting int.
      */
     public function handle(): int
     {

@@ -72,6 +72,10 @@ final class ShowController extends Controller
      * Download an attachment.
      *
      * @throws FireflyException
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return LaravelResponse The resulting LaravelResponse.
      */
     public function download(Attachment $attachment): LaravelResponse
     {
@@ -118,6 +122,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/attachments/listAttachment
      *
      * Display a listing of the resource.
+     *
+     * @param PaginationRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(PaginationRequest $request): JsonResponse
     {
@@ -154,6 +162,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/attachments/getAttachment
      *
      * Display the specified resource.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(Attachment $attachment): JsonResponse
     {

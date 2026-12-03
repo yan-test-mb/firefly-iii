@@ -36,6 +36,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class PiggyBankObserver
 {
+    /**
+     * Created.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return void Nothing is returned.
+     */
     public function created(PiggyBank $piggyBank): void
     {
         Log::debug('Observe "created" of a piggy bank.');
@@ -44,6 +51,10 @@ final class PiggyBankObserver
 
     /**
      * Also delete related objects.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return void Nothing is returned.
      */
     public function deleting(PiggyBank $piggyBank): void
     {
@@ -63,6 +74,13 @@ final class PiggyBankObserver
         $piggyBank->notes()->delete();
     }
 
+    /**
+     * Updated.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return void Nothing is returned.
+     */
     public function updated(PiggyBank $piggyBank): void
     {
         Log::debug('Observe "updated" of a piggy bank.');

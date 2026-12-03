@@ -41,6 +41,11 @@ final class AutocompleteRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get data.
+     *
+     * @return array The data.
+     */
     public function getData(): array
     {
         $types = $this->convertString('types');
@@ -57,6 +62,11 @@ final class AutocompleteRequest extends FormRequest
         return ['types' => $array, 'query' => $this->convertString('query'), 'date' => $date->endOfDay()];
     }
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return ['date' => ['date', 'after:1970-01-02', 'before:2038-01-17']];

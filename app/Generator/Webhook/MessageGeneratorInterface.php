@@ -33,15 +33,53 @@ use Illuminate\Support\Collection;
  */
 interface MessageGeneratorInterface
 {
+    /**
+     * Generate messages.
+     *
+     * @return void Nothing is returned.
+     */
     public function generateMessages(): void;
 
+    /**
+     * Get version.
+     *
+     * @return int The version.
+     */
     public function getVersion(): int;
 
+    /**
+     * Set objects.
+     *
+     * @param Collection $objects Objects.
+     *
+     * @return void Nothing is returned.
+     */
     public function setObjects(Collection $objects): void;
 
+    /**
+     * Set trigger.
+     *
+     * @param WebhookTrigger $trigger Trigger.
+     *
+     * @return void Nothing is returned.
+     */
     public function setTrigger(WebhookTrigger $trigger): void;
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void;
 
+    /**
+     * Set webhooks.
+     *
+     * @param Collection $webhooks Webhooks.
+     *
+     * @return void Nothing is returned.
+     */
     public function setWebhooks(Collection $webhooks): void;
 }

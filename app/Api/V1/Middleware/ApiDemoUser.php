@@ -36,6 +36,9 @@ final class ApiDemoUser
      * Handle an incoming request.
      *
      * @return mixed
+     *
+     * @param Request $request Request.
+     * @param Closure $next Next.
      */
     public function handle(Request $request, Closure $next)
     {

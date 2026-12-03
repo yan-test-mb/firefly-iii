@@ -56,6 +56,10 @@ final class RecurrenceFactory
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
+     *
+     * @param array $data Data.
+     *
+     * @return Recurrence The resulting Recurrence.
      */
     public function create(array $data): Recurrence
     {
@@ -137,11 +141,23 @@ final class RecurrenceFactory
         return $recurrence;
     }
 
+    /**
+     * Get errors.
+     *
+     * @return MessageBag The errors.
+     */
     public function getErrors(): MessageBag
     {
         return $this->errors;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;

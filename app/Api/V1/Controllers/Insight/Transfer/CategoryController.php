@@ -61,6 +61,13 @@ final class CategoryController extends Controller
         });
     }
 
+    /**
+     * Category.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function category(GenericRequest $request): JsonResponse
     {
         $start         = $request->getStart();
@@ -92,6 +99,13 @@ final class CategoryController extends Controller
         return response()->json($result);
     }
 
+    /**
+     * No category.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function noCategory(GenericRequest $request): JsonResponse
     {
         $start         = $request->getStart();

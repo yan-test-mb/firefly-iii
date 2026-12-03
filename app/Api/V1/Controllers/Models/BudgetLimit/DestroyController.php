@@ -63,6 +63,11 @@ final class DestroyController extends Controller
      * Remove the specified resource from storage.
      *
      * @throws FireflyException
+     *
+     * @param Budget $budget Budget.
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destroy(Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {

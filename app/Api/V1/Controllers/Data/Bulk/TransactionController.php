@@ -49,6 +49,10 @@ final class TransactionController extends Controller
     protected array $acceptedRoles = [UserRoleEnum::MANAGE_TRANSACTIONS];
     private AccountRepositoryInterface $repository;
 
+    /**
+     * Create a new TransactionController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -62,6 +66,13 @@ final class TransactionController extends Controller
         });
     }
 
+    /**
+     * Update.
+     *
+     * @param TransactionRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function update(TransactionRequest $request): JsonResponse
     {
         $query  = $request->getAll();

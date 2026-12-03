@@ -32,6 +32,11 @@ final class SystemRequestedVersionCheck extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new SystemRequestedVersionCheck instance.
+     *
+     * @param User $user User.
+     */
     public function __construct(
         public User $user
     ) {}

@@ -96,6 +96,13 @@ final class BasicController extends Controller
         });
     }
 
+    /**
+     * Basic.
+     *
+     * @param BasicRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function basic(BasicRequest $request): JsonResponse
     {
         // parameters for boxes:

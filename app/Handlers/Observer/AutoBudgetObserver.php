@@ -31,12 +31,26 @@ use Illuminate\Support\Facades\Log;
 
 final class AutoBudgetObserver
 {
+    /**
+     * Created.
+     *
+     * @param AutoBudget $autoBudget Auto budget.
+     *
+     * @return void Nothing is returned.
+     */
     public function created(AutoBudget $autoBudget): void
     {
         Log::debug('Observe "created" of an auto budget.');
         $this->updatePrimaryCurrencyAmount($autoBudget);
     }
 
+    /**
+     * Updated.
+     *
+     * @param AutoBudget $autoBudget Auto budget.
+     *
+     * @return void Nothing is returned.
+     */
     public function updated(AutoBudget $autoBudget): void
     {
         Log::debug('Observe "updated" of an auto budget.');

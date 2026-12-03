@@ -76,6 +76,10 @@ final class AccountController extends Controller
 
     /**
      * @throws FireflyException
+     *
+     * @param ChartRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function overview(ChartRequest $request): JsonResponse
     {

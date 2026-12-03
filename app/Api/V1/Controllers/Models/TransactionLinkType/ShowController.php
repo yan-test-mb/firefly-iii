@@ -64,6 +64,8 @@ final class ShowController extends Controller
     /**
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/listLinkType
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -95,6 +97,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/getLinkType
      *
      * List single resource.
+     *
+     * @param LinkType $linkType Link type.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(LinkType $linkType): JsonResponse
     {

@@ -69,6 +69,11 @@ final class UpdateController extends Controller
      *
      * @throws FireflyException
      * @throws ValidationException
+     *
+     * @param UpdateRequest $request Request.
+     * @param LinkType $linkType Link type.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, LinkType $linkType): JsonResponse
     {

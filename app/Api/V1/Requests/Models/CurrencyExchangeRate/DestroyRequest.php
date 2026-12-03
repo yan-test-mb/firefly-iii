@@ -36,6 +36,11 @@ final class DestroyRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get date.
+     *
+     * @return Carbon|null The date, or null when there is none.
+     */
     public function getDate(): ?Carbon
     {
         return $this->getCarbonDate('date');
@@ -43,6 +48,8 @@ final class DestroyRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

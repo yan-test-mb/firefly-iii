@@ -48,6 +48,10 @@ final class MessageController extends Controller
 
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Create a new MessageController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -62,6 +66,10 @@ final class MessageController extends Controller
     /**
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/getWebhookMessages
+     *
+     * @param Webhook $webhook Webhook.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(Webhook $webhook): JsonResponse
     {
@@ -99,6 +107,11 @@ final class MessageController extends Controller
      * Show single instance.
      *
      * @throws FireflyException
+     *
+     * @param Webhook $webhook Webhook.
+     * @param WebhookMessage $message Message.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(Webhook $webhook, WebhookMessage $message): JsonResponse
     {

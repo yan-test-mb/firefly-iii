@@ -33,6 +33,13 @@ use FireflyIII\Support\Facades\Steam;
  */
 final class AccountMetaFactory
 {
+    /**
+     * Create.
+     *
+     * @param array $data Data.
+     *
+     * @return AccountMeta The resulting AccountMeta.
+     */
     public function create(array $data): AccountMeta
     {
         return AccountMeta::create($data);
@@ -40,6 +47,12 @@ final class AccountMetaFactory
 
     /**
      * Create update or delete meta data.
+     *
+     * @param Account $account Account.
+     * @param string $field Field.
+     * @param string $value Value.
+     *
+     * @return AccountMeta|null The resulting AccountMeta, or null when there is none.
      */
     public function crud(Account $account, string $field, string $value): ?AccountMeta
     {

@@ -41,6 +41,11 @@ final class ExportRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Get all.
+     *
+     * @return array The array all.
+     */
     public function getAll(): array
     {
         $result             = [
@@ -69,6 +74,8 @@ final class ExportRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

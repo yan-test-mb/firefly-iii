@@ -48,6 +48,8 @@ trait VerifiesAccessToken
 
     /**
      * @throws FireflyException
+     *
+     * @return User The user.
      */
     public function getUser(): User
     {

@@ -51,6 +51,8 @@ final class VerifySecurityAlerts extends Command
      *
      * @throws FilesystemException
      * @throws JsonException
+     *
+     * @return int The resulting int.
      */
     public function handle(): int
     {

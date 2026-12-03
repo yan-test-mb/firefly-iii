@@ -37,6 +37,10 @@ final class ChartJsGenerator implements GeneratorInterface
      * Expects data as:.
      *
      * key => [value => x, 'currency_symbol' => 'x']
+     *
+     * @param array $data Data.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function multiCurrencyPieChart(array $data): array
@@ -94,6 +98,11 @@ final class ChartJsGenerator implements GeneratorInterface
      *    ]
      *
      *  // it's five.
+     *
+     * @param array $data Data.
+     * @param array $labels Labels.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function multiSet(array $data, array $labels = []): array
@@ -143,6 +152,10 @@ final class ChartJsGenerator implements GeneratorInterface
      * Expects data as:.
      *
      * key => value
+     *
+     * @param array $data Data.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function pieChart(array $data): array
@@ -176,6 +189,11 @@ final class ChartJsGenerator implements GeneratorInterface
      * Will generate a (ChartJS) compatible array from the given input. Expects this format:.
      *
      * 'label-of-entry' => value
+     *
+     * @param string $setLabel Set label.
+     * @param array $data Data.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function singleSet(string $setLabel, array $data): array

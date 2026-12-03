@@ -49,6 +49,8 @@ final class MonthReportGenerator implements ReportGeneratorInterface
      * Generates the report.
      *
      * @throws FireflyException
+     *
+     * @return string The resulting string.
      */
     #[Override]
     public function generate(): string
@@ -73,6 +75,10 @@ final class MonthReportGenerator implements ReportGeneratorInterface
 
     /**
      * Sets the accounts involved in the report.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
      */
     #[Override]
     public function setAccounts(Collection $accounts): ReportGeneratorInterface
@@ -84,6 +90,10 @@ final class MonthReportGenerator implements ReportGeneratorInterface
 
     /**
      * Unused budget setter.
+     *
+     * @param Collection $budgets Budgets.
+     *
+     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
      */
     #[Override]
     public function setBudgets(Collection $budgets): ReportGeneratorInterface
@@ -93,6 +103,10 @@ final class MonthReportGenerator implements ReportGeneratorInterface
 
     /**
      * Unused category setter.
+     *
+     * @param Collection $categories Categories.
+     *
+     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
      */
     #[Override]
     public function setCategories(Collection $categories): ReportGeneratorInterface
@@ -102,6 +116,10 @@ final class MonthReportGenerator implements ReportGeneratorInterface
 
     /**
      * Set the end date of the report.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
      */
     #[Override]
     public function setEndDate(Carbon $date): ReportGeneratorInterface
@@ -113,6 +131,10 @@ final class MonthReportGenerator implements ReportGeneratorInterface
 
     /**
      * Set the expenses used in this report.
+     *
+     * @param Collection $expense Expense.
+     *
+     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
      */
     #[Override]
     public function setExpense(Collection $expense): ReportGeneratorInterface
@@ -122,6 +144,10 @@ final class MonthReportGenerator implements ReportGeneratorInterface
 
     /**
      * Set the start date of this report.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
      */
     #[Override]
     public function setStartDate(Carbon $date): ReportGeneratorInterface
@@ -133,6 +159,10 @@ final class MonthReportGenerator implements ReportGeneratorInterface
 
     /**
      * Set the tags used in this report.
+     *
+     * @param Collection $tags Tags.
+     *
+     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
      */
     #[Override]
     public function setTags(Collection $tags): ReportGeneratorInterface

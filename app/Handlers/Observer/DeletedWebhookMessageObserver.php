@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedWebhookMessageObserver
 {
+    /**
+     * Deleting.
+     *
+     * @param WebhookMessage $webhookMessage Webhook message.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleting(WebhookMessage $webhookMessage): void
     {
         Log::debug('Observe "deleting" of a webhook message.');

@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedRuleObserver
 {
+    /**
+     * Deleting.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleting(Rule $rule): void
     {
         Log::debug('Observe "deleting" of a rule.');

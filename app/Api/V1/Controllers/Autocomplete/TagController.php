@@ -58,6 +58,13 @@ final class TagController extends Controller
         });
     }
 
+    /**
+     * Tags.
+     *
+     * @param AutocompleteApiRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function tags(AutocompleteApiRequest $request): JsonResponse
     {
         $result = $this->repository->searchTags($request->attributes->get('query'), $request->attributes->get('limit'));

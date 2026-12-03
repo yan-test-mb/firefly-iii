@@ -37,6 +37,10 @@ final class UserGroupFactory
 {
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return UserGroup The resulting UserGroup.
      */
     public function create(array $data): UserGroup
     {

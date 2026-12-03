@@ -44,6 +44,10 @@ final class UpdateController extends Controller
 {
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Create a new UpdateController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -58,6 +62,11 @@ final class UpdateController extends Controller
     /**
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/updateWebhook
+     *
+     * @param Webhook $webhook Webhook.
+     * @param UpdateRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(Webhook $webhook, UpdateRequest $request): JsonResponse
     {

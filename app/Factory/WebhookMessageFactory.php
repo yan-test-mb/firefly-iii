@@ -30,6 +30,14 @@ use Illuminate\Support\Facades\Log;
 
 final class WebhookMessageFactory
 {
+    /**
+     * Create.
+     *
+     * @param Webhook $webhook Webhook.
+     * @param array $data Data.
+     *
+     * @return WebhookMessage The resulting WebhookMessage.
+     */
     public function create(Webhook $webhook, array $data): WebhookMessage
     {
         $webhookMessage          = new WebhookMessage();

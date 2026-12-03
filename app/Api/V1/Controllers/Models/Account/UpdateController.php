@@ -64,6 +64,11 @@ final class UpdateController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/accounts/updateAccount
      *
      * Update account.
+     *
+     * @param UpdateRequest $request Request.
+     * @param Account $account Account.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, Account $account): JsonResponse
     {

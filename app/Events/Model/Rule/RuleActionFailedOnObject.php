@@ -36,6 +36,13 @@ final class RuleActionFailedOnObject
 {
     use SerializesModels;
 
+    /**
+     * Create a new RuleActionFailedOnObject instance.
+     *
+     * @param RuleAction $ruleAction Rule action.
+     * @param TransactionJournal $journal Journal.
+     * @param string $error Error.
+     */
     public function __construct(
         public RuleAction $ruleAction,
         public TransactionJournal $journal,

@@ -57,6 +57,8 @@ final class RemovesLinksToDeletedObjects extends Command
 
     /**
      * Execute the console command.
+     *
+     * @return void Nothing is returned.
      */
     public function handle(): void
     {

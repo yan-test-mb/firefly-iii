@@ -29,31 +29,73 @@ namespace FireflyIII\Console\Commands;
  */
 trait ShowsFriendlyMessages
 {
+    /**
+     * Friendly error.
+     *
+     * @param string $message Message.
+     *
+     * @return void Nothing is returned.
+     */
     public function friendlyError(string $message): void
     {
         $this->error(sprintf('  [x]  %s', trim($message)));
     }
 
+    /**
+     * Friendly info.
+     *
+     * @param string $message Message.
+     *
+     * @return void Nothing is returned.
+     */
     public function friendlyInfo(string $message): void
     {
         $this->friendlyNeutral($message);
     }
 
+    /**
+     * Friendly line.
+     *
+     * @param string $message Message.
+     *
+     * @return void Nothing is returned.
+     */
     public function friendlyLine(string $message): void
     {
         $this->line(sprintf('      %s', trim($message)));
     }
 
+    /**
+     * Friendly neutral.
+     *
+     * @param string $message Message.
+     *
+     * @return void Nothing is returned.
+     */
     public function friendlyNeutral(string $message): void
     {
         $this->line(sprintf('  [i] %s', trim($message)));
     }
 
+    /**
+     * Friendly positive.
+     *
+     * @param string $message Message.
+     *
+     * @return void Nothing is returned.
+     */
     public function friendlyPositive(string $message): void
     {
         $this->info(sprintf('  [✓] %s', trim($message)));
     }
 
+    /**
+     * Friendly warning.
+     *
+     * @param string $message Message.
+     *
+     * @return void Nothing is returned.
+     */
     public function friendlyWarning(string $message): void
     {
         $this->warn(sprintf('  [!] %s', trim($message)));

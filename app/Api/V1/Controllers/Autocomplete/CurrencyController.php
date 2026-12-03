@@ -63,6 +63,10 @@ final class CurrencyController extends Controller
     /**
      * Documentation for this endpoint is at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/autocomplete/getCurrenciesAC
+     *
+     * @param AutocompleteApiRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function currencies(AutocompleteApiRequest $request): JsonResponse
     {
@@ -86,6 +90,10 @@ final class CurrencyController extends Controller
     /**
      * Documentation for this endpoint is at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/autocomplete/getCurrenciesCodeAC
+     *
+     * @param AutocompleteRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     #[Deprecated]
     public function currenciesWithCode(AutocompleteRequest $request): JsonResponse

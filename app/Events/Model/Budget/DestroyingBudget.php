@@ -33,6 +33,11 @@ final class DestroyingBudget extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new DestroyingBudget instance.
+     *
+     * @param Budget $budget Budget.
+     */
     public function __construct(
         public Budget $budget
     ) {

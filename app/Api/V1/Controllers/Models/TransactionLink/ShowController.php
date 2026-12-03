@@ -66,6 +66,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/listTransactionLink
      *
      * List all transaction links there are.
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(Request $request): JsonResponse
     {
@@ -102,6 +106,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/links/getTransactionLink
      *
      * List single resource.
+     *
+     * @param TransactionJournalLink $journalLink Journal link.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(TransactionJournalLink $journalLink): JsonResponse
     {

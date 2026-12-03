@@ -62,6 +62,10 @@ final class StoreController extends Controller
      * Store new category.
      *
      * @throws FireflyException
+     *
+     * @param StoreRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function store(StoreRequest $request): JsonResponse
     {

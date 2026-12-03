@@ -46,6 +46,10 @@ final class BillFactory
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Bill The resulting Bill.
      */
     public function create(array $data): Bill
     {
@@ -114,6 +118,14 @@ final class BillFactory
         return $bill;
     }
 
+    /**
+     * Find.
+     *
+     * @param int|null $billId Bill ID.
+     * @param string|null $billName Bill name.
+     *
+     * @return Bill|null The resulting Bill, or null when there is none.
+     */
     public function find(?int $billId, ?string $billName): ?Bill
     {
         $billId   = (int) $billId;
@@ -133,12 +145,26 @@ final class BillFactory
         return $bill;
     }
 
+    /**
+     * Find by name.
+     *
+     * @param string $name Name.
+     *
+     * @return Bill|null The Bill by name, or null when there is none.
+     */
     public function findByName(string $name): ?Bill
     {
         /** @var null|Bill */
         return $this->user->bills()->whereLike('name', sprintf('%%%s%%', $name))->first();
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;

@@ -57,6 +57,8 @@ final class AddsTransactionIdentifiers extends Command
      *
      * When either of these are the same amount, FF3 can't keep them apart: +3/-3, +3/-3, +3/-3. This happens more
      * often than you would think. So each set gets a number (1,2,3) to keep them apart.
+     *
+     * @return int The resulting int.
      */
     public function handle(): int
     {

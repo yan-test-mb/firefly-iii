@@ -53,6 +53,10 @@ final class TransactionGroupFactory
      *
      * @throws DuplicateTransactionException
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return TransactionGroup The resulting TransactionGroup.
      */
     public function create(array $data): TransactionGroup
     {
@@ -91,6 +95,10 @@ final class TransactionGroupFactory
 
     /**
      * Set the user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
      */
     public function setUser(User $user): void
     {
@@ -98,6 +106,13 @@ final class TransactionGroupFactory
         $this->userGroup = $user->userGroup;
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

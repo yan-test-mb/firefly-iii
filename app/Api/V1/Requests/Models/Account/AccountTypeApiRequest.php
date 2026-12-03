@@ -32,11 +32,23 @@ final class AccountTypeApiRequest extends ApiRequest
 {
     use AccountFilter;
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return ['type' => sprintf('in:%s', implode(',', array_keys($this->types)))];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {

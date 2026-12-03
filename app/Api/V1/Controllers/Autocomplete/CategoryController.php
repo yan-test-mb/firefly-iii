@@ -61,6 +61,10 @@ final class CategoryController extends Controller
     /**
      * Documentation for this endpoint is at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/autocomplete/getCategoriesAC
+     *
+     * @param AutocompleteGenericApiRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function categories(AutocompleteGenericApiRequest $request): JsonResponse
     {

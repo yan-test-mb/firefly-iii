@@ -105,6 +105,10 @@ final class TransactionJournalFactory
      *
      * @throws DuplicateTransactionException
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Collection The resulting Collection.
      */
     public function create(array $data): Collection
     {
@@ -150,6 +154,13 @@ final class TransactionJournalFactory
         return $collection;
     }
 
+    /**
+     * Set error on hash.
+     *
+     * @param bool $errorOnHash Error on hash.
+     *
+     * @return void Nothing is returned.
+     */
     public function setErrorOnHash(bool $errorOnHash): void
     {
         $this->errorOnHash = $errorOnHash;
@@ -160,6 +171,10 @@ final class TransactionJournalFactory
 
     /**
      * Set the user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
      */
     public function setUser(User $user): void
     {
@@ -174,6 +189,13 @@ final class TransactionJournalFactory
         $this->accountRepository->setUser($this->user);
     }
 
+    /**
+     * Set user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUserGroup(UserGroup $userGroup): void
     {
         $this->userGroup = $userGroup;

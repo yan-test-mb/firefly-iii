@@ -66,6 +66,10 @@ final class StoreController extends Controller
      * Store new object.
      *
      * @throws ValidationException
+     *
+     * @param StoreRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function store(StoreRequest $request): JsonResponse
     {

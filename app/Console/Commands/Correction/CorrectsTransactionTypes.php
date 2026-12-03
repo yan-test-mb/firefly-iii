@@ -46,6 +46,8 @@ final class CorrectsTransactionTypes extends Command
 
     /**
      * Execute the console command.
+     *
+     * @return int The resulting int.
      */
     public function handle(): int
     {

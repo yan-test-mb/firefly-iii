@@ -65,6 +65,11 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/recurrences/listTransactionByRecurrence
      *
      * Show transactions for this recurrence.
+     *
+     * @param Request $request Request.
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function transactions(Request $request, Recurrence $recurrence): JsonResponse
     {

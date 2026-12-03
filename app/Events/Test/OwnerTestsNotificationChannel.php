@@ -36,6 +36,9 @@ final class OwnerTestsNotificationChannel
 
     /**
      * Create a new event instance.
+     *
+     * @param string $channel Channel.
+     * @param OwnerNotifiable $owner Owner.
      */
     public function __construct(
         string $channel,

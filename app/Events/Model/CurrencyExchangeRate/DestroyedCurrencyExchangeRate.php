@@ -35,6 +35,14 @@ final class DestroyedCurrencyExchangeRate extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new DestroyedCurrencyExchangeRate instance.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     * @param UserGroup $userGroup User group.
+     * @param Carbon $date Date.
+     */
     public function __construct(
         public TransactionCurrency $from,
         public TransactionCurrency $to,

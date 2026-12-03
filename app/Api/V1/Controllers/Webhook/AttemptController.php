@@ -49,6 +49,10 @@ final class AttemptController extends Controller
 
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Create a new AttemptController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -65,6 +69,11 @@ final class AttemptController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/getWebhookMessageAttempts
      *
      * @throws FireflyException
+     *
+     * @param Webhook $webhook Webhook.
+     * @param WebhookMessage $message Message.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(Webhook $webhook, WebhookMessage $message): JsonResponse
     {
@@ -109,6 +118,12 @@ final class AttemptController extends Controller
      * Show single instance.
      *
      * @throws FireflyException
+     *
+     * @param Webhook $webhook Webhook.
+     * @param WebhookMessage $message Message.
+     * @param WebhookAttempt $attempt Attempt.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(Webhook $webhook, WebhookMessage $message, WebhookAttempt $attempt): JsonResponse
     {

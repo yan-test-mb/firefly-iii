@@ -66,6 +66,8 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listBudget
      *
      * Display a listing of the resource.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -104,6 +106,10 @@ final class ShowController extends Controller
 
     /**
      * Show a budget.
+     *
+     * @param Budget $budget Budget.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(Budget $budget): JsonResponse
     {

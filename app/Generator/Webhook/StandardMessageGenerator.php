@@ -61,12 +61,21 @@ final class StandardMessageGenerator implements MessageGeneratorInterface
     private int $version = 0;
     private Collection $webhooks;
 
+    /**
+     * Create a new StandardMessageGenerator instance.
+     *
+     */
     public function __construct()
     {
         $this->objects  = new Collection();
         $this->webhooks = new Collection();
     }
 
+    /**
+     * Generate messages.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function generateMessages(): void
     {
@@ -85,30 +94,63 @@ final class StandardMessageGenerator implements MessageGeneratorInterface
         $this->run();
     }
 
+    /**
+     * Get version.
+     *
+     * @return int The version.
+     */
     #[Override]
     public function getVersion(): int
     {
         return $this->version;
     }
 
+    /**
+     * Set objects.
+     *
+     * @param Collection $objects Objects.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setObjects(Collection $objects): void
     {
         $this->objects = $objects;
     }
 
+    /**
+     * Set trigger.
+     *
+     * @param WebhookTrigger $trigger Trigger.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setTrigger(WebhookTrigger $trigger): void
     {
         $this->trigger = $trigger;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setUser(User $user): void
     {
         $this->user = $user;
     }
 
+    /**
+     * Set webhooks.
+     *
+     * @param Collection $webhooks Webhooks.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setWebhooks(Collection $webhooks): void
     {

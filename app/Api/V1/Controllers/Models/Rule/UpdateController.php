@@ -62,6 +62,11 @@ final class UpdateController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/rules/updateRule
      *
      * Update a rule.
+     *
+     * @param UpdateRequest $request Request.
+     * @param Rule $rule Rule.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, Rule $rule): JsonResponse
     {

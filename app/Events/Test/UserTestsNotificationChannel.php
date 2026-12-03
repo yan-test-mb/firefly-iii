@@ -36,6 +36,9 @@ final class UserTestsNotificationChannel
 
     /**
      * Create a new event instance.
+     *
+     * @param string $channel Channel.
+     * @param User $user User.
      */
     public function __construct(
         string $channel,

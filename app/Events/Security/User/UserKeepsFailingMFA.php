@@ -36,6 +36,12 @@ final class UserKeepsFailingMFA extends Event
 
     public User $user;
 
+    /**
+     * Create a new UserKeepsFailingMFA instance.
+     *
+     * @param Authenticatable|User|null $user User.
+     * @param int $count Count.
+     */
     public function __construct(
         Authenticatable|User|null $user,
         public int $count

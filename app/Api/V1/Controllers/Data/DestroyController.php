@@ -61,6 +61,10 @@ final class DestroyController extends Controller
     protected array $acceptedRoles = [UserRoleEnum::FULL];
     private bool $unused;
 
+    /**
+     * Create a new DestroyController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -71,6 +75,13 @@ final class DestroyController extends Controller
         });
     }
 
+    /**
+     * Destroy.
+     *
+     * @param DestroyRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function destroy(DestroyRequest $request): JsonResponse
     {
         $objects         = $request->getObjects();

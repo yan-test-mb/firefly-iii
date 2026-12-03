@@ -36,6 +36,11 @@ final class UserHasEnabledMFA extends Event
 
     public User $user;
 
+    /**
+     * Create a new UserHasEnabledMFA instance.
+     *
+     * @param Authenticatable|User|null $user User.
+     */
     public function __construct(Authenticatable|User|null $user)
     {
         if ($user instanceof User) {

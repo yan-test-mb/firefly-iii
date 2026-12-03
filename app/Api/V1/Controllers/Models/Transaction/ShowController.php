@@ -51,6 +51,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/listTransaction
      *
      * Show all transactions.
+     *
+     * @param Request $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(Request $request): JsonResponse
     {
@@ -104,6 +108,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/getTransaction
      *
      * Show a single transaction.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(TransactionGroup $transactionGroup): JsonResponse
     {
@@ -146,6 +154,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/getTransactionByJournal
      *
      * Show a single transaction, by transaction journal.
+     *
+     * @param TransactionJournal $transactionJournal Transaction journal.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function showJournal(TransactionJournal $transactionJournal): JsonResponse
     {

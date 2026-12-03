@@ -84,6 +84,8 @@ final class Handler extends ExceptionHandler
 
     /**
      * Register the exception handling callbacks for the application.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function register(): void {}
@@ -98,6 +100,10 @@ final class Handler extends ExceptionHandler
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
+     *
+     * @param Throwable $e E.
+     *
+     * @return Response The resulting Response.
      */
     #[Override]
     public function render($request, Throwable $e): Response
@@ -222,6 +228,10 @@ final class Handler extends ExceptionHandler
      * Report or log an exception.
      *
      * @throws Throwable
+     *
+     * @param Throwable $e E.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function report(Throwable $e): void

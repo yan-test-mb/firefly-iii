@@ -28,6 +28,13 @@ namespace FireflyIII\Generator\Chart\Basic;
  */
 interface GeneratorInterface
 {
+    /**
+     * Multi currency pie chart.
+     *
+     * @param array $data Data.
+     *
+     * @return array The resulting array.
+     */
     public function multiCurrencyPieChart(array $data): array;
 
     /**
@@ -57,6 +64,11 @@ interface GeneratorInterface
      *    ]
      *
      *  // it's five.
+     *
+     * @param array $data Data.
+     * @param array $labels Labels.
+     *
+     * @return array The resulting array.
      */
     public function multiSet(array $data, array $labels = []): array;
 
@@ -64,6 +76,10 @@ interface GeneratorInterface
      * Expects data as:.
      *
      * key => value
+     *
+     * @param array $data Data.
+     *
+     * @return array The resulting array.
      */
     public function pieChart(array $data): array;
 
@@ -71,6 +87,11 @@ interface GeneratorInterface
      * Will generate a (ChartJS) compatible array from the given input. Expects this format:.
      *
      * 'label-of-entry' => value
+     *
+     * @param string $setLabel Set label.
+     * @param array $data Data.
+     *
+     * @return array The resulting array.
      */
     public function singleSet(string $setLabel, array $data): array;
 }

@@ -39,6 +39,10 @@ final class ShowController extends Controller
 
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Create a new ShowController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -50,6 +54,13 @@ final class ShowController extends Controller
         });
     }
 
+    /**
+     * Show.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function show(UserGroup $userGroup): JsonResponse
     {
         $transformer = new UserGroupTransformer();

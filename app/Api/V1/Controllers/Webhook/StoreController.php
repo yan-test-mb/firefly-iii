@@ -45,6 +45,10 @@ final class StoreController extends Controller
 
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Create a new StoreController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -59,6 +63,10 @@ final class StoreController extends Controller
     /**
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/storeWebhook
+     *
+     * @param CreateRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function store(CreateRequest $request): JsonResponse
     {

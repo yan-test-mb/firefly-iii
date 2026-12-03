@@ -56,6 +56,13 @@ final class TransactionTypeController extends Controller
         });
     }
 
+    /**
+     * Transaction types.
+     *
+     * @param AutocompleteApiRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function transactionTypes(AutocompleteApiRequest $request): JsonResponse
     {
         $types = $this->repository->searchTypes($request->attributes->get('query'), $request->attributes->get('limit'));

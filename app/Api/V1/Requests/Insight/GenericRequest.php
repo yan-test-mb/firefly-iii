@@ -55,12 +55,19 @@ final class GenericRequest extends FormRequest
 
     /**
      * Get all data from the request.
+     *
+     * @return array The array all.
      */
     public function getAll(): array
     {
         return ['start' => $this->getCarbonDate('start'), 'end' => $this->getCarbonDate('end')];
     }
 
+    /**
+     * Get asset accounts.
+     *
+     * @return Collection The asset accounts.
+     */
     public function getAssetAccounts(): Collection
     {
         $this->parseAccounts();
@@ -81,6 +88,11 @@ final class GenericRequest extends FormRequest
         return $return;
     }
 
+    /**
+     * Get bills.
+     *
+     * @return Collection The bills.
+     */
     public function getBills(): Collection
     {
         $this->parseBills();
@@ -88,6 +100,11 @@ final class GenericRequest extends FormRequest
         return $this->bills;
     }
 
+    /**
+     * Get budgets.
+     *
+     * @return Collection The budgets.
+     */
     public function getBudgets(): Collection
     {
         $this->parseBudgets();
@@ -95,6 +112,11 @@ final class GenericRequest extends FormRequest
         return $this->budgets;
     }
 
+    /**
+     * Get categories.
+     *
+     * @return Collection The categories.
+     */
     public function getCategories(): Collection
     {
         $this->parseCategories();
@@ -102,6 +124,11 @@ final class GenericRequest extends FormRequest
         return $this->categories;
     }
 
+    /**
+     * Get end.
+     *
+     * @return Carbon The end.
+     */
     public function getEnd(): Carbon
     {
         $date = $this->getCarbonDate('end');
@@ -110,6 +137,11 @@ final class GenericRequest extends FormRequest
         return $date;
     }
 
+    /**
+     * Get expense accounts.
+     *
+     * @return Collection The expense accounts.
+     */
     public function getExpenseAccounts(): Collection
     {
         $this->parseAccounts();
@@ -126,6 +158,11 @@ final class GenericRequest extends FormRequest
         return $return;
     }
 
+    /**
+     * Get revenue accounts.
+     *
+     * @return Collection The revenue accounts.
+     */
     public function getRevenueAccounts(): Collection
     {
         $this->parseAccounts();
@@ -142,6 +179,11 @@ final class GenericRequest extends FormRequest
         return $return;
     }
 
+    /**
+     * Get start.
+     *
+     * @return Carbon The start.
+     */
     public function getStart(): Carbon
     {
         $date = $this->getCarbonDate('start');
@@ -150,6 +192,11 @@ final class GenericRequest extends FormRequest
         return $date;
     }
 
+    /**
+     * Get tags.
+     *
+     * @return Collection The tags.
+     */
     public function getTags(): Collection
     {
         $this->parseTags();
@@ -159,6 +206,8 @@ final class GenericRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {

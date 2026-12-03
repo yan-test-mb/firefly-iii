@@ -32,6 +32,15 @@ final class TransactionGroupRequestsAuditLogEntry extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new TransactionGroupRequestsAuditLogEntry instance.
+     *
+     * @param Model $changer Changer.
+     * @param Model $auditable Auditable.
+     * @param string $field Field.
+     * @param mixed $before Before.
+     * @param mixed $after After.
+     */
     public function __construct(
         public Model $changer,
         public Model $auditable,

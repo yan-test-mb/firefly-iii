@@ -67,6 +67,10 @@ final class UserController extends Controller
      * Remove the specified resource from storage.
      *
      * @throws FireflyException
+     *
+     * @param User $user User.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destroy(User $user): JsonResponse
     {
@@ -86,6 +90,8 @@ final class UserController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/users/listUser
      *
      * Display a listing of the resource.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -118,6 +124,10 @@ final class UserController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/users/getUser
      *
      * Show a single user.
+     *
+     * @param User $user User.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(User $user): JsonResponse
     {
@@ -139,6 +149,10 @@ final class UserController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/users/storeUser
      *
      * Store a new user.
+     *
+     * @param UserStoreRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function store(UserStoreRequest $request): JsonResponse
     {
@@ -166,6 +180,11 @@ final class UserController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/users/updateUser
      *
      * Update a user.
+     *
+     * @param UserUpdateRequest $request Request.
+     * @param User $user User.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UserUpdateRequest $request, User $user): JsonResponse
     {

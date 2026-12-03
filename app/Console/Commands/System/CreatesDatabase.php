@@ -42,6 +42,11 @@ final class CreatesDatabase extends Command
     #[Override]
     protected $signature   = 'firefly-iii:create-database';
 
+    /**
+     * Handle.
+     *
+     * @return int The resulting int.
+     */
     public function handle(): int
     {
         $connected = $this->verifyDatabaseConnection();

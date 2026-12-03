@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedTagObserver
 {
+    /**
+     * Deleting.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleting(Tag $tag): void
     {
         Log::debug('Observe "deleting" of a tag.');

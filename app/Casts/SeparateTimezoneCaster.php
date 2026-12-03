@@ -42,6 +42,12 @@ final class SeparateTimezoneCaster implements CastsAttributes
 {
     /**
      * @param array<string, mixed> $attributes
+     *
+     * @param Model $model Model.
+     * @param string $key Key.
+     * @param mixed $value Value.
+     *
+     * @return Carbon|null The resulting Carbon, or null when there is none.
      */
     #[Override]
     public function get(Model $model, string $key, mixed $value, array $attributes): ?Carbon
@@ -60,6 +66,12 @@ final class SeparateTimezoneCaster implements CastsAttributes
      * Prepare the given value for storage.
      *
      * @param array<string, mixed> $attributes
+     *
+     * @param Model $model Model.
+     * @param string $key Key.
+     * @param mixed $value Value.
+     *
+     * @return mixed The resulting mixed.
      */
     #[Override]
     public function set(Model $model, string $key, mixed $value, array $attributes): mixed

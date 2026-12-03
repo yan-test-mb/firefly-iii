@@ -32,6 +32,10 @@ final class DestroyedBudget extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new DestroyedBudget instance.
+     *
+     */
     public function __construct()
     {
         Log::debug('Created event DestroyedBudget');

@@ -74,6 +74,11 @@ final class UpdateController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/transactions/updateTransaction
      *
      * Update a transaction.
+     *
+     * @param UpdateRequest $request Request.
+     * @param TransactionGroup $transactionGroup Transaction group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, TransactionGroup $transactionGroup): JsonResponse
     {

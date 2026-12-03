@@ -65,6 +65,10 @@ final class ListController extends Controller
     /**
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/listAttachmentByCategory
+     *
+     * @param Category $category Category.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function attachments(Category $category): JsonResponse
     {
@@ -94,6 +98,11 @@ final class ListController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/categories/listTransactionByCategory
      *
      * Show all transactions.
+     *
+     * @param Request $request Request.
+     * @param Category $category Category.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function transactions(Request $request, Category $category): JsonResponse
     {

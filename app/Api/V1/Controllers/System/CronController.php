@@ -42,6 +42,13 @@ final class CronController extends Controller
 {
     use CronRunner;
 
+    /**
+     * Cron.
+     *
+     * @param CronRequest $request Request.
+     *
+     * @return mixed The result of this call.
+     */
     public function cron(CronRequest $request, #[SensitiveParameter] string $cliToken): JsonResponse
     {
         /** @var UserRepositoryInterface $repository */

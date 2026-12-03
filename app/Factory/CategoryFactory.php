@@ -36,6 +36,13 @@ final class CategoryFactory
 {
     private User $user;
 
+    /**
+     * Find by name.
+     *
+     * @param string $name Name.
+     *
+     * @return Category|null The Category by name, or null when there is none.
+     */
     public function findByName(string $name): ?Category
     {
         /** @var null|Category */
@@ -44,6 +51,12 @@ final class CategoryFactory
 
     /**
      * @throws FireflyException
+     *
+     * @param int|null $categoryId Category ID.
+     * @param string|null $categoryName Category name.
+     * @param string|null $color Color.
+     *
+     * @return Category|null The or create, or null when there is none.
      */
     public function findOrCreate(?int $categoryId, ?string $categoryName, ?string $color = null): ?Category
     {
@@ -88,6 +101,13 @@ final class CategoryFactory
         return null;
     }
 
+    /**
+     * Set user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;

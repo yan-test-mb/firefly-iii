@@ -35,6 +35,15 @@ final class DestroyedBudgetLimit extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new DestroyedBudgetLimit instance.
+     *
+     * @param User $user User.
+     * @param Budget $budget Budget.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param bool $createWebhookMessages Create webhook messages.
+     */
     public function __construct(
         public User $user,
         public Budget $budget,

@@ -63,6 +63,10 @@ final class DestroyController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/attachments/deleteAttachment
      *
      * Remove the specified resource from storage.
+     *
+     * @param Attachment $attachment Attachment.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destroy(Attachment $attachment): JsonResponse
     {

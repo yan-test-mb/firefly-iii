@@ -34,6 +34,10 @@ final class UserChangedEmailAddress extends Event
 
     /**
      * UserChangedEmail constructor.
+     *
+     * @param User $user User.
+     * @param string $newEmail New email.
+     * @param string $oldEmail Old email.
      */
     public function __construct(
         public User $user,

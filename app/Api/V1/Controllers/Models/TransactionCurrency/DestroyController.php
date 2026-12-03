@@ -62,6 +62,10 @@ final class DestroyController extends Controller
      *
      * @throws FireflyException
      * @throws ValidationException
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function destroy(TransactionCurrency $currency): JsonResponse
     {

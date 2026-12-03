@@ -32,6 +32,11 @@ final class NewInvitationCreated extends Event
 {
     use SerializesModels;
 
+    /**
+     * Create a new NewInvitationCreated instance.
+     *
+     * @param InvitedUser $invitee Invitee.
+     */
     public function __construct(
         public InvitedUser $invitee
     ) {}

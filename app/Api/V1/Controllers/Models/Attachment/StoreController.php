@@ -70,6 +70,10 @@ final class StoreController extends Controller
      * Store a newly created resource in storage.
      *
      * @throws FireflyException
+     *
+     * @param StoreRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function store(StoreRequest $request): JsonResponse
     {
@@ -93,6 +97,11 @@ final class StoreController extends Controller
 
     /**
      * Upload an attachment.
+     *
+     * @param Request $request Request.
+     * @param Attachment $attachment Attachment.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function upload(Request $request, Attachment $attachment): JsonResponse
     {

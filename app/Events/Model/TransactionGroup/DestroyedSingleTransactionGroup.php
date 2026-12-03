@@ -33,6 +33,9 @@ final class DestroyedSingleTransactionGroup extends Event
 
     /**
      * Create a new event instance.
+     *
+     * @param TransactionGroupEventFlags $flags Flags.
+     * @param TransactionGroupEventObjects $objects Objects.
      */
     public function __construct(
         public TransactionGroupEventFlags $flags,

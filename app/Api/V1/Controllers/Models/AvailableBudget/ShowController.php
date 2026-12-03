@@ -65,6 +65,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/available_budgets/getAvailableBudget
      *
      * Display a listing of the resource.
+     *
+     * @param PaginationDateRangeRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(PaginationDateRangeRequest $request): JsonResponse
     {
@@ -101,6 +105,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/available_budgets/getAvailableBudget
      *
      * Display the specified resource.
+     *
+     * @param AvailableBudget $availableBudget Available budget.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(AvailableBudget $availableBudget): JsonResponse
     {

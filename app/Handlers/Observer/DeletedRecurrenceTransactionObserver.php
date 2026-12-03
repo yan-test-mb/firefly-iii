@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class DeletedRecurrenceTransactionObserver
 {
+    /**
+     * Deleting.
+     *
+     * @param RecurrenceTransaction $transaction Transaction.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleting(RecurrenceTransaction $transaction): void
     {
         Log::debug('Observe "deleting" of a recurrence transaction.');

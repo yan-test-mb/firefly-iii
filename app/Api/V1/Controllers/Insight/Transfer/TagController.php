@@ -55,6 +55,13 @@ final class TagController extends Controller
         });
     }
 
+    /**
+     * No tag.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function noTag(GenericRequest $request): JsonResponse
     {
         $accounts         = $request->getAssetAccounts();
@@ -102,6 +109,10 @@ final class TagController extends Controller
 
     /**
      * Transfers per tag, possibly filtered by tag and account.
+     *
+     * @param GenericRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function tag(GenericRequest $request): JsonResponse
     {

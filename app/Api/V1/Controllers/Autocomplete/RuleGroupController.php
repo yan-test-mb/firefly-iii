@@ -58,6 +58,13 @@ final class RuleGroupController extends Controller
         });
     }
 
+    /**
+     * Rule groups.
+     *
+     * @param AutocompleteApiRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function ruleGroups(AutocompleteApiRequest $request): JsonResponse
     {
         $groups   = $this->repository->searchRuleGroup($request->attributes->get('query'), $request->attributes->get('limit'));

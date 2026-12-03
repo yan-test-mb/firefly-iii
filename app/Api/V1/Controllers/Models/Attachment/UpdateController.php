@@ -65,6 +65,11 @@ final class UpdateController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/attachments/updateAttachment
      *
      * Update the specified resource in storage.
+     *
+     * @param UpdateRequest $request Request.
+     * @param Attachment $attachment Attachment.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function update(UpdateRequest $request, Attachment $attachment): JsonResponse
     {

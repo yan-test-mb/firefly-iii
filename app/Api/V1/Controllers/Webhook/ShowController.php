@@ -53,6 +53,10 @@ final class ShowController extends Controller
 
     private WebhookRepositoryInterface $repository;
 
+    /**
+     * Create a new ShowController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -69,6 +73,8 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/listWebhook
      *
      * Display a listing of the webhooks of the user.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(): JsonResponse
     {
@@ -111,6 +117,10 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/getWebhook
      *
      * Show single instance.
+     *
+     * @param Webhook $webhook Webhook.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(Webhook $webhook): JsonResponse
     {
@@ -143,6 +153,11 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/webhooks/triggerWebhookTransaction
      *
      * This method recycles part of the code of the StoredGroupEventHandler.
+     *
+     * @param Webhook $webhook Webhook.
+     * @param TransactionGroup $group Group.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function triggerTransaction(Webhook $webhook, TransactionGroup $group): JsonResponse
     {

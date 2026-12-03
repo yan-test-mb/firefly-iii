@@ -79,6 +79,10 @@ final class AccountController extends Controller
      *
      * @throws FireflyException
      * @throws FireflyException
+     *
+     * @param AutocompleteApiRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function accounts(AutocompleteApiRequest $request): JsonResponse
     {

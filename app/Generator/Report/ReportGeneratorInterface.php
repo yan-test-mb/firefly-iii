@@ -33,41 +33,71 @@ interface ReportGeneratorInterface
 {
     /**
      * Generate the report.
+     *
+     * @return string The resulting string.
      */
     public function generate(): string;
 
     /**
      * Set the involved accounts.
+     *
+     * @param Collection $accounts Accounts.
+     *
+     * @return self This instance, for method chaining.
      */
     public function setAccounts(Collection $accounts): self;
 
     /**
      * Set the involved budgets.
+     *
+     * @param Collection $budgets Budgets.
+     *
+     * @return self This instance, for method chaining.
      */
     public function setBudgets(Collection $budgets): self;
 
     /**
      * Set the involved categories.
+     *
+     * @param Collection $categories Categories.
+     *
+     * @return self This instance, for method chaining.
      */
     public function setCategories(Collection $categories): self;
 
     /**
      * Set the end date.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return self This instance, for method chaining.
      */
     public function setEndDate(Carbon $date): self;
 
     /**
      * Set the expense accounts.
+     *
+     * @param Collection $expense Expense.
+     *
+     * @return self This instance, for method chaining.
      */
     public function setExpense(Collection $expense): self;
 
     /**
      * Set the start date.
+     *
+     * @param Carbon $date Date.
+     *
+     * @return self This instance, for method chaining.
      */
     public function setStartDate(Carbon $date): self;
 
     /**
      * Set the tags.
+     *
+     * @param Collection $tags Tags.
+     *
+     * @return self This instance, for method chaining.
      */
     public function setTags(Collection $tags): self;
 }

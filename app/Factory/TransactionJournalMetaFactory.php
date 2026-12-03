@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
  */
 final class TransactionJournalMetaFactory
 {
+    /**
+     * Update or create.
+     *
+     * @param array $data Data.
+     *
+     * @return TransactionJournalMeta|null The resulting TransactionJournalMeta, or null when there is none.
+     */
     public function updateOrCreate(array $data): ?TransactionJournalMeta
     {
         // Log::debug('In updateOrCreate()');

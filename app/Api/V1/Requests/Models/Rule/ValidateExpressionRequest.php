@@ -37,6 +37,11 @@ final class ValidateExpressionRequest extends FormRequest
 
     protected array $acceptedRoles = [];
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         return ['expression' => ['required', new IsValidActionExpression()]];

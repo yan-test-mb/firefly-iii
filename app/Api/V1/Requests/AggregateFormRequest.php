@@ -39,6 +39,19 @@ abstract class AggregateFormRequest extends ApiRequest
      */
     protected array $requests      = [];
 
+    /**
+     * Initialize.
+     *
+     * @param array $query Query.
+     * @param array $request Request.
+     * @param array $attributes Attributes.
+     * @param array $cookies Cookies.
+     * @param array $files Files.
+     * @param array $server Server.
+     * @param mixed $content Content.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function initialize(
         array $query = [],
@@ -81,6 +94,11 @@ abstract class AggregateFormRequest extends ApiRequest
         // Log::debug('Done initializing AggregateFormRequest.');
     }
 
+    /**
+     * Rules.
+     *
+     * @return array The resulting array.
+     */
     public function rules(): array
     {
         // check all subrequests for rules and combine them
@@ -91,6 +109,13 @@ abstract class AggregateFormRequest extends ApiRequest
         );
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         // register all subrequests' validators

@@ -59,6 +59,14 @@ final class TriggerController extends Controller
         });
     }
 
+    /**
+     * Trigger.
+     *
+     * @param DateRequest $request Request.
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function trigger(DateRequest $request, Recurrence $recurrence): JsonResponse
     {
         // find recurrence occurrence for this date and trigger it.

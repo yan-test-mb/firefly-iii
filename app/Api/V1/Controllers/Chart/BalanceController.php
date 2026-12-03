@@ -55,6 +55,10 @@ final class BalanceController extends Controller
 
     // private TransactionCurrency        $default;
 
+    /**
+     * Create a new BalanceController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -81,6 +85,10 @@ final class BalanceController extends Controller
      * foreign amount is in the native currency, the amount will not be converted.
      *
      * @throws FireflyException
+     *
+     * @param ChartRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function balance(ChartRequest $request): JsonResponse
     {

@@ -59,6 +59,11 @@ final class CorrectsAmounts extends Command
     private GenericDestroyService $genericService;
     private JournalDestroyService $service;
 
+    /**
+     * Handle.
+     *
+     * @return int The resulting int.
+     */
     public function handle(): int
     {
         $this->service        = new JournalDestroyService();

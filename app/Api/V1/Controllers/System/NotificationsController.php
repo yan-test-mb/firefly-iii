@@ -13,6 +13,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotificationsController extends Controller
 {
+    /**
+     * Test notification.
+     *
+     * @param string $channel Channel.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function testNotification(string $channel): JsonResponse
     {
         if (true === auth()->user()->hasRole('demo')) {

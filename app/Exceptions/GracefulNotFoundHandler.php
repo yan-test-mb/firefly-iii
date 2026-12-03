@@ -51,6 +51,10 @@ final class GracefulNotFoundHandler extends ExceptionHandler
      * @throws Throwable
      *
      * @SuppressWarnings("PHPMD.CyclomaticComplexity")
+     *
+     * @param Throwable $e E.
+     *
+     * @return Response The resulting Response.
      */
     #[Override]
     public function render($request, Throwable $e): Response

@@ -41,11 +41,28 @@ final class IntervalException extends Exception
     #[Override]
     protected $message                     = 'The periodicity %s is unknown. Choose one of available periodicity: %s';
 
+    /**
+     * Create a new IntervalException instance.
+     *
+     * @param string $message Message.
+     * @param int $code Code.
+     * @param Throwable|null $previous Previous.
+     */
     public function __construct(string $message = '', int $code = 0, ?Throwable $previous = null)
     {
         parent::__construct($message, $code, $previous);
     }
 
+    /**
+     * Unavailable.
+     *
+     * @param Periodicity $periodicity Periodicity.
+     * @param array $intervals Intervals.
+     * @param int $code Code.
+     * @param Throwable|null $previous Previous.
+     *
+     * @return self This instance, for method chaining.
+     */
     public static function unavailable(Periodicity $periodicity, array $intervals, int $code = 0, ?Throwable $previous = null): self
     {
         $message                       = sprintf('The periodicity %s is unknown. Choose one of available periodicity: %s', $periodicity->name, implode(', ', $intervals));

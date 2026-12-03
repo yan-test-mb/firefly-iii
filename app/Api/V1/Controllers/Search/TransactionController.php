@@ -44,6 +44,10 @@ final class TransactionController extends Controller
 {
     private JournalRepositoryInterface $repository;
 
+    /**
+     * Create a new TransactionController instance.
+     *
+     */
     public function __construct()
     {
         parent::__construct();
@@ -58,6 +62,14 @@ final class TransactionController extends Controller
         });
     }
 
+    /**
+     * Count.
+     *
+     * @param CountRequest $request Request.
+     * @param SearchInterface $searcher Searcher.
+     *
+     * @return JsonResponse The resulting JsonResponse.
+     */
     public function count(CountRequest $request, SearchInterface $searcher): JsonResponse
     {
         $count          = 0;
@@ -90,6 +102,11 @@ final class TransactionController extends Controller
     /**
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/search/searchTransactions
+     *
+     * @param TransactionSearchRequest $request Request.
+     * @param SearchInterface $searcher Searcher.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function search(TransactionSearchRequest $request, SearchInterface $searcher): JsonResponse
     {

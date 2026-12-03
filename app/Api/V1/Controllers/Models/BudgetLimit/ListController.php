@@ -48,6 +48,12 @@ final class ListController extends Controller
      * This endpoint is documented at:
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/budgets/listTransactionByBudgetLimit
      * Show all transactions.
+     *
+     * @param Request $request Request.
+     * @param Budget $budget Budget.
+     * @param BudgetLimit $budgetLimit Budget limit.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function transactions(Request $request, Budget $budget, BudgetLimit $budgetLimit): JsonResponse
     {

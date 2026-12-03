@@ -35,6 +35,12 @@ final class ReportGeneratorFactory
      * Static report generator class.
      *
      * @throws FireflyException
+     *
+     * @param string $type Type.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return ReportGeneratorInterface The resulting ReportGeneratorInterface.
      */
     public static function reportGenerator(string $type, Carbon $start, Carbon $end): ReportGeneratorInterface
     {

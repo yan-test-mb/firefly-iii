@@ -47,6 +47,11 @@ final class StoreByDateRequest extends FormRequest
         return ['from' => $this->get('from'), 'rates' => $this->get('rates', [])];
     }
 
+    /**
+     * Get from currency.
+     *
+     * @return TransactionCurrency The TransactionCurrency from currency.
+     */
     public function getFromCurrency(): TransactionCurrency
     {
         return Amount::getTransactionCurrencyByCode((string) $this->get('from'));
@@ -54,6 +59,8 @@ final class StoreByDateRequest extends FormRequest
 
     /**
      * The rules that the incoming request must be matched against.
+     *
+     * @return array The resulting array.
      */
     public function rules(): array
     {
@@ -64,6 +71,13 @@ final class StoreByDateRequest extends FormRequest
         ];
     }
 
+    /**
+     * With validator.
+     *
+     * @param Validator $validator Validator.
+     *
+     * @return void Nothing is returned.
+     */
     public function withValidator(Validator $validator): void
     {
         $from = $this->getFromCurrency();

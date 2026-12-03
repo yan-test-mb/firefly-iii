@@ -47,6 +47,10 @@ final class TransactionGroupEventObjects
     public Collection $transactionGroups;
     public Collection $transactionJournals;
 
+    /**
+     * Create a new TransactionGroupEventObjects instance.
+     *
+     */
     public function __construct()
     {
         $this->accounts            = new Collection();
@@ -57,6 +61,13 @@ final class TransactionGroupEventObjects
         $this->transactionJournals = new Collection();
     }
 
+    /**
+     * Collect from transaction group.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
+     *
+     * @return self This instance, for method chaining.
+     */
     public static function collectFromTransactionGroup(TransactionGroup $transactionGroup): self
     {
         Log::debug(sprintf('collectFromTransactionGroup(#%d)', $transactionGroup->id));
@@ -66,6 +77,13 @@ final class TransactionGroupEventObjects
         return $object;
     }
 
+    /**
+     * Append from transaction group.
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
+     *
+     * @return void Nothing is returned.
+     */
     public function appendFromTransactionGroup(TransactionGroup $transactionGroup): void
     {
         // Log::debug(sprintf('Appended transaction group #%d', $transactionGroup->id));
@@ -94,6 +112,13 @@ final class TransactionGroupEventObjects
         $this->accounts            = $this->accounts->unique('id');
     }
 
+    /**
+     * Collect from collection.
+     *
+     * @param Collection $collection Collection.
+     *
+     * @return void Nothing is returned.
+     */
     public function collectFromCollection(Collection $collection): void
     {
         Log::debug('Will now collect info from collection.');

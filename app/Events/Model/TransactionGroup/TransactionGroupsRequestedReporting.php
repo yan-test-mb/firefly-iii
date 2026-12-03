@@ -34,6 +34,9 @@ final class TransactionGroupsRequestedReporting extends Event
 
     /**
      * Create a new event instance.
+     *
+     * @param int $userId User ID.
+     * @param Collection $groups Groups.
      */
     public function __construct(
         public int $userId,

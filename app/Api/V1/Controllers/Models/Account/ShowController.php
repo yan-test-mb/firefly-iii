@@ -67,6 +67,10 @@ final class ShowController extends Controller
 
     /**
      * Display a listing of the resource.
+     *
+     * @param ShowRequest $request Request.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function index(ShowRequest $request): JsonResponse
     {
@@ -126,6 +130,11 @@ final class ShowController extends Controller
      * https://api-docs.firefly-iii.org/?urls.primaryName=2.0.0%20(v1)#/accounts/getAccount
      *
      * Show single instance.
+     *
+     * @param ShowRequest $request Request.
+     * @param Account $account Account.
+     *
+     * @return JsonResponse The resulting JsonResponse.
      */
     public function show(ShowRequest $request, Account $account): JsonResponse
     {
