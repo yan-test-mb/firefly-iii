@@ -27,9 +27,9 @@ import formatDate from "../../util/format-date.js";
 
 let afterPromises = false;
 /**
- * Run the boxes helper.
+ * Create the dashboard state for displaying balance, subscription, money-left, and net-worth boxes.
  *
- * @returns {void} Nothing is returned.
+ * @returns {object} Alpine component with summary box state, data loading, formatting, and dashboard event handlers.
  */
 export default () => ({
     balanceBox: { amounts: [], subtitles: [] },

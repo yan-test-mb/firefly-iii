@@ -22,12 +22,12 @@ import Get from "../api/preferences/index.js";
 import Post from "../api/preferences/post.js";
 
 /**
- * Get variable.
+ * Read a preference from the page or browser cache when valid, otherwise from the API.
  *
- * @param {*} name Name.
- * @param {*=} defaultValue Default value.
+ * @param {string} name Preference key to look up on window, in the store, or on the server.
+ * @param {*} [defaultValue=null] Data to submit if the API read fails; an empty string is returned without submission.
  *
- * @returns {*} The variable.
+ * @returns {Promise<*>} Resolves to cached or fetched data, the submitted preference's saved data, or the unsaved empty-string fallback.
  */
 export function getVariable(name, defaultValue = null) {
     const validCache = window.store.get("cacheValid");
@@ -70,12 +70,12 @@ export function getVariable(name, defaultValue = null) {
 }
 
 /**
- * Parse response.
+ * Extract the value of one preference and cache it under the supplied key.
  *
- * @param {*} name Name.
- * @param {*} response Response.
+ * @param {string} name Browser store key under which to save the extracted data.
+ * @param {import("axios").AxiosResponse} response Single-preference response with the value at data.data.attributes.data.
  *
- * @returns {*} The response.
+ * @returns {*} Preference data extracted from the response and written to the browser store.
  */
 export function parseResponse(name, response) {
     let value = response.data.data.attributes.data;

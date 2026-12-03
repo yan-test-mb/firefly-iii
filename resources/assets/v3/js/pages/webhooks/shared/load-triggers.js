@@ -22,9 +22,9 @@ import i18next from "i18next";
 import Get from "../../../api/configuration/get.js";
 
 /**
- * Load triggers.
+ * Load configured webhook trigger choices and translate their display names.
  *
- * @returns {*} The triggers.
+ * @returns {Promise<Array<{id: string, name: string}>>} Resolves to trigger IDs with translated names; on failure returns the choices collected so far, normally an empty array.
  */
 export function loadTriggers() {
     let result = [];

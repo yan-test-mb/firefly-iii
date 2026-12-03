@@ -19,12 +19,12 @@
  */
 
 /**
- * Run the get nearest parent helper.
+ * Walk upward from a DOM element to find its first ancestor of the requested tag.
  *
- * @param {*} htmlElementNode Html element node.
- * @param {*} tagName Tag name.
+ * @param {Element|null|undefined} htmlElementNode Starting element; the search begins at its parent.
+ * @param {string} tagName Lowercase ancestor tag to match, such as table or td.
  *
- * @returns {*} The result of this call.
+ * @returns {Element|undefined} First matching ancestor, or undefined for a missing start node; reaching a non-element parent can throw.
  */
 export default function (htmlElementNode, tagName) {
     while (htmlElementNode) {

@@ -1,10 +1,10 @@
 /**
- * Serialize.
+ * Encode an object's own enumerable properties as query-string pairs, using brackets for nested keys.
  *
- * @param {*} obj Obj.
- * @param {*} prefix Prefix.
+ * @param {object} obj Values to encode; nested objects and arrays are recursively expanded.
+ * @param {string} [prefix] Parent key used to qualify nested property names.
  *
- * @returns {*} The result of this call.
+ * @returns {string} Ampersand-separated, percent-encoded key/value pairs without a leading question mark.
  */
 export default function serialize(obj, prefix) {
     let str = [],

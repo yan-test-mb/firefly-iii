@@ -22,11 +22,11 @@ import { api } from "../../../boot/axios";
 
 export default class Delete {
     /**
-     * Run the delete helper.
+     * Remove one stored exchange rate without removing the other rates for its pair.
      *
-     * @param {*} id ID.
+     * @param {number|string} id ID of the stored exchange-rate record.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Empty HTTP 204 Axios response acknowledging deletion.
      */
     delete(id) {
         let url = "/api/v1/exchange-rates/" + parseInt(id);

@@ -22,12 +22,12 @@ import { api } from "../../../boot/axios";
 
 export default class Put {
     /**
-     * Run the put helper.
+     * Update one stored exchange rate by its record ID.
      *
-     * @param {*} submission Submission.
-     * @param {*} params Params.
+     * @param {object} submission Exchange-rate fields to change, such as the rate or its date.
+     * @param {object} params Route options containing the exchange-rate record ID in params.id.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the updated exchange-rate resource.
      */
     put(submission, params) {
         let url = "/api/v1/exchange-rates/" + parseInt(params.id);

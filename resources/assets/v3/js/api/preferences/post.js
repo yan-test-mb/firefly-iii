@@ -22,12 +22,12 @@ import { api } from "../../boot/axios";
 
 export default class Post {
     /**
-     * Run the post helper.
+     * Persist a setting for the current user under a preference key.
      *
-     * @param {*} name Name.
-     * @param {*} value Value.
+     * @param {string} name Preference key to create or overwrite.
+     * @param {*} value Value sent as the preference data; its shape depends on the setting.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the stored preference resource with its name and data.
      */
     post(name, value) {
         let url = "/api/v1/preferences";

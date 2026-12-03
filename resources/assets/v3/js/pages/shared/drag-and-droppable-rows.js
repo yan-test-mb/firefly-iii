@@ -19,11 +19,11 @@
  */
 
 /**
- * Add drag.
+ * Enable mouse and touch reordering for rows with drag handles.
  *
- * @param {*} tbody Tbody.
+ * @param {HTMLTableSectionElement|null} tbody Table body whose rows can be reordered, or null to skip registration.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Installs listeners that dispatch the reordered row IDs and positions on drag completion.
  */
 export function addDrag(tbody) {
     // TODO needs query selector ALL.

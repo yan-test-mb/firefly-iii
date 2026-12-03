@@ -30,12 +30,12 @@ function cleanupErrors(fullName, shortName, errors) {
 }
 
 /**
- * Splice errors into transactions.
+ * Route API validation errors to the matching split fields, combining account-name and account-ID messages.
  *
- * @param {*} errors Errors.
- * @param {*} transactions Transactions.
+ * @param {Object<string, string[]>} errors Validation messages keyed by API paths such as transactions.0.source_id.
+ * @param {object[]} transactions Form entries with initialized field-level error arrays.
  *
- * @returns {*} The result of this call.
+ * @returns {object[]} The same form entries with matching error arrays updated in place.
  */
 export function spliceErrorsIntoTransactions(errors, transactions) {
     let transactionIndex;

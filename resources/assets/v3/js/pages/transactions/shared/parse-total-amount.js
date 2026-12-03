@@ -21,9 +21,9 @@
 import formatMoney from "../../../util/format-money.js";
 
 /**
- * Parse total amount.
+ * Format the transaction group's total for display.
  *
- * @returns {*} The total amount.
+ * @returns {string} Localized total using the first split's currency or EUR when unavailable, or an empty string if money formatting rejects the input.
  */
 export function parseTotalAmount() {
     if (this.entries.length === 0) {

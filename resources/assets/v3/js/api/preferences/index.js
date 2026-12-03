@@ -22,43 +22,43 @@ import { api } from "../../boot/axios";
 
 export default class Preferences {
     /**
-     * Get by name.
+     * Fetch one of the current user's stored preferences.
      *
-     * @param {*} name Name.
+     * @param {string} name Key under which the preference is stored.
      *
-     * @returns {*} The by name.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the preference resource containing the stored value.
      */
     getByName(name) {
         return api.get("/api/v1/preferences/" + name);
     }
     /**
-     * Get list.
+     * Fetch several user preferences in one request.
      *
-     * @param {*} names Names.
+     * @param {string} names Comma-separated preference keys placed in the request path.
      *
-     * @returns {*} The list.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with preference resources containing the names and stored values.
      */
     getList(names) {
         return api.get("/api/v1/preferences-list/" + names);
     }
     /**
-     * Get by name now.
+     * Read a preference directly from the API without looking in the client cache.
      *
-     * @param {*} name Name.
+     * @param {string} name Key of the preference to read from the server.
      *
-     * @returns {*} The by name now.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the server's preference resource with its name and saved value.
      */
     getByNameNow(name) {
         return api.get("/api/v1/preferences/" + name);
     }
 
     /**
-     * Post by name.
+     * Save a value for a named user preference.
      *
-     * @param {*} name Name.
-     * @param {*} value Value.
+     * @param {string} name Preference key to create or overwrite.
+     * @param {*} value Data to store; its shape depends on the setting.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the saved preference resource.
      */
     postByName(name, value) {
         return api.post("/api/v1/preferences", { name: name, data: value });

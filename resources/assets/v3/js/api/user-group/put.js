@@ -22,12 +22,12 @@ import { api } from "../../boot/axios";
 
 export default class Put {
     /**
-     * Run the put helper.
+     * Update the settings of a financial administration.
      *
-     * @param {*} submission Submission.
-     * @param {*} params Params.
+     * @param {object} submission Administration fields to update, such as its title.
+     * @param {object} params Route options containing the user group ID in params.id.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the updated user-group resource.
      */
     put(submission, params) {
         let url = "/api/v1/user-groups/" + parseInt(params.id);

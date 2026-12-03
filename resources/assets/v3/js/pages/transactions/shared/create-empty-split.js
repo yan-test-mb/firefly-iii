@@ -21,9 +21,9 @@
 import formatDate from "../../../util/format-date.js";
 
 /**
- * Get account.
+ * Create the account state used by an unselected source or destination field.
  *
- * @returns {*} The account.
+ * @returns {{id: string, name: string, alpine_name: string, disabled: boolean, loading: boolean}} Blank account fields with input enabled and no pending load.
  */
 export function getAccount() {
     return {
@@ -36,9 +36,9 @@ export function getAccount() {
 }
 
 /**
- * Default error set.
+ * Initialize the validation-error slots used by a transaction split.
  *
- * @returns {*} The result of this call.
+ * @returns {Object<string, string[]>} Map of form field names to independent empty error-message arrays.
  */
 export function defaultErrorSet() {
     return {
@@ -83,9 +83,9 @@ export function defaultErrorSet() {
 }
 
 /**
- * Create empty split.
+ * Initialize a new, unsaved split for the transaction form.
  *
- * @returns {*} The empty split.
+ * @returns {object} Form entry with a local date and time, EUR as the initial currency, blank accounts and metadata, and empty validation errors.
  */
 export function createEmptySplit() {
     let now = new Date();

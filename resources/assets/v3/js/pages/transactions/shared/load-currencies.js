@@ -21,9 +21,9 @@
 import Get from "../../../api/model/currency/get.js";
 
 /**
- * Load currencies.
+ * Build the currency choices used by the transaction form from enabled currencies.
  *
- * @returns {*} The currencies.
+ * @returns {Promise<object>} Resolves to the primary currency record or an empty object, lists of enabled amount currencies, and foreign choices starting with the no-foreign-currency option.
  */
 export function loadCurrencies() {
     let params = {

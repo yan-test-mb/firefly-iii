@@ -22,11 +22,11 @@ import Delete from "../../../api/model/transaction/delete.js";
 import i18next from "i18next";
 
 /**
- * Process upload error.
+ * Show an attachment upload failure and request cleanup of a newly created transaction group.
  *
- * @param {*} event Event.
+ * @param {CustomEvent} event upload-failed event carrying the Axios error in detail.error, with HTTP 413 used for an oversized file message.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Updates notifications and clears the submitting state without returning the cleanup request.
  */
 export function processUploadError(event) {
     this.notifications.success.show = false;

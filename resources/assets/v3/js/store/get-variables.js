@@ -21,11 +21,11 @@
 import Get from "../api/preferences/index.js";
 
 /**
- * Get variables.
+ * Read a batch of preferences, fetching only keys unavailable in the valid browser cache.
  *
- * @param {*} preferences Preferences.
+ * @param {string[]} preferences Keys to look up on the page, in the browser store, or via the API.
  *
- * @returns {*} The variables.
+ * @returns {Promise<Object<string, *>|undefined>} Resolves to cache and API values keyed by preference name, or undefined for an empty request or failed API fetch.
  */
 export function getVariables(preferences) {
     //console.log('Now in getVariables', preferences);
@@ -99,11 +99,11 @@ export function getVariables(preferences) {
 }
 
 /**
- * Parse responses.
+ * Convert a batch preference response to a lookup and cache each value.
  *
- * @param {*} response Response.
+ * @param {import("axios").AxiosResponse} response Preference-list response with attributes.name and attributes.data on each resource.
  *
- * @returns {*} The responses.
+ * @returns {Object<string, *>} Map of the returned preference names to the values written to the store.
  */
 export function parseResponses(response) {
     let result = {};

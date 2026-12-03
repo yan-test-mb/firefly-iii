@@ -19,11 +19,11 @@
  */
 
 /**
- * Key up from destination.
+ * Submit the form on Enter from the destination account input if its suggestions are closed.
  *
- * @param {*} e E.
+ * @param {KeyboardEvent} e Key release from the destination account input; its next sibling is the suggestion list.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Invokes the save handler for Enter when the suggestion list is hidden.
  */
 export function keyUpFromDestination(e) {
     let target = null === e.currentTarget ? null : e.currentTarget.nextSibling;

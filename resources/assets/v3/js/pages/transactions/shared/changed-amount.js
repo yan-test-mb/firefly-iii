@@ -19,11 +19,11 @@
  */
 
 /**
- * Changed amount.
+ * Normalize an edited amount and recompute the total across all splits.
  *
- * @param {*} e E.
+ * @param {Event|null} e Amount input event with a split index in target.dataset.index, or null to only recompute the total.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Writes the normalized amount when supplied and always updates the group total.
  */
 export function changedAmount(e) {
     if (null !== e) {

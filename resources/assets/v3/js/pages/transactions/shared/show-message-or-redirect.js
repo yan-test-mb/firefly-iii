@@ -22,9 +22,9 @@ import i18next from "i18next";
 import Tags from "bootstrap5-tags";
 
 /**
- * Show message or redirect user.
+ * Finish a transaction submission only after the group, attachments, and links are stored.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Either shows success in place, optionally resetting the form, or redirects to the originating page or transaction details.
  */
 export function showMessageOrRedirectUser() {
     if (false === this.formStates.storedGroup) {

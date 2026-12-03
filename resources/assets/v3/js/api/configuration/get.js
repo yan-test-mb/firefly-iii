@@ -22,11 +22,11 @@ import { api } from "../../boot/axios";
 
 export default class Get {
     /**
-     * Get by name.
+     * Fetch an API-readable Firefly III configuration entry.
      *
-     * @param {*} name Name.
+     * @param {string} name Configuration key in the request path.
      *
-     * @returns {*} The by name.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the requested configuration entry and its value.
      */
     getByName(name) {
         return api.get("/api/v1/configuration/" + name);

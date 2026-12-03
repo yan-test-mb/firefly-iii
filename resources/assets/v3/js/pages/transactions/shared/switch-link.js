@@ -19,11 +19,11 @@
  */
 
 /**
- * Switch link.
+ * Reverse the inward or outward direction of a transaction link in the form.
  *
- * @param {*} e E.
+ * @param {Event} e Direction-control event whose currentTarget data attributes identify the split and link row.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Updates the row's direction and label in place if its link type exists.
  */
 export function switchLink(e) {
     let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);

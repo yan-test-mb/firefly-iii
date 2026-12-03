@@ -69,12 +69,12 @@ let uploadFiles = function (fileData) {
 };
 
 /**
- * Process attachments.
+ * Read the selected files and start uploading them to the corresponding transaction journals.
  *
- * @param {*} groupId Group ID.
- * @param {*} transactions Transactions.
+ * @param {number|string} groupId Parent group ID supplied by the caller; unused because attachments belong to journals.
+ * @param {object[]} transactions Saved API split records with transaction_journal_id; reversed in place to align them with the file inputs.
  *
- * @returns {*} The result of this call.
+ * @returns {number} Number of files queued for upload, not a count of successful uploads.
  */
 export function processAttachments(groupId, transactions) {
     // reverse list of transactions

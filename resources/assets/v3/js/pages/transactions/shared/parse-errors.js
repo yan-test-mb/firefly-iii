@@ -21,11 +21,11 @@ import i18next from "i18next";
 import { spliceErrorsIntoTransactions } from "./splice-errors-into-transactions.js";
 
 /**
- * Parse errors.
+ * Show a failed submission and attach any field-level validation messages to its splits.
  *
- * @param {*} data Data.
+ * @param {{message: string, errors?: Object<string, string[]>}} data API error body with a top-level message and optional validation messages keyed by field path.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Resets submission state and updates the notifications and affected form entries.
  */
 export function parseErrors(data) {
     // disable all messages:

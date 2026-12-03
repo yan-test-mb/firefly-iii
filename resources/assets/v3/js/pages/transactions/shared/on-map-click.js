@@ -23,11 +23,11 @@ import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerRetinaIcon from "leaflet/dist/images/marker-icon-2x.png";
 import shadow from "leaflet/dist/images/marker-shadow.png";
 /**
- * On map click.
+ * Save the clicked map coordinates and replace the split's marker.
  *
- * @param {*} event Event.
+ * @param {import("leaflet").LeafletMouseEvent} event Leaflet click with coordinates and a DOM target whose data-index identifies the split.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Updates the split's coordinates and zoom level and redraws its marker.
  */
 export function onMapClick(event) {
     L.Marker.prototype.setIcon(

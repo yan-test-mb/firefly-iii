@@ -22,34 +22,34 @@ import { api } from "../../../boot/axios";
 
 export default class Get {
     /**
-     * List.
+     * Request a page of webhooks configured for the current user.
      *
-     * @param {*} params Params.
+     * @param {object} [params] Query options such as the page number and page size.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with a page of webhook resources and pagination metadata.
      */
     list(params) {
         return api.get("/api/v1/webhooks", { params: params });
     }
 
     /**
-     * Show.
+     * Fetch one webhook's configuration.
      *
-     * @param {*} id ID.
-     * @param {*} params Params.
+     * @param {number|string} id ID of the configured webhook.
+     * @param {object} [params] Additional query options forwarded to the webhook detail endpoint.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the webhook configuration resource.
      */
     show(id, params) {
         return api.get("/api/v1/webhooks/" + parseInt(id), { params: params });
     }
     /**
-     * Messages.
+     * List messages generated for a webhook.
      *
-     * @param {*} id ID.
-     * @param {*} params Params.
+     * @param {number|string} id ID of the webhook that owns the messages.
+     * @param {object} [params] Query options such as page number for the webhook messages.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with a page of webhook message records.
      */
     messages(id, params) {
         return api.get("/api/v1/webhooks/" + parseInt(id) + "/messages", {
@@ -57,25 +57,25 @@ export default class Get {
         });
     }
     /**
-     * Message.
+     * Fetch one generated message belonging to a webhook.
      *
-     * @param {*} webhook Webhook.
-     * @param {*} message Message.
-     * @param {*} params Params.
+     * @param {number|string} webhook ID of the webhook that owns the message.
+     * @param {number|string} message ID of the generated message.
+     * @param {object} [params] Additional query options forwarded to the message endpoint.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the webhook message record and its payload.
      */
     message(webhook, message, params) {
         return api.get("/api/v1/webhooks/" + parseInt(webhook) + "/messages/" + parseInt(message), { params: params });
     }
     /**
-     * Attempts.
+     * List delivery attempts for a generated webhook message.
      *
-     * @param {*} webhook Webhook.
-     * @param {*} message Message.
-     * @param {*} params Params.
+     * @param {number|string} webhook ID of the webhook that owns the message.
+     * @param {number|string} message ID of the message whose delivery history is requested.
+     * @param {object} [params] Query options such as the page number for delivery attempts.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with a page of delivery-attempt records for the specified message.
      */
     attempts(webhook, message, params) {
         return api.get("/api/v1/webhooks/" + parseInt(webhook) + "/messages/" + parseInt(message) + "/attempts", {

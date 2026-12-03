@@ -2,14 +2,14 @@ import { api } from "../../../boot/axios";
 
 export default class Post {
     /**
-     * Run the post helper.
+     * Create a directed relationship between two transaction journals.
      *
-     * @param {*} linkTypeId Link type ID.
-     * @param {*} inwardId Inward ID.
-     * @param {*} outwardId Outward ID.
-     * @param {*} notes Notes.
+     * @param {number|string} linkTypeId ID of the link type defining the relationship.
+     * @param {number|string} inwardId Journal ID on the inward side of the relationship.
+     * @param {number|string} outwardId Journal ID on the outward side of the relationship.
+     * @param {string|null} [notes] Free-text note stored on the relationship, or null for no note.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the created transaction-link resource.
      */
     post(linkTypeId, inwardId, outwardId, notes) {
         // console.log("POST!");

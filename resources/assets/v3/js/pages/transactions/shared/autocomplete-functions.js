@@ -19,12 +19,12 @@
  */
 
 /**
- * Change category.
+ * Save a selected or typed category name to its split.
  *
- * @param {*} item Item.
- * @param {*} ac Ac.
+ * @param {object|undefined} item Category suggestion containing a name, or undefined for typed text.
+ * @param {object} ac Autocomplete instance whose search input supplies the split index and fallback text.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Writes the category name to the form entry.
  */
 export function changeCategory(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
@@ -36,12 +36,12 @@ export function changeCategory(item, ac) {
 }
 
 /**
- * Change description.
+ * Save a selected or typed transaction description to its split.
  *
- * @param {*} item Item.
- * @param {*} ac Ac.
+ * @param {object|undefined} item Transaction suggestion containing a description, or undefined for typed text.
+ * @param {object} ac Autocomplete instance whose search input supplies the split index and fallback text.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Writes the description to the form entry.
  */
 export function changeDescription(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
@@ -53,12 +53,12 @@ export function changeDescription(item, ac) {
 }
 
 /**
- * Change destination account.
+ * Update the pending destination account when its autocomplete value changes.
  *
- * @param {*} item Item.
- * @param {*} ac Ac.
+ * @param {object|undefined} item Account suggestion containing a name and currency codes, or undefined for free text.
+ * @param {object} ac Autocomplete instance whose search input supplies the split index and typed account name.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Updates the split and notifies the form if the destination name changed.
  */
 export function changeDestinationAccount(item, ac) {
     // console.log("changeDestinationAccount");
@@ -101,12 +101,12 @@ export function changeDestinationAccount(item, ac) {
 }
 
 /**
- * Select destination account.
+ * Apply a selected destination account to its split.
  *
- * @param {*} item Item.
- * @param {*} ac Ac.
+ * @param {object} item Selected account record containing its ID, name, type, and currency codes.
+ * @param {object} ac Autocomplete instance whose search input identifies the split.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Replaces the split's destination account and invokes the form's destination-change handler.
  */
 export function selectDestinationAccount(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);
@@ -133,12 +133,12 @@ export function selectDestinationAccount(item, ac) {
 }
 
 /**
- * Change source account.
+ * Update the source account from an autocomplete item or manually typed name.
  *
- * @param {*} item Item.
- * @param {*} ac Ac.
+ * @param {object|undefined} item Account record with ID, name, type, and currency codes, or undefined for free text.
+ * @param {object} ac Autocomplete instance whose search input supplies the split index and typed account name.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Writes the source account state and invokes the form's source-change handler when applicable.
  */
 export function changeSourceAccount(item, ac) {
     if (typeof item === "object") {
@@ -170,12 +170,12 @@ export function changeSourceAccount(item, ac) {
 }
 
 /**
- * Select source account.
+ * Apply a selected source account to its split.
  *
- * @param {*} item Item.
- * @param {*} ac Ac.
+ * @param {object} item Selected account record containing its ID, name, type, and currency codes.
+ * @param {object} ac Autocomplete instance whose search input identifies the split.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Replaces the split's source account and invokes the form's source-change handler.
  */
 export function selectSourceAccount(item, ac) {
     const index = parseInt(ac._searchInput.attributes["data-index"].value);

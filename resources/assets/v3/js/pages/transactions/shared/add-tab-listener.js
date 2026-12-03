@@ -19,9 +19,9 @@
  */
 
 /**
- * Add tab listener.
+ * Wire Bootstrap tab changes to the form's tab-switch handler.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Registers listeners on the tab buttons instead of returning them.
  */
 export function addTabListener() {
     // on switch tab (to re-render map if necessary).

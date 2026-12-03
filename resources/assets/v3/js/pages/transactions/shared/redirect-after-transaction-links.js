@@ -1,10 +1,10 @@
 /**
- * Redirect after transaction links.
+ * Mark a submitted link row as stored and run the form's completion check.
  *
- * @param {*} oldI Old i.
- * @param {*} oldJ Old j.
+ * @param {number} oldI Index of the split whose link request completed.
+ * @param {number} oldJ Index of the completed link row within that split.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Updates the row and, if the completion check passes, invokes the form's success or redirect handler.
  */
 export function redirectAfterTransactionLinks(oldI, oldJ) {
     this.links[oldI][oldJ].stored = true;

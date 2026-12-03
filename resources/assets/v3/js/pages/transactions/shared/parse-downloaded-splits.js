@@ -22,12 +22,12 @@ import { createEmptySplit } from "./create-empty-split.js";
 import formatDate from "../../../util/format-date.js";
 
 /**
- * Parse downloaded splits.
+ * Convert API journal splits to editable transaction form entries.
  *
- * @param {*} downloads Downloads.
- * @param {*} groupId Group ID.
+ * @param {object[]} downloads API transaction split records with journal IDs, accounts, amounts, dates, and optional metadata.
+ * @param {number|string} groupId ID of the parent transaction group to attach to each form entry.
  *
- * @returns {*} The downloaded splits.
+ * @returns {object[]} Normalized form entries in reverse source order, with formatted dates and amounts and initialized validation state.
  */
 export function parseDownloadedSplits(downloads, groupId) {
     let returnArray = [];

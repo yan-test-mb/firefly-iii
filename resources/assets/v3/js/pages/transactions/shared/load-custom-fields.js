@@ -21,9 +21,9 @@
 import Preferences from "../../../api/preferences/index.js";
 
 /**
- * Load custom fields.
+ * Fetch the saved visibility settings for optional transaction journal fields.
  *
- * @returns {*} The custom fields.
+ * @returns {Promise<Object<string, boolean>>} Resolves to the optional-field flags keyed by setting name, such as links or location.
  */
 export function loadCustomFields() {
     return new Preferences().getByName("transaction_journal_optional_fields").then((data) => {

@@ -19,11 +19,11 @@
  */
 
 /**
- * Edit link.
+ * Enter edit mode for one transaction-link row.
  *
- * @param {*} e E.
+ * @param {Event} e Edit-control event whose currentTarget data attributes identify the split index and link row index.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Sets the matching form row's editMode flag.
  */
 export function editLink(e) {
     let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);

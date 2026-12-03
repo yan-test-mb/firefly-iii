@@ -22,11 +22,11 @@ import SubscriptionGet from "../../../api/model/subscription/get.js";
 import i18next from "i18next";
 
 /**
- * Load subscriptions.
+ * Prepare grouped subscription choices for the transaction form.
  *
- * @param {*} includeInactive Include inactive.
+ * @param {boolean} includeInactive Whether to retain inactive subscriptions, adding the translated inactive label.
  *
- * @returns {*} The subscriptions.
+ * @returns {Promise<Object<string, object>>} Resolves to groups keyed by object-group ID, with ordered subscription choices and a no-subscription option in group zero.
  */
 export function loadSubscriptions(includeInactive) {
     let params = {

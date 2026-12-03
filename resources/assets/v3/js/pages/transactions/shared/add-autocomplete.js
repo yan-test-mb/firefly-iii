@@ -32,9 +32,9 @@ import Tags from "bootstrap5-tags";
 import getExpectedAccountTypes from "../../../form/get-expected-account-types.js";
 
 /**
- * Get urls.
+ * Identify the API endpoints that supply transaction form suggestions.
  *
- * @returns {*} The urls.
+ * @returns {{description: string, account: string, category: string, tag: string}} Relative autocomplete URLs keyed by the form field they serve.
  */
 export function getUrls() {
     return {
@@ -46,9 +46,9 @@ export function getUrls() {
 }
 
 /**
- * Add all autocomplete to form.
+ * Schedule autocomplete setup for tags, source and destination accounts, categories, and descriptions.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Updates the form controls asynchronously; does not return a setup promise.
  */
 export function addAllAutocompleteToForm() {
     // filters are hard coded.
@@ -153,11 +153,11 @@ export function addAllAutocompleteToForm() {
 }
 
 /**
- * Add autocomplete.
+ * Attach live API-backed suggestions to inputs matching a selector.
  *
- * @param {*} options Options.
+ * @param {object} options Widget settings, including the target selector, API URL, and optional account types, field mappings, and callbacks.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Initializes the matching inputs in place rather than returning widget instances.
  */
 export function addAutocomplete(options) {
     // console.log('addAutocomplete("' + options.serverUrl + '")');

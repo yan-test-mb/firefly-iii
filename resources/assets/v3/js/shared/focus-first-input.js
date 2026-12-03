@@ -19,9 +19,9 @@
  */
 
 /**
- * Focus first input.
+ * Focus the first enabled search or text input in the app content, preferring search inputs and then inputs inside forms.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Moves keyboard focus to the preferred field if one exists.
  */
 export default function focusFirstInput() {
     let list = document.querySelectorAll('div.app-content form input[type="search"]:enabled');

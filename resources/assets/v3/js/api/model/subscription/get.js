@@ -31,22 +31,22 @@ export default class Get {
     }
 
     /**
-     * Paid.
+     * Request paid subscription totals at a URL not registered by the current API.
      *
-     * @param {*} params Params.
+     * @param {object} [params] Query options forwarded unchanged to the paid totals URL.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} The Axios request outcome; the current API provides no paid totals response at this URL.
      */
     paid(params) {
         return api.get("/api/v1/subscriptions/sum/paid", { params: params });
     }
 
     /**
-     * Unpaid.
+     * Request unpaid subscription totals at a URL not registered by the current API.
      *
-     * @param {*} params Params.
+     * @param {object} [params] Query options forwarded unchanged to the unpaid totals URL.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} The Axios request outcome; the current API provides no unpaid totals response at this URL.
      */
     unpaid(params) {
         return api.get("/api/v1/subscriptions/sum/unpaid", { params: params });

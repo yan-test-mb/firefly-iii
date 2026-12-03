@@ -22,22 +22,22 @@ import { api } from "../../../boot/axios";
 
 export default class Post {
     /**
-     * Run the post helper.
+     * Create a transaction group with one or more journal splits.
      *
-     * @param {*} submission Submission.
+     * @param {object} submission Transaction-group payload with the transactions split array and optional group-level settings.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the created transaction group and its splits.
      */
     post(submission) {
         let url = "/api/v1/transactions";
         return api.post(url, submission);
     }
     /**
-     * Submit.
+     * Send a new transaction form to the create endpoint.
      *
-     * @param {*} submission Submission.
+     * @param {object} submission Form payload with the new group's splits and group-level settings.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the saved transaction group and its splits.
      */
     submit(submission) {
         return this.post(submission);

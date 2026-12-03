@@ -27,11 +27,11 @@ export default class Get {
         return api.get(`/api/v1/categories/${id}`);
     }
     /**
-     * List.
+     * Request a page of the user's transaction categories.
      *
-     * @param {*} params Params.
+     * @param {object} [params] Pagination and optional start and end dates for category totals.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with a page of category resources and pagination metadata.
      */
     list(params) {
         return api.get("/api/v1/categories", { params: params });

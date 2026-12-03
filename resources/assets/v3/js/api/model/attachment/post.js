@@ -22,13 +22,13 @@ import { api } from "../../../boot/axios";
 
 export default class Post {
     /**
-     * Run the post helper.
+     * Create an attachment record before sending the file contents.
      *
-     * @param {*} fileName File name.
-     * @param {*} attachableType Attachable type.
-     * @param {*} attachableId Attachable ID.
+     * @param {string} fileName Original name of the file to attach.
+     * @param {string} attachableType API resource type that owns the attachment, such as TransactionJournal.
+     * @param {number|string} attachableId ID of the owner within that resource type.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the created attachment resource, whose ID is used for the upload.
      */
     post(fileName, attachableType, attachableId) {
         let url = "/api/v1/attachments";
@@ -40,12 +40,12 @@ export default class Post {
     }
 
     /**
-     * Upload.
+     * Upload raw file contents to an existing attachment record.
      *
-     * @param {*} id ID.
-     * @param {*} data Data.
+     * @param {number|string} id ID returned when the attachment record was created.
+     * @param {Blob|ArrayBuffer} data Raw file bytes sent as the request body.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Empty HTTP 204 Axios response when saved; an empty or unsavable body is rejected with HTTP 422.
      */
     upload(id, data) {
         let url = "./api/v1/attachments/" + id + "/upload";

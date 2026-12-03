@@ -19,11 +19,11 @@
  */
 
 /**
- * Key up from source.
+ * Submit the form on Enter from the source account input if its suggestions are closed.
  *
- * @param {*} e E.
+ * @param {KeyboardEvent} e Key release from the source account input; its next sibling is the suggestion list.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Invokes form submission without returning the save handler's result.
  */
 export function keyUpFromSource(e) {
     let target = null === e.currentTarget ? null : e.currentTarget.nextSibling;

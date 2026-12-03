@@ -19,11 +19,11 @@
  */
 
 /**
- * Determine amount currency.
+ * Set the primary amount currency from the enabled currency records.
  *
- * @param {*} code Code.
+ * @param {string} code Currency code to look up and assign to every split.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Sets the form currency object to the matching record or undefined, and writes the code to all splits.
  */
 export function determineAmountCurrency(code) {
     let list = [];

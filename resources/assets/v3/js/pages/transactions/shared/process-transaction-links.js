@@ -3,11 +3,11 @@ import PutLink from "../../../api/model/transaction-link/put.js";
 import i18next from "i18next";
 
 /**
- * Process transaction links.
+ * Send create or update requests for the recorded relationships on each saved split.
  *
- * @param {*} transactions Transactions.
+ * @param {Array<number|string>} transactions Saved journal IDs in the same order as the form's link arrays.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Starts link requests without awaiting them and sets the stored flag immediately if there are no links.
  */
 export function processTransactionLinks(transactions) {
     this.notifications.wait.show = true;

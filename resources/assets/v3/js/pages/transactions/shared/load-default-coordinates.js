@@ -21,9 +21,9 @@
 import Configuration from "../../../api/configuration/get.js";
 
 /**
- * Load default coordinates.
+ * Fetch the configured initial map location for a transaction without coordinates.
  *
- * @returns {*} The default coordinates.
+ * @returns {Promise<object>} Resolves to the configured latitude, longitude, and zoom_level values.
  */
 export function loadDefaultCoordinates() {
     return new Configuration().getByName("firefly.default_location").then((data) => {

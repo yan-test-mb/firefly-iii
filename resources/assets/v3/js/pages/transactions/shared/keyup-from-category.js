@@ -19,11 +19,11 @@
  */
 
 /**
- * Key up from category.
+ * Submit the form on Enter from the category input if its suggestions are closed.
  *
- * @param {*} e E.
+ * @param {KeyboardEvent} e Key release from the category input; its next sibling is checked for an open suggestion list.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Calls the form's save handler only when the Enter and menu checks pass.
  */
 export function keyUpFromCategory(e) {
     let target = null === e.currentTarget ? null : e.currentTarget.nextSibling;

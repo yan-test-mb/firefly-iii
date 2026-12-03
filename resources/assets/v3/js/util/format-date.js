@@ -92,13 +92,13 @@ const locales = {
 // by providing a default string of 'PP' or any of its variants for `formatStr`
 // it will format dates in whichever way is appropriate to the locale
 /**
- * Run the format date helper.
+ * Format a date for display using date-fns and the requested or page locale.
  *
- * @param {*} date Date.
- * @param {*=} formatStr Format str.
- * @param {*} locale Locale.
+ * @param {Date|number|string} date Date, timestamp in milliseconds, or string supported by date-fns.
+ * @param {string} [formatStr=PP] date-fns pattern, defaulting to the localized medium date.
+ * @param {string} [locale] Locale key such as enGB; defaults to the page locale, with US English as the final fallback.
  *
- * @returns {*} The result of this call.
+ * @returns {string} Formatted date text, or "(DATE ERROR)" if formatting throws.
  */
 export default function (date, formatStr = "PP", locale) {
     if (typeof locale === "undefined") {

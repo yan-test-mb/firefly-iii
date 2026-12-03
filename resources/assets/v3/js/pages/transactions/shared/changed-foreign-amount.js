@@ -19,11 +19,11 @@
  */
 
 /**
- * Changed foreign amount.
+ * Normalize a split's foreign amount by dropping a leading minus and converting a lone comma to a decimal point.
  *
- * @param {*} e E.
+ * @param {Event|null} e Foreign amount input event with a split index in target.dataset.index, or null to skip the update.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Writes the normalized text to the split's foreign_amount field.
  */
 export function changedForeignAmount(e) {
     if (null !== e) {

@@ -24,9 +24,9 @@ import i18next from "i18next";
 import { addPeriod, subtractPeriod } from "../../support/get-viewrange.js";
 
 /**
- * Run the dates helper.
+ * Create the shared date-range selector state for pages with reporting periods.
  *
- * @returns {*} The result of this call.
+ * @returns {object} Alpine component with current and default ranges, date navigation helpers, and form submission handlers.
  */
 export default () => ({
     range: {

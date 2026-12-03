@@ -22,12 +22,12 @@ import Get from "../api/preferences/index.js";
 import Post from "../api/preferences/post.js";
 
 /**
- * Get fresh variable.
+ * Read a preference from the server without checking the browser cache.
  *
- * @param {*} name Name.
- * @param {*=} defaultValue Default value.
+ * @param {string} name Preference key to request.
+ * @param {*} [defaultValue=null] Data sent when a 404 triggers creation of a missing preference.
  *
- * @returns {*} The fresh variable.
+ * @returns {Promise<*>} Resolves to the stored data, undefined after starting creation on a 404, or null after another read error.
  */
 export function getFreshVariable(name, defaultValue = null) {
     let getter = new Get();

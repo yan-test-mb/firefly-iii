@@ -22,11 +22,11 @@ import { api } from "../../../boot/axios";
 
 export default class Delete {
     /**
-     * Run the delete helper.
+     * Remove the relationship between two journals without deleting either journal.
      *
-     * @param {*} id ID.
+     * @param {number|string} id ID of the transaction-link record, not of either journal.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Empty HTTP 204 Axios response acknowledging removal.
      */
     delete(id) {
         let url = "/api/v1/transaction-links/" + parseInt(id);

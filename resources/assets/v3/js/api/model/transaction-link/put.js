@@ -22,12 +22,12 @@ import { api } from "../../../boot/axios";
 
 export default class Put {
     /**
-     * Run the put helper.
+     * Change the type, journals, or notes of an existing transaction link.
      *
-     * @param {*} submission Submission.
-     * @param {*} params Params.
+     * @param {object} submission Link fields to update, such as link_type_id, inward_id, outward_id, or notes.
+     * @param {object} params Route options containing the link record ID in params.id.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the updated transaction-link resource.
      */
     put(submission, params) {
         let url = "/api/v1/transaction-links/" + parseInt(params.id);

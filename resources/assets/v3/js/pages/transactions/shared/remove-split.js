@@ -19,11 +19,11 @@
  */
 
 /**
- * Remove split.
+ * Delete a split and its links from the form, then return to the first split tab.
  *
- * @param {*} index Index.
+ * @param {number} index Zero-based position of the split and parallel link list to remove.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Mutates the split and link arrays and recomputes the transaction total.
  */
 export function removeSplit(index) {
     this.entries.splice(index, 1);

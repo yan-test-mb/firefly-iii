@@ -19,9 +19,9 @@
  */
 
 /**
- * Detect transaction type.
+ * Infer a transaction kind from the first split's source and destination account types.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Updates the group type for recognized combinations and refreshes the split input and currency restrictions.
  */
 export function detectTransactionType() {
     const sourceType = this.entries[0].source_account.type ?? "unknown";

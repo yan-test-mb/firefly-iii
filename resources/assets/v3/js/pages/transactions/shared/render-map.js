@@ -24,12 +24,12 @@ import markerRetinaIcon from "leaflet/dist/images/marker-icon-2x.png";
 import shadow from "leaflet/dist/images/marker-shadow.png";
 
 /**
- * Render map.
+ * Create a Leaflet map for a split and wire location editing events.
  *
- * @param {*} index Index.
- * @param {*} useDefault Use default.
+ * @param {number} index Zero-based split position used to locate and store the map instance.
+ * @param {boolean} useDefault Whether to read the center and zoom from configured defaults instead of the map element's data attributes.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Stores the map instance and, if requested by the map element, adds a marker at the initial center.
  */
 export function renderMap(index, useDefault) {
     const el = document.getElementById("location_map_" + index);

@@ -19,11 +19,11 @@
  */
 
 /**
- * Key up from description.
+ * Submit the form on Enter from the description input if its suggestions are closed.
  *
- * @param {*} e E.
+ * @param {KeyboardEvent} e Key release from the description input; its next sibling is checked for an open suggestion list.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Calls the form's save handler without returning its result.
  */
 export function keyUpFromDescription(e) {
     let target = null === e.currentTarget ? null : e.currentTarget.nextSibling;

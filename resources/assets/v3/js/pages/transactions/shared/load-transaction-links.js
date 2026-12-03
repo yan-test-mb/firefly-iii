@@ -1,12 +1,12 @@
 import Get from "../../../api/model/transaction/get.js";
 
 /**
- * Load transaction links.
+ * Fetch a saved split's links and look up the journal on the opposite end of each link.
  *
- * @param {*} index Index.
- * @param {*} journalId Journal ID.
+ * @param {number} index Zero-based split position whose link list receives the results.
+ * @param {number|string} journalId Persisted journal ID whose links are requested.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Populates the split's link rows asynchronously; does not return a fetch promise.
  */
 export function loadTransactionLinks(index, journalId) {
     // console.log(

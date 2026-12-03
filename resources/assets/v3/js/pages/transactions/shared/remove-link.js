@@ -21,11 +21,11 @@
 import Delete from "../../../api/model/transaction-link/delete.js";
 
 /**
- * Remove link.
+ * Remove a link from the form and request deletion of any persisted record.
  *
- * @param {*} e E.
+ * @param {Event} e Remove-control event whose currentTarget data attributes identify the split and link row.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Removes the row immediately without waiting for the API deletion.
  */
 export function removeLink(e) {
     let rowIndex = parseInt(e.currentTarget.dataset.rowIndex);

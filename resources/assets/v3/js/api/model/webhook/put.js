@@ -22,12 +22,12 @@ import { api } from "../../../boot/axios";
 
 export default class Put {
     /**
-     * Run the put helper.
+     * Update an existing webhook's configuration.
      *
-     * @param {*} submission Submission.
-     * @param {*} params Params.
+     * @param {object} submission Webhook settings to change, such as the URL, active flag, or triggers.
+     * @param {object} params Route options containing the webhook ID in params.id.
      *
-     * @returns {*} The result of this call.
+     * @returns {Promise<import("axios").AxiosResponse>} Axios response with the updated webhook resource.
      */
     put(submission, params) {
         let url = "/api/v1/webhooks/" + parseInt(params.id);

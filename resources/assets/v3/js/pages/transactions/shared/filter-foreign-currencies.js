@@ -19,11 +19,11 @@
  */
 
 /**
- * Filter foreign currencies.
+ * Restrict the available foreign amount currency and set it on every split.
  *
- * @param {*} code Code.
+ * @param {string} code Currency code to match against enabled currencies and assign to the splits.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Replaces the foreign currency choices and, when matched, enables foreign amounts only if the code differs from the source account's currency.
  */
 export default function filterForeignCurrencies(code) {
     // console.log('filterForeignCurrencies("' + code + '")');

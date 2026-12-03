@@ -21,9 +21,9 @@
 import Get from "../../../api/model/piggy-bank/get.js";
 
 /**
- * Load piggy banks.
+ * Prepare grouped piggy-bank choices for the transaction form.
  *
- * @returns {*} The piggy banks.
+ * @returns {Promise<Object<string, object>>} Resolves to groups keyed by object-group ID, with choices ordered within each group and a no-piggy-bank option in group zero.
  */
 export function loadPiggyBanks() {
     let params = {

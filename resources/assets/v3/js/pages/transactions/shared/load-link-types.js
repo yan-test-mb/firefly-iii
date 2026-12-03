@@ -1,9 +1,9 @@
 import Get from "../../../api/model/link-type/get.js";
 
 /**
- * Load link types.
+ * Load available relationship types for linking transaction journals.
  *
- * @returns {*} The link types.
+ * @returns {Promise<object[]>} Resolves to link type records containing the ID, name, inward and outward labels, and editability flag.
  */
 export function loadLinkTypes() {
     let params = {

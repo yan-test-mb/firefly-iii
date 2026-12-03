@@ -24,12 +24,12 @@ import i18next from "i18next";
 import formatDate from "../../../util/format-date.js";
 
 /**
- * Create link autocomplete.
+ * Initialize the transaction picker in a split's link dialog.
  *
- * @param {*} fieldIdentifier Field identifier.
- * @param {*} url Url.
+ * @param {string} fieldIdentifier DOM ID of the search input, without a leading hash.
+ * @param {string} url Transaction autocomplete endpoint supplying journal suggestions and display metadata.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Attaches the widget to the field, including a hidden selected-ID input.
  */
 export function createLinkAutocomplete(fieldIdentifier, url) {
     const renderJournal = function (item) {

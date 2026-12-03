@@ -19,12 +19,12 @@
  */
 
 /**
- * Get expected account types.
+ * Choose destination account types for autocomplete based on the transaction and source.
  *
- * @param {*} transactionType Transaction type.
- * @param {*} sourceType Source type.
+ * @param {string} transactionType Transaction kind such as withdrawal, deposit, or transfer; matched case-insensitively.
+ * @param {string} sourceType Display label of the source account type, such as Asset account or Loan.
  *
- * @returns {*} The expected account types.
+ * @returns {string[]} Allowed destination type labels: asset and liability types for deposits, also including Expense account for other transaction types.
  */
 export default function getExpectedAccountTypes(transactionType, sourceType) {
     transactionType = transactionType.toLowerCase();

@@ -19,11 +19,11 @@
  */
 
 /**
- * Display map.
+ * Show a split map only when location fields are enabled, loading defaults if needed.
  *
- * @param {*} index Index.
+ * @param {number|string} index Zero-based split position used to find its entry and map element.
  *
- * @returns {void} Nothing is returned.
+ * @returns {void} Renders the map immediately or after fetching defaults; does not expose the fetch promise.
  */
 export function displayMap(index) {
     index = parseInt(index);
