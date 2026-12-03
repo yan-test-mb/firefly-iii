@@ -34,9 +34,9 @@ final class UpdateResponse
     private Carbon $publishedAt;
 
     /**
-     * Get error.
+     * Read the update-check error from the response.
      *
-     * @return string The error.
+     * @return string Stored error message, or an empty string if none has been set.
      */
     public function getError(): string
     {
@@ -44,9 +44,9 @@ final class UpdateResponse
     }
 
     /**
-     * Get new version.
+     * Read the eligible release version from the response.
      *
-     * @return string The new version.
+     * @return string Version label of the newest eligible release, or the initial version label 1.0.0 if unset.
      */
     public function getNewVersion(): string
     {
@@ -54,9 +54,9 @@ final class UpdateResponse
     }
 
     /**
-     * Get published at.
+     * Read the eligible release timestamp from the response.
      *
-     * @return Carbon The published at.
+     * @return Carbon Publication timestamp of the selected release.
      */
     public function getPublishedAt(): Carbon
     {
@@ -64,9 +64,9 @@ final class UpdateResponse
     }
 
     /**
-     * Is new version available.
+     * Read the update availability from the response.
      *
-     * @return bool True if "is new version available" applies, false otherwise.
+     * @return bool True when the response marks the eligible release as newer than the installed build; false otherwise.
      */
     public function isNewVersionAvailable(): bool
     {
@@ -74,11 +74,11 @@ final class UpdateResponse
     }
 
     /**
-     * Set error.
+     * Record the update-check error on the response.
      *
-     * @param string $error Error.
+     * @param string $error Error message from the update check.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the response stores the supplied update-check error.
      */
     public function setError(string $error): void
     {
@@ -86,11 +86,11 @@ final class UpdateResponse
     }
 
     /**
-     * Set new version.
+     * Record the eligible release version on the response.
      *
-     * @param string $newVersion New version.
+     * @param string $newVersion Version label from the eligible release.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the response stores the supplied eligible release version.
      */
     public function setNewVersion(string $newVersion): void
     {
@@ -98,11 +98,11 @@ final class UpdateResponse
     }
 
     /**
-     * Set new version available.
+     * Record the update availability on the response.
      *
-     * @param bool $newVersionAvailable New version available.
+     * @param bool $newVersionAvailable Whether an eligible release is newer than the installed build.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the response stores the supplied update availability.
      */
     public function setNewVersionAvailable(bool $newVersionAvailable): void
     {
@@ -110,11 +110,11 @@ final class UpdateResponse
     }
 
     /**
-     * Set published at.
+     * Record the eligible release timestamp on the response.
      *
-     * @param Carbon $publishedAt Published at.
+     * @param Carbon $publishedAt Time at which the eligible release was published.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the response stores the supplied eligible release timestamp.
      */
     public function setPublishedAt(Carbon $publishedAt): void
     {

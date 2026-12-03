@@ -45,9 +45,9 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
     /**
      * Get all transaction journals with a specific type, regardless of user.
      *
-     * @param array $types Types.
+     * @param array<string> $types Stored transaction type names such as Withdrawal, Deposit or Transfer.
      *
-     * @return Collection The Collection all journals.
+     * @return Collection<int, TransactionJournal> Matching transaction journals.
      */
     #[Override]
     public function getAllJournals(array $types): Collection
@@ -62,9 +62,9 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
     /**
      * Return the ID of the budget linked to the journal (if any) or the transactions (if any).
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
      *
-     * @return int The journal budget ID.
+     * @return int Budget ID, or 0 when neither the journal nor its transactions have a budget.
      */
     #[Override]
     public function getJournalBudgetId(TransactionJournal $journal): int
@@ -87,9 +87,9 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
     /**
      * Return the ID of the category linked to the journal (if any) or to the transactions (if any).
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
      *
-     * @return int The journal category ID.
+     * @return int Category ID, or 0 when neither the journal nor its transactions have a category.
      */
     #[Override]
     public function getJournalCategoryId(TransactionJournal $journal): int
@@ -112,7 +112,7 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
     /**
      * Return all journals without a group, used in an upgrade routine.
      *
-     * @return array The journals without group.
+     * @return array Rows containing each orphaned journal’s id and user_id.
      */
     #[Override]
     public function getJournalsWithoutGroup(): array
@@ -123,10 +123,10 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
     /**
      * Return Carbon value of a meta field (or NULL).
      *
-     * @param TransactionJournal $journal Journal.
-     * @param string $field Field.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
+     * @param string $field Stored journal metadata key to look up.
      *
-     * @return Carbon|null The meta date, or null when there is none.
+     * @return Carbon|null Stored metadata date, or null when the field does not exist.
      */
     #[Override]
     public function getMetaDate(TransactionJournal $journal, string $field): ?Carbon
@@ -153,10 +153,10 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
     /**
      * Return value of a meta field (or NULL) as a string.
      *
-     * @param TransactionJournal $journal Journal.
-     * @param string $field Field.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
+     * @param string $field Stored journal metadata key to look up.
      *
-     * @return string|null The meta field, or null when there is none.
+     * @return string|null Stored metadata rendered as text, with arrays joined by commas, or null if the field does not exist.
      */
     #[Override]
     public function getMetaField(TransactionJournal $journal, string $field): ?string
@@ -194,9 +194,9 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
     /**
      * Return text of a note attached to journal, or NULL
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
      *
-     * @return string|null The note text, or null when there is none.
+     * @return string|null Note text, or null when no note is attached.
      */
     #[Override]
     public function getNoteText(TransactionJournal $journal): ?string
@@ -210,7 +210,7 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
      * Returns all journals with more than 2 transactions. Should only return empty collections
      * in Firefly III > v4.8,0.
      *
-     * @return Collection The split journals.
+     * @return Collection<int, TransactionJournal> Split transaction journals with their transactions loaded.
      */
     #[Override]
     public function getSplitJournals(): Collection
@@ -235,9 +235,9 @@ final class JournalCLIRepository implements JournalCLIRepositoryInterface, UserG
     /**
      * Return all tags as strings in an array.
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
      *
-     * @return array The tags.
+     * @return array<string> Tag names assigned to the journal.
      */
     #[Override]
     public function getTags(TransactionJournal $journal): array

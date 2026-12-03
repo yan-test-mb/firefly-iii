@@ -46,85 +46,85 @@ interface ObjectGroupRepositoryInterface
     /**
      * Delete all.
      *
-     * @return void Nothing is returned.
+     * @return void No value; groups and their memberships are removed.
      */
     public function deleteAll(): void;
 
     /**
      * Delete empty ones.
      *
-     * @return void Nothing is returned.
+     * @return void No value; groups with memberships remain.
      */
     public function deleteEmpty(): void;
 
     /**
-     * Destroy.
+     * Remove an object group after clearing its piggy bank memberships.
      *
-     * @param ObjectGroup $objectGroup Object group.
+     * @param ObjectGroup $objectGroup Object group whose fields or memberships to access.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the group is deleted.
      */
     public function destroy(ObjectGroup $objectGroup): void;
 
     /**
-     * Get.
+     * List the current user’s ordered object groups.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, ObjectGroup> Object groups belonging to the current user.
      */
     public function get(): Collection;
 
     /**
-     * Get bills.
+     * Read the bills attached to an object group.
      *
-     * @param ObjectGroup $objectGroup Object group.
+     * @param ObjectGroup $objectGroup Object group whose fields or memberships to access.
      *
-     * @return Collection The bills.
+     * @return Collection<int, \FireflyIII\Models\Bill> Bills currently assigned to the group.
      */
     public function getBills(ObjectGroup $objectGroup): Collection;
 
     /**
-     * Get piggy banks.
+     * Read the piggy banks attached to an object group.
      *
-     * @param ObjectGroup $objectGroup Object group.
+     * @param ObjectGroup $objectGroup Object group whose fields or memberships to access.
      *
-     * @return Collection The piggy banks.
+     * @return Collection<int, \FireflyIII\Models\PiggyBank> Piggy banks currently assigned to the group.
      */
     public function getPiggyBanks(ObjectGroup $objectGroup): Collection;
 
     /**
      * Delete all.
      *
-     * @return void Nothing is returned.
+     * @return void No value; ordering is saved on the groups.
      */
     public function resetOrder(): void;
 
     /**
-     * Search.
+     * Search the user’s object groups by title.
      *
-     * @param string $query Query.
-     * @param int $limit Limit.
+     * @param string $query Title substring to match, or an empty string to skip title filtering.
+     * @param int $limit Maximum number of matching records to return.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, ObjectGroup> Up to the requested number of matching object groups.
      */
     public function search(string $query, int $limit): Collection;
 
     /**
-     * Set order.
+     * Move an object group and shift groups between its old and new positions.
      *
-     * @param ObjectGroup $objectGroup Object group.
-     * @param int $newOrder New order.
+     * @param ObjectGroup $objectGroup Object group whose fields or memberships to access.
+     * @param int $newOrder New display position for the group.
      *
-     * @return ObjectGroup The resulting ObjectGroup.
+     * @return ObjectGroup Saved object group at its new position.
      */
     public function setOrder(ObjectGroup $objectGroup, int $newOrder): ObjectGroup;
 
     /**
-     * Update.
+     * Apply a new title or position to an existing object group.
      *
-     * @param ObjectGroup $objectGroup Object group.
-     * @param array $data Data.
+     * @param ObjectGroup $objectGroup Object group whose fields or memberships to access.
+     * @param array $data Optional title and order fields.
      *
-     * @return ObjectGroup The resulting ObjectGroup.
+     * @return ObjectGroup Updated and saved object group.
      */
     public function update(ObjectGroup $objectGroup, array $data): ObjectGroup;
 }

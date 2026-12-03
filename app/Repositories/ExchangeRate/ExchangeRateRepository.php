@@ -38,11 +38,11 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
     use UserGroupTrait;
 
     /**
-     * Delete rate.
+     * Delete a single exchange rate from the current administration.
      *
-     * @param CurrencyExchangeRate $rate Rate.
+     * @param CurrencyExchangeRate $rate Stored exchange rate whose ID should be deleted.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the matching rate is removed if owned by the administration.
      */
     #[Override]
     public function deleteRate(CurrencyExchangeRate $rate): void
@@ -51,12 +51,12 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
     }
 
     /**
-     * Delete rates.
+     * Delete all stored rates for the specified direction within the current administration.
      *
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
+     * @param TransactionCurrency $from Source currency of the conversion.
+     * @param TransactionCurrency $to Target currency of the conversion.
      *
-     * @return void Nothing is returned.
+     * @return void No value; only rates from the source currency to the target are removed.
      */
     #[Override]
     public function deleteRates(TransactionCurrency $from, TransactionCurrency $to): void
@@ -65,9 +65,9 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
     }
 
     /**
-     * Get all.
+     * List all exchange rates saved for the current administration.
      *
-     * @return Collection The Collection all.
+     * @return Collection<int, CurrencyExchangeRate> Administration exchange rates ordered from earliest date to latest.
      */
     #[Override]
     public function getAll(): Collection
@@ -76,12 +76,12 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
     }
 
     /**
-     * Get rates.
+     * Read rates between the two currencies in both directions.
      *
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
+     * @param TransactionCurrency $from Source currency of the conversion.
+     * @param TransactionCurrency $to Target currency of the conversion.
      *
-     * @return Collection The rates.
+     * @return Collection<int, CurrencyExchangeRate> Matching rates ordered newest first.
      */
     #[Override]
     public function getRates(TransactionCurrency $from, TransactionCurrency $to): Collection
@@ -101,13 +101,13 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
     }
 
     /**
-     * Get specific rate on date.
+     * Find the administration’s exchange rate for the exact direction and date.
      *
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
-     * @param Carbon $date Date.
+     * @param TransactionCurrency $from Source currency of the conversion.
+     * @param TransactionCurrency $to Target currency of the conversion.
+     * @param Carbon $date Calendar date for the rate lookup.
      *
-     * @return CurrencyExchangeRate|null The specific rate on date, or null when there is none.
+     * @return CurrencyExchangeRate|null Stored directional rate, or null if no such row exists.
      */
     #[Override]
     public function getSpecificRateOnDate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): ?CurrencyExchangeRate
@@ -122,14 +122,14 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
     }
 
     /**
-     * Store exchange rate.
+     * Save a new directional exchange rate for the authenticated user and current administration.
      *
-     * @param TransactionCurrency $from From.
-     * @param TransactionCurrency $to To.
-     * @param string $rate Rate.
-     * @param Carbon $date Date.
+     * @param TransactionCurrency $from Source currency of the conversion.
+     * @param TransactionCurrency $to Target currency of the conversion.
+     * @param string $rate Decimal exchange multiplier from the source currency to the target.
+     * @param Carbon $date Effective date and timezone of the new rate.
      *
-     * @return CurrencyExchangeRate The resulting CurrencyExchangeRate.
+     * @return CurrencyExchangeRate Newly saved exchange rate.
      */
     #[Override]
     public function storeExchangeRate(TransactionCurrency $from, TransactionCurrency $to, string $rate, Carbon $date): CurrencyExchangeRate
@@ -148,13 +148,13 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
     }
 
     /**
-     * Update exchange rate.
+     * Replace the rate value and optionally change its date.
      *
-     * @param CurrencyExchangeRate $object Object.
-     * @param string $rate Rate.
-     * @param Carbon|null $date Date.
+     * @param CurrencyExchangeRate $object Existing exchange rate to update.
+     * @param string $rate Decimal exchange multiplier from the source currency to the target.
+     * @param Carbon|null $date New rate date, or null to keep the current date.
      *
-     * @return CurrencyExchangeRate The resulting CurrencyExchangeRate.
+     * @return CurrencyExchangeRate Saved exchange rate with the requested changes.
      */
     #[Override]
     public function updateExchangeRate(CurrencyExchangeRate $object, string $rate, ?Carbon $date = null): CurrencyExchangeRate

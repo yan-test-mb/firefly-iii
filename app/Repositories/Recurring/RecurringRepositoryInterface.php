@@ -49,156 +49,156 @@ use Illuminate\Support\Collection;
 interface RecurringRepositoryInterface
 {
     /**
-     * Created previously.
+     * Check journal metadata for an existing transaction from the recurrence on the given occurrence date.
      *
-     * @param Recurrence $recurrence Recurrence.
-     * @param Carbon $date Date.
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param Carbon $date Scheduled occurrence date to look for in journal metadata.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True if both the recurrence ID and occurrence date match a journal’s metadata; false otherwise.
      */
     public function createdPreviously(Recurrence $recurrence, Carbon $date): bool;
 
     /**
      * Destroy a recurring transaction.
      *
-     * @param Recurrence $recurrence Recurrence.
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the recurrence is removed.
      */
     public function destroy(Recurrence $recurrence): void;
 
     /**
      * Destroy all recurring transactions.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the user’s recurrence definitions are deleted.
      */
     public function destroyAll(): void;
 
     /**
      * Returns all of the user's recurring transactions.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, Recurrence> User recurrences, active first and then ordered by transaction type and title.
      */
     public function get(): Collection;
 
     /**
      * Get ALL recurring transactions.
      *
-     * @return Collection The Collection all.
+     * @return Collection<int, Recurrence> All recurrences, ordered by active status and title.
      */
     public function getAll(): Collection;
 
     /**
      * Get the category from a recurring transaction transaction.
      *
-     * @param RecurrenceTransaction $recTransaction Rec transaction.
+     * @param RecurrenceTransaction $recTransaction Transaction template whose stored association metadata is being read.
      *
-     * @return int|null The bill ID, or null when there is none.
+     * @return int|null Bill ID, or null when its metadata is absent.
      */
     public function getBillId(RecurrenceTransaction $recTransaction): ?int;
 
     /**
      * Get the budget ID from a recurring transaction transaction.
      *
-     * @param RecurrenceTransaction $recTransaction Rec transaction.
+     * @param RecurrenceTransaction $recTransaction Transaction template whose stored association metadata is being read.
      *
-     * @return int|null The budget, or null when there is none.
+     * @return int|null Budget ID, or null when absent or stored as zero.
      */
     public function getBudget(RecurrenceTransaction $recTransaction): ?int;
 
     /**
      * Get the category from a recurring transaction transaction.
      *
-     * @param RecurrenceTransaction $recTransaction Rec transaction.
+     * @param RecurrenceTransaction $recTransaction Transaction template whose stored association metadata is being read.
      *
-     * @return int|null The category ID, or null when there is none.
+     * @return int|null Category ID, or null when its metadata is absent.
      */
     public function getCategoryId(RecurrenceTransaction $recTransaction): ?int;
 
     /**
      * Get the category from a recurring transaction transaction.
      *
-     * @param RecurrenceTransaction $recTransaction Rec transaction.
+     * @param RecurrenceTransaction $recTransaction Transaction template whose stored association metadata is being read.
      *
-     * @return string|null The category name, or null when there is none.
+     * @return string|null Category name, or null when absent or empty.
      */
     public function getCategoryName(RecurrenceTransaction $recTransaction): ?string;
 
     /**
      * Returns the count of journals created for this recurrence, possibly limited by time.
      *
-     * @param Recurrence $recurrence Recurrence.
-     * @param Carbon|null $start Start.
-     * @param Carbon|null $end End.
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param Carbon|null $start Inclusive lower date bound at midnight, or null to omit it.
+     * @param Carbon|null $end Inclusive upper date bound at midnight, or null to omit it.
      *
-     * @return int The journal count.
+     * @return int Number of matching generated journals.
      */
     public function getJournalCount(Recurrence $recurrence, ?Carbon $start = null, ?Carbon $end = null): int;
 
     /**
      * Get journal ID's for journals created by this recurring transaction.
      *
-     * @param Recurrence $recurrence Recurrence.
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
      *
-     * @return array The journal ids.
+     * @return array<int> IDs of journals linked by recurrence_id metadata.
      */
     public function getJournalIds(Recurrence $recurrence): array;
 
     /**
      * Get the notes.
      *
-     * @param Recurrence $recurrence Recurrence.
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
      *
-     * @return string The note text.
+     * @return string Note text, or an empty string when no note exists.
      */
     public function getNoteText(Recurrence $recurrence): string;
 
     /**
      * Generate events in the date range.
      *
-     * @param RecurrenceRepetition $repetition Repetition.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param RecurrenceRepetition $repetition Scheduling pattern containing a frequency, timing argument, skip interval and weekend behavior.
+     * @param Carbon $start Beginning of the scheduling window, normalized to the start of the day.
+     * @param Carbon $end End of the scheduling window.
      *
-     * @return array The occurrences in range.
+     * @return array<Carbon> Scheduled dates after applying the weekend rules, or an empty array if no dates qualify.
      */
     public function getOccurrencesInRange(RecurrenceRepetition $repetition, Carbon $start, Carbon $end): array;
 
     /**
-     * Get piggy bank.
+     * Read the linked piggy bank ID from the transaction template metadata.
      *
-     * @param RecurrenceTransaction $transaction Transaction.
+     * @param RecurrenceTransaction $transaction Transaction template whose stored metadata is being read.
      *
-     * @return int|null The piggy bank, or null when there is none.
+     * @return int|null Piggy bank ID, or null if no association is recorded.
      */
     public function getPiggyBank(RecurrenceTransaction $transaction): ?int;
 
     /**
      * Get the tags from the recurring transaction.
      *
-     * @param RecurrenceTransaction $transaction Transaction.
+     * @param RecurrenceTransaction $transaction Transaction template whose stored metadata is being read.
      *
-     * @return array The tags.
+     * @return array<string> Tag names for generated transactions, or an empty array when no tags are recorded.
      */
     public function getTags(RecurrenceTransaction $transaction): array;
 
     /**
-     * Get transaction paginator.
+     * Retrieve a page of transaction groups generated by the recurrence.
      *
-     * @param Recurrence $recurrence Recurrence.
-     * @param int $page Page.
-     * @param int $pageSize Page size.
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param int $page One-based page of results to retrieve.
+     * @param int $pageSize Maximum number of groups per page.
      *
-     * @return LengthAwarePaginator The transaction paginator.
+     * @return LengthAwarePaginator Paginator of group rows with nested journal data, including total count and page metadata.
      */
     public function getTransactionPaginator(Recurrence $recurrence, int $page, int $pageSize): LengthAwarePaginator;
 
     /**
-     * Get transactions.
+     * Collect the user’s transaction groups linked to the recurrence by non-deleted journals.
      *
-     * @param Recurrence $recurrence Recurrence.
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
      *
-     * @return Collection The transactions.
+     * @return Collection<int, array<string, mixed>> Generated group rows with nested journal data, or an empty collection when no journals qualify.
      */
     public function getTransactions(Recurrence $recurrence): Collection;
 
@@ -208,11 +208,11 @@ interface RecurringRepositoryInterface
      *
      * @throws FireflyException
      *
-     * @param RecurrenceRepetition $repetition Repetition.
-     * @param Carbon $date Date.
-     * @param int $count Count.
+     * @param RecurrenceRepetition $repetition Scheduling pattern containing a frequency, timing argument, skip interval and weekend behavior.
+     * @param Carbon $date Starting date for calculating occurrences.
+     * @param int $count Requested number of occurrences, clamped to between 1 and 100.
      *
-     * @return array The xoccurrences.
+     * @return array<Carbon> Calculated dates after applying weekend rules; an unknown repetition type yields no dates.
      */
     public function getXOccurrences(RecurrenceRepetition $repetition, Carbon $date, int $count): array;
 
@@ -224,50 +224,50 @@ interface RecurringRepositoryInterface
      *
      * @throws FireflyException
      *
-     * @param RecurrenceRepetition $repetition Repetition.
-     * @param Carbon $date Date.
-     * @param Carbon $afterDate After date.
-     * @param int $count Count.
+     * @param RecurrenceRepetition $repetition Scheduling pattern containing a frequency, timing argument, skip interval and weekend behavior.
+     * @param Carbon $date Schedule anchor, moved back four days in place before calculation.
+     * @param Carbon $afterDate Cutoff for returned occurrences, moved back four days in place before calculation.
+     * @param int $count Requested number of dates to calculate before filtering.
      *
-     * @return array The xoccurrences since.
+     * @return array<Carbon> Calculated occurrences that are not beyond the schedule’s repeat_until date.
      */
     public function getXOccurrencesSince(RecurrenceRepetition $repetition, Carbon $date, Carbon $afterDate, int $count): array;
 
     /**
-     * Mark groups as now.
+     * Set each journal in the supplied groups to the current application time.
      *
-     * @param Collection $groups Groups.
+     * @param Collection $groups Collection of transaction groups whose journals are to be redated.
      *
-     * @return void Nothing is returned.
+     * @return void No value; journal timestamps are saved.
      */
     public function markGroupsAsNow(Collection $groups): void;
 
     /**
      * Parse the repetition in a string that is user readable.
      *
-     * @param RecurrenceRepetition $repetition Repetition.
+     * @param RecurrenceRepetition $repetition Scheduling pattern containing a frequency, timing argument, skip interval and weekend behavior.
      *
-     * @return string The resulting string.
+     * @return string Localized description of the interval and schedule, or an empty string for an unrecognized pattern.
      */
     public function repetitionDescription(RecurrenceRepetition $repetition): string;
 
     /**
-     * Search recurrence.
+     * Search the current user’s recurring transaction definitions by title.
      *
-     * @param string $query Query.
-     * @param int $limit Limit.
+     * @param string $query Title substring to match, or an empty string to leave titles unfiltered.
+     * @param int $limit Maximum number of matching records to return.
      *
-     * @return Collection The recurrence.
+     * @return Collection<int, Recurrence> Limited set of matching definitions with ID, title, description and active flag selected.
      */
     public function searchRecurrence(string $query, int $limit): Collection;
 
     /**
-     * Set latest date.
+     * Write the last generated occurrence’s timestamp and timezone on the recurrence.
      *
-     * @param Recurrence $recurrence Recurrence.
-     * @param Carbon $date Date.
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param Carbon $date Latest occurrence timestamp, or null to clear it and its timezone.
      *
-     * @return Recurrence The resulting Recurrence.
+     * @return Recurrence Saved recurrence with its latest date fields updated.
      */
     public function setLatestDate(Recurrence $recurrence, Carbon $date): Recurrence;
 
@@ -276,29 +276,29 @@ interface RecurringRepositoryInterface
      *
      * @throws FireflyException
      *
-     * @param array $data Data.
+     * @param array $data Recurrence details, scheduling repetitions and transaction templates for the factory.
      *
-     * @return Recurrence The resulting Recurrence.
+     * @return Recurrence Newly saved recurrence definition.
      */
     public function store(array $data): Recurrence;
 
     /**
      * Calculate how many transactions are to be expected from this recurrence.
      *
-     * @param Recurrence $recurrence Recurrence.
-     * @param RecurrenceRepetition $repetition Repetition.
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param RecurrenceRepetition $repetition Scheduling pattern containing a frequency, timing argument, skip interval and weekend behavior.
      *
-     * @return int The resulting int.
+     * @return int Configured repetition count, calculated date count through repeat_until, or zero for an unbounded recurrence.
      */
     public function totalTransactions(Recurrence $recurrence, RecurrenceRepetition $repetition): int;
 
     /**
      * Update a recurring transaction.
      *
-     * @param Recurrence $recurrence Recurrence.
-     * @param array $data Data.
+     * @param Recurrence $recurrence Recurring transaction definition that owns the schedule or generated journals.
+     * @param array $data Changes to the recurring transaction definition, schedule and transaction templates.
      *
-     * @return Recurrence The resulting Recurrence.
+     * @return Recurrence Updated recurrence definition.
      */
     public function update(Recurrence $recurrence, array $data): Recurrence;
 }

@@ -42,13 +42,13 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     use UserGroupTrait;
 
     /**
-     * All in range for model.
+     * Read statistics for the given account, category or tag wholly contained in the interval.
      *
-     * @param Account|Category|Tag $model Model.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param Account|Category|Tag $model Model whose primary period statistics are being read, deleted or written.
+     * @param Carbon $start Start timestamp of the statistics period.
+     * @param Carbon $end End timestamp of the statistics period.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, PeriodStatistic> Matching statistics linked to the model.
      */
     #[Override]
     public function allInRangeForModel(Account|Category|Tag $model, Carbon $start, Carbon $end): Collection
@@ -57,13 +57,13 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     }
 
     /**
-     * All in range for prefix.
+     * Read administration statistics of prefixed types wholly contained in the interval.
      *
-     * @param string $prefix Prefix.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
+     * @param string $prefix Leading portion of the statistic type key.
+     * @param Carbon $start Start timestamp of the statistics period.
+     * @param Carbon $end End timestamp of the statistics period.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, PeriodStatistic> Statistics whose type begins with the prefix.
      */
     #[Override]
     public function allInRangeForPrefix(string $prefix, Carbon $start, Carbon $end): Collection
@@ -80,11 +80,11 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     }
 
     /**
-     * Delete statistics for collection.
+     * Leave batch statistic invalidation disabled.
      *
-     * @param Collection $set Set.
+     * @param Collection $set Transaction journals intended for invalidation; currently unused.
      *
-     * @return void Nothing is returned.
+     * @return void No value; this method does not currently delete statistics.
      */
     #[Override]
     public function deleteStatisticsForCollection(Collection $set): void
@@ -116,12 +116,12 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     }
 
     /**
-     * Delete statistics for model.
+     * Delete statistics linked to the given model whose periods contain the date.
      *
-     * @param Model $model Model.
-     * @param Carbon $date Date.
+     * @param Model $model Model whose primary period statistics are being read, deleted or written.
+     * @param Carbon $date Date that must lie within the stored period.
      *
-     * @return void Nothing is returned.
+     * @return void No value; matching statistics are removed.
      */
     #[Override]
     public function deleteStatisticsForModel(Model $model, Carbon $date): void
@@ -130,12 +130,12 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     }
 
     /**
-     * Delete statistics for prefix.
+     * Delete prefixed statistics whose periods overlap at least one supplied date.
      *
-     * @param string $prefix Prefix.
-     * @param Collection $dates Dates.
+     * @param string $prefix Leading portion of the statistic type key.
+     * @param Collection $dates Collection of dates to test against stored period boundaries.
      *
-     * @return void Nothing is returned.
+     * @return void No value; matching statistics for the administration are removed.
      */
     #[Override]
     public function deleteStatisticsForPrefix(string $prefix, Collection $dates): void
@@ -160,13 +160,13 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     }
 
     /**
-     * Delete statistics for type.
+     * Delete statistics associated with selected model IDs whose periods cover a supplied date.
      *
-     * @param string $class Class.
-     * @param Collection $objects Objects.
-     * @param Collection $dates Dates.
+     * @param string $class Fully qualified model class stored as the polymorphic type.
+     * @param Collection $objects Collection of models whose primary keys are eligible for deletion.
+     * @param Collection $dates Collection of dates to test against stored period boundaries.
      *
-     * @return void Nothing is returned.
+     * @return void No value; matching statistics are removed.
      */
     #[Override]
     public function deleteStatisticsForType(string $class, Collection $objects, Collection $dates): void
@@ -192,14 +192,14 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     }
 
     /**
-     * Find period statistic.
+     * Find model statistics for an exact period and statistic type.
      *
-     * @param Model $model Model.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param string $type Type.
+     * @param Model $model Model whose primary period statistics are being read, deleted or written.
+     * @param Carbon $start Start timestamp of the statistics period.
+     * @param Carbon $end End timestamp of the statistics period.
+     * @param string $type Statistic type key, such as an income or expense statistic.
      *
-     * @return Collection The period statistic.
+     * @return Collection<int, PeriodStatistic> Rows of the requested statistic type for those exact period boundaries.
      */
     #[Override]
     public function findPeriodStatistic(Model $model, Carbon $start, Carbon $end, string $type): Collection
@@ -208,14 +208,14 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     }
 
     /**
-     * Find period statistics.
+     * Find model statistics for an exact period and any of the supplied statistic types.
      *
-     * @param Model $model Model.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param array $types Types.
+     * @param Model $model Model whose primary period statistics are being read, deleted or written.
+     * @param Carbon $start Start timestamp of the statistics period.
+     * @param Carbon $end End timestamp of the statistics period.
+     * @param array<string> $types Stored statistic type keys to match.
      *
-     * @return Collection The period statistics.
+     * @return Collection<int, PeriodStatistic> Rows of the requested types for those exact period boundaries.
      */
     #[Override]
     public function findPeriodStatistics(Model $model, Carbon $start, Carbon $end, array $types): Collection
@@ -224,17 +224,17 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     }
 
     /**
-     * Save prefixed statistic.
+     * Insert an administration statistic with its type prefixed and no associated model.
      *
-     * @param string $prefix Prefix.
-     * @param int $currencyId Currency ID.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param string $type Type.
-     * @param int $count Count.
-     * @param string $amount Amount.
+     * @param string $prefix Leading portion of the statistic type key.
+     * @param int $currencyId ID of the currency in which the statistic amount is expressed.
+     * @param Carbon $start Start timestamp of the statistics period.
+     * @param Carbon $end End timestamp of the statistics period.
+     * @param string $type Statistic type key, such as an income or expense statistic.
+     * @param int $count Number of entries represented by the statistic.
+     * @param string $amount Aggregate monetary amount as a decimal string.
      *
-     * @return PeriodStatistic The resulting PeriodStatistic.
+     * @return PeriodStatistic Newly persisted period statistic with type stored as prefix_type.
      */
     #[Override]
     public function savePrefixedStatistic(
@@ -274,17 +274,17 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
     }
 
     /**
-     * Save statistic.
+     * Insert a period statistic associated with a model in the current administration.
      *
-     * @param Model $model Model.
-     * @param int $currencyId Currency ID.
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param string $type Type.
-     * @param int $count Count.
-     * @param string $amount Amount.
+     * @param Model $model Model whose primary period statistics are being read, deleted or written.
+     * @param int $currencyId ID of the currency in which the statistic amount is expressed.
+     * @param Carbon $start Start timestamp of the statistics period.
+     * @param Carbon $end End timestamp of the statistics period.
+     * @param string $type Statistic type key, such as an income or expense statistic.
+     * @param int $count Number of entries represented by the statistic.
+     * @param string $amount Aggregate monetary amount as a decimal string.
      *
-     * @return PeriodStatistic The resulting PeriodStatistic.
+     * @return PeriodStatistic Newly persisted statistic attached to the supplied model.
      */
     #[Override]
     public function saveStatistic(Model $model, int $currencyId, Carbon $start, Carbon $end, string $type, int $count, string $amount): PeriodStatistic

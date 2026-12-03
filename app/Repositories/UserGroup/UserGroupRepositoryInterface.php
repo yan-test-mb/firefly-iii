@@ -43,81 +43,81 @@ use Illuminate\Support\Collection;
 interface UserGroupRepositoryInterface
 {
     /**
-     * Destroy.
+     * Move members away from the administration and delete its financial records and group record.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup Administration whose records, settings or memberships are being changed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; memberships are removed and the administration and its records are deleted.
      */
     public function destroy(UserGroup $userGroup): void;
 
     /**
-     * Get.
+     * List the distinct administrations associated with the repository user’s memberships.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, UserGroup> Existing administrations the current user belongs to.
      */
     public function get(): Collection;
 
     /**
-     * Get all.
+     * List all administrations regardless of user membership.
      *
-     * @return Collection The Collection all.
+     * @return Collection<int, UserGroup> All administration records.
      */
     public function getAll(): Collection;
 
     /**
-     * Get by ID.
+     * Look up an administration directly by its ID.
      *
-     * @param int $id ID.
+     * @param int $id Primary key of the administration to retrieve.
      *
-     * @return UserGroup|null The UserGroup by ID, or null when there is none.
+     * @return UserGroup|null Matching administration, or null if the ID does not exist.
      */
     public function getById(int $id): ?UserGroup;
 
     /**
-     * Get memberships from group ID.
+     * Load the current user’s membership records for a particular administration.
      *
-     * @param int $groupId Group ID.
+     * @param int $groupId Administration ID used to filter the current user’s memberships.
      *
-     * @return Collection The memberships from group ID.
+     * @return Collection<int, \FireflyIII\Models\GroupMembership> The current user’s role memberships in that administration, or an empty collection if none match.
      */
     public function getMembershipsFromGroupId(int $groupId): Collection;
 
     /**
-     * Store.
+     * Create an administration for the repository user through the group factory.
      *
-     * @param array $data Data.
+     * @param array $data Administration settings such as its title and primary currency; the repository supplies the user.
      *
-     * @return UserGroup The resulting UserGroup.
+     * @return UserGroup Newly created administration.
      */
     public function store(array $data): UserGroup;
 
     /**
-     * Update.
+     * Save the administration’s title and resolve any requested primary currency.
      *
-     * @param UserGroup $userGroup User group.
-     * @param array $data Data.
+     * @param UserGroup $userGroup Administration whose records, settings or memberships are being changed.
+     * @param array $data New title and optional primary_currency_code or primary_currency_id.
      *
-     * @return UserGroup The resulting UserGroup.
+     * @return UserGroup Saved administration with the supplied settings applied.
      */
     public function update(UserGroup $userGroup, array $data): UserGroup;
 
     /**
-     * Update membership.
+     * Replace a member’s roles while preventing removal of the last owner or member.
      *
-     * @param UserGroup $userGroup User group.
-     * @param array $data Data.
+     * @param UserGroup $userGroup Administration whose records, settings or memberships are being changed.
+     * @param array $data Member user ID or email and a list of role names; an empty list requests removal.
      *
-     * @return UserGroup The resulting UserGroup.
+     * @return UserGroup The administration, unchanged if no user resolves; invalid removal of the last owner or member throws.
      */
     public function updateMembership(UserGroup $userGroup, array $data): UserGroup;
 
     /**
-     * Use user group.
+     * Persist the selected administration as the repository user’s active group.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup Administration whose records, settings or memberships are being changed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the user’s active administration ID is saved.
      */
     public function useUserGroup(UserGroup $userGroup): void;
 }

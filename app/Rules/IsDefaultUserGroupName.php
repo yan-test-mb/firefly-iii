@@ -38,22 +38,24 @@ use Override;
 final class IsDefaultUserGroupName implements ValidationRule
 {
     /**
-     * Create a new IsDefaultUserGroupName instance.
+     * Select the administration whose current title and ownership will be checked.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup Administration the authenticated user is trying to rename.
      */
     public function __construct(
         private readonly UserGroup $userGroup
     ) {}
 
     /**
+     * Prevent an owner from renaming their administration while its title matches their email address.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param string $attribute Attribute.
-     * @param mixed $value Value.
-     * @param Closure $fail Fail.
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Proposed administration title, unused because the rule checks the existing title.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
      *
-     * @return void Nothing is returned.
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

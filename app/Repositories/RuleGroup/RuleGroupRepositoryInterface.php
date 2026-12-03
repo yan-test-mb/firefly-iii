@@ -45,186 +45,186 @@ interface RuleGroupRepositoryInterface
     /**
      * Make sure rule group order is correct in DB.
      *
-     * @return void Nothing is returned.
+     * @return void No value; groups with changed positions are saved.
      */
     public function correctRuleGroupOrder(): void;
 
     /**
-     * Count.
+     * Count rule groups belonging to the current user.
      *
-     * @return int The resulting int.
+     * @return int Number of user-owned rule groups, including inactive ones.
      */
     public function count(): int;
 
     /**
-     * Destroy.
+     * Delete a rule group and either move its rules or delete them.
      *
-     * @param RuleGroup $ruleGroup Rule group.
-     * @param RuleGroup|null $moveTo Move to.
+     * @param RuleGroup $ruleGroup Existing rule group to modify.
+     * @param RuleGroup|null $moveTo Destination for rules from the deleted group, or null to delete those rules.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True after the group is deleted and ordering is reset.
      */
     public function destroy(RuleGroup $ruleGroup, ?RuleGroup $moveTo): bool;
 
     /**
      * Delete everything.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the user’s groups and their rules are removed.
      */
     public function destroyAll(): void;
 
     /**
-     * Find.
+     * Look up one of the current user’s rule groups by ID.
      *
-     * @param int $ruleGroupId Rule group ID.
+     * @param int $ruleGroupId Primary key of the rule group to find.
      *
-     * @return RuleGroup|null The resulting RuleGroup, or null when there is none.
+     * @return RuleGroup|null Matching rule group, or null when the ID is absent or not owned by the user.
      */
     public function find(int $ruleGroupId): ?RuleGroup;
 
     /**
-     * Find by title.
+     * Look up a rule group by exact title for the current user.
      *
-     * @param string $title Title.
+     * @param string $title Full rule group title to match.
      *
-     * @return RuleGroup|null The RuleGroup by title, or null when there is none.
+     * @return RuleGroup|null First matching rule group, or null if none matches.
      */
     public function findByTitle(string $title): ?RuleGroup;
 
     /**
      * Get all rule groups.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, RuleGroup> All user-owned rule groups sorted by order.
      */
     public function get(): Collection;
 
     /**
-     * Get active groups.
+     * List only the current user’s active rule groups.
      *
-     * @return Collection The active groups.
+     * @return Collection<int, RuleGroup> Active groups sorted by order.
      */
     public function getActiveGroups(): Collection;
 
     /**
-     * Get active rules.
+     * Read active rules in the supplied group in evaluation order.
      *
-     * @param RuleGroup $group Group.
+     * @param RuleGroup $group Rule group whose rules to retrieve.
      *
-     * @return Collection The active rules.
+     * @return Collection<int, \FireflyIII\Models\Rule> Active rules sorted by ascending order.
      */
     public function getActiveRules(RuleGroup $group): Collection;
 
     /**
-     * Get active store rules.
+     * Read active rules in the group that trigger when a journal is stored.
      *
-     * @param RuleGroup $group Group.
+     * @param RuleGroup $group Rule group whose rules to retrieve.
      *
-     * @return Collection The active store rules.
+     * @return Collection<int, \FireflyIII\Models\Rule> Active rules with a store-journal user-action trigger.
      */
     public function getActiveStoreRules(RuleGroup $group): Collection;
 
     /**
-     * Get active update rules.
+     * Read active rules in the group that trigger when a journal is updated.
      *
-     * @param RuleGroup $group Group.
+     * @param RuleGroup $group Rule group whose rules to retrieve.
      *
-     * @return Collection The active update rules.
+     * @return Collection<int, \FireflyIII\Models\Rule> Active rules with an update-journal user-action trigger.
      */
     public function getActiveUpdateRules(RuleGroup $group): Collection;
 
     /**
      * Also inactive groups.
      *
-     * @param string|null $filter Filter.
+     * @param string|null $filter Optional user_action trigger value to match on included rules, or null to keep them unfiltered.
      *
-     * @return Collection The Collection all rule groups with rules.
+     * @return Collection<int, RuleGroup> Groups in order with their loaded rules, triggers and actions; the filter does not remove groups.
      */
     public function getAllRuleGroupsWithRules(?string $filter): Collection;
 
     /**
-     * Get highest order rule group.
+     * Look up the largest rule group order for the current user.
      *
-     * @return int The highest order rule group.
+     * @return int Highest stored group order, or zero when there are no groups.
      */
     public function getHighestOrderRuleGroup(): int;
 
     /**
-     * Get rule groups with rules.
+     * Load active groups with active rules and optionally filter rules by user action.
      *
-     * @param string|null $filter Filter.
+     * @param string|null $filter Optional user_action trigger value to match on included rules, or null to keep them unfiltered.
      *
-     * @return Collection The rule groups with rules.
+     * @return Collection<int, RuleGroup> Active groups in order with their active rules, triggers and actions loaded.
      */
     public function getRuleGroupsWithRules(?string $filter): Collection;
 
     /**
-     * Get rules.
+     * Load all rules assigned to the supplied group.
      *
-     * @param RuleGroup $group Group.
+     * @param RuleGroup $group Rule group whose rules to retrieve.
      *
-     * @return Collection The rules.
+     * @return Collection<int, \FireflyIII\Models\Rule> Group members including inactive rules.
      */
     public function getRules(RuleGroup $group): Collection;
 
     /**
      * Get highest possible order for a rule group.
      *
-     * @return int The resulting int.
+     * @return int Highest active group order, or zero if there are no active groups.
      */
     public function maxOrder(): int;
 
     /**
-     * Reset order.
+     * Renumber the user’s surviving rule groups and reset ordering within each group.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True after the group and rule order resets complete.
      */
     public function resetOrder(): bool;
 
     /**
-     * Reset rule order.
+     * Renumber a group’s rules and reset action and trigger order for each one.
      *
-     * @param RuleGroup $ruleGroup Rule group.
+     * @param RuleGroup $ruleGroup Existing rule group to modify.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True after processing the group’s rules.
      */
     public function resetRuleOrder(RuleGroup $ruleGroup): bool;
 
     /**
-     * Search rule group.
+     * Search the current user’s rule groups by title substring.
      *
-     * @param string $query Query.
-     * @param int $limit Limit.
+     * @param string $query Title substring to match, or an empty string to skip title filtering.
+     * @param int $limit Maximum number of matching records to return.
      *
-     * @return Collection The rule group.
+     * @return Collection<int, RuleGroup> Limited set of matching groups, ordered by position then title.
      */
     public function searchRuleGroup(string $query, int $limit): Collection;
 
     /**
-     * Set order.
+     * Move an existing group and shift intervening groups.
      *
-     * @param RuleGroup $ruleGroup Rule group.
-     * @param int $newOrder New order.
+     * @param RuleGroup $ruleGroup Existing rule group to modify.
+     * @param int $newOrder Requested display position for the rule group.
      *
-     * @return void Nothing is returned.
+     * @return void No value; display positions are persisted.
      */
     public function setOrder(RuleGroup $ruleGroup, int $newOrder): void;
 
     /**
-     * Store.
+     * Create a rule group for the current user and set its position if supplied.
      *
-     * @param array $data Data.
+     * @param array $data Title, description, optional active flag and optional order.
      *
-     * @return RuleGroup The resulting RuleGroup.
+     * @return RuleGroup Newly persisted rule group.
      */
     public function store(array $data): RuleGroup;
 
     /**
-     * Update.
+     * Apply the supplied changes to an existing rule group.
      *
-     * @param RuleGroup $ruleGroup Rule group.
-     * @param array $data Data.
+     * @param RuleGroup $ruleGroup Existing rule group to modify.
+     * @param array $data Optional title, description, active flag and order changes.
      *
-     * @return RuleGroup The resulting RuleGroup.
+     * @return RuleGroup Updated rule group.
      */
     public function update(RuleGroup $ruleGroup, array $data): RuleGroup;
 }

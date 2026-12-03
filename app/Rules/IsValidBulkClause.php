@@ -41,9 +41,9 @@ final class IsValidBulkClause implements ValidationRule
     private array $rules;
 
     /**
-     * Create a new IsValidBulkClause instance.
+     * Load the validation rules for a bulk-edit operation.
      *
-     * @param string $type Type.
+     * @param string $type Bulk operation type used as the suffix of the bulk configuration key.
      */
     public function __construct(string $type)
     {
@@ -52,9 +52,9 @@ final class IsValidBulkClause implements ValidationRule
     }
 
     /**
-     * Message.
+     * Provide the error to display when this rule rejects the input.
      *
-     * @return string The resulting string.
+     * @return string Current bulk-clause error message, initialized to the ownership error and updated on validation failure.
      */
     public function message(): string
     {
@@ -62,13 +62,15 @@ final class IsValidBulkClause implements ValidationRule
     }
 
     /**
+     * Parse the bulk-edit JSON clause and validate it against the configured clause rules.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param string $attribute Attribute.
-     * @param mixed $value Value.
-     * @param Closure $fail Fail.
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value JSON-encoded bulk-edit clause to validate.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
      *
-     * @return void Nothing is returned.
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

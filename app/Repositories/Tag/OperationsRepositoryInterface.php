@@ -48,12 +48,12 @@ interface OperationsRepositoryInterface
      * which have the specified tag(s) set to them. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always negative.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param Collection|null $tags Tags.
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     * @param Collection|null $accounts Account models to restrict journals to, or null or empty for no account filter.
+     * @param Collection|null $tags Tag models to include, or null or empty to use all current user tags.
      *
-     * @return array The expenses.
+     * @return array Currency ID map containing tag buckets with withdrawals indexed by journal ID.
      */
     public function listExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $tags = null): array;
 
@@ -62,36 +62,36 @@ interface OperationsRepositoryInterface
      * which have the specified tag(s) set to them. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always positive.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param Collection|null $tags Tags.
+     * @param Carbon $start Start of the transaction date range.
+     * @param Carbon $end End of the transaction date range.
+     * @param Collection|null $accounts Account models to restrict journals to, or null or empty for no account filter.
+     * @param Collection|null $tags Tag models to include, or null or empty to use all current user tags.
      *
-     * @return array The income.
+     * @return array Currency ID map containing tag buckets with deposits indexed by journal ID.
      */
     public function listIncome(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $tags = null): array;
 
     /**
      * Sum of withdrawal journals in period for a set of tags, grouped per currency. Amounts are always negative.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param Collection|null $tags Tags.
+     * @param Carbon $start Unused start date.
+     * @param Carbon $end Unused end date.
+     * @param Collection|null $accounts Unused account filter.
+     * @param Collection|null $tags Unused tag filter.
      *
-     * @return array The resulting array.
+     * @return never Always throws FireflyException; no expense totals are produced.
      */
     public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $tags = null): array;
 
     /**
      * Sum of income journals in period for a set of tags, grouped per currency. Amounts are always positive.
      *
-     * @param Carbon $start Start.
-     * @param Carbon $end End.
-     * @param Collection|null $accounts Accounts.
-     * @param Collection|null $tags Tags.
+     * @param Carbon $start Unused start date.
+     * @param Carbon $end Unused end date.
+     * @param Collection|null $accounts Unused account filter.
+     * @param Collection|null $tags Unused tag filter.
      *
-     * @return array The resulting array.
+     * @return never Always throws FireflyException; no income totals are produced.
      */
     public function sumIncome(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $tags = null): array;
 }

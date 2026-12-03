@@ -39,10 +39,10 @@ final class IsAllowedGroupAction implements ValidationRule
     private array $acceptedRoles = [UserRoleEnum::OWNER, UserRoleEnum::FULL];
 
     /**
-     * Create a new IsAllowedGroupAction instance.
+     * Set the resource and HTTP action whose permissions will be checked.
      *
-     * @param string $className Class name.
-     * @param string $methodName Method name.
+     * @param string $className Fully qualified resource model class, used to determine required write permissions.
+     * @param string $methodName HTTP request method; GET uses the read-only role requirement.
      */
     public function __construct(
         private readonly string $className,
@@ -50,13 +50,15 @@ final class IsAllowedGroupAction implements ValidationRule
     ) {}
 
     /**
+     * Select the roles for the configured HTTP action before entering the unfinished authorization check.
+     *
      * @throws AuthorizationException
      *
-     * @param string $attribute Attribute.
-     * @param mixed $value Value.
-     * @param Closure $fail Fail.
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Field value, unused because authorization is based on the action and user roles.
+     * @param Closure $fail Laravel validation failure callback, not invoked by this rule.
      *
-     * @return void Nothing is returned.
+     * @return never Unsupported write resources cause an authorization exception; other actions terminate in the unfinished check.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

@@ -49,20 +49,20 @@ final class BelongsUserGroup implements ValidationRule
     /**
      * Create a new rule instance.
      *
-     * @param UserGroup $userGroup User group.
+     * @param UserGroup $userGroup Administration that may own the referenced record.
      */
     public function __construct(
         private readonly UserGroup $userGroup
     ) {}
 
     /**
-     * Validate.
+     * Check that the referenced record belongs to the configured administration.
      *
-     * @param string $attribute Attribute.
-     * @param mixed $value Value.
-     * @param Closure $fail Fail.
+     * @param string $attribute Field path whose final name identifies the record type and whether to match by ID or name.
+     * @param mixed $value Account, bill, budget, category, journal or piggy bank ID, or a supported bill, budget or piggy bank name.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
      *
-     * @return void Nothing is returned.
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

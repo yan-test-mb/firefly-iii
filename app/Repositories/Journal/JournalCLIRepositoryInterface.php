@@ -47,63 +47,63 @@ interface JournalCLIRepositoryInterface
     /**
      * Get all transaction journals with a specific type, regardless of user.
      *
-     * @param array $types Types.
+     * @param array<string> $types Stored transaction type names such as Withdrawal, Deposit or Transfer.
      *
-     * @return Collection The Collection all journals.
+     * @return Collection<int, TransactionJournal> Matching transaction journals.
      */
     public function getAllJournals(array $types): Collection;
 
     /**
      * Return the ID of the budget linked to the journal (if any) or the transactions (if any).
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
      *
-     * @return int The journal budget ID.
+     * @return int Budget ID, or 0 when neither the journal nor its transactions have a budget.
      */
     public function getJournalBudgetId(TransactionJournal $journal): int;
 
     /**
      * Return the ID of the category linked to the journal (if any) or to the transactions (if any).
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
      *
-     * @return int The journal category ID.
+     * @return int Category ID, or 0 when neither the journal nor its transactions have a category.
      */
     public function getJournalCategoryId(TransactionJournal $journal): int;
 
     /**
      * Return all journals without a group, used in an upgrade routine.
      *
-     * @return array The journals without group.
+     * @return array Rows containing each orphaned journal’s id and user_id.
      */
     public function getJournalsWithoutGroup(): array;
 
     /**
      * Return Carbon value of a meta field (or NULL).
      *
-     * @param TransactionJournal $journal Journal.
-     * @param string $field Field.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
+     * @param string $field Stored journal metadata key to look up.
      *
-     * @return Carbon|null The meta date, or null when there is none.
+     * @return Carbon|null Stored metadata date, or null when the field does not exist.
      */
     public function getMetaDate(TransactionJournal $journal, string $field): ?Carbon;
 
     /**
      * Return value of a meta field (or NULL).
      *
-     * @param TransactionJournal $journal Journal.
-     * @param string $field Field.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
+     * @param string $field Stored journal metadata key to look up.
      *
-     * @return string|null The meta field, or null when there is none.
+     * @return string|null Stored metadata rendered as text, with arrays joined by commas, or null if the field does not exist.
      */
     public function getMetaField(TransactionJournal $journal, string $field): ?string;
 
     /**
      * Return text of a note attached to journal, or NULL
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
      *
-     * @return string|null The note text, or null when there is none.
+     * @return string|null Note text, or null when no note is attached.
      */
     public function getNoteText(TransactionJournal $journal): ?string;
 
@@ -111,16 +111,16 @@ interface JournalCLIRepositoryInterface
      * Returns all journals with more than 2 transactions. Should only return empty collections
      * in Firefly III > v4.8,0.
      *
-     * @return Collection The split journals.
+     * @return Collection<int, TransactionJournal> Split transaction journals with their transactions loaded.
      */
     public function getSplitJournals(): Collection;
 
     /**
      * Return all tags as strings in an array.
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal whose associations or metadata to inspect.
      *
-     * @return array The tags.
+     * @return array<string> Tag names assigned to the journal.
      */
     public function getTags(TransactionJournal $journal): array;
 }

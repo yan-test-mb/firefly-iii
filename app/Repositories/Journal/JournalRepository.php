@@ -51,12 +51,12 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     use UserGroupTrait;
 
     /**
-     * Count by description.
+     * Count the user’s journals whose description equals the supplied text.
      *
-     * @param string $value Value.
-     * @param bool $includeDeleted Include deleted.
+     * @param string $value Full journal description to match.
+     * @param bool $includeDeleted True to include soft-deleted records; false to consider only non-deleted records.
      *
-     * @return int The resulting int.
+     * @return int Number of journals with that description.
      */
     #[Override]
     public function countByDescription(string $value, bool $includeDeleted): int
@@ -70,13 +70,13 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Count by meta.
+     * Count matching metadata rows on the user’s journals.
      *
-     * @param string $field Field.
-     * @param string $value Value.
-     * @param bool $includeDeleted Include deleted.
+     * @param string $field Stored journal metadata key to match.
+     * @param string $value Metadata string to encode and match.
+     * @param bool $includeDeleted True to include soft-deleted records; false to consider only non-deleted records.
      *
-     * @return int The resulting int.
+     * @return int Number of journal metadata rows matching the key and JSON-encoded value.
      */
     #[Override]
     public function countByMeta(string $field, string $value, bool $includeDeleted): int
@@ -94,12 +94,12 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Count by notes.
+     * Count notes on the user’s journals containing the supplied text.
      *
-     * @param string $value Value.
-     * @param bool $includeDeleted Include deleted.
+     * @param string $value Substring to match within journal notes.
+     * @param bool $includeDeleted True to include soft-deleted records; false to consider only non-deleted records.
      *
-     * @return int The resulting int.
+     * @return int Number of matching journal notes.
      */
     #[Override]
     public function countByNotes(string $value, bool $includeDeleted): int
@@ -118,11 +118,11 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Destroy group.
+     * Delete the transaction group through the group deletion service.
      *
-     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param TransactionGroup $transactionGroup Group whose journals and group record are to be removed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; deletion is delegated to the group service.
      */
     #[Override]
     public function destroyGroup(TransactionGroup $transactionGroup): void
@@ -133,11 +133,11 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Destroy journal.
+     * Delete the journal through the journal deletion service.
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal to inspect or modify.
      *
-     * @return void Nothing is returned.
+     * @return void No value; deletion is delegated to the journal service.
      */
     #[Override]
     public function destroyJournal(TransactionJournal $journal): void
@@ -150,9 +150,9 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     /**
      * Find a specific journal.
      *
-     * @param int $journalId Journal ID.
+     * @param int $journalId Primary key of the journal, not a transaction group or leg ID.
      *
-     * @return TransactionJournal|null The resulting TransactionJournal, or null when there is none.
+     * @return TransactionJournal|null Matching journal, or null when not found.
      */
     #[Override]
     public function find(int $journalId): ?TransactionJournal
@@ -162,11 +162,11 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Find by type.
+     * List the current user’s journals of the requested transaction types.
      *
-     * @param array $types Types.
+     * @param array<string> $types Stored transaction type names such as Withdrawal, Deposit or Transfer.
      *
-     * @return Collection The Collection by type.
+     * @return Collection<int, TransactionJournal> Journals matching the requested type names.
      */
     #[Override]
     public function findByType(array $types): Collection
@@ -181,7 +181,7 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     /**
      * Get users first transaction journal or NULL.
      *
-     * @return TransactionJournal|null The TransactionJournal null, or null when there is none.
+     * @return TransactionJournal|null Earliest journal by date, or null when the user has no journals.
      */
     #[Override]
     public function firstNull(): ?TransactionJournal
@@ -191,9 +191,9 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Get all uncompleted journals.
+     * Find incomplete journals for the current administration, or across all administrations when unscoped.
      *
-     * @return Collection The Collection all uncompleted journals.
+     * @return Collection<int, TransactionJournal> Journals whose completed flag is false.
      */
     #[Override]
     public function getAllUncompletedJournals(): Collection
@@ -206,11 +206,11 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Get destination account.
+     * Resolve the account on the first positive transaction leg.
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal to inspect or modify.
      *
-     * @return Account The destination account.
+     * @return Account Destination account; missing legs or accounts cause an exception.
      */
     #[Override]
     public function getDestinationAccount(TransactionJournal $journal): Account
@@ -233,9 +233,9 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     /**
      * Return total amount of journal. Is always positive.
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal to inspect or modify.
      *
-     * @return string The journal total.
+     * @return string Total incoming amount as a decimal string.
      */
     #[Override]
     public function getJournalTotal(TransactionJournal $journal): string
@@ -256,9 +256,9 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Get last.
+     * Find the latest dated journal for the current user.
      *
-     * @return TransactionJournal|null The last, or null when there is none.
+     * @return TransactionJournal|null Latest journal by date, or null when the user has no journals.
      */
     #[Override]
     public function getLast(): ?TransactionJournal
@@ -268,11 +268,11 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Get link note text.
+     * Read the note attached to a journal link.
      *
-     * @param TransactionJournalLink $link Link.
+     * @param TransactionJournalLink $link Journal-to-journal link whose note is being read.
      *
-     * @return string The link note text.
+     * @return string Stored note text or an empty string when the link has no note.
      */
     #[Override]
     public function getLinkNoteText(TransactionJournalLink $link): string
@@ -286,10 +286,10 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     /**
      * Return Carbon value of a meta field (or NULL).
      *
-     * @param int $journalId Journal ID.
-     * @param string $field Field.
+     * @param int $journalId Primary key of the journal, not a transaction group or leg ID.
+     * @param string $field Stored journal metadata key to match.
      *
-     * @return Carbon|null The meta date by ID, or null when there is none.
+     * @return Carbon|null Metadata date, or null when no matching journal metadata row exists.
      */
     #[Override]
     public function getMetaDateById(int $journalId, string $field): ?Carbon
@@ -313,11 +313,11 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Get source account.
+     * Resolve the account on the first negative transaction leg.
      *
-     * @param TransactionJournal $journal Journal.
+     * @param TransactionJournal $journal Transaction journal to inspect or modify.
      *
-     * @return Account The source account.
+     * @return Account Source account; missing legs or accounts cause an exception.
      */
     #[Override]
     public function getSourceAccount(TransactionJournal $journal): Account
@@ -338,9 +338,9 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Get uncompleted journals.
+     * Find journals still marked incomplete in the current administration.
      *
-     * @return Collection The uncompleted journals.
+     * @return Collection<int, TransactionJournal> Administration’s journals whose completed flag is false.
      */
     #[Override]
     public function getUncompletedJournals(): Collection
@@ -349,11 +349,11 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Mark as completed.
+     * Set the completed flag in bulk for the supplied journals.
      *
-     * @param Collection $set Set.
+     * @param Collection $set Collection of journal records with the IDs to mark complete.
      *
-     * @return void Nothing is returned.
+     * @return void No value; selected journal records are updated.
      */
     #[Override]
     public function markAsCompleted(Collection $set): void
@@ -362,11 +362,11 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Reconcile by ID.
+     * Mark each transaction leg in a user-owned journal as reconciled.
      *
-     * @param int $journalId Journal ID.
+     * @param int $journalId Primary key of the journal, not a transaction group or leg ID.
      *
-     * @return void Nothing is returned.
+     * @return void No value; missing or inaccessible journals are left unchanged.
      */
     #[Override]
     public function reconcileById(int $journalId): void
@@ -379,10 +379,10 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     /**
      * Search in journal descriptions.
      *
-     * @param string $search Search.
-     * @param int $limit Limit.
+     * @param string $search Description substring, or an empty string to leave descriptions unfiltered.
+     * @param int $limit Maximum number of matching records to return.
      *
-     * @return Collection The journal descriptions.
+     * @return Collection<int, TransactionJournal> Up to the requested number of matching journals, ordered by descending date and ID.
      */
     #[Override]
     public function searchJournalDescriptions(string $search, int $limit): Collection
@@ -396,11 +396,11 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     }
 
     /**
-     * Unreconcile by ID.
+     * Clear the reconciliation flag on each transaction leg in a user-owned journal.
      *
-     * @param int $journalId Journal ID.
+     * @param int $journalId Primary key of the journal, not a transaction group or leg ID.
      *
-     * @return void Nothing is returned.
+     * @return void No value; missing or inaccessible journals are left unchanged.
      */
     #[Override]
     public function unreconcileById(int $journalId): void
@@ -413,10 +413,10 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     /**
      * Update budget for a journal.
      *
-     * @param TransactionJournal $journal Journal.
-     * @param int $budgetId Budget ID.
+     * @param TransactionJournal $journal Transaction journal to inspect or modify.
+     * @param int $budgetId ID of the budget to assign.
      *
-     * @return TransactionJournal The resulting TransactionJournal.
+     * @return TransactionJournal Refreshed journal after the budget update.
      */
     #[Override]
     public function updateBudget(TransactionJournal $journal, int $budgetId): TransactionJournal
@@ -435,10 +435,10 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     /**
      * Update category for a journal.
      *
-     * @param TransactionJournal $journal Journal.
-     * @param string $category Category.
+     * @param TransactionJournal $journal Transaction journal to inspect or modify.
+     * @param string $category Name of the category to assign.
      *
-     * @return TransactionJournal The resulting TransactionJournal.
+     * @return TransactionJournal Refreshed journal after the category update.
      */
     #[Override]
     public function updateCategory(TransactionJournal $journal, string $category): TransactionJournal
@@ -456,10 +456,10 @@ final class JournalRepository implements JournalRepositoryInterface, UserGroupIn
     /**
      * Update tag(s) for a journal.
      *
-     * @param TransactionJournal $journal Journal.
-     * @param array $tags Tags.
+     * @param TransactionJournal $journal Transaction journal to inspect or modify.
+     * @param array<string> $tags Names of the tags to assign.
      *
-     * @return TransactionJournal The resulting TransactionJournal.
+     * @return TransactionJournal Refreshed journal after the tag update.
      */
     #[Override]
     public function updateTags(TransactionJournal $journal, array $tags): TransactionJournal

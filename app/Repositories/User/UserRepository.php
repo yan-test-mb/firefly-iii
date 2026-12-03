@@ -47,9 +47,9 @@ use SensitiveParameter;
 final class UserRepository implements UserRepositoryInterface
 {
     /**
-     * All.
+     * List user accounts across the installation, newest IDs first.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, User> All users, including blocked accounts, ordered by descending ID.
      */
     #[Override]
     public function all(): Collection
@@ -58,9 +58,9 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * All available.
+     * List unblocked user accounts across the installation.
      *
-     * @return Collection The resulting Collection.
+     * @return Collection<int, User> Unblocked users ordered by descending ID.
      */
     #[Override]
     public function allAvailable(): Collection
@@ -69,12 +69,12 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Attach role.
+     * Resolve the named role and attempt to attach it to the user.
      *
-     * @param User $user User.
-     * @param string $role Role.
+     * @param User $user User account whose fields or memberships are being accessed.
+     * @param string $role Internal role name to match, such as owner or demo.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool False when the role is unknown; true when found, including if the attach query failed and was logged.
      */
     #[Override]
     public function attachRole(User $user, string $role): bool
@@ -104,10 +104,10 @@ final class UserRepository implements UserRepositoryInterface
      *
      * @see updateEmail
      *
-     * @param User $user User.
-     * @param string $newEmail New email.
+     * @param User $user User account whose fields or memberships are being accessed.
+     * @param string $newEmail Replacement email address to confirm.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True after saving the email change and blocked status.
      */
     #[Override]
     public function changeEmail(User $user, string $newEmail): bool
@@ -132,11 +132,12 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Change password.
+     * Hash the supplied password and save it on the user account.
      *
-     * @param User $user User.
+     * @param User $user Account whose password hash will be replaced.
+     * @param string $password New plaintext password to hash before storing.
      *
-     * @return mixed The result of this call.
+     * @return bool True after saving the new password hash.
      */
     #[Override]
     public function changePassword(User $user, #[SensitiveParameter] string $password): bool
@@ -148,13 +149,13 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Change status.
+     * Persist a user’s blocked flag and associated reason.
      *
-     * @param User $user User.
-     * @param bool $isBlocked Is blocked.
-     * @param string $code Code.
+     * @param User $user User account whose fields or memberships are being accessed.
+     * @param bool $isBlocked True to block the account; false to mark it unblocked.
+     * @param string $code Reason code to store alongside the blocked flag.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True after saving the flags.
      */
     #[Override]
     public function changeStatus(User $user, bool $isBlocked, string $code): bool
@@ -168,9 +169,9 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Count.
+     * Count user accounts in the installation.
      *
-     * @return int The resulting int.
+     * @return int Number of accounts, including blocked users.
      */
     #[Override]
     public function count(): int
@@ -179,13 +180,13 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Create role.
+     * Create an installation-wide role definition.
      *
-     * @param string $name Name.
-     * @param string $displayName Display name.
-     * @param string $description Description.
+     * @param string $name Internal role key used for lookups.
+     * @param string $displayName Human-readable label for the role.
+     * @param string $description Text describing the role’s purpose.
      *
-     * @return Role The role.
+     * @return Role Newly persisted role record.
      */
     #[Override]
     public function createRole(string $name, string $displayName, string $description): Role
@@ -194,9 +195,9 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Delete empty groups.
+     * Remove administrations with no membership records.
      *
-     * @return void Nothing is returned.
+     * @return void No value; only administrations with zero memberships are deleted.
      */
     #[Override]
     public function deleteEmptyGroups(): void
@@ -214,11 +215,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Delete invite.
+     * Delete an invitation record.
      *
-     * @param InvitedUser $invite Invite.
+     * @param InvitedUser $invite Persisted invitation to delete.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the invitation is removed.
      */
     #[Override]
     public function deleteInvite(InvitedUser $invite): void
@@ -228,11 +229,13 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
+     * Delete the user’s memberships and account, then remove administrations that have become empty.
+     *
      * @throws Exception
      *
-     * @param User $user User.
+     * @param User $user User account whose fields or memberships are being accessed.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True after deletion and empty-administration cleanup.
      */
     #[Override]
     public function destroy(User $user): bool
@@ -247,11 +250,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Find.
+     * Look up a user account by numeric ID.
      *
-     * @param int $userId User ID.
+     * @param int $userId Primary key of the user account to retrieve.
      *
-     * @return User|null The resulting User, or null when there is none.
+     * @return User|null Matching user or null if the ID is unknown.
      */
     #[Override]
     public function find(int $userId): ?User
@@ -260,11 +263,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Find by email.
+     * Look up a user account by exact email address.
      *
-     * @param string $email Email.
+     * @param string $email Full email address used to identify the user.
      *
-     * @return User|null The User by email, or null when there is none.
+     * @return User|null First matching user or null when no account matches.
      */
     #[Override]
     public function findByEmail(string $email): ?User
@@ -275,7 +278,7 @@ final class UserRepository implements UserRepositoryInterface
     /**
      * Returns the first user in the DB. Generally only works when there is just one.
      *
-     * @return User|null The resulting User, or null when there is none.
+     * @return User|null First user by ascending ID, or null when no accounts exist.
      */
     #[Override]
     public function first(): ?User
@@ -284,9 +287,9 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Get invited users.
+     * Load invitation records and their inviting users.
      *
-     * @return Collection The invited users.
+     * @return Collection<int, InvitedUser> All stored invitations with the user relation loaded.
      */
     #[Override]
     public function getInvitedUsers(): Collection
@@ -295,11 +298,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Get role.
+     * Look up an installation-wide role by its internal name.
      *
-     * @param string $role Role.
+     * @param string $role Internal role name to match, such as owner or demo.
      *
-     * @return Role|null The role, or null when there is none.
+     * @return Role|null Matching role definition, or null if the role does not exist.
      */
     #[Override]
     public function getRole(string $role): ?Role
@@ -308,11 +311,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Get role by user.
+     * Read the internal name of the first role assigned to the user.
      *
-     * @param User $user User.
+     * @param User $user User account whose fields or memberships are being accessed.
      *
-     * @return string|null The role by user, or null when there is none.
+     * @return string|null Name of the first assigned role, or null when the user has no roles.
      */
     #[Override]
     public function getRoleByUser(User $user): ?string
@@ -324,12 +327,14 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
+     * Read all role titles for a user’s memberships in the specified administration.
+     *
      * @throws FireflyException
      *
-     * @param User $user User.
-     * @param int $groupId Group ID.
+     * @param User $user User account whose fields or memberships are being accessed.
+     * @param int $groupId Primary key of the administration in which to check memberships.
      *
-     * @return array The roles in group.
+     * @return array<string> Administration role titles, empty if the user has no membership; an unknown administration ID causes an exception.
      */
     #[Override]
     public function getRolesInGroup(User $user, int $groupId): array
@@ -354,9 +359,9 @@ final class UserRepository implements UserRepositoryInterface
     /**
      * Return basic user information.
      *
-     * @param User $user User.
+     * @param User $user User account whose fields or memberships are being accessed.
      *
-     * @return array The user data.
+     * @return array Map of MFA, admin and blocking status, per-record counts, attachment size and count of budgets with positive limits.
      */
     #[Override]
     public function getUserData(User $user): array
@@ -388,11 +393,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Get user groups.
+     * Resolve the administrations in which the user has memberships.
      *
-     * @param User $user User.
+     * @param User $user User account whose fields or memberships are being accessed.
      *
-     * @return Collection The user groups.
+     * @return Collection<int, UserGroup> Distinct existing administrations reached through the user’s membership records.
      */
     #[Override]
     public function getUserGroups(User $user): Collection
@@ -419,11 +424,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Get users by role.
+     * Find users assigned the named role through the role membership table.
      *
-     * @param string $role Role.
+     * @param string $role Internal role name to match, such as owner or demo.
      *
-     * @return Collection The users by role.
+     * @return Collection<int, User> User rows joined to the requested role.
      */
     #[Override]
     public function getUsersByRole(string $role): Collection
@@ -436,12 +441,12 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Has role.
+     * Check whether an actual user model has the named role.
      *
-     * @param Authenticatable|User|null $user User.
-     * @param string $role Role.
+     * @param Authenticatable|User|null $user Principal to check; null or a non-User principal does not have the role.
+     * @param string $role Internal role name to match, such as owner or demo.
      *
-     * @return bool True if "has role" applies, false otherwise.
+     * @return bool True if a matching role is attached; false for a non-user input or when the role is not assigned.
      */
     #[Override]
     public function hasRole(Authenticatable|User|null $user, string $role): bool
@@ -462,12 +467,12 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Invite user.
+     * Create an unredeemed email invitation with a generated code and a two-day expiry.
      *
-     * @param Authenticatable|User|null $user User.
-     * @param string $email Email.
+     * @param Authenticatable|User|null $user User creating the invitation; a null or non-User principal causes an exception.
+     * @param string $email Recipient’s full email address.
      *
-     * @return InvitedUser The resulting InvitedUser.
+     * @return InvitedUser Persisted invitation containing the recipient, inviter, code and expiry.
      */
     #[Override]
     public function inviteUser(Authenticatable|User|null $user, string $email): InvitedUser
@@ -490,11 +495,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Redeem code.
+     * Mark the matching unredeemed invitation as used.
      *
-     * @param string $code Code.
+     * @param string $code Invitation code from the issued invitation.
      *
-     * @return void Nothing is returned.
+     * @return void No value; an unknown or already redeemed code changes nothing.
      */
     #[Override]
     public function redeemCode(string $code): void
@@ -509,10 +514,10 @@ final class UserRepository implements UserRepositoryInterface
     /**
      * Remove any role the user has.
      *
-     * @param User $user User.
-     * @param string $role Role.
+     * @param User $user User account whose fields or memberships are being accessed.
+     * @param string $role Internal role name to match, such as owner or demo.
      *
-     * @return void Nothing is returned.
+     * @return void No value; an unknown role leaves the account unchanged.
      */
     #[Override]
     public function removeRole(User $user, string $role): void
@@ -527,10 +532,10 @@ final class UserRepository implements UserRepositoryInterface
     /**
      * Set MFA code.
      *
-     * @param User $user User.
-     * @param string|null $code Code.
+     * @param User $user User account whose fields or memberships are being accessed.
+     * @param string|null $code MFA secret to persist, or null to clear it.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the MFA setting is saved on the user.
      */
     #[Override]
     public function setMFACode(User $user, ?string $code): void
@@ -540,11 +545,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Store.
+     * Create a user account and attach a role if requested.
      *
-     * @param array $data Data.
+     * @param array $data Email address and optional blocked flag, blocked_code and role name.
      *
-     * @return User The resulting User.
+     * @return User Newly persisted user.
      */
     #[Override]
     public function store(array $data): User
@@ -564,11 +569,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Unblock user.
+     * Clear the user’s blocked flag and reason code.
      *
-     * @param User $user User.
+     * @param User $user User account whose fields or memberships are being accessed.
      *
-     * @return void Nothing is returned.
+     * @return void No value; the updated account is saved.
      */
     #[Override]
     public function unblockUser(User $user): void
@@ -583,10 +588,10 @@ final class UserRepository implements UserRepositoryInterface
      *
      * @throws FireflyException
      *
-     * @param User $user User.
-     * @param array $data Data.
+     * @param User $user User account whose fields or memberships are being accessed.
+     * @param array $data Optional email, blocked flag, blocked_code and role; an empty role removes owner and demo roles.
      *
-     * @return User The resulting User.
+     * @return User Updated user account.
      */
     #[Override]
     public function update(User $user, array $data): User
@@ -614,10 +619,10 @@ final class UserRepository implements UserRepositoryInterface
      *
      * @see changeEmail
      *
-     * @param User $user User.
-     * @param string $newEmail New email.
+     * @param User $user User account whose fields or memberships are being accessed.
+     * @param string $newEmail Replacement email address, or an empty string to leave the current address unchanged.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True after saving the replacement, or when no replacement was supplied.
      */
     #[Override]
     public function updateEmail(User $user, string $newEmail): bool
@@ -638,11 +643,11 @@ final class UserRepository implements UserRepositoryInterface
     }
 
     /**
-     * Validate invite code.
+     * Check for an unredeemed invitation whose expiration is after the start of today.
      *
-     * @param string $code Code.
+     * @param string $code Invitation code to look up.
      *
-     * @return bool True on success, false otherwise.
+     * @return bool True if a matching unused code passes the expiration check; false otherwise.
      */
     #[Override]
     public function validateInviteCode(string $code): bool

@@ -32,13 +32,13 @@ use Carbon\Carbon;
 interface UpdateRequestInterface
 {
     /**
-     * Get update information.
+     * Compare the installed build with the newest eligible release.
      *
-     * @param string $currentVersion Current version.
-     * @param Carbon $currentBuild Current build.
-     * @param string $channel Channel.
+     * @param string $currentVersion Installed Firefly III version; development versions are compared by build time.
+     * @param Carbon $currentBuild Publication cutoff and timestamp of the installed build.
+     * @param string $channel Update channel used to filter prereleases; stable excludes alpha and beta, while beta excludes alpha.
      *
-     * @return UpdateResponse The update information.
+     * @return UpdateResponse Update status and, when an eligible release exists, its version and publication timestamp.
      */
     public function getUpdateInformation(string $currentVersion, Carbon $currentBuild, string $channel): UpdateResponse;
 }

@@ -34,13 +34,13 @@ final class IsValidAccountType implements ValidationRule
     use AccountFilter;
 
     /**
-     * Validate.
+     * Check the account type filters against the supported account type keys.
      *
-     * @param string $attribute Attribute.
-     * @param mixed $value Value.
-     * @param Closure $fail Fail.
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Filter array whose optional type key contains one account type or an array of account types.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
      *
-     * @return void Nothing is returned.
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

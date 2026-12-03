@@ -37,13 +37,15 @@ use Override;
 final class ValidRecurrenceRepetitionValue implements ValidationRule
 {
     /**
+     * Check the recurrence type together with its scheduling arguments.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param string $attribute Attribute.
-     * @param mixed $value Value.
-     * @param Closure $fail Fail.
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Recurrence instruction such as daily, weekly,7 or yearly,2018-01-01.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
      *
-     * @return void Nothing is returned.
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

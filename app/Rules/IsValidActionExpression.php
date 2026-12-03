@@ -37,14 +37,14 @@ final class IsValidActionExpression implements ValidationRule
     /**
      * Check that the given action expression is syntactically valid.
      *
-     * @param Closure(string): PotentiallyTranslatedString $fail
+     * @param Closure(string): PotentiallyTranslatedString $fail Callback that records a translatable error for an invalid expression.
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param string $attribute Attribute.
-     * @param mixed $value Value.
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Rule action expression text; null is treated as an empty expression.
      *
-     * @return void Nothing is returned.
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

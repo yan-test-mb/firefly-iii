@@ -34,13 +34,15 @@ use Override;
 final class IsBoolean implements ValidationRule
 {
     /**
+     * Accept boolean values, the integers 0 and 1, and the supported lowercase boolean strings.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param string $attribute Attribute.
-     * @param mixed $value Value.
-     * @param Closure $fail Fail.
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Submitted flag to test, including forms such as “true”, “off”, or “y”.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
      *
-     * @return void Nothing is returned.
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

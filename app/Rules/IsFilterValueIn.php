@@ -31,10 +31,10 @@ use Override;
 final class IsFilterValueIn implements ValidationRule
 {
     /**
-     * Create a new IsFilterValueIn instance.
+     * Configure the filter key and its accepted values.
      *
-     * @param string $key Key.
-     * @param array $values Values.
+     * @param string $key Key of the filter to check in the submitted filter array.
+     * @param array $values Allowed values for the filter, matched by strict comparison.
      */
     public function __construct(
         private readonly string $key,
@@ -42,13 +42,15 @@ final class IsFilterValueIn implements ValidationRule
     ) {}
 
     /**
+     * Check that the configured filter, if present, is a string or null and is strictly in the allowed set.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
      *
-     * @param string $attribute Attribute.
-     * @param mixed $value Value.
-     * @param Closure $fail Fail.
+     * @param string $attribute Name of the field under validation (not used by this rule).
+     * @param mixed $value Filter array to inspect; inputs without the configured key are ignored.
+     * @param Closure $fail Laravel callback used to record a validation error for this field.
      *
-     * @return void Nothing is returned.
+     * @return void No value; validation errors are reported through the failure callback.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
