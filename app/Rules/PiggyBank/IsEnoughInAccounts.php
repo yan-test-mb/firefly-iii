@@ -33,11 +33,26 @@ use Override;
 
 final class IsEnoughInAccounts implements ValidationRule
 {
+    /**
+     * Create a new IsEnoughInAccounts instance.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param array $data Data.
+     */
     public function __construct(
         private readonly PiggyBank $piggyBank,
         private readonly array $data
     ) {}
 
+    /**
+     * Validate.
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

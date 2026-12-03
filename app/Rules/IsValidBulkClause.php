@@ -40,12 +40,22 @@ final class IsValidBulkClause implements ValidationRule
     private string $error;
     private array $rules;
 
+    /**
+     * Create a new IsValidBulkClause instance.
+     *
+     * @param string $type Type.
+     */
     public function __construct(string $type)
     {
         $this->rules = config(sprintf('bulk.%s', $type));
         $this->error = (string) trans('firefly.belongs_user');
     }
 
+    /**
+     * Message.
+     *
+     * @return string The resulting string.
+     */
     public function message(): string
     {
         return $this->error;
@@ -53,6 +63,12 @@ final class IsValidBulkClause implements ValidationRule
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

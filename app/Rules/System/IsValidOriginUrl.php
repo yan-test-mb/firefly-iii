@@ -33,6 +33,15 @@ use function Safe\parse_url;
 
 final class IsValidOriginUrl implements ValidationRule
 {
+    /**
+     * Validate.
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

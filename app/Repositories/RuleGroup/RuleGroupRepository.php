@@ -42,6 +42,11 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
 {
     use UserGroupTrait;
 
+    /**
+     * Correct rule group order.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function correctRuleGroupOrder(): void
     {
@@ -63,6 +68,11 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         }
     }
 
+    /**
+     * Count.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function count(): int
     {
@@ -71,6 +81,11 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
 
     /**
      * @throws Exception
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     * @param RuleGroup|null $moveTo Move to.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function destroy(RuleGroup $ruleGroup, ?RuleGroup $moveTo): bool
@@ -97,6 +112,11 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return true;
     }
 
+    /**
+     * Destroy all.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroyAll(): void
     {
@@ -110,6 +130,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         }
     }
 
+    /**
+     * Find.
+     *
+     * @param int $ruleGroupId Rule group ID.
+     *
+     * @return RuleGroup|null The resulting RuleGroup, or null when there is none.
+     */
     #[Override]
     public function find(int $ruleGroupId): ?RuleGroup
     {
@@ -117,6 +144,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return $this->user->ruleGroups()->find($ruleGroupId);
     }
 
+    /**
+     * Find by title.
+     *
+     * @param string $title Title.
+     *
+     * @return RuleGroup|null The RuleGroup by title, or null when there is none.
+     */
     #[Override]
     public function findByTitle(string $title): ?RuleGroup
     {
@@ -124,12 +158,22 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return $this->user->ruleGroups()->where('title', $title)->first();
     }
 
+    /**
+     * Get.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function get(): Collection
     {
         return $this->user->ruleGroups()->orderBy('order', 'ASC')->get();
     }
 
+    /**
+     * Get active groups.
+     *
+     * @return Collection The active groups.
+     */
     #[Override]
     public function getActiveGroups(): Collection
     {
@@ -141,12 +185,26 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Get active rules.
+     *
+     * @param RuleGroup $group Group.
+     *
+     * @return Collection The active rules.
+     */
     #[Override]
     public function getActiveRules(RuleGroup $group): Collection
     {
         return $group->rules()->where('rules.active', true)->orderBy('rules.order', 'ASC')->get(['rules.*']);
     }
 
+    /**
+     * Get active store rules.
+     *
+     * @param RuleGroup $group Group.
+     *
+     * @return Collection The active store rules.
+     */
     #[Override]
     public function getActiveStoreRules(RuleGroup $group): Collection
     {
@@ -161,6 +219,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Get active update rules.
+     *
+     * @param RuleGroup $group Group.
+     *
+     * @return Collection The active update rules.
+     */
     #[Override]
     public function getActiveUpdateRules(RuleGroup $group): Collection
     {
@@ -174,6 +239,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Get all rule groups with rules.
+     *
+     * @param string|null $filter Filter.
+     *
+     * @return Collection The Collection all rule groups with rules.
+     */
     #[Override]
     public function getAllRuleGroupsWithRules(?string $filter): Collection
     {
@@ -220,6 +292,11 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         });
     }
 
+    /**
+     * Get highest order rule group.
+     *
+     * @return int The highest order rule group.
+     */
     #[Override]
     public function getHighestOrderRuleGroup(): int
     {
@@ -228,6 +305,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return (int) $entry;
     }
 
+    /**
+     * Get rule groups with rules.
+     *
+     * @param string|null $filter Filter.
+     *
+     * @return Collection The rule groups with rules.
+     */
     #[Override]
     public function getRuleGroupsWithRules(?string $filter): Collection
     {
@@ -274,18 +358,35 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         });
     }
 
+    /**
+     * Get rules.
+     *
+     * @param RuleGroup $group Group.
+     *
+     * @return Collection The rules.
+     */
     #[Override]
     public function getRules(RuleGroup $group): Collection
     {
         return $group->rules()->get(['rules.*']);
     }
 
+    /**
+     * Max order.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function maxOrder(): int
     {
         return (int) $this->user->ruleGroups()->where('active', true)->max('order');
     }
 
+    /**
+     * Reset order.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function resetOrder(): bool
     {
@@ -313,6 +414,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return true;
     }
 
+    /**
+     * Reset rule order.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function resetRuleOrder(RuleGroup $ruleGroup): bool
     {
@@ -335,6 +443,14 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return true;
     }
 
+    /**
+     * Search rule group.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The rule group.
+     */
     #[Override]
     public function searchRuleGroup(string $query, int $limit): Collection
     {
@@ -347,6 +463,14 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return $search->take($limit)->get(['id', 'title', 'description', 'active']);
     }
 
+    /**
+     * Set order.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     * @param int $newOrder New order.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setOrder(RuleGroup $ruleGroup, int $newOrder): void
     {
@@ -377,6 +501,13 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         $ruleGroup->save();
     }
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return RuleGroup The resulting RuleGroup.
+     */
     #[Override]
     public function store(array $data): RuleGroup
     {
@@ -397,6 +528,14 @@ final class RuleGroupRepository implements RuleGroupRepositoryInterface, UserGro
         return $newRuleGroup;
     }
 
+    /**
+     * Update.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     * @param array $data Data.
+     *
+     * @return RuleGroup The resulting RuleGroup.
+     */
     #[Override]
     public function update(RuleGroup $ruleGroup, array $data): RuleGroup
     {

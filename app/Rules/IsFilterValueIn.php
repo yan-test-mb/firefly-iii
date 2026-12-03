@@ -30,6 +30,12 @@ use Override;
 
 final class IsFilterValueIn implements ValidationRule
 {
+    /**
+     * Create a new IsFilterValueIn instance.
+     *
+     * @param string $key Key.
+     * @param array $values Values.
+     */
     public function __construct(
         private readonly string $key,
         private readonly array $values
@@ -37,6 +43,12 @@ final class IsFilterValueIn implements ValidationRule
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

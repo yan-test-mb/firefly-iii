@@ -53,6 +53,14 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
     use CreatesObjectGroups;
     use UserGroupTrait;
 
+    /**
+     * Category ends with.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function categoryEndsWith(string $query, int $limit): Collection
     {
@@ -64,6 +72,14 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         return $search->take($limit)->get();
     }
 
+    /**
+     * Category starts with.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function categoryStartsWith(string $query, int $limit): Collection
     {
@@ -76,6 +92,13 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         return $search->take($limit)->get();
     }
 
+    /**
+     * Destroy.
+     *
+     * @param Category $category Category.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function destroy(Category $category): bool
     {
@@ -88,6 +111,8 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
 
     /**
      * Delete all categories.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function destroyAll(): void
@@ -107,6 +132,10 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
 
     /**
      * Find a category or return NULL
+     *
+     * @param int $categoryId Category ID.
+     *
+     * @return Category|null The resulting Category, or null when there is none.
      */
     #[Override]
     public function find(int $categoryId): ?Category
@@ -117,6 +146,10 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
 
     /**
      * Find a category.
+     *
+     * @param string $name Name.
+     *
+     * @return Category|null The Category by name, or null when there is none.
      */
     #[Override]
     public function findByName(string $name): ?Category
@@ -127,6 +160,11 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
 
     /**
      * @throws FireflyException
+     *
+     * @param int|null $categoryId Category ID.
+     * @param string|null $categoryName Category name.
+     *
+     * @return Category|null The category, or null when there is none.
      */
     #[Override]
     public function findCategory(?int $categoryId, ?string $categoryName): ?Category
@@ -150,6 +188,13 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         return $result;
     }
 
+    /**
+     * First use date.
+     *
+     * @param Category $category Category.
+     *
+     * @return Carbon|null The use date, or null when there is none.
+     */
     #[Override]
     public function firstUseDate(Category $category): ?Carbon
     {
@@ -173,6 +218,13 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         return $firstJournalDate;
     }
 
+    /**
+     * Get attachments.
+     *
+     * @param Category $category Category.
+     *
+     * @return Collection The attachments.
+     */
     #[Override]
     public function getAttachments(Category $category): Collection
     {
@@ -191,6 +243,10 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
 
     /**
      * Get all categories with ID's.
+     *
+     * @param array $categoryIds Category ids.
+     *
+     * @return Collection The Collection by ids.
      */
     #[Override]
     public function getByIds(array $categoryIds): Collection
@@ -200,6 +256,11 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
 
     /**
      * Returns a list of all the categories belonging to a user.
+     *
+     * @param array $sort Sort.
+     * @param array $filter Filter.
+     *
+     * @return Collection The categories.
      */
     #[Override]
     public function getCategories(array $sort = [], array $filter = []): Collection
@@ -254,6 +315,13 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         return $query->get(['categories.*']);
     }
 
+    /**
+     * Get note text.
+     *
+     * @param Category $category Category.
+     *
+     * @return string|null The note text, or null when there is none.
+     */
     #[Override]
     public function getNoteText(Category $category): ?string
     {
@@ -264,6 +332,11 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
 
     /**
      * @throws Exception
+     *
+     * @param Category $category Category.
+     * @param Collection $accounts Accounts.
+     *
+     * @return Carbon|null The resulting Carbon, or null when there is none.
      */
     #[Override]
     public function lastUseDate(Category $category, Collection $accounts): ?Carbon
@@ -288,6 +361,15 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         return $lastJournalDate;
     }
 
+    /**
+     * Period collection.
+     *
+     * @param Category $category Category.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function periodCollection(Category $category, Carbon $start, Carbon $end): array
     {
@@ -329,12 +411,27 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         ;
     }
 
+    /**
+     * Remove notes.
+     *
+     * @param Category $category Category.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function removeNotes(Category $category): void
     {
         $category->notes()->delete();
     }
 
+    /**
+     * Search category.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The category.
+     */
     #[Override]
     public function searchCategory(string $query, int $limit): Collection
     {
@@ -348,6 +445,10 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Category The resulting Category.
      */
     #[Override]
     public function store(array $data): Category
@@ -392,6 +493,11 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
 
     /**
      * @throws Exception
+     *
+     * @param Category $category Category.
+     * @param array $data Data.
+     *
+     * @return Category The resulting Category.
      */
     #[Override]
     public function update(Category $category, array $data): Category
@@ -403,6 +509,14 @@ final class CategoryRepository implements CategoryRepositoryInterface, UserGroup
         return $service->update($category, $data);
     }
 
+    /**
+     * Update notes.
+     *
+     * @param Category $category Category.
+     * @param string $notes Notes.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function updateNotes(Category $category, string $notes): void
     {

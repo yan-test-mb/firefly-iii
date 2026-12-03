@@ -41,12 +41,30 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
 {
     use UserGroupTrait;
 
+    /**
+     * All in range for model.
+     *
+     * @param Account|Category|Tag $model Model.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function allInRangeForModel(Account|Category|Tag $model, Carbon $start, Carbon $end): Collection
     {
         return $model->primaryPeriodStatistics()->where('start', '>=', $start)->where('end', '<=', $end)->get();
     }
 
+    /**
+     * All in range for prefix.
+     *
+     * @param string $prefix Prefix.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function allInRangeForPrefix(string $prefix, Carbon $start, Carbon $end): Collection
     {
@@ -61,6 +79,13 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         ;
     }
 
+    /**
+     * Delete statistics for collection.
+     *
+     * @param Collection $set Set.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function deleteStatisticsForCollection(Collection $set): void
     {
@@ -90,12 +115,28 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         //        }
     }
 
+    /**
+     * Delete statistics for model.
+     *
+     * @param Model $model Model.
+     * @param Carbon $date Date.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function deleteStatisticsForModel(Model $model, Carbon $date): void
     {
         $model->primaryPeriodStatistics()->where('start', '<=', $date)->where('end', '>=', $date)->delete();
     }
 
+    /**
+     * Delete statistics for prefix.
+     *
+     * @param string $prefix Prefix.
+     * @param Collection $dates Dates.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function deleteStatisticsForPrefix(string $prefix, Collection $dates): void
     {
@@ -118,6 +159,15 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         Log::debug(sprintf('Deleted %d entries for prefix "%s"', $count, $prefix));
     }
 
+    /**
+     * Delete statistics for type.
+     *
+     * @param string $class Class.
+     * @param Collection $objects Objects.
+     * @param Collection $dates Dates.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function deleteStatisticsForType(string $class, Collection $objects, Collection $dates): void
     {
@@ -141,18 +191,51 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         Log::debug(sprintf('Delete %d statistics for %dx %s', $count, $objects->count(), $class));
     }
 
+    /**
+     * Find period statistic.
+     *
+     * @param Model $model Model.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param string $type Type.
+     *
+     * @return Collection The period statistic.
+     */
     #[Override]
     public function findPeriodStatistic(Model $model, Carbon $start, Carbon $end, string $type): Collection
     {
         return $model->primaryPeriodStatistics()->where('start', $start)->where('end', $end)->where('type', $type)->get();
     }
 
+    /**
+     * Find period statistics.
+     *
+     * @param Model $model Model.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param array $types Types.
+     *
+     * @return Collection The period statistics.
+     */
     #[Override]
     public function findPeriodStatistics(Model $model, Carbon $start, Carbon $end, array $types): Collection
     {
         return $model->primaryPeriodStatistics()->where('start', $start)->where('end', $end)->whereIn('type', $types)->get();
     }
 
+    /**
+     * Save prefixed statistic.
+     *
+     * @param string $prefix Prefix.
+     * @param int $currencyId Currency ID.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param string $type Type.
+     * @param int $count Count.
+     * @param string $amount Amount.
+     *
+     * @return PeriodStatistic The resulting PeriodStatistic.
+     */
     #[Override]
     public function savePrefixedStatistic(
         string $prefix,
@@ -190,6 +273,19 @@ final class PeriodStatisticRepository implements PeriodStatisticRepositoryInterf
         return $stat;
     }
 
+    /**
+     * Save statistic.
+     *
+     * @param Model $model Model.
+     * @param int $currencyId Currency ID.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param string $type Type.
+     * @param int $count Count.
+     * @param string $amount Amount.
+     *
+     * @return PeriodStatistic The resulting PeriodStatistic.
+     */
     #[Override]
     public function saveStatistic(Model $model, int $currencyId, Carbon $start, Carbon $end, string $type, int $count, string $amount): PeriodStatistic
     {

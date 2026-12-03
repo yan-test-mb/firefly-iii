@@ -48,11 +48,22 @@ final class BelongsUserGroup implements ValidationRule
 {
     /**
      * Create a new rule instance.
+     *
+     * @param UserGroup $userGroup User group.
      */
     public function __construct(
         private readonly UserGroup $userGroup
     ) {}
 
+    /**
+     * Validate.
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

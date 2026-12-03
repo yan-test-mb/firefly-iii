@@ -46,47 +46,81 @@ interface JournalCLIRepositoryInterface
 {
     /**
      * Get all transaction journals with a specific type, regardless of user.
+     *
+     * @param array $types Types.
+     *
+     * @return Collection The Collection all journals.
      */
     public function getAllJournals(array $types): Collection;
 
     /**
      * Return the ID of the budget linked to the journal (if any) or the transactions (if any).
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return int The journal budget ID.
      */
     public function getJournalBudgetId(TransactionJournal $journal): int;
 
     /**
      * Return the ID of the category linked to the journal (if any) or to the transactions (if any).
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return int The journal category ID.
      */
     public function getJournalCategoryId(TransactionJournal $journal): int;
 
     /**
      * Return all journals without a group, used in an upgrade routine.
+     *
+     * @return array The journals without group.
      */
     public function getJournalsWithoutGroup(): array;
 
     /**
      * Return Carbon value of a meta field (or NULL).
+     *
+     * @param TransactionJournal $journal Journal.
+     * @param string $field Field.
+     *
+     * @return Carbon|null The meta date, or null when there is none.
      */
     public function getMetaDate(TransactionJournal $journal, string $field): ?Carbon;
 
     /**
      * Return value of a meta field (or NULL).
+     *
+     * @param TransactionJournal $journal Journal.
+     * @param string $field Field.
+     *
+     * @return string|null The meta field, or null when there is none.
      */
     public function getMetaField(TransactionJournal $journal, string $field): ?string;
 
     /**
      * Return text of a note attached to journal, or NULL
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return string|null The note text, or null when there is none.
      */
     public function getNoteText(TransactionJournal $journal): ?string;
 
     /**
      * Returns all journals with more than 2 transactions. Should only return empty collections
      * in Firefly III > v4.8,0.
+     *
+     * @return Collection The split journals.
      */
     public function getSplitJournals(): Collection;
 
     /**
      * Return all tags as strings in an array.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return array The tags.
      */
     public function getTags(TransactionJournal $journal): array;
 }

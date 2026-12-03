@@ -43,12 +43,27 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
 {
     use UserGroupTrait;
 
+    /**
+     * Count journals.
+     *
+     * @param LinkType $linkType Link type.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function countJournals(LinkType $linkType): int
     {
         return $linkType->transactionJournalLinks()->count();
     }
 
+    /**
+     * Destroy.
+     *
+     * @param LinkType $linkType Link type.
+     * @param LinkType|null $moveTo Move to.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function destroy(LinkType $linkType, ?LinkType $moveTo = null): bool
     {
@@ -62,6 +77,10 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
 
     /**
      * @throws Exception
+     *
+     * @param TransactionJournalLink $link Link.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function destroyLink(TransactionJournalLink $link): bool
@@ -71,12 +90,26 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
         return true;
     }
 
+    /**
+     * Find.
+     *
+     * @param int $linkTypeId Link type ID.
+     *
+     * @return LinkType|null The resulting LinkType, or null when there is none.
+     */
     #[Override]
     public function find(int $linkTypeId): ?LinkType
     {
         return LinkType::find($linkTypeId);
     }
 
+    /**
+     * Find by name.
+     *
+     * @param string|null $name Name.
+     *
+     * @return LinkType|null The LinkType by name, or null when there is none.
+     */
     #[Override]
     public function findByName(?string $name = null): ?LinkType
     {
@@ -89,6 +122,11 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
 
     /**
      * Check if link exists between journals.
+     *
+     * @param TransactionJournal $one One.
+     * @param TransactionJournal $two Two.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function findLink(TransactionJournal $one, TransactionJournal $two): bool
@@ -102,6 +140,12 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
 
     /**
      * See if such a link already exists (and get it).
+     *
+     * @param LinkType $linkType Link type.
+     * @param TransactionJournal $inward Inward.
+     * @param TransactionJournal $outward Outward.
+     *
+     * @return TransactionJournalLink|null The specific link, or null when there is none.
      */
     #[Override]
     public function findSpecificLink(LinkType $linkType, TransactionJournal $inward, TransactionJournal $outward): ?TransactionJournalLink
@@ -114,6 +158,11 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
         ;
     }
 
+    /**
+     * Get.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function get(): Collection
     {
@@ -122,6 +171,10 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
 
     /**
      * Return array of all journal ID's for this type of link.
+     *
+     * @param LinkType $linkType Link type.
+     *
+     * @return array The journal ids.
      */
     #[Override]
     public function getJournalIds(LinkType $linkType): array
@@ -141,6 +194,10 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
 
     /**
      * Returns all the journal links (of a specific type).
+     *
+     * @param LinkType|null $linkType Link type.
+     *
+     * @return Collection The journal links.
      */
     #[Override]
     public function getJournalLinks(?LinkType $linkType = null): Collection
@@ -162,6 +219,14 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
         return $query->get(['journal_links.*']);
     }
 
+    /**
+     * Get link.
+     *
+     * @param TransactionJournal $one One.
+     * @param TransactionJournal $two Two.
+     *
+     * @return TransactionJournalLink|null The link, or null when there is none.
+     */
     public function getLink(TransactionJournal $one, TransactionJournal $two): ?TransactionJournalLink
     {
         $left = TransactionJournalLink::whereDestinationId($one->id)->whereSourceId($two->id)->first();
@@ -174,6 +239,10 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
 
     /**
      * Return list of existing connections.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return Collection The links.
      */
     #[Override]
     public function getLinks(TransactionJournal $journal): Collection
@@ -185,6 +254,13 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
         return $merged->filter(static fn (TransactionJournalLink $link): bool => null !== $link->source && null !== $link->destination);
     }
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return LinkType The resulting LinkType.
+     */
     #[Override]
     public function store(array $data): LinkType
     {
@@ -202,6 +278,12 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
      * Store link between two journals.
      *
      * @throws Exception
+     *
+     * @param array $information Information.
+     * @param TransactionJournal $inward Inward.
+     * @param TransactionJournal $outward Outward.
+     *
+     * @return TransactionJournalLink|null The resulting TransactionJournalLink, or null when there is none.
      */
     #[Override]
     public function storeLink(array $information, TransactionJournal $inward, TransactionJournal $outward): ?TransactionJournalLink
@@ -243,6 +325,13 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
         return $link;
     }
 
+    /**
+     * Switch link.
+     *
+     * @param TransactionJournalLink $link Link.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function switchLink(TransactionJournalLink $link): bool
     {
@@ -254,6 +343,13 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
         return true;
     }
 
+    /**
+     * Switch link by ID.
+     *
+     * @param int $linkId Link ID.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function switchLinkById(int $linkId): bool
     {
@@ -266,6 +362,14 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
         return true;
     }
 
+    /**
+     * Update.
+     *
+     * @param LinkType $linkType Link type.
+     * @param array $data Data.
+     *
+     * @return LinkType The resulting LinkType.
+     */
     #[Override]
     public function update(LinkType $linkType, array $data): LinkType
     {
@@ -287,6 +391,11 @@ final class LinkTypeRepository implements LinkTypeRepositoryInterface, UserGroup
      * Update an existing transaction journal link.
      *
      * @throws Exception
+     *
+     * @param TransactionJournalLink $journalLink Journal link.
+     * @param array $data Data.
+     *
+     * @return TransactionJournalLink The resulting TransactionJournalLink.
      */
     #[Override]
     public function updateLink(TransactionJournalLink $journalLink, array $data): TransactionJournalLink

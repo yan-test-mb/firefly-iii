@@ -45,59 +45,198 @@ use Illuminate\Support\Collection;
  */
 interface RuleRepositoryInterface
 {
+    /**
+     * Count.
+     *
+     * @return int The resulting int.
+     */
     public function count(): int;
 
+    /**
+     * Destroy.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function destroy(Rule $rule): bool;
 
+    /**
+     * Duplicate.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return Rule The resulting Rule.
+     */
     public function duplicate(Rule $rule): Rule;
 
+    /**
+     * Find.
+     *
+     * @param int $ruleId Rule ID.
+     *
+     * @return Rule|null The resulting Rule, or null when there is none.
+     */
     public function find(int $ruleId): ?Rule;
 
     /**
      * Get all the users rules.
+     *
+     * @return Collection The Collection all.
      */
     public function getAll(): Collection;
 
+    /**
+     * Get first rule group.
+     *
+     * @return RuleGroup The first rule group.
+     */
     public function getFirstRuleGroup(): RuleGroup;
 
+    /**
+     * Get highest order in rule group.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return int The highest order in rule group.
+     */
     public function getHighestOrderInRuleGroup(RuleGroup $ruleGroup): int;
 
+    /**
+     * Get primary trigger.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return string The primary trigger.
+     */
     public function getPrimaryTrigger(Rule $rule): string;
 
+    /**
+     * Get rule actions.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return Collection The rule actions.
+     */
     public function getRuleActions(Rule $rule): Collection;
 
+    /**
+     * Get rule triggers.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return Collection The rule triggers.
+     */
     public function getRuleTriggers(Rule $rule): Collection;
 
     /**
      * Return search query for rule.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return string The search query.
      */
     public function getSearchQuery(Rule $rule): string;
 
     /**
      * Get all the users rules that trigger on storage.
+     *
+     * @return Collection The store rules.
      */
     public function getStoreRules(): Collection;
 
     /**
      * Get all the users rules that trigger on update.
+     *
+     * @return Collection The update rules.
      */
     public function getUpdateRules(): Collection;
 
+    /**
+     * Max order.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return int The resulting int.
+     */
     public function maxOrder(RuleGroup $ruleGroup): int;
 
+    /**
+     * Move rule.
+     *
+     * @param Rule $rule Rule.
+     * @param RuleGroup $ruleGroup Rule group.
+     * @param int $order Order.
+     *
+     * @return Rule The resulting Rule.
+     */
     public function moveRule(Rule $rule, RuleGroup $ruleGroup, int $order): Rule;
 
+    /**
+     * Reset rule order.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function resetRuleOrder(RuleGroup $ruleGroup): bool;
 
+    /**
+     * Search rule.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The rule.
+     */
     public function searchRule(string $query, int $limit): Collection;
 
+    /**
+     * Set order.
+     *
+     * @param Rule $rule Rule.
+     * @param int $newOrder New order.
+     *
+     * @return void Nothing is returned.
+     */
     public function setOrder(Rule $rule, int $newOrder): void;
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return Rule The resulting Rule.
+     */
     public function store(array $data): Rule;
 
+    /**
+     * Store action.
+     *
+     * @param Rule $rule Rule.
+     * @param array $values Values.
+     *
+     * @return RuleAction The resulting RuleAction.
+     */
     public function storeAction(Rule $rule, array $values): RuleAction;
 
+    /**
+     * Store trigger.
+     *
+     * @param Rule $rule Rule.
+     * @param array $values Values.
+     *
+     * @return RuleTrigger The resulting RuleTrigger.
+     */
     public function storeTrigger(Rule $rule, array $values): RuleTrigger;
 
+    /**
+     * Update.
+     *
+     * @param Rule $rule Rule.
+     * @param array $data Data.
+     *
+     * @return Rule The resulting Rule.
+     */
     public function update(Rule $rule, array $data): Rule;
 }

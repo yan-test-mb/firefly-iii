@@ -44,6 +44,16 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 {
     use UserGroupTrait;
 
+    /**
+     * Collect expenses.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $categories Categories.
+     *
+     * @return array The expenses.
+     */
     #[Override]
     public function collectExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $categories = null): array
     {
@@ -63,6 +73,16 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         return $collector->getExtractedJournals();
     }
 
+    /**
+     * Collect income.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $categories Categories.
+     *
+     * @return array The income.
+     */
     #[Override]
     public function collectIncome(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $categories = null): array
     {
@@ -81,6 +101,16 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         return $collector->getExtractedJournals();
     }
 
+    /**
+     * Collect transfers.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $categories Categories.
+     *
+     * @return array The transfers.
+     */
     #[Override]
     public function collectTransfers(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $categories = null): array
     {
@@ -105,6 +135,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * as possible. Amounts are always negative.
      *
      * First currency, then categories.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $categories Categories.
+     *
+     * @return array The expenses.
      */
     #[Override]
     public function listExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $categories = null): array
@@ -188,6 +225,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * This method returns a list of all the deposit transaction journals (as arrays) set in that period
      * which have the specified category set to them. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always positive.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $categories Categories.
+     *
+     * @return array The income.
      */
     #[Override]
     public function listIncome(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $categories = null): array
@@ -266,6 +310,16 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         return $array;
     }
 
+    /**
+     * List transferred in.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection $accounts Accounts.
+     * @param Collection|null $categories Categories.
+     *
+     * @return array The transferred in.
+     */
     #[Override]
     public function listTransferredIn(Carbon $start, Carbon $end, Collection $accounts, ?Collection $categories = null): array
     {
@@ -334,6 +388,16 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         return $array;
     }
 
+    /**
+     * List transferred out.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection $accounts Accounts.
+     * @param Collection|null $categories Categories.
+     *
+     * @return array The transferred out.
+     */
     #[Override]
     public function listTransferredOut(Carbon $start, Carbon $end, Collection $accounts, ?Collection $categories = null): array
     {
@@ -402,6 +466,16 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
         return $array;
     }
 
+    /**
+     * Sum collected transactions by category.
+     *
+     * @param array $expenses Expenses.
+     * @param Category $category Category.
+     * @param string $method Method.
+     * @param bool $convertToPrimary Convert to primary.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function sumCollectedTransactionsByCategory(array $expenses, Category $category, string $method, bool $convertToPrimary = false): array
     {
@@ -417,6 +491,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
     /**
      * Sum of withdrawal journals in period for a set of categories, grouped per currency. Amounts are always negative.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $categories Categories.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $categories = null): array
@@ -441,6 +522,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
     /**
      * Sum of income journals in period for a set of categories, grouped per currency. Amounts are always positive.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $categories Categories.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumIncome(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $categories = null): array
@@ -509,6 +597,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
 
     /**
      * Sum of income journals in period for a set of categories, grouped per currency. Amounts are always positive.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $categories Categories.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumTransfers(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $categories = null): array

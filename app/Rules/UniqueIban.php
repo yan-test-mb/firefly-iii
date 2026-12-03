@@ -41,6 +41,9 @@ final class UniqueIban implements ValidationRule
 
     /**
      * Create a new rule instance.
+     *
+     * @param Account|null $account Account.
+     * @param string|null $expectedType Expected type.
      */
     public function __construct(
         private readonly ?Account $account,
@@ -67,6 +70,8 @@ final class UniqueIban implements ValidationRule
 
     /**
      * Get the validation error message.
+     *
+     * @return string The resulting string.
      */
     public function message(): string
     {
@@ -80,6 +85,9 @@ final class UniqueIban implements ValidationRule
      * @param mixed  $value
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     *
+     * @return bool True on success, false otherwise.
      */
     public function passes($attribute, $value): bool
     {
@@ -117,6 +125,15 @@ final class UniqueIban implements ValidationRule
         return true;
     }
 
+    /**
+     * Validate.
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

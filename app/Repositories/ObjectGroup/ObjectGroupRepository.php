@@ -40,6 +40,11 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
 {
     use UserGroupTrait;
 
+    /**
+     * Delete all.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function deleteAll(): void
     {
@@ -53,6 +58,11 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         }
     }
 
+    /**
+     * Delete empty.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function deleteEmpty(): void
     {
@@ -67,6 +77,13 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         }
     }
 
+    /**
+     * Destroy.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroy(ObjectGroup $objectGroup): void
     {
@@ -80,6 +97,11 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         $objectGroup->delete();
     }
 
+    /**
+     * Get.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function get(): Collection
     {
@@ -91,18 +113,37 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         ;
     }
 
+    /**
+     * Get bills.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return Collection The bills.
+     */
     #[Override]
     public function getBills(ObjectGroup $objectGroup): Collection
     {
         return $objectGroup->bills;
     }
 
+    /**
+     * Get piggy banks.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return Collection The piggy banks.
+     */
     #[Override]
     public function getPiggyBanks(ObjectGroup $objectGroup): Collection
     {
         return $objectGroup->piggyBanks;
     }
 
+    /**
+     * Reset order.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function resetOrder(): void
     {
@@ -127,6 +168,14 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         }
     }
 
+    /**
+     * Search.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function search(string $query, int $limit): Collection
     {
@@ -143,6 +192,14 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         return $dbQuery->take($limit)->get(['object_groups.*']);
     }
 
+    /**
+     * Set order.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     * @param int $newOrder New order.
+     *
+     * @return ObjectGroup The resulting ObjectGroup.
+     */
     #[Override]
     public function setOrder(ObjectGroup $objectGroup, int $newOrder): ObjectGroup
     {
@@ -176,6 +233,14 @@ final class ObjectGroupRepository implements ObjectGroupRepositoryInterface, Use
         return $objectGroup;
     }
 
+    /**
+     * Update.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     * @param array $data Data.
+     *
+     * @return ObjectGroup The resulting ObjectGroup.
+     */
     #[Override]
     public function update(ObjectGroup $objectGroup, array $data): ObjectGroup
     {

@@ -46,6 +46,13 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
 {
     use UserGroupTrait;
 
+    /**
+     * Destroy.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroy(UserGroup $userGroup): void
     {
@@ -110,6 +117,13 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
         Log::debug('Done!');
     }
 
+    /**
+     * Find by name.
+     *
+     * @param string $title Title.
+     *
+     * @return UserGroup|null The UserGroup by name, or null when there is none.
+     */
     public function findByName(string $title): ?UserGroup
     {
         return UserGroup::whereTitle($title)->first();
@@ -117,6 +131,8 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
 
     /**
      * Returns all groups the user is member in.
+     *
+     * @return Collection The resulting Collection.
      */
     #[Override]
     public function get(): Collection
@@ -144,6 +160,8 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
 
     /**
      * Returns all groups.
+     *
+     * @return Collection The Collection all.
      */
     #[Override]
     public function getAll(): Collection
@@ -151,12 +169,26 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
         return UserGroup::all();
     }
 
+    /**
+     * Get by ID.
+     *
+     * @param int $id ID.
+     *
+     * @return UserGroup|null The UserGroup by ID, or null when there is none.
+     */
     #[Override]
     public function getById(int $id): ?UserGroup
     {
         return UserGroup::find($id);
     }
 
+    /**
+     * Get memberships from group ID.
+     *
+     * @param int $groupId Group ID.
+     *
+     * @return Collection The memberships from group ID.
+     */
     #[Override]
     public function getMembershipsFromGroupId(int $groupId): Collection
     {
@@ -165,6 +197,10 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return UserGroup The resulting UserGroup.
      */
     #[Override]
     public function store(array $data): UserGroup
@@ -177,6 +213,14 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
         return $factory->create($data);
     }
 
+    /**
+     * Update.
+     *
+     * @param UserGroup $userGroup User group.
+     * @param array $data Data.
+     *
+     * @return UserGroup The resulting UserGroup.
+     */
     #[Override]
     public function update(UserGroup $userGroup, array $data): UserGroup
     {
@@ -207,6 +251,11 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
      * @SuppressWarnings("PHPMD.NPathComplexity")
      *
      * @throws FireflyException
+     *
+     * @param UserGroup $userGroup User group.
+     * @param array $data Data.
+     *
+     * @return UserGroup The resulting UserGroup.
      */
     #[Override]
     public function updateMembership(UserGroup $userGroup, array $data): UserGroup
@@ -280,6 +329,13 @@ final class UserGroupRepository implements UserGroupRepositoryInterface, UserGro
         return $userGroup;
     }
 
+    /**
+     * Use user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function useUserGroup(UserGroup $userGroup): void
     {

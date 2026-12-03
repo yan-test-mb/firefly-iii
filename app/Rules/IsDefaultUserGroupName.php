@@ -37,12 +37,23 @@ use Override;
  */
 final class IsDefaultUserGroupName implements ValidationRule
 {
+    /**
+     * Create a new IsDefaultUserGroupName instance.
+     *
+     * @param UserGroup $userGroup User group.
+     */
     public function __construct(
         private readonly UserGroup $userGroup
     ) {}
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

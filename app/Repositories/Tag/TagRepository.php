@@ -49,6 +49,11 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 {
     use UserGroupTrait;
 
+    /**
+     * Count.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function count(): int
     {
@@ -57,6 +62,10 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 
     /**
      * @throws Exception
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function destroy(Tag $tag): bool
@@ -70,6 +79,8 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 
     /**
      * Destroy all tags.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function destroyAll(): void
@@ -84,6 +95,15 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         }
     }
 
+    /**
+     * Expense in period.
+     *
+     * @param Tag $tag Tag.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function expenseInPeriod(Tag $tag, Carbon $start, Carbon $end): array
     {
@@ -96,6 +116,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $collector->getExtractedJournals();
     }
 
+    /**
+     * Find.
+     *
+     * @param int $tagId Tag ID.
+     *
+     * @return Tag|null The resulting Tag, or null when there is none.
+     */
     #[Override]
     public function find(int $tagId): ?Tag
     {
@@ -103,6 +130,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->find($tagId);
     }
 
+    /**
+     * Find by tag.
+     *
+     * @param string $tag Tag.
+     *
+     * @return Tag|null The Tag by tag, or null when there is none.
+     */
     #[Override]
     public function findByTag(string $tag): ?Tag
     {
@@ -110,18 +144,37 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->where('tag', $tag)->first();
     }
 
+    /**
+     * First use date.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return Carbon|null The use date, or null when there is none.
+     */
     #[Override]
     public function firstUseDate(Tag $tag): ?Carbon
     {
         return $tag->transactionJournals()->orderBy('date', 'ASC')->first()?->date;
     }
 
+    /**
+     * Get.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function get(): Collection
     {
         return $this->user->tags()->orderBy('tag', 'ASC')->get(['tags.*']);
     }
 
+    /**
+     * Get attachments.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return Collection The attachments.
+     */
     #[Override]
     public function getAttachments(Tag $tag): Collection
     {
@@ -137,12 +190,26 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         });
     }
 
+    /**
+     * Get journal ids.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return array The journal ids.
+     */
     #[Override]
     public function getJournalIds(Tag $tag): array
     {
         return $tag->transactionJournals->pluck('id')->toArray();
     }
 
+    /**
+     * Get location.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return Location|null The location, or null when there is none.
+     */
     #[Override]
     public function getLocation(Tag $tag): ?Location
     {
@@ -150,6 +217,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $tag->locations()->first();
     }
 
+    /**
+     * Get tags in year.
+     *
+     * @param int|null $year Year.
+     *
+     * @return array The tags in year.
+     */
     #[Override]
     public function getTagsInYear(?int $year): array
     {
@@ -185,6 +259,15 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $return;
     }
 
+    /**
+     * Income in period.
+     *
+     * @param Tag $tag Tag.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function incomeInPeriod(Tag $tag, Carbon $start, Carbon $end): array
     {
@@ -197,6 +280,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $collector->getExtractedJournals();
     }
 
+    /**
+     * Last use date.
+     *
+     * @param Tag $tag Tag.
+     *
+     * @return Carbon|null The resulting Carbon, or null when there is none.
+     */
     #[Override]
     public function lastUseDate(Tag $tag): ?Carbon
     {
@@ -205,6 +295,8 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 
     /**
      * Will return the newest tag (if known) or NULL.
+     *
+     * @return Tag|null The resulting Tag, or null when there is none.
      */
     #[Override]
     public function newestTag(): ?Tag
@@ -213,6 +305,11 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->whereNotNull('date')->orderBy('date', 'DESC')->first();
     }
 
+    /**
+     * Oldest tag.
+     *
+     * @return Tag|null The resulting Tag, or null when there is none.
+     */
     #[Override]
     public function oldestTag(): ?Tag
     {
@@ -220,6 +317,15 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->whereNotNull('date')->orderBy('date', 'ASC')->first();
     }
 
+    /**
+     * Period collection.
+     *
+     * @param Tag $tag Tag.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function periodCollection(Tag $tag, Carbon $start, Carbon $end): array
     {
@@ -263,6 +369,10 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 
     /**
      * Find one or more tags based on the query.
+     *
+     * @param string $query Query.
+     *
+     * @return Collection The tag.
      */
     #[Override]
     public function searchTag(string $query): Collection
@@ -274,6 +384,11 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
 
     /**
      * Search the users tags.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The tags.
      */
     #[Override]
     public function searchTags(string $query, int $limit): Collection
@@ -287,6 +402,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $tags->take($limit)->get(['tags.*']);
     }
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return Tag The resulting Tag.
+     */
     #[Override]
     public function store(array $data): Tag
     {
@@ -304,6 +426,15 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $res;
     }
 
+    /**
+     * Sums of tag.
+     *
+     * @param Tag $tag Tag.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function sumsOfTag(Tag $tag, ?Carbon $start, ?Carbon $end): array
     {
@@ -378,6 +509,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $sums;
     }
 
+    /**
+     * Tag ends with.
+     *
+     * @param string $query Query.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function tagEndsWith(string $query): Collection
     {
@@ -386,6 +524,13 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->whereLike('tag', $search)->get(['tags.*']);
     }
 
+    /**
+     * Tag starts with.
+     *
+     * @param string $query Query.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function tagStartsWith(string $query): Collection
     {
@@ -394,6 +539,15 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $this->user->tags()->whereLike('tag', $search)->get(['tags.*']);
     }
 
+    /**
+     * Transferred in period.
+     *
+     * @param Tag $tag Tag.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function transferredInPeriod(Tag $tag, Carbon $start, Carbon $end): array
     {
@@ -405,6 +559,14 @@ final class TagRepository implements TagRepositoryInterface, UserGroupInterface
         return $collector->getExtractedJournals();
     }
 
+    /**
+     * Update.
+     *
+     * @param Tag $tag Tag.
+     * @param array $data Data.
+     *
+     * @return Tag The resulting Tag.
+     */
     #[Override]
     public function update(Tag $tag, array $data): Tag
     {

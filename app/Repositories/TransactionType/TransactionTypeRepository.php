@@ -36,6 +36,13 @@ use Override;
  */
 final class TransactionTypeRepository implements TransactionTypeRepositoryInterface
 {
+    /**
+     * Find by type.
+     *
+     * @param string $type Type.
+     *
+     * @return TransactionType|null The TransactionType by type, or null when there is none.
+     */
     #[Override]
     public function findByType(string $type): ?TransactionType
     {
@@ -44,6 +51,14 @@ final class TransactionTypeRepository implements TransactionTypeRepositoryInterf
         return TransactionType::whereType($search)->first();
     }
 
+    /**
+     * Find transaction type.
+     *
+     * @param TransactionType|null $type Type.
+     * @param string|null $typeString Type string.
+     *
+     * @return TransactionType The transaction type.
+     */
     #[Override]
     public function findTransactionType(?TransactionType $type, ?string $typeString): TransactionType
     {
@@ -67,6 +82,14 @@ final class TransactionTypeRepository implements TransactionTypeRepositoryInterf
         return $search;
     }
 
+    /**
+     * Search types.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The types.
+     */
     #[Override]
     public function searchTypes(string $query, int $limit): Collection
     {

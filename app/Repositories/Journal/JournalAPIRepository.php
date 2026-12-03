@@ -44,6 +44,10 @@ final class JournalAPIRepository implements JournalAPIRepositoryInterface, UserG
 
     /**
      * Returns transaction by ID. Used to validate attachments.
+     *
+     * @param int $transactionId Transaction ID.
+     *
+     * @return Transaction|null The transaction, or null when there is none.
      */
     #[Override]
     public function findTransaction(int $transactionId): ?Transaction
@@ -59,6 +63,10 @@ final class JournalAPIRepository implements JournalAPIRepositoryInterface, UserG
      * TODO pretty sure method duplicated.
      *
      * Return all attachments for journal.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return Collection The attachments.
      */
     #[Override]
     public function getAttachments(TransactionJournal $journal): Collection
@@ -76,6 +84,13 @@ final class JournalAPIRepository implements JournalAPIRepositoryInterface, UserG
         });
     }
 
+    /**
+     * Get journal links.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return Collection The journal links.
+     */
     #[Override]
     public function getJournalLinks(TransactionJournal $journal): Collection
     {
@@ -86,6 +101,10 @@ final class JournalAPIRepository implements JournalAPIRepositoryInterface, UserG
 
     /**
      * Get all piggy bank events for a journal.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return Collection The piggy bank events.
      */
     #[Override]
     public function getPiggyBankEvents(TransactionJournal $journal): Collection

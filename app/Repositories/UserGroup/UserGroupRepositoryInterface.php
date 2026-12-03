@@ -42,21 +42,82 @@ use Illuminate\Support\Collection;
  */
 interface UserGroupRepositoryInterface
 {
+    /**
+     * Destroy.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(UserGroup $userGroup): void;
 
+    /**
+     * Get.
+     *
+     * @return Collection The resulting Collection.
+     */
     public function get(): Collection;
 
+    /**
+     * Get all.
+     *
+     * @return Collection The Collection all.
+     */
     public function getAll(): Collection;
 
+    /**
+     * Get by ID.
+     *
+     * @param int $id ID.
+     *
+     * @return UserGroup|null The UserGroup by ID, or null when there is none.
+     */
     public function getById(int $id): ?UserGroup;
 
+    /**
+     * Get memberships from group ID.
+     *
+     * @param int $groupId Group ID.
+     *
+     * @return Collection The memberships from group ID.
+     */
     public function getMembershipsFromGroupId(int $groupId): Collection;
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return UserGroup The resulting UserGroup.
+     */
     public function store(array $data): UserGroup;
 
+    /**
+     * Update.
+     *
+     * @param UserGroup $userGroup User group.
+     * @param array $data Data.
+     *
+     * @return UserGroup The resulting UserGroup.
+     */
     public function update(UserGroup $userGroup, array $data): UserGroup;
 
+    /**
+     * Update membership.
+     *
+     * @param UserGroup $userGroup User group.
+     * @param array $data Data.
+     *
+     * @return UserGroup The resulting UserGroup.
+     */
     public function updateMembership(UserGroup $userGroup, array $data): UserGroup;
 
+    /**
+     * Use user group.
+     *
+     * @param UserGroup $userGroup User group.
+     *
+     * @return void Nothing is returned.
+     */
     public function useUserGroup(UserGroup $userGroup): void;
 }

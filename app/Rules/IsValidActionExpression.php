@@ -40,6 +40,11 @@ final class IsValidActionExpression implements ValidationRule
      * @param Closure(string): PotentiallyTranslatedString $fail
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

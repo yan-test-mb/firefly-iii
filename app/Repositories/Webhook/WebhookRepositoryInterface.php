@@ -47,22 +47,81 @@ interface WebhookRepositoryInterface
 {
     /**
      * Return all webhooks.
+     *
+     * @return Collection The resulting Collection.
      */
     public function all(): Collection;
 
+    /**
+     * Destroy.
+     *
+     * @param Webhook $webhook Webhook.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(Webhook $webhook): void;
 
+    /**
+     * Destroy attempt.
+     *
+     * @param WebhookAttempt $attempt Attempt.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroyAttempt(WebhookAttempt $attempt): void;
 
+    /**
+     * Destroy message.
+     *
+     * @param WebhookMessage $message Message.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroyMessage(WebhookMessage $message): void;
 
+    /**
+     * Get attempts.
+     *
+     * @param WebhookMessage $webhookMessage Webhook message.
+     *
+     * @return Collection The attempts.
+     */
     public function getAttempts(WebhookMessage $webhookMessage): Collection;
 
+    /**
+     * Get messages.
+     *
+     * @param Webhook $webhook Webhook.
+     *
+     * @return Collection The messages.
+     */
     public function getMessages(Webhook $webhook): Collection;
 
+    /**
+     * Get ready messages.
+     *
+     * @param Webhook $webhook Webhook.
+     *
+     * @return Collection The ready messages.
+     */
     public function getReadyMessages(Webhook $webhook): Collection;
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return Webhook The resulting Webhook.
+     */
     public function store(array $data): Webhook;
 
+    /**
+     * Update.
+     *
+     * @param Webhook $webhook Webhook.
+     * @param array $data Data.
+     *
+     * @return Webhook The resulting Webhook.
+     */
     public function update(Webhook $webhook, array $data): Webhook;
 }

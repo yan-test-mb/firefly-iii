@@ -44,6 +44,11 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
 {
     use UserGroupTrait;
 
+    /**
+     * Count.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function count(): int
     {
@@ -52,6 +57,10 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
 
     /**
      * @throws Exception
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function destroy(Rule $rule): bool
@@ -67,6 +76,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return true;
     }
 
+    /**
+     * Duplicate.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return Rule The resulting Rule.
+     */
     #[Override]
     public function duplicate(Rule $rule): Rule
     {
@@ -93,6 +109,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $newRule;
     }
 
+    /**
+     * Find.
+     *
+     * @param int $ruleId Rule ID.
+     *
+     * @return Rule|null The resulting Rule, or null when there is none.
+     */
     #[Override]
     public function find(int $ruleId): ?Rule
     {
@@ -102,6 +125,8 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
 
     /**
      * Get all the users rules.
+     *
+     * @return Collection The Collection all.
      */
     #[Override]
     public function getAll(): Collection
@@ -111,6 +136,8 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
 
     /**
      * FIxXME can return null.
+     *
+     * @return RuleGroup The first rule group.
      */
     #[Override]
     public function getFirstRuleGroup(): RuleGroup
@@ -124,6 +151,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $res;
     }
 
+    /**
+     * Get highest order in rule group.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return int The highest order in rule group.
+     */
     #[Override]
     public function getHighestOrderInRuleGroup(RuleGroup $ruleGroup): int
     {
@@ -132,6 +166,10 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
 
     /**
      * @throws FireflyException
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return string The primary trigger.
      */
     #[Override]
     public function getPrimaryTrigger(Rule $rule): string
@@ -144,18 +182,39 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return (string) $rule->ruleTriggers()->where('trigger_type', 'user_action')->first()->trigger_value;
     }
 
+    /**
+     * Get rule actions.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return Collection The rule actions.
+     */
     #[Override]
     public function getRuleActions(Rule $rule): Collection
     {
         return $rule->ruleActions()->orderBy('order', 'ASC')->get();
     }
 
+    /**
+     * Get rule triggers.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return Collection The rule triggers.
+     */
     #[Override]
     public function getRuleTriggers(Rule $rule): Collection
     {
         return $rule->ruleTriggers()->orderBy('order', 'ASC')->get();
     }
 
+    /**
+     * Get search query.
+     *
+     * @param Rule $rule Rule.
+     *
+     * @return string The search query.
+     */
     #[Override]
     public function getSearchQuery(Rule $rule): string
     {
@@ -182,6 +241,11 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return implode(' ', $params);
     }
 
+    /**
+     * Get store rules.
+     *
+     * @return Collection The store rules.
+     */
     #[Override]
     public function getStoreRules(): Collection
     {
@@ -210,6 +274,11 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $filtered;
     }
 
+    /**
+     * Get update rules.
+     *
+     * @return Collection The update rules.
+     */
     #[Override]
     public function getUpdateRules(): Collection
     {
@@ -238,12 +307,28 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $filtered;
     }
 
+    /**
+     * Max order.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function maxOrder(RuleGroup $ruleGroup): int
     {
         return (int) $ruleGroup->rules()->max('order');
     }
 
+    /**
+     * Move rule.
+     *
+     * @param Rule $rule Rule.
+     * @param RuleGroup $ruleGroup Rule group.
+     * @param int $order Order.
+     *
+     * @return Rule The resulting Rule.
+     */
     #[Override]
     public function moveRule(Rule $rule, RuleGroup $ruleGroup, int $order): Rule
     {
@@ -257,6 +342,13 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $rule;
     }
 
+    /**
+     * Reset rule order.
+     *
+     * @param RuleGroup $ruleGroup Rule group.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function resetRuleOrder(RuleGroup $ruleGroup): bool
     {
@@ -267,6 +359,14 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return true;
     }
 
+    /**
+     * Search rule.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The rule.
+     */
     #[Override]
     public function searchRule(string $query, int $limit): Collection
     {
@@ -279,6 +379,14 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $search->take($limit)->get(['id', 'title', 'description', 'active']);
     }
 
+    /**
+     * Set order.
+     *
+     * @param Rule $rule Rule.
+     * @param int $newOrder New order.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function setOrder(Rule $rule, int $newOrder): void
     {
@@ -317,6 +425,10 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Rule The resulting Rule.
      */
     #[Override]
     public function store(array $data): Rule
@@ -370,6 +482,14 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $rule;
     }
 
+    /**
+     * Store action.
+     *
+     * @param Rule $rule Rule.
+     * @param array $values Values.
+     *
+     * @return RuleAction The resulting RuleAction.
+     */
     #[Override]
     public function storeAction(Rule $rule, array $values): RuleAction
     {
@@ -385,6 +505,14 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $ruleAction;
     }
 
+    /**
+     * Store trigger.
+     *
+     * @param Rule $rule Rule.
+     * @param array $values Values.
+     *
+     * @return RuleTrigger The resulting RuleTrigger.
+     */
     #[Override]
     public function storeTrigger(Rule $rule, array $values): RuleTrigger
     {
@@ -400,6 +528,14 @@ final class RuleRepository implements RuleRepositoryInterface, UserGroupInterfac
         return $ruleTrigger;
     }
 
+    /**
+     * Update.
+     *
+     * @param Rule $rule Rule.
+     * @param array $data Data.
+     *
+     * @return Rule The resulting Rule.
+     */
     #[Override]
     public function update(Rule $rule, array $data): Rule
     {

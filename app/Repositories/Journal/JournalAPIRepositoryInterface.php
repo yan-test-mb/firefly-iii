@@ -46,21 +46,37 @@ interface JournalAPIRepositoryInterface
 {
     /**
      * Returns transaction by ID. Used to validate attachments.
+     *
+     * @param int $transactionId Transaction ID.
+     *
+     * @return Transaction|null The transaction, or null when there is none.
      */
     public function findTransaction(int $transactionId): ?Transaction;
 
     /**
      * Return all attachments for journal.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return Collection The attachments.
      */
     public function getAttachments(TransactionJournal $journal): Collection;
 
     /**
      * Return all journal links for journal.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return Collection The journal links.
      */
     public function getJournalLinks(TransactionJournal $journal): Collection;
 
     /**
      * Get all piggy bank events for a journal.
+     *
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return Collection The piggy bank events.
      */
     public function getPiggyBankEvents(TransactionJournal $journal): Collection;
 }

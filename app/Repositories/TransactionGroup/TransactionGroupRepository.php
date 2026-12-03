@@ -67,6 +67,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 {
     use UserGroupTrait;
 
+    /**
+     * Count attachments.
+     *
+     * @param int $journalId Journal ID.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function countAttachments(int $journalId): int
     {
@@ -76,6 +83,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         return $journal->attachments()->count();
     }
 
+    /**
+     * Destroy.
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroy(TransactionGroup $group): void
     {
@@ -84,6 +98,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         $service->destroy($group);
     }
 
+    /**
+     * Expand group.
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function expandGroup(TransactionGroup $group): array
     {
@@ -100,6 +121,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Find a transaction group by its ID.
+     *
+     * @param int $groupId Group ID.
+     *
+     * @return TransactionGroup|null The resulting TransactionGroup, or null when there is none.
      */
     #[Override]
     public function find(int $groupId): ?TransactionGroup
@@ -110,6 +135,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Return all attachments for all journals in the group.
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return array The attachments.
      */
     #[Override]
     public function getAttachments(TransactionGroup $group): array
@@ -142,6 +171,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         return $result;
     }
 
+    /**
+     * Get compare hash.
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return string The compare hash.
+     */
     #[Override]
     public function getCompareHash(TransactionGroup $group): string
     {
@@ -166,6 +202,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Return all journal links for all journals in the group.
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return array The links.
      */
     #[Override]
     public function getLinks(TransactionGroup $group): array
@@ -227,6 +267,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         return $return;
     }
 
+    /**
+     * Get location.
+     *
+     * @param int $journalId Journal ID.
+     *
+     * @return Location|null The location, or null when there is none.
+     */
     #[Override]
     public function getLocation(int $journalId): ?Location
     {
@@ -241,6 +288,11 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
      * Return object with all found meta field things as Carbon objects.
      *
      * @throws Exception
+     *
+     * @param int $journalId Journal ID.
+     * @param array $fields Fields.
+     *
+     * @return NullArrayObject The meta date fields.
      */
     #[Override]
     public function getMetaDateFields(int $journalId, array $fields): NullArrayObject
@@ -262,6 +314,11 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Return object with all found meta field things.
+     *
+     * @param int $journalId Journal ID.
+     * @param array $fields Fields.
+     *
+     * @return NullArrayObject The meta fields.
      */
     #[Override]
     public function getMetaFields(int $journalId, array $fields): NullArrayObject
@@ -283,6 +340,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Get the note text for a journal (by ID).
+     *
+     * @param int $journalId Journal ID.
+     *
+     * @return string|null The note text, or null when there is none.
      */
     #[Override]
     public function getNoteText(int $journalId): ?string
@@ -297,6 +358,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
      * Return all piggy bank events for all journals in the group.
      *
      * @throws FireflyException
+     *
+     * @param TransactionGroup $group Group.
+     *
+     * @return array The piggy events.
      */
     #[Override]
     public function getPiggyEvents(TransactionGroup $group): array
@@ -329,6 +394,13 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
         return $return;
     }
 
+    /**
+     * Get tag objects.
+     *
+     * @param int $journalId Journal ID.
+     *
+     * @return Collection The tag objects.
+     */
     #[Override]
     public function getTagObjects(int $journalId): Collection
     {
@@ -343,6 +415,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
 
     /**
      * Get the tags for a journal (by ID).
+     *
+     * @param int $journalId Journal ID.
+     *
+     * @return array The tags.
      */
     #[Override]
     public function getTags(int $journalId): array
@@ -360,6 +436,10 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
     /**
      * @throws DuplicateTransactionException
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return TransactionGroup The resulting TransactionGroup.
      */
     #[Override]
     public function store(array $data): TransactionGroup
@@ -398,6 +478,11 @@ final class TransactionGroupRepository implements TransactionGroupRepositoryInte
     /**
      * @throws DuplicateTransactionException
      * @throws FireflyException
+     *
+     * @param TransactionGroup $transactionGroup Transaction group.
+     * @param array $data Data.
+     *
+     * @return TransactionGroup The resulting TransactionGroup.
      */
     #[Override]
     public function update(TransactionGroup $transactionGroup, array $data): TransactionGroup

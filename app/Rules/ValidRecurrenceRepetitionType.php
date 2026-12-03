@@ -37,6 +37,12 @@ final class ValidRecurrenceRepetitionType implements ValidationRule
      * Determine if the validation rule passes.
      *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

@@ -33,41 +33,89 @@ final class UpdateResponse
     private string $newVersion          = '1.0.0';
     private Carbon $publishedAt;
 
+    /**
+     * Get error.
+     *
+     * @return string The error.
+     */
     public function getError(): string
     {
         return $this->error;
     }
 
+    /**
+     * Get new version.
+     *
+     * @return string The new version.
+     */
     public function getNewVersion(): string
     {
         return $this->newVersion;
     }
 
+    /**
+     * Get published at.
+     *
+     * @return Carbon The published at.
+     */
     public function getPublishedAt(): Carbon
     {
         return $this->publishedAt;
     }
 
+    /**
+     * Is new version available.
+     *
+     * @return bool True if "is new version available" applies, false otherwise.
+     */
     public function isNewVersionAvailable(): bool
     {
         return $this->newVersionAvailable;
     }
 
+    /**
+     * Set error.
+     *
+     * @param string $error Error.
+     *
+     * @return void Nothing is returned.
+     */
     public function setError(string $error): void
     {
         $this->error = $error;
     }
 
+    /**
+     * Set new version.
+     *
+     * @param string $newVersion New version.
+     *
+     * @return void Nothing is returned.
+     */
     public function setNewVersion(string $newVersion): void
     {
         $this->newVersion = $newVersion;
     }
 
+    /**
+     * Set new version available.
+     *
+     * @param bool $newVersionAvailable New version available.
+     *
+     * @return void Nothing is returned.
+     */
     public function setNewVersionAvailable(bool $newVersionAvailable): void
     {
         $this->newVersionAvailable = $newVersionAvailable;
     }
 
+    /**
+     * Set published at.
+     *
+     * @param Carbon $publishedAt Published at.
+     *
+     * @return void Nothing is returned.
+     */
     public function setPublishedAt(Carbon $publishedAt): void
     {
         $this->publishedAt = $publishedAt;

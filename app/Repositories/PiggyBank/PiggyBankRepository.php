@@ -55,6 +55,11 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
 
     use UserGroupTrait;
 
+    /**
+     * Destroy all.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroyAll(): void
     {
@@ -67,6 +72,13 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Find.
+     *
+     * @param int $piggyBankId Piggy bank ID.
+     *
+     * @return PiggyBank|null The resulting PiggyBank, or null when there is none.
+     */
     #[Override]
     public function find(int $piggyBankId): ?PiggyBank
     {
@@ -80,6 +92,10 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
 
     /**
      * Find by name or return NULL.
+     *
+     * @param string $name Name.
+     *
+     * @return PiggyBank|null The PiggyBank by name, or null when there is none.
      */
     #[Override]
     public function findByName(string $name): ?PiggyBank
@@ -92,6 +108,14 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Find piggy bank.
+     *
+     * @param int|null $piggyBankId Piggy bank ID.
+     * @param string|null $piggyBankName Piggy bank name.
+     *
+     * @return PiggyBank|null The piggy bank, or null when there is none.
+     */
     #[Override]
     public function findPiggyBank(?int $piggyBankId, ?string $piggyBankName): ?PiggyBank
     {
@@ -118,6 +142,13 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         return null;
     }
 
+    /**
+     * Get attachments.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return Collection The attachments.
+     */
     #[Override]
     public function getAttachments(PiggyBank $piggyBank): Collection
     {
@@ -136,6 +167,11 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
 
     /**
      * Get current amount saved in piggy bank.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param Account|null $account Account.
+     *
+     * @return string The current amount.
      */
     #[Override]
     public function getCurrentAmount(PiggyBank $piggyBank, ?Account $account = null): string
@@ -162,6 +198,11 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
 
     /**
      * Get current amount saved in piggy bank.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param Account|null $account Account.
+     *
+     * @return string The current primary currency amount.
      */
     #[Override]
     public function getCurrentPrimaryCurrencyAmount(PiggyBank $piggyBank, ?Account $account = null): string
@@ -179,6 +220,13 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         return $sum;
     }
 
+    /**
+     * Get events.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return Collection The events.
+     */
     #[Override]
     public function getEvents(PiggyBank $piggyBank): Collection
     {
@@ -189,6 +237,11 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
      * Used for connecting to a piggy bank.
      *
      * @throws FireflyException
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return string The exact amount.
      */
     #[Override]
     public function getExactAmount(PiggyBank $piggyBank, TransactionJournal $journal): string
@@ -297,6 +350,10 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
 
     /**
      * Return note for piggy bank.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return string The note text.
      */
     #[Override]
     public function getNoteText(PiggyBank $piggyBank): string
@@ -307,6 +364,11 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         return (string) $note?->text;
     }
 
+    /**
+     * Get piggy banks.
+     *
+     * @return Collection The piggy banks.
+     */
     #[Override]
     public function getPiggyBanks(): Collection
     {
@@ -328,6 +390,8 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
 
     /**
      * Also add amount in name.
+     *
+     * @return Collection The piggy banks with amount.
      */
     #[Override]
     public function getPiggyBanksWithAmount(): Collection
@@ -343,6 +407,14 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         return $set;
     }
 
+    /**
+     * Get repetition.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param bool $overrule Overrule.
+     *
+     * @return PiggyBankRepetition|null The repetition, or null when there is none.
+     */
     #[Override]
     public function getRepetition(PiggyBank $piggyBank, bool $overrule = false): ?PiggyBankRepetition
     {
@@ -357,6 +429,12 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
 
     /**
      * Get for piggy account what is left to put in piggies.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param Account $account Account.
+     * @param Carbon $date Date.
+     *
+     * @return string The resulting string.
      */
     #[Override]
     public function leftOnAccount(PiggyBank $piggyBank, Account $account, Carbon $date): string
@@ -383,6 +461,11 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         return $balance;
     }
 
+    /**
+     * Purge all.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function purgeAll(): void
     {
@@ -397,6 +480,13 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Reset history.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function resetHistory(PiggyBank $piggyBank): void
     {
@@ -408,6 +498,11 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         }
     }
 
+    /**
+     * Reset order.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function resetOrder(): void
     {
@@ -416,6 +511,14 @@ final class PiggyBankRepository implements PiggyBankRepositoryInterface, UserGro
         $factory->resetOrder();
     }
 
+    /**
+     * Search piggy bank.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The piggy bank.
+     */
     #[Override]
     public function searchPiggyBank(string $query, int $limit): Collection
     {

@@ -35,6 +35,8 @@ final class LessThanPiggyTarget implements ValidationRule
 {
     /**
      * Get the validation error message.
+     *
+     * @return string The resulting string.
      */
     public function message(): string
     {
@@ -43,6 +45,12 @@ final class LessThanPiggyTarget implements ValidationRule
 
     /**
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

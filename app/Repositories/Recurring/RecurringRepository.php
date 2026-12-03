@@ -68,6 +68,14 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     use UserGroupTrait;
 
+    /**
+     * Created previously.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     * @param Carbon $date Date.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function createdPreviously(Recurrence $recurrence, Carbon $date): bool
     {
@@ -101,6 +109,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Destroy a recurring transaction.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function destroy(Recurrence $recurrence): void
@@ -110,6 +122,11 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         $service->destroy($recurrence);
     }
 
+    /**
+     * Destroy all.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroyAll(): void
     {
@@ -119,6 +136,8 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Returns all the user's recurring transactions.
+     *
+     * @return Collection The resulting Collection.
      */
     #[Override]
     public function get(): Collection
@@ -134,6 +153,8 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get ALL recurring transactions.
+     *
+     * @return Collection The Collection all.
      */
     #[Override]
     public function getAll(): Collection
@@ -147,6 +168,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         ;
     }
 
+    /**
+     * Get bill ID.
+     *
+     * @param RecurrenceTransaction $recTransaction Rec transaction.
+     *
+     * @return int|null The bill ID, or null when there is none.
+     */
     #[Override]
     public function getBillId(RecurrenceTransaction $recTransaction): ?int
     {
@@ -164,6 +192,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get the budget ID from a recurring transaction transaction.
+     *
+     * @param RecurrenceTransaction $recTransaction Rec transaction.
+     *
+     * @return int|null The budget, or null when there is none.
      */
     #[Override]
     public function getBudget(RecurrenceTransaction $recTransaction): ?int
@@ -182,6 +214,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get the category from a recurring transaction-transaction.
+     *
+     * @param RecurrenceTransaction $recTransaction Rec transaction.
+     *
+     * @return int|null The category ID, or null when there is none.
      */
     #[Override]
     public function getCategoryId(RecurrenceTransaction $recTransaction): ?int
@@ -200,6 +236,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get the category from a recurring transaction transaction.
+     *
+     * @param RecurrenceTransaction $recTransaction Rec transaction.
+     *
+     * @return string|null The category name, or null when there is none.
      */
     #[Override]
     public function getCategoryName(RecurrenceTransaction $recTransaction): ?string
@@ -218,6 +258,12 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Returns the journals created for this recurrence, possibly limited by time.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     * @param Carbon|null $start Start.
+     * @param Carbon|null $end End.
+     *
+     * @return int The journal count.
      */
     #[Override]
     public function getJournalCount(Recurrence $recurrence, ?Carbon $start = null, ?Carbon $end = null): int
@@ -243,6 +289,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get journal ID's for journals created by this recurring transaction.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return array The journal ids.
      */
     #[Override]
     public function getJournalIds(Recurrence $recurrence): array
@@ -260,6 +310,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get the notes.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return string The note text.
      */
     #[Override]
     public function getNoteText(Recurrence $recurrence): string
@@ -272,6 +326,12 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Generate events in the date range.
+     *
+     * @param RecurrenceRepetition $repetition Repetition.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return array The occurrences in range.
      */
     #[Override]
     public function getOccurrencesInRange(RecurrenceRepetition $repetition, Carbon $start, Carbon $end): array
@@ -303,6 +363,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $this->filterWeekends($repetition, $occurrences);
     }
 
+    /**
+     * Get piggy bank.
+     *
+     * @param RecurrenceTransaction $transaction Transaction.
+     *
+     * @return int|null The piggy bank, or null when there is none.
+     */
     #[Override]
     public function getPiggyBank(RecurrenceTransaction $transaction): ?int
     {
@@ -320,6 +387,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Get the tags from the recurring transaction.
+     *
+     * @param RecurrenceTransaction $transaction Transaction.
+     *
+     * @return array The tags.
      */
     #[Override]
     public function getTags(RecurrenceTransaction $transaction): array
@@ -336,6 +407,15 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $tags;
     }
 
+    /**
+     * Get transaction paginator.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     * @param int $page Page.
+     * @param int $pageSize Page size.
+     *
+     * @return LengthAwarePaginator The transaction paginator.
+     */
     #[Override]
     public function getTransactionPaginator(Recurrence $recurrence, int $page, int $pageSize): LengthAwarePaginator
     {
@@ -364,6 +444,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $collector->getPaginatedGroups();
     }
 
+    /**
+     * Get transactions.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     *
+     * @return Collection The transactions.
+     */
     #[Override]
     public function getTransactions(Recurrence $recurrence): Collection
     {
@@ -399,6 +486,12 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Calculate the next X iterations starting on the date given in $date.
+     *
+     * @param RecurrenceRepetition $repetition Repetition.
+     * @param Carbon $date Date.
+     * @param int $count Count.
+     *
+     * @return array The xoccurrences.
      */
     #[Override]
     public function getXOccurrences(RecurrenceRepetition $repetition, Carbon $date, int $count): array
@@ -431,6 +524,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
      * Returns an array of Carbon objects.
      *
      * Only returns them of they are after $afterDate
+     *
+     * @param RecurrenceRepetition $repetition Repetition.
+     * @param Carbon $date Date.
+     * @param Carbon $afterDate After date.
+     * @param int $count Count.
+     *
+     * @return array The xoccurrences since.
      */
     #[Override]
     public function getXOccurrencesSince(RecurrenceRepetition $repetition, Carbon $date, Carbon $afterDate, int $count): array
@@ -469,6 +569,13 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $this->filterMaxDate($repeatUntil, $occurrences);
     }
 
+    /**
+     * Mark groups as now.
+     *
+     * @param Collection $groups Groups.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function markGroupsAsNow(Collection $groups): void
     {
@@ -485,6 +592,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * Parse the repetition in a string that is user readable.
+     *
+     * @param RecurrenceRepetition $repetition Repetition.
+     *
+     * @return string The resulting string.
      */
     #[Override]
     public function repetitionDescription(RecurrenceRepetition $repetition): string
@@ -547,6 +658,14 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return '';
     }
 
+    /**
+     * Search recurrence.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The recurrence.
+     */
     #[Override]
     public function searchRecurrence(string $query, int $limit): Collection
     {
@@ -559,6 +678,14 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $search->take($limit)->get(['id', 'title', 'description', 'active']);
     }
 
+    /**
+     * Set latest date.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     * @param Carbon|null $date Date.
+     *
+     * @return Recurrence The resulting Recurrence.
+     */
     #[Override]
     public function setLatestDate(Recurrence $recurrence, ?Carbon $date): Recurrence
     {
@@ -571,6 +698,10 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return Recurrence The resulting Recurrence.
      */
     #[Override]
     public function store(array $data): Recurrence
@@ -582,6 +713,14 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
         return $factory->create($data);
     }
 
+    /**
+     * Total transactions.
+     *
+     * @param Recurrence $recurrence Recurrence.
+     * @param RecurrenceRepetition $repetition Repetition.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function totalTransactions(Recurrence $recurrence, RecurrenceRepetition $repetition): int
     {
@@ -608,6 +747,11 @@ final class RecurringRepository implements RecurringRepositoryInterface, UserGro
      * Update a recurring transaction.
      *
      * @throws FireflyException
+     *
+     * @param Recurrence $recurrence Recurrence.
+     * @param array $data Data.
+     *
+     * @return Recurrence The resulting Recurrence.
      */
     #[Override]
     public function update(Recurrence $recurrence, array $data): Recurrence

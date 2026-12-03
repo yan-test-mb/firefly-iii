@@ -44,6 +44,11 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
 {
     use UserGroupTrait;
 
+    /**
+     * All.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function all(): Collection
     {
@@ -56,6 +61,13 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
         ;
     }
 
+    /**
+     * Destroy.
+     *
+     * @param Webhook $webhook Webhook.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroy(Webhook $webhook): void
     {
@@ -65,30 +77,65 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
         $webhook->delete();
     }
 
+    /**
+     * Destroy attempt.
+     *
+     * @param WebhookAttempt $attempt Attempt.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroyAttempt(WebhookAttempt $attempt): void
     {
         $attempt->delete();
     }
 
+    /**
+     * Destroy message.
+     *
+     * @param WebhookMessage $message Message.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function destroyMessage(WebhookMessage $message): void
     {
         $message->delete();
     }
 
+    /**
+     * Get attempts.
+     *
+     * @param WebhookMessage $webhookMessage Webhook message.
+     *
+     * @return Collection The attempts.
+     */
     #[Override]
     public function getAttempts(WebhookMessage $webhookMessage): Collection
     {
         return $webhookMessage->webhookAttempts()->orderBy('created_at', 'DESC')->get(['webhook_attempts.*']);
     }
 
+    /**
+     * Get messages.
+     *
+     * @param Webhook $webhook Webhook.
+     *
+     * @return Collection The messages.
+     */
     #[Override]
     public function getMessages(Webhook $webhook): Collection
     {
         return $webhook->webhookMessages()->orderBy('created_at', 'DESC')->get(['webhook_messages.*']);
     }
 
+    /**
+     * Get ready messages.
+     *
+     * @param Webhook $webhook Webhook.
+     *
+     * @return Collection The ready messages.
+     */
     #[Override]
     public function getReadyMessages(Webhook $webhook): Collection
     {
@@ -102,6 +149,13 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
         ;
     }
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return Webhook The resulting Webhook.
+     */
     #[Override]
     public function store(array $data): Webhook
     {
@@ -160,6 +214,14 @@ final class WebhookRepository implements WebhookRepositoryInterface, UserGroupIn
         return $webhook;
     }
 
+    /**
+     * Update.
+     *
+     * @param Webhook $webhook Webhook.
+     * @param array $data Data.
+     *
+     * @return Webhook The resulting Webhook.
+     */
     #[Override]
     public function update(Webhook $webhook, array $data): Webhook
     {

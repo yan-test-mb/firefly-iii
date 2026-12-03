@@ -43,9 +43,32 @@ use Illuminate\Support\Collection;
  */
 interface TransactionTypeRepositoryInterface
 {
+    /**
+     * Find by type.
+     *
+     * @param string $type Type.
+     *
+     * @return TransactionType|null The TransactionType by type, or null when there is none.
+     */
     public function findByType(string $type): ?TransactionType;
 
+    /**
+     * Find transaction type.
+     *
+     * @param TransactionType|null $type Type.
+     * @param string|null $typeString Type string.
+     *
+     * @return TransactionType The transaction type.
+     */
     public function findTransactionType(?TransactionType $type, ?string $typeString): TransactionType;
 
+    /**
+     * Search types.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The types.
+     */
     public function searchTypes(string $query, int $limit): Collection;
 }

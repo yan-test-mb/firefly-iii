@@ -45,6 +45,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * This method returns a list of all the withdrawal transaction journals (as arrays) set in that period
      * which have the specified tag(s) set to them. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always negative.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $tags Tags.
+     *
+     * @return array The expenses.
      */
     #[Override]
     public function listExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $tags = null): array
@@ -129,6 +136,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * This method returns a list of all the deposit transaction journals (as arrays) set in that period
      * which have the specified tag(s) set to them. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always positive.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $tags Tags.
+     *
+     * @return array The income.
      */
     #[Override]
     public function listIncome(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $tags = null): array
@@ -218,6 +232,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * Sum of withdrawal journals in period for a set of tags, grouped per currency. Amounts are always negative.
      *
      * @throws FireflyException
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $tags Tags.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $tags = null): array
@@ -229,6 +250,13 @@ final class OperationsRepository implements OperationsRepositoryInterface, UserG
      * Sum of income journals in period for a set of tags, grouped per currency. Amounts are always positive.
      *
      * @throws FireflyException
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     * @param Collection|null $tags Tags.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumIncome(Carbon $start, Carbon $end, ?Collection $accounts = null, ?Collection $tags = null): array

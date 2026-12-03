@@ -47,33 +47,96 @@ interface CurrencyRepositoryInterface
 {
     /**
      * @throws FireflyException
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function currencyInUse(TransactionCurrency $currency): bool;
 
     /**
      * @throws FireflyException
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return string|null The resulting string, or null when there is none.
      */
     public function currencyInUseAt(TransactionCurrency $currency): ?string;
 
+    /**
+     * Destroy.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function destroy(TransactionCurrency $currency): bool;
 
+    /**
+     * Disable.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return void Nothing is returned.
+     */
     public function disable(TransactionCurrency $currency): void;
 
+    /**
+     * Enable.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return void Nothing is returned.
+     */
     public function enable(TransactionCurrency $currency): void;
 
+    /**
+     * Find.
+     *
+     * @param int $currencyId Currency ID.
+     *
+     * @return TransactionCurrency|null The resulting TransactionCurrency, or null when there is none.
+     */
     public function find(int $currencyId): ?TransactionCurrency;
 
     /**
      * Find by currency code, return NULL if unfound.
      *
      * Used in the download exchange rates cron job. Does not require user object.
+     *
+     * @param string $currencyCode Currency code.
+     *
+     * @return TransactionCurrency|null The TransactionCurrency by code, or null when there is none.
      */
     public function findByCode(string $currencyCode): ?TransactionCurrency;
 
+    /**
+     * Find by name.
+     *
+     * @param string $name Name.
+     *
+     * @return TransactionCurrency|null The TransactionCurrency by name, or null when there is none.
+     */
     public function findByName(string $name): ?TransactionCurrency;
 
+    /**
+     * Find currency.
+     *
+     * @param int|null $currencyId Currency ID.
+     * @param string|null $currencyCode Currency code.
+     *
+     * @return TransactionCurrency The currency.
+     */
     public function findCurrency(?int $currencyId, ?string $currencyCode): TransactionCurrency;
 
+    /**
+     * Find currency null.
+     *
+     * @param int|null $currencyId Currency ID.
+     * @param string|null $currencyCode Currency code.
+     *
+     * @return TransactionCurrency|null The currency null, or null when there is none.
+     */
     public function findCurrencyNull(?int $currencyId, ?string $currencyCode): ?TransactionCurrency;
 
     /**
@@ -83,6 +146,11 @@ interface CurrencyRepositoryInterface
      */
     public function get(): Collection;
 
+    /**
+     * Get all.
+     *
+     * @return Collection The Collection all.
+     */
     public function getAll(): Collection;
 
     /**
@@ -90,6 +158,8 @@ interface CurrencyRepositoryInterface
      * no user object.
      *
      * Used by the download exchange rate cron job.
+     *
+     * @return Collection The complete set.
      */
     public function getCompleteSet(): Collection;
 
@@ -97,15 +167,50 @@ interface CurrencyRepositoryInterface
      * Get currency exchange rate.
      *
      * Used in the download exchange rate cron job. Needs the user object!
+     *
+     * @param TransactionCurrency $fromCurrency From currency.
+     * @param TransactionCurrency $toCurrency To currency.
+     * @param Carbon $date Date.
+     *
+     * @return CurrencyExchangeRate|null The exchange rate, or null when there is none.
      */
     public function getExchangeRate(TransactionCurrency $fromCurrency, TransactionCurrency $toCurrency, Carbon $date): ?CurrencyExchangeRate;
 
+    /**
+     * Is enabled.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return bool True if "is enabled" applies, false otherwise.
+     */
     public function isEnabled(TransactionCurrency $currency): bool;
 
+    /**
+     * Is fallback currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return bool True if "is fallback currency" applies, false otherwise.
+     */
     public function isFallbackCurrency(TransactionCurrency $currency): bool;
 
+    /**
+     * Make primary.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return void Nothing is returned.
+     */
     public function makePrimary(TransactionCurrency $currency): void;
 
+    /**
+     * Search currency.
+     *
+     * @param string $search Search.
+     * @param int $limit Limit.
+     *
+     * @return Collection The currency.
+     */
     public function searchCurrency(string $search, int $limit): Collection;
 
     /**
@@ -114,10 +219,32 @@ interface CurrencyRepositoryInterface
      * Used in download exchange rate cron job. Needs the user object!
      *
      * @throws FireflyException
+     *
+     * @param TransactionCurrency $fromCurrency From currency.
+     * @param TransactionCurrency $toCurrency To currency.
+     * @param Carbon $date Date.
+     * @param float $rate Rate.
+     *
+     * @return CurrencyExchangeRate The resulting CurrencyExchangeRate.
      */
     public function setExchangeRate(TransactionCurrency $fromCurrency, TransactionCurrency $toCurrency, Carbon $date, float $rate): CurrencyExchangeRate;
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return TransactionCurrency The resulting TransactionCurrency.
+     */
     public function store(array $data): TransactionCurrency;
 
+    /**
+     * Update.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param array $data Data.
+     *
+     * @return TransactionCurrency The resulting TransactionCurrency.
+     */
     public function update(TransactionCurrency $currency, array $data): TransactionCurrency;
 }

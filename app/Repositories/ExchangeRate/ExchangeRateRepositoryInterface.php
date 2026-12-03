@@ -45,17 +45,73 @@ use Illuminate\Support\Collection;
  */
 interface ExchangeRateRepositoryInterface
 {
+    /**
+     * Delete rate.
+     *
+     * @param CurrencyExchangeRate $rate Rate.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleteRate(CurrencyExchangeRate $rate): void;
 
+    /**
+     * Delete rates.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleteRates(TransactionCurrency $from, TransactionCurrency $to): void;
 
+    /**
+     * Get all.
+     *
+     * @return Collection The Collection all.
+     */
     public function getAll(): Collection;
 
+    /**
+     * Get rates.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     *
+     * @return Collection The rates.
+     */
     public function getRates(TransactionCurrency $from, TransactionCurrency $to): Collection;
 
+    /**
+     * Get specific rate on date.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     * @param Carbon $date Date.
+     *
+     * @return CurrencyExchangeRate|null The specific rate on date, or null when there is none.
+     */
     public function getSpecificRateOnDate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): ?CurrencyExchangeRate;
 
+    /**
+     * Store exchange rate.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     * @param string $rate Rate.
+     * @param Carbon $date Date.
+     *
+     * @return CurrencyExchangeRate The resulting CurrencyExchangeRate.
+     */
     public function storeExchangeRate(TransactionCurrency $from, TransactionCurrency $to, string $rate, Carbon $date): CurrencyExchangeRate;
 
+    /**
+     * Update exchange rate.
+     *
+     * @param CurrencyExchangeRate $object Object.
+     * @param string $rate Rate.
+     * @param Carbon|null $date Date.
+     *
+     * @return CurrencyExchangeRate The resulting CurrencyExchangeRate.
+     */
     public function updateExchangeRate(CurrencyExchangeRate $object, string $rate, ?Carbon $date = null): CurrencyExchangeRate;
 }

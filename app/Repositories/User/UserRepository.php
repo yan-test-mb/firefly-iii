@@ -46,18 +46,36 @@ use SensitiveParameter;
  */
 final class UserRepository implements UserRepositoryInterface
 {
+    /**
+     * All.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function all(): Collection
     {
         return User::query()->orderBy('id', 'DESC')->get(['users.*']);
     }
 
+    /**
+     * All available.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function allAvailable(): Collection
     {
         return User::query()->orderBy('id', 'DESC')->where('users.blocked', false)->get(['users.*']);
     }
 
+    /**
+     * Attach role.
+     *
+     * @param User $user User.
+     * @param string $role Role.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function attachRole(User $user, string $role): bool
     {
@@ -85,6 +103,11 @@ final class UserRepository implements UserRepositoryInterface
      * @throws Exception
      *
      * @see updateEmail
+     *
+     * @param User $user User.
+     * @param string $newEmail New email.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function changeEmail(User $user, string $newEmail): bool
@@ -108,6 +131,13 @@ final class UserRepository implements UserRepositoryInterface
         return true;
     }
 
+    /**
+     * Change password.
+     *
+     * @param User $user User.
+     *
+     * @return mixed The result of this call.
+     */
     #[Override]
     public function changePassword(User $user, #[SensitiveParameter] string $password): bool
     {
@@ -117,6 +147,15 @@ final class UserRepository implements UserRepositoryInterface
         return true;
     }
 
+    /**
+     * Change status.
+     *
+     * @param User $user User.
+     * @param bool $isBlocked Is blocked.
+     * @param string $code Code.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function changeStatus(User $user, bool $isBlocked, string $code): bool
     {
@@ -128,18 +167,37 @@ final class UserRepository implements UserRepositoryInterface
         return true;
     }
 
+    /**
+     * Count.
+     *
+     * @return int The resulting int.
+     */
     #[Override]
     public function count(): int
     {
         return $this->all()->count();
     }
 
+    /**
+     * Create role.
+     *
+     * @param string $name Name.
+     * @param string $displayName Display name.
+     * @param string $description Description.
+     *
+     * @return Role The role.
+     */
     #[Override]
     public function createRole(string $name, string $displayName, string $description): Role
     {
         return Role::create(['name' => $name, 'display_name' => $displayName, 'description' => $description]);
     }
 
+    /**
+     * Delete empty groups.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function deleteEmptyGroups(): void
     {
@@ -155,6 +213,13 @@ final class UserRepository implements UserRepositoryInterface
         }
     }
 
+    /**
+     * Delete invite.
+     *
+     * @param InvitedUser $invite Invite.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function deleteInvite(InvitedUser $invite): void
     {
@@ -164,6 +229,10 @@ final class UserRepository implements UserRepositoryInterface
 
     /**
      * @throws Exception
+     *
+     * @param User $user User.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function destroy(User $user): bool
@@ -177,12 +246,26 @@ final class UserRepository implements UserRepositoryInterface
         return true;
     }
 
+    /**
+     * Find.
+     *
+     * @param int $userId User ID.
+     *
+     * @return User|null The resulting User, or null when there is none.
+     */
     #[Override]
     public function find(int $userId): ?User
     {
         return User::find($userId);
     }
 
+    /**
+     * Find by email.
+     *
+     * @param string $email Email.
+     *
+     * @return User|null The User by email, or null when there is none.
+     */
     #[Override]
     public function findByEmail(string $email): ?User
     {
@@ -191,6 +274,8 @@ final class UserRepository implements UserRepositoryInterface
 
     /**
      * Returns the first user in the DB. Generally only works when there is just one.
+     *
+     * @return User|null The resulting User, or null when there is none.
      */
     #[Override]
     public function first(): ?User
@@ -198,18 +283,37 @@ final class UserRepository implements UserRepositoryInterface
         return User::query()->orderBy('id', 'ASC')->first();
     }
 
+    /**
+     * Get invited users.
+     *
+     * @return Collection The invited users.
+     */
     #[Override]
     public function getInvitedUsers(): Collection
     {
         return InvitedUser::query()->with('user')->get();
     }
 
+    /**
+     * Get role.
+     *
+     * @param string $role Role.
+     *
+     * @return Role|null The role, or null when there is none.
+     */
     #[Override]
     public function getRole(string $role): ?Role
     {
         return Role::query()->where('name', $role)->first();
     }
 
+    /**
+     * Get role by user.
+     *
+     * @param User $user User.
+     *
+     * @return string|null The role by user, or null when there is none.
+     */
     #[Override]
     public function getRoleByUser(User $user): ?string
     {
@@ -221,6 +325,11 @@ final class UserRepository implements UserRepositoryInterface
 
     /**
      * @throws FireflyException
+     *
+     * @param User $user User.
+     * @param int $groupId Group ID.
+     *
+     * @return array The roles in group.
      */
     #[Override]
     public function getRolesInGroup(User $user, int $groupId): array
@@ -244,6 +353,10 @@ final class UserRepository implements UserRepositoryInterface
 
     /**
      * Return basic user information.
+     *
+     * @param User $user User.
+     *
+     * @return array The user data.
      */
     #[Override]
     public function getUserData(User $user): array
@@ -274,6 +387,13 @@ final class UserRepository implements UserRepositoryInterface
         ];
     }
 
+    /**
+     * Get user groups.
+     *
+     * @param User $user User.
+     *
+     * @return Collection The user groups.
+     */
     #[Override]
     public function getUserGroups(User $user): Collection
     {
@@ -298,6 +418,13 @@ final class UserRepository implements UserRepositoryInterface
         return $collection;
     }
 
+    /**
+     * Get users by role.
+     *
+     * @param string $role Role.
+     *
+     * @return Collection The users by role.
+     */
     #[Override]
     public function getUsersByRole(string $role): Collection
     {
@@ -308,6 +435,14 @@ final class UserRepository implements UserRepositoryInterface
         ;
     }
 
+    /**
+     * Has role.
+     *
+     * @param Authenticatable|User|null $user User.
+     * @param string $role Role.
+     *
+     * @return bool True if "has role" applies, false otherwise.
+     */
     #[Override]
     public function hasRole(Authenticatable|User|null $user, string $role): bool
     {
@@ -326,6 +461,14 @@ final class UserRepository implements UserRepositoryInterface
         return false;
     }
 
+    /**
+     * Invite user.
+     *
+     * @param Authenticatable|User|null $user User.
+     * @param string $email Email.
+     *
+     * @return InvitedUser The resulting InvitedUser.
+     */
     #[Override]
     public function inviteUser(Authenticatable|User|null $user, string $email): InvitedUser
     {
@@ -346,6 +489,13 @@ final class UserRepository implements UserRepositoryInterface
         return $invitee;
     }
 
+    /**
+     * Redeem code.
+     *
+     * @param string $code Code.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function redeemCode(string $code): void
     {
@@ -358,6 +508,11 @@ final class UserRepository implements UserRepositoryInterface
 
     /**
      * Remove any role the user has.
+     *
+     * @param User $user User.
+     * @param string $role Role.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function removeRole(User $user, string $role): void
@@ -371,6 +526,11 @@ final class UserRepository implements UserRepositoryInterface
 
     /**
      * Set MFA code.
+     *
+     * @param User $user User.
+     * @param string|null $code Code.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function setMFACode(User $user, ?string $code): void
@@ -379,6 +539,13 @@ final class UserRepository implements UserRepositoryInterface
         $user->save();
     }
 
+    /**
+     * Store.
+     *
+     * @param array $data Data.
+     *
+     * @return User The resulting User.
+     */
     #[Override]
     public function store(array $data): User
     {
@@ -396,6 +563,13 @@ final class UserRepository implements UserRepositoryInterface
         return $user;
     }
 
+    /**
+     * Unblock user.
+     *
+     * @param User $user User.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function unblockUser(User $user): void
     {
@@ -408,6 +582,11 @@ final class UserRepository implements UserRepositoryInterface
      * Update user info.
      *
      * @throws FireflyException
+     *
+     * @param User $user User.
+     * @param array $data Data.
+     *
+     * @return User The resulting User.
      */
     #[Override]
     public function update(User $user, array $data): User
@@ -434,6 +613,11 @@ final class UserRepository implements UserRepositoryInterface
      * undo/confirm routine can't catch this one. The user is NOT blocked.
      *
      * @see changeEmail
+     *
+     * @param User $user User.
+     * @param string $newEmail New email.
+     *
+     * @return bool True on success, false otherwise.
      */
     #[Override]
     public function updateEmail(User $user, string $newEmail): bool
@@ -453,6 +637,13 @@ final class UserRepository implements UserRepositoryInterface
         return true;
     }
 
+    /**
+     * Validate invite code.
+     *
+     * @param string $code Code.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function validateInviteCode(string $code): bool
     {

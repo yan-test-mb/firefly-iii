@@ -45,6 +45,12 @@ final class NoCategoryRepository implements NoCategoryRepositoryInterface, UserG
      * This method returns a list of all the withdrawal transaction journals (as arrays) set in that period
      * which have no category set to them. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always negative.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     *
+     * @return array The expenses.
      */
     #[Override]
     public function listExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null): array
@@ -104,6 +110,12 @@ final class NoCategoryRepository implements NoCategoryRepositoryInterface, UserG
      * This method returns a list of all the deposit transaction journals (as arrays) set in that period
      * which have no category set to them. It's grouped per currency, with as few details in the array
      * as possible. Amounts are always positive.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     *
+     * @return array The income.
      */
     #[Override]
     public function listIncome(Carbon $start, Carbon $end, ?Collection $accounts = null): array
@@ -161,6 +173,12 @@ final class NoCategoryRepository implements NoCategoryRepositoryInterface, UserG
 
     /**
      * Sum of withdrawal journals in period without a category, grouped per currency. Amounts are always negative.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null): array
@@ -180,6 +198,12 @@ final class NoCategoryRepository implements NoCategoryRepositoryInterface, UserG
 
     /**
      * Sum of income journals in period without a category, grouped per currency. Amounts are always positive.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     *
+     * @return array The resulting array.
      */
     #[Override]
     public function sumIncome(Carbon $start, Carbon $end, ?Collection $accounts = null): array
@@ -210,6 +234,15 @@ final class NoCategoryRepository implements NoCategoryRepositoryInterface, UserG
         return $array;
     }
 
+    /**
+     * Sum transfers.
+     *
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param Collection|null $accounts Accounts.
+     *
+     * @return array The resulting array.
+     */
     #[Override]
     public function sumTransfers(Carbon $start, Carbon $end, ?Collection $accounts = null): array
     {

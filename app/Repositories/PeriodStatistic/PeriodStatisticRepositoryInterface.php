@@ -34,22 +34,105 @@ use Illuminate\Support\Collection;
 
 interface PeriodStatisticRepositoryInterface
 {
+    /**
+     * All in range for model.
+     *
+     * @param Account|Category|Tag $model Model.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return Collection The resulting Collection.
+     */
     public function allInRangeForModel(Account|Category|Tag $model, Carbon $start, Carbon $end): Collection;
 
+    /**
+     * All in range for prefix.
+     *
+     * @param string $prefix Prefix.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     *
+     * @return Collection The resulting Collection.
+     */
     public function allInRangeForPrefix(string $prefix, Carbon $start, Carbon $end): Collection;
 
+    /**
+     * Delete statistics for collection.
+     *
+     * @param Collection $set Set.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleteStatisticsForCollection(Collection $set): void;
 
+    /**
+     * Delete statistics for model.
+     *
+     * @param Model $model Model.
+     * @param Carbon $date Date.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleteStatisticsForModel(Model $model, Carbon $date): void;
 
+    /**
+     * Delete statistics for prefix.
+     *
+     * @param string $prefix Prefix.
+     * @param Collection $dates Dates.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleteStatisticsForPrefix(string $prefix, Collection $dates): void;
 
+    /**
+     * Delete statistics for type.
+     *
+     * @param string $class Class.
+     * @param Collection $objects Objects.
+     * @param Collection $dates Dates.
+     *
+     * @return void Nothing is returned.
+     */
     public function deleteStatisticsForType(string $class, Collection $objects, Collection $dates): void;
 
+    /**
+     * Find period statistic.
+     *
+     * @param Model $model Model.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param string $type Type.
+     *
+     * @return Collection The period statistic.
+     */
     public function findPeriodStatistic(Model $model, Carbon $start, Carbon $end, string $type): Collection;
 
+    /**
+     * Find period statistics.
+     *
+     * @param Model $model Model.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param array $types Types.
+     *
+     * @return Collection The period statistics.
+     */
     public function findPeriodStatistics(Model $model, Carbon $start, Carbon $end, array $types): Collection;
 
+    /**
+     * Save prefixed statistic.
+     *
+     * @param string $prefix Prefix.
+     * @param int $currencyId Currency ID.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param string $type Type.
+     * @param int $count Count.
+     * @param string $amount Amount.
+     *
+     * @return PeriodStatistic The resulting PeriodStatistic.
+     */
     public function savePrefixedStatistic(
         string $prefix,
         int $currencyId,
@@ -60,5 +143,18 @@ interface PeriodStatisticRepositoryInterface
         string $amount
     ): PeriodStatistic;
 
+    /**
+     * Save statistic.
+     *
+     * @param Model $model Model.
+     * @param int $currencyId Currency ID.
+     * @param Carbon $start Start.
+     * @param Carbon $end End.
+     * @param string $type Type.
+     * @param int $count Count.
+     * @param string $amount Amount.
+     *
+     * @return PeriodStatistic The resulting PeriodStatistic.
+     */
     public function saveStatistic(Model $model, int $currencyId, Carbon $start, Carbon $end, string $type, int $count, string $amount): PeriodStatistic;
 }

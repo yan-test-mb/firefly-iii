@@ -45,30 +45,86 @@ interface ObjectGroupRepositoryInterface
 {
     /**
      * Delete all.
+     *
+     * @return void Nothing is returned.
      */
     public function deleteAll(): void;
 
     /**
      * Delete empty ones.
+     *
+     * @return void Nothing is returned.
      */
     public function deleteEmpty(): void;
 
+    /**
+     * Destroy.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return void Nothing is returned.
+     */
     public function destroy(ObjectGroup $objectGroup): void;
 
+    /**
+     * Get.
+     *
+     * @return Collection The resulting Collection.
+     */
     public function get(): Collection;
 
+    /**
+     * Get bills.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return Collection The bills.
+     */
     public function getBills(ObjectGroup $objectGroup): Collection;
 
+    /**
+     * Get piggy banks.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     *
+     * @return Collection The piggy banks.
+     */
     public function getPiggyBanks(ObjectGroup $objectGroup): Collection;
 
     /**
      * Delete all.
+     *
+     * @return void Nothing is returned.
      */
     public function resetOrder(): void;
 
+    /**
+     * Search.
+     *
+     * @param string $query Query.
+     * @param int $limit Limit.
+     *
+     * @return Collection The resulting Collection.
+     */
     public function search(string $query, int $limit): Collection;
 
+    /**
+     * Set order.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     * @param int $newOrder New order.
+     *
+     * @return ObjectGroup The resulting ObjectGroup.
+     */
     public function setOrder(ObjectGroup $objectGroup, int $newOrder): ObjectGroup;
 
+    /**
+     * Update.
+     *
+     * @param ObjectGroup $objectGroup Object group.
+     * @param array $data Data.
+     *
+     * @return ObjectGroup The resulting ObjectGroup.
+     */
     public function update(ObjectGroup $objectGroup, array $data): ObjectGroup;
 }

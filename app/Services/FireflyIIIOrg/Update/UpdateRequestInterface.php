@@ -31,5 +31,14 @@ use Carbon\Carbon;
  */
 interface UpdateRequestInterface
 {
+    /**
+     * Get update information.
+     *
+     * @param string $currentVersion Current version.
+     * @param Carbon $currentBuild Current build.
+     * @param string $channel Channel.
+     *
+     * @return UpdateResponse The update information.
+     */
     public function getUpdateInformation(string $currentVersion, Carbon $currentBuild, string $channel): UpdateResponse;
 }

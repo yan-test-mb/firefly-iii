@@ -38,6 +38,12 @@ final class IsAllowedGroupAction implements ValidationRule
     // you need these roles to do anything with any endpoint.
     private array $acceptedRoles = [UserRoleEnum::OWNER, UserRoleEnum::FULL];
 
+    /**
+     * Create a new IsAllowedGroupAction instance.
+     *
+     * @param string $className Class name.
+     * @param string $methodName Method name.
+     */
     public function __construct(
         private readonly string $className,
         private readonly string $methodName
@@ -45,6 +51,12 @@ final class IsAllowedGroupAction implements ValidationRule
 
     /**
      * @throws AuthorizationException
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
      */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void

@@ -49,6 +49,16 @@ trait ModifiesPiggyBanks
 {
     use CreatesObjectGroups;
 
+    /**
+     * Add amount.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param Account $account Account.
+     * @param string $amount Amount.
+     * @param TransactionJournal|null $journal Journal.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function addAmount(PiggyBank $piggyBank, Account $account, string $amount, ?TransactionJournal $journal = null): bool
     {
         $currentAmount                = $this->getCurrentAmount($piggyBank, $account);
@@ -72,6 +82,15 @@ trait ModifiesPiggyBanks
         return true;
     }
 
+    /**
+     * Add amount to piggy bank.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param string $amount Amount.
+     * @param TransactionJournal $journal Journal.
+     *
+     * @return void Nothing is returned.
+     */
     public function addAmountToPiggyBank(PiggyBank $piggyBank, string $amount, TransactionJournal $journal): void
     {
         Log::debug(sprintf('addAmountToPiggyBank: %s', $amount));
@@ -89,6 +108,15 @@ trait ModifiesPiggyBanks
         }
     }
 
+    /**
+     * Can add amount.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param Account $account Account.
+     * @param string $amount Amount.
+     *
+     * @return bool True if "can add amount" applies, false otherwise.
+     */
     public function canAddAmount(PiggyBank $piggyBank, Account $account, string $amount): bool
     {
         Log::debug('Now in canAddAmount');
@@ -115,6 +143,15 @@ trait ModifiesPiggyBanks
         return $result;
     }
 
+    /**
+     * Can remove amount.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param Account $account Account.
+     * @param string $amount Amount.
+     *
+     * @return bool True if "can remove amount" applies, false otherwise.
+     */
     public function canRemoveAmount(PiggyBank $piggyBank, Account $account, string $amount): bool
     {
         $savedSoFar = $this->getCurrentAmount($piggyBank, $account);
@@ -124,6 +161,10 @@ trait ModifiesPiggyBanks
 
     /**
      * @throws Exception
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return bool True on success, false otherwise.
      */
     public function destroy(PiggyBank $piggyBank): bool
     {
@@ -146,6 +187,16 @@ trait ModifiesPiggyBanks
         return true;
     }
 
+    /**
+     * Remove amount.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param Account $account Account.
+     * @param string $amount Amount.
+     * @param TransactionJournal|null $journal Journal.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function removeAmount(PiggyBank $piggyBank, Account $account, string $amount, ?TransactionJournal $journal = null): bool
     {
         $currentAmount                = $this->getCurrentAmount($piggyBank, $account);
@@ -169,6 +220,14 @@ trait ModifiesPiggyBanks
         return true;
     }
 
+    /**
+     * Remove amount from all.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param string $amount Amount.
+     *
+     * @return void Nothing is returned.
+     */
     public function removeAmountFromAll(PiggyBank $piggyBank, string $amount): void
     {
         foreach ($piggyBank->accounts as $account) {
@@ -185,6 +244,13 @@ trait ModifiesPiggyBanks
         }
     }
 
+    /**
+     * Remove object group.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     *
+     * @return PiggyBank The resulting PiggyBank.
+     */
     public function removeObjectGroup(PiggyBank $piggyBank): PiggyBank
     {
         $piggyBank->objectGroups()->sync([]);
@@ -192,6 +258,14 @@ trait ModifiesPiggyBanks
         return $piggyBank;
     }
 
+    /**
+     * Set current amount.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param string $amount Amount.
+     *
+     * @return PiggyBank The resulting PiggyBank.
+     */
     public function setCurrentAmount(PiggyBank $piggyBank, string $amount): PiggyBank
     {
         $repetition                 = $this->getRepetition($piggyBank);
@@ -218,6 +292,14 @@ trait ModifiesPiggyBanks
         return $piggyBank;
     }
 
+    /**
+     * Set object group.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param string $objectGroupTitle Object group title.
+     *
+     * @return PiggyBank The resulting PiggyBank.
+     */
     public function setObjectGroup(PiggyBank $piggyBank, string $objectGroupTitle): PiggyBank
     {
         $objectGroup = $this->findOrCreateObjectGroup($objectGroupTitle);
@@ -228,6 +310,14 @@ trait ModifiesPiggyBanks
         return $piggyBank;
     }
 
+    /**
+     * Set order.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param int $newOrder New order.
+     *
+     * @return bool True on success, false otherwise.
+     */
     public function setOrder(PiggyBank $piggyBank, int $newOrder): bool
     {
         $oldOrder         = $piggyBank->order;
@@ -268,6 +358,10 @@ trait ModifiesPiggyBanks
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return PiggyBank The resulting PiggyBank.
      */
     public function store(array $data): PiggyBank
     {
@@ -277,6 +371,14 @@ trait ModifiesPiggyBanks
         return $factory->store($data);
     }
 
+    /**
+     * Update.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param array $data Data.
+     *
+     * @return PiggyBank The resulting PiggyBank.
+     */
     public function update(PiggyBank $piggyBank, array $data): PiggyBank
     {
         $piggyBank     = $this->updateProperties($piggyBank, $data);
@@ -347,6 +449,14 @@ trait ModifiesPiggyBanks
         return $piggyBank;
     }
 
+    /**
+     * Update note.
+     *
+     * @param PiggyBank $piggyBank Piggy bank.
+     * @param string $note Note.
+     *
+     * @return void Nothing is returned.
+     */
     public function updateNote(PiggyBank $piggyBank, string $note): void
     {
         if ('' === $note) {

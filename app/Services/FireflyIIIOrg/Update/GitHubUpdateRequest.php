@@ -41,6 +41,15 @@ final class GitHubUpdateRequest implements UpdateRequestInterface
     private string $channel        = 'stable';
     private bool   $localDebug     = false;
 
+    /**
+     * Get update information.
+     *
+     * @param string $currentVersion Current version.
+     * @param Carbon $currentBuild Current build.
+     * @param string $channel Channel.
+     *
+     * @return UpdateResponse The update information.
+     */
     #[Override]
     public function getUpdateInformation(string $currentVersion, Carbon $currentBuild, string $channel): UpdateResponse
     {

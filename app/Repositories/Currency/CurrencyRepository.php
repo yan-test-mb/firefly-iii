@@ -56,6 +56,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 {
     use UserGroupTrait;
 
+    /**
+     * Currency in use.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function currencyInUse(TransactionCurrency $currency): bool
     {
@@ -64,6 +71,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return null !== $result;
     }
 
+    /**
+     * Currency in use at.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return string|null The resulting string, or null when there is none.
+     */
     #[Override]
     public function currencyInUseAt(TransactionCurrency $currency): ?string
     {
@@ -174,6 +188,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return null;
     }
 
+    /**
+     * Destroy.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return bool True on success, false otherwise.
+     */
     #[Override]
     public function destroy(TransactionCurrency $currency): bool
     {
@@ -188,6 +209,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return true;
     }
 
+    /**
+     * Disable.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function disable(TransactionCurrency $currency): void
     {
@@ -196,6 +224,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         $currency->save();
     }
 
+    /**
+     * Enable.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function enable(TransactionCurrency $currency): void
     {
@@ -204,6 +239,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         $currency->save();
     }
 
+    /**
+     * Find.
+     *
+     * @param int $currencyId Currency ID.
+     *
+     * @return TransactionCurrency|null The resulting TransactionCurrency, or null when there is none.
+     */
     #[Override]
     public function find(int $currencyId): ?TransactionCurrency
     {
@@ -218,6 +260,10 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * Find by currency code, return NULL if unfound.
+     *
+     * @param string $currencyCode Currency code.
+     *
+     * @return TransactionCurrency|null The TransactionCurrency by code, or null when there is none.
      */
     #[Override]
     public function findByCode(string $currencyCode): ?TransactionCurrency
@@ -231,6 +277,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return $result;
     }
 
+    /**
+     * Find by name.
+     *
+     * @param string $name Name.
+     *
+     * @return TransactionCurrency|null The TransactionCurrency by name, or null when there is none.
+     */
     #[Override]
     public function findByName(string $name): ?TransactionCurrency
     {
@@ -239,6 +292,11 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * Find by object, ID or code. Returns user default or system default.
+     *
+     * @param int|null $currencyId Currency ID.
+     * @param string|null $currencyCode Currency code.
+     *
+     * @return TransactionCurrency The currency.
      */
     #[Override]
     public function findCurrency(?int $currencyId, ?string $currencyCode): TransactionCurrency
@@ -258,6 +316,11 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * Find by object, ID or code. Returns NULL if nothing found.
+     *
+     * @param int|null $currencyId Currency ID.
+     * @param string|null $currencyCode Currency code.
+     *
+     * @return TransactionCurrency|null The currency null, or null when there is none.
      */
     #[Override]
     public function findCurrencyNull(?int $currencyId, ?string $currencyCode): ?TransactionCurrency
@@ -286,6 +349,11 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return null;
     }
 
+    /**
+     * Get.
+     *
+     * @return Collection The resulting Collection.
+     */
     #[Override]
     public function get(): Collection
     {
@@ -303,6 +371,8 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * Returns ALL currencies, regardless of whether they are enabled or not.
+     *
+     * @return Collection The Collection all.
      */
     #[Override]
     public function getAll(): Collection
@@ -325,6 +395,8 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
     /**
      * Returns the complete set of transactions but needs
      * no user object.
+     *
+     * @return Collection The complete set.
      */
     #[Override]
     public function getCompleteSet(): Collection
@@ -334,6 +406,12 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * Get currency exchange rate.
+     *
+     * @param TransactionCurrency $fromCurrency From currency.
+     * @param TransactionCurrency $toCurrency To currency.
+     * @param Carbon $date Date.
+     *
+     * @return CurrencyExchangeRate|null The exchange rate, or null when there is none.
      */
     #[Override]
     public function getExchangeRate(TransactionCurrency $fromCurrency, TransactionCurrency $toCurrency, Carbon $date): ?CurrencyExchangeRate
@@ -362,6 +440,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return null;
     }
 
+    /**
+     * Is enabled.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return bool True if "is enabled" applies, false otherwise.
+     */
     #[Override]
     public function isEnabled(TransactionCurrency $currency): bool
     {
@@ -377,12 +462,26 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return null !== $currency;
     }
 
+    /**
+     * Is fallback currency.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return bool True if "is fallback currency" applies, false otherwise.
+     */
     #[Override]
     public function isFallbackCurrency(TransactionCurrency $currency): bool
     {
         return $currency->code === config('firefly.default_currency', 'EUR');
     }
 
+    /**
+     * Make primary.
+     *
+     * @param TransactionCurrency $currency Currency.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function makePrimary(TransactionCurrency $currency): void
     {
@@ -400,6 +499,14 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         }
     }
 
+    /**
+     * Search currency.
+     *
+     * @param string $search Search.
+     * @param int $limit Limit.
+     *
+     * @return Collection The currency.
+     */
     #[Override]
     public function searchCurrency(string $search, int $limit): Collection
     {
@@ -419,6 +526,13 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * TODO must be a factory
+     *
+     * @param TransactionCurrency $fromCurrency From currency.
+     * @param TransactionCurrency $toCurrency To currency.
+     * @param Carbon $date Date.
+     * @param float $rate Rate.
+     *
+     * @return CurrencyExchangeRate The resulting CurrencyExchangeRate.
      */
     #[Override]
     public function setExchangeRate(TransactionCurrency $fromCurrency, TransactionCurrency $toCurrency, Carbon $date, float $rate): CurrencyExchangeRate
@@ -463,6 +577,10 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
 
     /**
      * @throws FireflyException
+     *
+     * @param array $data Data.
+     *
+     * @return TransactionCurrency The resulting TransactionCurrency.
      */
     #[Override]
     public function store(array $data): TransactionCurrency
@@ -478,6 +596,14 @@ final class CurrencyRepository implements CurrencyRepositoryInterface, UserGroup
         return $result;
     }
 
+    /**
+     * Update.
+     *
+     * @param TransactionCurrency $currency Currency.
+     * @param array $data Data.
+     *
+     * @return TransactionCurrency The resulting TransactionCurrency.
+     */
     #[Override]
     public function update(TransactionCurrency $currency, array $data): TransactionCurrency
     {

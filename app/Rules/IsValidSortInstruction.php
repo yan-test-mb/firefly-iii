@@ -30,10 +30,24 @@ use Override;
 
 final class IsValidSortInstruction implements ValidationRule
 {
+    /**
+     * Create a new IsValidSortInstruction instance.
+     *
+     * @param string $class Class.
+     */
     public function __construct(
         private readonly string $class
     ) {}
 
+    /**
+     * Validate.
+     *
+     * @param string $attribute Attribute.
+     * @param mixed $value Value.
+     * @param Closure $fail Fail.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

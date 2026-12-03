@@ -37,24 +37,52 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
 {
     use UserGroupTrait;
 
+    /**
+     * Delete rate.
+     *
+     * @param CurrencyExchangeRate $rate Rate.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function deleteRate(CurrencyExchangeRate $rate): void
     {
         $this->userGroup->currencyExchangeRates()->where('id', $rate->id)->delete();
     }
 
+    /**
+     * Delete rates.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     *
+     * @return void Nothing is returned.
+     */
     #[Override]
     public function deleteRates(TransactionCurrency $from, TransactionCurrency $to): void
     {
         $this->userGroup->currencyExchangeRates()->where('from_currency_id', $from->id)->where('to_currency_id', $to->id)->delete();
     }
 
+    /**
+     * Get all.
+     *
+     * @return Collection The Collection all.
+     */
     #[Override]
     public function getAll(): Collection
     {
         return $this->userGroup->currencyExchangeRates()->orderBy('date', 'ASC')->get();
     }
 
+    /**
+     * Get rates.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     *
+     * @return Collection The rates.
+     */
     #[Override]
     public function getRates(TransactionCurrency $from, TransactionCurrency $to): Collection
     {
@@ -72,6 +100,15 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
         ;
     }
 
+    /**
+     * Get specific rate on date.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     * @param Carbon $date Date.
+     *
+     * @return CurrencyExchangeRate|null The specific rate on date, or null when there is none.
+     */
     #[Override]
     public function getSpecificRateOnDate(TransactionCurrency $from, TransactionCurrency $to, Carbon $date): ?CurrencyExchangeRate
     {
@@ -84,6 +121,16 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
         ;
     }
 
+    /**
+     * Store exchange rate.
+     *
+     * @param TransactionCurrency $from From.
+     * @param TransactionCurrency $to To.
+     * @param string $rate Rate.
+     * @param Carbon $date Date.
+     *
+     * @return CurrencyExchangeRate The resulting CurrencyExchangeRate.
+     */
     #[Override]
     public function storeExchangeRate(TransactionCurrency $from, TransactionCurrency $to, string $rate, Carbon $date): CurrencyExchangeRate
     {
@@ -100,6 +147,15 @@ final class ExchangeRateRepository implements ExchangeRateRepositoryInterface, U
         return $object;
     }
 
+    /**
+     * Update exchange rate.
+     *
+     * @param CurrencyExchangeRate $object Object.
+     * @param string $rate Rate.
+     * @param Carbon|null $date Date.
+     *
+     * @return CurrencyExchangeRate The resulting CurrencyExchangeRate.
+     */
     #[Override]
     public function updateExchangeRate(CurrencyExchangeRate $object, string $rate, ?Carbon $date = null): CurrencyExchangeRate
     {
