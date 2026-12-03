@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @include('emails.error.header-html')
 <p style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;">
 {!! trans('email.error_intro', ['version' => $version, 'errorMessage' => e($errorMessage)]) !!}

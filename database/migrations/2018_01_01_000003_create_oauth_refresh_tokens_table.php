@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * 2018_01_01_000003_create_oauth_refresh_tokens_table.php
  * Copyright (c) 2019 james@firefly-iii.org.

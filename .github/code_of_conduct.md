@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Cass -->
 # Contributor Covenant Code of Conduct
 
 ## Our Pledge

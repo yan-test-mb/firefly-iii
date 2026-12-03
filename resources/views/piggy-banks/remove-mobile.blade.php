@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
 @section('content')
     <form id="remove" class="form-horizontal" action="{{ route('piggy-banks.remove', $piggyBank->id) }}" method="POST">

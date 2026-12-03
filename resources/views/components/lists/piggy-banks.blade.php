@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 
 @foreach($piggyBanks as $objectGroupOrder => $objectGroup)
     <div class="row">

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Cass
 # This workflow prunes old workflow runs for an entire repository.
 
 name: "Chore - Prune old builds"

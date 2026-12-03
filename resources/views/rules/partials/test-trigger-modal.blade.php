@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <!-- Modal -->
 <div class="modal fade" id="testTriggerModal" tabindex="-1" aria-labelledby="testTriggerLabel" aria-hidden="true">
     <div class="modal-dialog">

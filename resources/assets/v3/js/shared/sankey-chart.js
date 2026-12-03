@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 import i18next from "i18next";
 import getCacheKey from "../store/get-cache-key.js";
 import { format } from "date-fns";

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * sortable-tables.js
  * Copyright (c) 2026 james@firefly-iii.org

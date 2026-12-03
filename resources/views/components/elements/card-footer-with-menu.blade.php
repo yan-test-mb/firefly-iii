@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="card-footer">
     <div class="col text-end">
             <a href="{{ $route }}" class="btn btn-sm btn-outline-success">

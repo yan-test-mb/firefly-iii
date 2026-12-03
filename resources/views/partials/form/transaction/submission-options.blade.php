@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <!-- RETURN HERE AFTER CREATE TRANSACTION -->
 <template x-if="true === transaction.ogReconciled">
     <div class="form-check">

@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * HealthcheckController.php
  * Copyright (c) 2021 https://github.com/ajgon

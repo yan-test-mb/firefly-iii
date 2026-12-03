@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.auth')
 @section('content')
 

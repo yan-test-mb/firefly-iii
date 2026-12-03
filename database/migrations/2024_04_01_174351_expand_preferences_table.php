@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2024_04_01_174351_expand_preferences_table.php
  * Copyright (c) 2025 james@firefly-iii.org.

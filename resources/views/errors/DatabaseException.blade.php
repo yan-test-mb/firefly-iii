@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.blank')
 @section('status_code','500')
 @section('status','Internal Server Error')

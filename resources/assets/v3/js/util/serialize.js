@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 export default function serialize(obj, prefix) {
     let str = [],
         p;

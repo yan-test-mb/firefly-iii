@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <template x-if="sortableTable.totalPages[tableId] > 1" x-effect="sortableTable ? sortableTable.capturePageNavigation() : null">
     <div class="m-2">
         <nav :data-sort-identifier="tableId">

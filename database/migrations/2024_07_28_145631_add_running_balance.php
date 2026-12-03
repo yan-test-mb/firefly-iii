@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2024_07_28_145631_add_running_balance.php
  * Copyright (c) 2025 james@firefly-iii.org.

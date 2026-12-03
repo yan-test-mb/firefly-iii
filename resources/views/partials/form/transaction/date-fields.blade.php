@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
     <template x-for="enabled, key in formBehaviour.customFields" x-key="key">
         <div class="remove me">
             <template x-if="enabled && key.endsWith('_date')">

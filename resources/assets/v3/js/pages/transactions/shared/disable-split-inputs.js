@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * disable-split-accounts.js
  * Copyright (c) 2026 james@firefly-iii.org

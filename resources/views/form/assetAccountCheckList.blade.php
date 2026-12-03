@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @foreach($grouped as $groupName => $accounts)
     <div class="mb-2">
         <div class="row" id="{{ $name }}_holder">

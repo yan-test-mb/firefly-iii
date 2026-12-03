@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <template x-if="entries.length > 1">
 <div class="row mb-2">
     <label for="group-title" class="col-sm-1 col-form-label d-none d-sm-block">

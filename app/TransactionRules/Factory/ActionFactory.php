@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * ActionFactory.php
  * Copyright (c) 2019 Robert Horlings

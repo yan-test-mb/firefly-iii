@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="card-header">
     <div class="row">
         <div class="col">

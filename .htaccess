@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Cass
 # Optional: force HTTPS:
 # <IfModule mod_rewrite.c>
 #	RewriteEngine On

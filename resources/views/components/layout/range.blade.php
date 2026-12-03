@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <li class="nav-item dropdown" id="date-dropdown">
     <a
         href="#"

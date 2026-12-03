@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * Interspacable.php
  * Copyright (c) 2023 Antonio Spinelli <https://github.com/tonicospinelli>

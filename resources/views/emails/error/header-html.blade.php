@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="{{ trans('config.html_language') }}">
 <head>

@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * UpdateCheckCronjob.php
  * Copyright (c) 2025 james@firefly-iii.org.

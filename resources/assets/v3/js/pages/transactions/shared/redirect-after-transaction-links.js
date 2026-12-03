@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 export function redirectAfterTransactionLinks(oldI, oldJ) {
     this.links[oldI][oldJ].stored = true;
     let completed = true;

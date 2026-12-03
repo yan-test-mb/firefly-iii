@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2024_03_03_174645_add_indices.php
  * Copyright (c) 2025 james@firefly-iii.org.

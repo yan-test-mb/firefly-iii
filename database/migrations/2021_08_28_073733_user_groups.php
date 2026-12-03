@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2021_08_28_073733_user_groups.php
  * Copyright (c) 2021 james@firefly-iii.org

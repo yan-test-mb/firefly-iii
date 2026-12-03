@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * 2019_12_28_191351_make_locations_table.php
  * Copyright (c) 2020 james@firefly-iii.org.

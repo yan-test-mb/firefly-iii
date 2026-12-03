@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * AuditLogEntry.php
  * Copyright (c) 2022 james@firefly-iii.org

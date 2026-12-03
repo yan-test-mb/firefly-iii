@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * BudgetReportController.php
  * Copyright (c) 2020 james@firefly-iii.org

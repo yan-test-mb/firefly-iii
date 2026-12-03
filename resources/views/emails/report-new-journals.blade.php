@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @component('mail::message')
 {{ trans_choice('email.new_journals_header', count($transformed)) }}
 

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * splice-errors-into-transactions.js
  * Copyright (c) 2024 james@firefly-iii.org

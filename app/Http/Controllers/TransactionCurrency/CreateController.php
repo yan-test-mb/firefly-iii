@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * CreateController.php
  * Copyright (c) 2023 james@firefly-iii.org

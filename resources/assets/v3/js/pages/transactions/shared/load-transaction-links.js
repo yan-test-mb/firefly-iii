@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 import Get from "../../../api/model/transaction/get.js";
 
 export function loadTransactionLinks(index, journalId) {

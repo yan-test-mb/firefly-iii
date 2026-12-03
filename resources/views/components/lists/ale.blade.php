@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <table class="table table-sm" aria-label="Table">
     <thead>
     <tr>

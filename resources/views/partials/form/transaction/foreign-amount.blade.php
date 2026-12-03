@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <template x-if="formBehaviour.foreignCurrencyEnabled">
     <div class="row mb-2">
         <div class="col-sm-3">

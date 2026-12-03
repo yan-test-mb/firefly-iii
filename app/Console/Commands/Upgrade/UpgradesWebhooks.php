@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * UpgradesWebhooks.php
  * Copyright (c) 2025 james@firefly-iii.org

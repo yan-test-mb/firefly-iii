@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * AppendDescriptionToNotes.php
  * Copyright (c) 2022 james@firefly-iii.org

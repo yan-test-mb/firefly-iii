@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="list-group">
     @foreach($groups as $group)
         @foreach($group['transactions'] as $transaction)

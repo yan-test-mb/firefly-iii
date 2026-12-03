@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * QueryParserParseQueryTest.php
  * Copyright (c) 2025 james@firefly-iii.org

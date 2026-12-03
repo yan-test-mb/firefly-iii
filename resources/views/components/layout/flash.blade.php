@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 {{-- LOCALE ERROR MESSAGE --}}
 
 @if($invalidMonetaryLocale)

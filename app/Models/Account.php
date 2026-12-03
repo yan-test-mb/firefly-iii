@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * Account.php
  * Copyright (c) 2019 james@firefly-iii.org

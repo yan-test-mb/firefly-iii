@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2023_08_11_192521_upgrade_og_table.php
  * Copyright (c) 2023 james@firefly-iii.org

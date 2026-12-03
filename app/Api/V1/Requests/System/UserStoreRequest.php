@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * UserStoreRequest.php
  * Copyright (c) 2021 james@firefly-iii.org

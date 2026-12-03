@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="mb-2">
     <template x-if="form.triggers.loading">
         <div class="row">

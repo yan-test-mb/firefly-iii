@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * FixUnevenAmount.php
  * Copyright (c) 2020 james@firefly-iii.org

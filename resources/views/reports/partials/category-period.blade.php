@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <table class="table table-valign-middle table-sm table-hover sortable table-sm">
     <thead>
     <tr>

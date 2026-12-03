@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
 @section('content')
     <form action="{{ route('settings.update-check.post') }}" method="post" id="store" class="form-horizontal">

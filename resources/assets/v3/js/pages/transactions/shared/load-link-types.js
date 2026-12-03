@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 import Get from "../../../api/model/link-type/get.js";
 
 export function loadLinkTypes() {

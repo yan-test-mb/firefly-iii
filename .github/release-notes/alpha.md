@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Cass -->
 Welcome to release %version of Firefly III. This **alpha** release contains the latest fixes, translations and features. It is probably buggy and may not work as expected. You can download the release below, and adventurous Docker users can find this release under the `alpha` tag.
 
 > [!WARNING]

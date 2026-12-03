@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * respond-to-first-date-change.js
  * Copyright (c) 2026 james@firefly-iii.org

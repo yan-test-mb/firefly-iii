@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2024_11_05_062108_add_date_tz_columns.php
  * Copyright (c) 2025 james@firefly-iii.org.

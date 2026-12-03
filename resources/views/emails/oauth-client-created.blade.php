@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @component('mail::message')
 {{ trans('email.oauth_created_body', ['name' => $client->name, 'url' => $client->redirect]) }}
 

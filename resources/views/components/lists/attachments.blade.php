@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <table class="table table-responsive table-hover table-sm">
     @foreach($attachments as $attachment)
         <tr>

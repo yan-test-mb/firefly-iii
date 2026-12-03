@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * CurrencyControllerTest.php
  * Copyright (c) 2024 tasnim0tantawi

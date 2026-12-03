@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 {{-- RUNNING BALANCE --}}
 
 @if(false === $balanceDirty && '' !== $destination['balance_after'] && '' !== $source['balance_after'])

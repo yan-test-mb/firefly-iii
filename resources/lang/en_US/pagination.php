@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * pagination.php
  * Copyright (c) 2019 james@firefly-iii.org

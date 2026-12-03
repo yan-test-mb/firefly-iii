@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @php
 $hideDestination = $hideDestination ?? false;
 $hideSource = $hideSource ?? false;

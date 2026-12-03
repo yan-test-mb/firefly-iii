@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="mb-2">
     <div class="row" id="{{ $id }}">
         <div class="col-sm-9 offset-sm-3">

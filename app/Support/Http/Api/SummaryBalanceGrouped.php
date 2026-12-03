@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * SummaryBalanceGrouped.php
  * Copyright (c) 2023 james@firefly-iii.org

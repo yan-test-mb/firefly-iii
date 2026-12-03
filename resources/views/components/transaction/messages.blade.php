@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <div class="row mb-2">
     <div class="col">
         <template x-if="notifications.success.show">

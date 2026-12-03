@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2021_12_27_000001_create_local_personal_access_tokens_table.php
  * Copyright (c) 2022 james@firefly-iii.org

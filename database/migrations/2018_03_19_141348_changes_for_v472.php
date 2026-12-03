@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * 2018_03_19_141348_changes_for_v472.php
  * Copyright (c) 2019 james@firefly-iii.org.

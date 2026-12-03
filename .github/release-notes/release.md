@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Cass -->
 Welcome to release %version of Firefly III. It contains the latest fixes, translations and features. Docker users can find this release under the `latest` tag.
 
 ## Changelog

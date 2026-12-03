@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * TagObserver.php
  * Copyright (c) 2023 james@firefly-iii.org

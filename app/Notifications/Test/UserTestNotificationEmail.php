@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * TestNotification.php
  * Copyright (c) 2022 james@firefly-iii.org

@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2021_03_12_061213_changes_for_v550b2.php
  * Copyright (c) 2021 james@firefly-iii.org

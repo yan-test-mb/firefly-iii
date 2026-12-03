@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /**
  * ActionExpressionLanguageProvider.php
  * Copyright (c) 2024 Michael Thomas

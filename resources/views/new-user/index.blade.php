@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
 @section('content')
     <form action="{{ route('new-user.submit') }}" method="post" id="store" class="form-horizontal">

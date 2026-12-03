@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @if(count($breadcrumbs) > 0)
 <ol class="breadcrumb float-sm-end">
     @foreach($breadcrumbs as $breadcrumb)

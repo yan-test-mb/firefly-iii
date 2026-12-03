@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * NodeGroup.php
  * Copyright (c) 2025 https://github.com/Sobuno

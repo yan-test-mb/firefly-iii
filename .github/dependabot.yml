@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Cass
 version: 2
 updates:
   # Check for updates to GitHub Actions every week

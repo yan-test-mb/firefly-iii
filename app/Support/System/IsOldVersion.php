@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * IsOldVersion.php
  * Copyright (c) 2026 james@firefly-iii.org

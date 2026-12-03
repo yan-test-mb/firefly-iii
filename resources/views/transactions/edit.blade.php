@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @extends('layout.v3.session')
 @section('scripts')
     @vite(['js/pages/transactions/edit.js'])

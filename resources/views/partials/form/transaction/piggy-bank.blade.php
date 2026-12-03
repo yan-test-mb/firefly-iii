@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <template x-if="'edit' !== formBehaviour.formType">
     <div class="row mb-2">
         <label :for="'piggy_bank_id_' + index"

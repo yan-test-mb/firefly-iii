@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <template x-if="true === formBehaviour.customFields.external_url">
     <div class="row mb-2">
     <label :for="'external_url_' + index"

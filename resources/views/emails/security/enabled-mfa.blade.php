@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @component('mail::message')
 {{ trans('email.have_enabled_mfa', ['email' => $user->email]) }}
 

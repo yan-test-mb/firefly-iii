@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 
 <template x-if="true === formBehaviour.customFields.internal_reference">
     <div class="row mb-2">

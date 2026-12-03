@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 @if($paginator->hasPages())
 <nav>
     <ul class="pagination">

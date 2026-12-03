@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <template x-if="groupProperties.transactionType != 'transfer' && groupProperties.transactionType != 'deposit'">
     <div class="row mb-2">
         <label :for="'bill_id_' + index" class="col-sm-1 col-form-label d-none d-sm-block">

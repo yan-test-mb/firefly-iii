@@ -1,3 +1,4 @@
+{{-- Copyright (c) 2026 Cass --}}
 <template x-if="true === formBehaviour.customFields.attachments">
     <div class="row mb-2">
         <label :for="'attachments_' + index"

@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2024_05_12_060551_create_account_balance_table.php
  * Copyright (c) 2025 james@firefly-iii.org.

@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * 2021_05_09_064644_add_ldap_columns_to_users_table.php
  * Copyright (c) 2021 james@firefly-iii.org

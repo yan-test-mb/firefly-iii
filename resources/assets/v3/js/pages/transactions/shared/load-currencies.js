@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Cass
 /*
  * load-currencies.js
  * Copyright (c) 2024 james@firefly-iii.org

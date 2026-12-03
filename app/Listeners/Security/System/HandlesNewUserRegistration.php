@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 declare(strict_types=1);
 
 namespace FireflyIII\Listeners\Security\System;

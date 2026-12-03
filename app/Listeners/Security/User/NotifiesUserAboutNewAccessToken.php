@@ -1,5 +1,6 @@
 <?php
 
+// Copyright (c) 2026 Cass
 /*
  * NotifiesUserAboutNewAccessToken.php
  * Copyright (c) 2026 james@firefly-iii.org

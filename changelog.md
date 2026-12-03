@@ -1,3 +1,4 @@
+<!-- Copyright (c) 2026 Cass -->
 # Change Log
 
 All notable changes to this project will be documented in this file.
