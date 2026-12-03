@@ -44,9 +44,15 @@ final class Preference extends Model
     protected $fillable = ['user_id', 'data', 'name', 'user_group_id'];
 
     /**
+     * Resolve the preference by name in the user’s current administration, then by name without that scope, or by numeric ID as a fallback.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Preference name or numeric ID from the route, or an already-bound preference model.
+     *
+     * @return self Resolved preference; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -104,6 +110,11 @@ final class Preference extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Define the link to the user who owns this preference.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who owns this preference.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

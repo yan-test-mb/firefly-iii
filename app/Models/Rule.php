@@ -53,9 +53,15 @@ final class Rule extends Model
     protected $fillable = ['rule_group_id', 'order', 'active', 'title', 'description', 'user_id', 'user_group_id', 'strict'];
 
     /**
+     * Resolve the rule from the current user’s rules.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a rule ID as a string, or an already-bound rule model.
+     *
+     * @return self Resolved rule; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -80,41 +86,81 @@ final class Rule extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Escape the rule description before persisting it.
+     *
+     * @return Attribute Eloquent attribute that yields or stores an HTML-escaped description when the attribute is written.
+     */
     public function description(): Attribute
     {
         return Attribute::make(set: static fn ($value): array => ['description' => e($value)]);
     }
 
+    /**
+     * Normalize the rule’s position in execution order.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the integer execution order.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to rule actions associated with this rule.
+     *
+     * @return HasMany One-to-many relationship for querying rule actions associated with this rule.
+     */
     public function ruleActions(): HasMany
     {
         return $this->hasMany(RuleAction::class);
     }
 
+    /**
+     * Define the link to the rule group referenced by this rule.
+     *
+     * @return BelongsTo Inverse relationship for querying the rule group referenced by this rule.
+     */
     public function ruleGroup(): BelongsTo
     {
         return $this->belongsTo(RuleGroup::class);
     }
 
+    /**
+     * Normalize the identifier of the containing rule group on this rule.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the containing rule group as an integer.
+     */
     public function ruleGroupId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to rule triggers associated with this rule.
+     *
+     * @return HasMany One-to-many relationship for querying rule triggers associated with this rule.
+     */
     public function ruleTriggers(): HasMany
     {
         return $this->hasMany(RuleTrigger::class);
     }
 
+    /**
+     * Define the link to the user who owns this rule.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who owns this rule.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * Define the link to the financial administration to which this rule belongs.
+     *
+     * @return BelongsTo Inverse relationship for querying the financial administration to which this rule belongs.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);

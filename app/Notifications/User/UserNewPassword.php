@@ -41,12 +41,23 @@ final class UserNewPassword extends Notification
 {
     use Queueable;
 
+    /**
+     * Capture the information used to report a password reset request.
+     *
+     * @param string $url URL containing the token the user needs to reset their password.
+     */
     public function __construct(
         private string $url
     ) {}
 
     /**
+     * Leave a password reset request out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
@@ -54,7 +65,13 @@ final class UserNewPassword extends Notification
     }
 
     /**
+     * Format a password reset request for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return MailMessage Email containing the reset link and request details.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -86,7 +103,13 @@ final class UserNewPassword extends Notification
     //    }
 
     /**
+     * Format a password reset request for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return PushoverMessage Pushover alert containing the reset-request notice without the reset link.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -94,13 +117,26 @@ final class UserNewPassword extends Notification
     }
 
     /**
+     * Format a password reset request for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return SlackMessage Slack message containing the reset-request notice without the reset link.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
         return new SlackMessage()->content((string) trans('email.reset_pw_message'));
     }
 
+    /**
+     * Select the delivery channels for a password reset request.
+     *
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
+     *
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
+     */
     public function via(User $notifiable): array
     {
         return ReturnsAvailableChannels::returnChannels('user', $notifiable);

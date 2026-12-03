@@ -32,6 +32,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 final class NotifiesOwnerAboutUnknownUser implements ShouldQueue
 {
+    /**
+     * Warn the instance owner when a login attempt uses an unknown address.
+     *
+     * @param UnknownUserTriedLogin $event Login event containing the unrecognized email address that was submitted.
+     *
+     * @return void No value; sends the address to the owner through the notification sender.
+     */
     public function handle(UnknownUserTriedLogin $event): void
     {
         $owner = new OwnerNotifiable();

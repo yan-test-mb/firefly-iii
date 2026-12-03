@@ -38,7 +38,13 @@ final class UserTestNotificationNtfy extends Notification
     use Queueable;
 
     /**
+     * Leave a Ntfy delivery test out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {

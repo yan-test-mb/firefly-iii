@@ -71,6 +71,11 @@ final class Transaction extends Model
 
     /**
      * Check if a table is joined.
+     *
+     * @param Builder $query Existing transaction posting builder whose underlying joins are inspected.
+     * @param string $table Exact table or table-and-alias expression to match in a join clause.
+     *
+     * @return bool True if a join’s table expression equals the argument; false if no clause matches.
      */
     public static function isJoined(Builder $query, string $table): bool
     {
@@ -87,12 +92,19 @@ final class Transaction extends Model
 
     /**
      * Get the account this object belongs to.
+     *
+     * @return BelongsTo Inverse relationship for querying the account referenced by this transaction posting.
      */
     public function account(): BelongsTo
     {
         return $this->belongsTo(Account::class);
     }
 
+    /**
+     * Normalize the identifier of the linked account on this transaction posting.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the linked account as an integer.
+     */
     public function accountId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
@@ -100,6 +112,11 @@ final class Transaction extends Model
 
     /**
      * Check for transactions AFTER a specified date.
+     *
+     * @param Builder $query Transaction builder to join to the journal table if needed and filter.
+     * @param Carbon $date Calendar date; its start is used as the inclusive cutoff.
+     *
+     * @return void No value; applies the journal date constraint to the supplied builder.
      */
     #[Scope]
     public function after(Builder $query, Carbon $date): void
@@ -112,12 +129,19 @@ final class Transaction extends Model
 
     /**
      * Get the amount
+     *
+     * @return Attribute Eloquent attribute that yields or stores the signed posting amount in its transaction currency as a decimal string.
      */
     public function amount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Tell whether the running balance for the posting needs recalculation.
+     *
+     * @return Attribute Eloquent attribute that yields or stores whether the stored dirty flag equals 1 after integer conversion.
+     */
     public function balanceDirty(): Attribute
     {
         return Attribute::make(get: static fn ($value): bool => 1 === (int) $value);
@@ -125,6 +149,11 @@ final class Transaction extends Model
 
     /**
      * Check for transactions BEFORE the specified date.
+     *
+     * @param Builder $query Transaction builder to join to the journal table if needed and filter.
+     * @param Carbon $date Calendar date; its end is used as the inclusive cutoff.
+     *
+     * @return void No value; applies the journal date constraint to the supplied builder.
      */
     #[Scope]
     public function before(Builder $query, Carbon $date): void
@@ -137,6 +166,8 @@ final class Transaction extends Model
 
     /**
      * Get the budget(s) this object belongs to.
+     *
+     * @return BelongsToMany Many-to-many relationship for querying budgets associated with this transaction posting.
      */
     public function budgets(): BelongsToMany
     {
@@ -145,6 +176,8 @@ final class Transaction extends Model
 
     /**
      * Get the category(ies) this object belongs to.
+     *
+     * @return BelongsToMany Many-to-many relationship for querying categories associated with this transaction posting.
      */
     public function categories(): BelongsToMany
     {
@@ -153,6 +186,8 @@ final class Transaction extends Model
 
     /**
      * Get the foreign amount
+     *
+     * @return Attribute Eloquent attribute that yields or stores the posting’s amount in its foreign currency as a string, empty if the stored value is null.
      */
     public function foreignAmount(): Attribute
     {
@@ -161,6 +196,8 @@ final class Transaction extends Model
 
     /**
      * Get the currency this object belongs to.
+     *
+     * @return BelongsTo Inverse relationship for querying the currency of the posting’s optional foreign amount.
      */
     public function foreignCurrency(): BelongsTo
     {
@@ -168,28 +205,56 @@ final class Transaction extends Model
     }
 
     /**
+     * Store the signed piggy-bank balance change as a string.
+     *
      * @param mixed $value
+     *
+     *
+     * @return void No value; updates the amount attribute on this model.
      */
     public function setAmountAttribute($value): void
     {
         $this->attributes['amount'] = (string) $value;
     }
 
+    /**
+     * Define the link to the currency in which the posting’s main amount is recorded.
+     *
+     * @return BelongsTo Inverse relationship for querying the currency in which the posting’s main amount is recorded.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Define the link to the transaction journal referenced by this transaction posting.
+     *
+     * @return BelongsTo Inverse relationship for querying the transaction journal referenced by this transaction posting.
+     */
     public function transactionJournal(): BelongsTo
     {
         return $this->belongsTo(TransactionJournal::class);
     }
 
+    /**
+     * Normalize the identifier of the parent transaction journal on this transaction posting.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the parent transaction journal as an integer.
+     */
     public function transactionJournalId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Filter the query by the stored type names of the matching journals.
+     *
+     * @param Builder $query Transaction posting query to join to transaction types if necessary and constrain.
+     * @param list<string> $types Stored transaction type names, such as Withdrawal, Deposit or Transfer.
+     *
+     * @return void No value; adds the transaction type filter to the supplied builder.
+     */
     #[Scope]
     public function transactionTypes(Builder $query, array $types): void
     {

@@ -36,7 +36,13 @@ final class UndoEmailChangeMail extends Mailable
     use SerializesModels;
 
     /**
+     * Prepare a message that lets the original email holder undo an address change.
+     *
      * UndoEmailChangeMail constructor.
+     *
+     * @param string $newEmail Replacement email address selected for the account.
+     * @param string $oldEmail Email address used before the change and shown in the undo notice.
+     * @param string $url Link the recipient follows to reverse the email address change.
      */
     public function __construct(
         public string $newEmail,

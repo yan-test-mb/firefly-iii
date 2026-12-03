@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutRepeatedMFAFailures implements ShouldQueue
 {
+    /**
+     * Warn a user about repeated unsuccessful multi-factor authentication attempts.
+     *
+     * @param UserKeepsFailingMFA $event Affected user and failure count to include in the warning.
+     *
+     * @return void No value; submits the warning to the notification sender.
+     */
     public function handle(UserKeepsFailingMFA $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

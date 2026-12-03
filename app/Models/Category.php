@@ -53,9 +53,15 @@ final class Category extends Model
     protected $hidden   = ['encrypted'];
 
     /**
+     * Resolve the category from the current user’s categories.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a category ID as a string, or an already-bound category model.
+     *
+     * @return self Resolved category; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -80,6 +86,11 @@ final class Category extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Define the link to attachments associated with this category.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this category.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
@@ -87,32 +98,59 @@ final class Category extends Model
 
     /**
      * Get all the category's notes.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this category.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * Define the link to object groups associated with this category.
+     *
+     * @return MorphToMany Polymorphic many-to-many relationship for querying object groups associated with this category.
+     */
     public function objectGroups(): MorphToMany
     {
         return $this->morphToMany(ObjectGroup::class, 'object_groupable');
     }
 
+    /**
+     * Define the link to cached date-range statistics associated with this category.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying cached date-range statistics associated with this category.
+     */
     public function primaryPeriodStatistics(): MorphMany
     {
         return $this->morphMany(PeriodStatistic::class, 'primary_statable');
     }
 
+    /**
+     * Define the link to transaction journals associated with this category.
+     *
+     * @return BelongsToMany Many-to-many relationship for querying transaction journals associated with this category.
+     */
     public function transactionJournals(): BelongsToMany
     {
         return $this->belongsToMany(TransactionJournal::class, 'category_transaction_journal', 'category_id');
     }
 
+    /**
+     * Define the link to individual transaction postings associated with this category.
+     *
+     * @return BelongsToMany Many-to-many relationship for querying individual transaction postings associated with this category.
+     */
     public function transactions(): BelongsToMany
     {
         return $this->belongsToMany(Transaction::class, 'category_transaction', 'category_id');
     }
 
+    /**
+     * Define the link to the user who owns this category.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who owns this category.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

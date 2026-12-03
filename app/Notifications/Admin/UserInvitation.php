@@ -43,12 +43,23 @@ final class UserInvitation extends Notification
 {
     use Queueable;
 
+    /**
+     * Capture the information used to report a newly issued registration invitation.
+     *
+     * @param InvitedUser $invitee Stored invitation containing the recipient address and inviting user.
+     */
     public function __construct(
         private InvitedUser $invitee
     ) {}
 
     /**
+     * Leave a newly issued registration invitation out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -56,7 +67,13 @@ final class UserInvitation extends Notification
     }
 
     /**
+     * Format a newly issued registration invitation for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
+     *
+     * @return MailMessage Email containing the inviter and invitee addresses and request details.
      */
     public function toMail(OwnerNotifiable $notifiable): MailMessage
     {
@@ -94,7 +111,13 @@ final class UserInvitation extends Notification
     //    }
 
     /**
+     * Format a newly issued registration invitation for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
+     *
+     * @return PushoverMessage Pushover alert containing the inviter and invitee addresses.
      */
     public function toPushover(OwnerNotifiable $notifiable): PushoverMessage
     {
@@ -107,7 +130,13 @@ final class UserInvitation extends Notification
     }
 
     /**
+     * Format a newly issued registration invitation for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
+     *
+     * @return SlackMessage Slack message containing the inviter and invitee addresses.
      */
     public function toSlack(OwnerNotifiable $notifiable): SlackMessage
     {
@@ -118,7 +147,13 @@ final class UserInvitation extends Notification
     }
 
     /**
+     * Select the delivery channels for a newly issued registration invitation.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice for whom channels are selected; this method does not inspect recipient fields.
+     *
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

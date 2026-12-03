@@ -41,11 +41,21 @@ final class AccountMeta extends Model
     #[Override]
     protected $table    = 'account_meta';
 
+    /**
+     * Define the link to the account referenced by this account metadata record.
+     *
+     * @return BelongsTo Inverse relationship for querying the account referenced by this account metadata record.
+     */
     public function account(): BelongsTo
     {
         return $this->belongsTo(Account::class);
     }
 
+    /**
+     * Convert the stored JSON of an account metadata value.
+     *
+     * @return Attribute Eloquent attribute that yields or stores metadata as a string on read, and JSON-encoded data on write.
+     */
     public function data(): Attribute
     {
         return Attribute::make(

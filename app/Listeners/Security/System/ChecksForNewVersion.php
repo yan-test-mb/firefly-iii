@@ -40,6 +40,13 @@ final class ChecksForNewVersion implements ShouldQueue
 {
     use UpdateTrait;
 
+    /**
+     * Check for updates for an instance owner at most once a week when permission is enabled.
+     *
+     * @param SystemRequestedVersionCheck $event Update-check request containing the user whose owner role is required to proceed.
+     *
+     * @return void No value; displays the check result in the session and stores the last check time.
+     */
     public function handle(SystemRequestedVersionCheck $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

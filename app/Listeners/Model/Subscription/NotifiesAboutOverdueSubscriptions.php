@@ -34,6 +34,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesAboutOverdueSubscriptions implements ShouldQueue
 {
+    /**
+     * Remind a user about overdue subscription payments they have not already been warned about.
+     *
+     * @param SubscriptionsAreOverdueForPayment $event Recipient and overdue entries containing the subscription and its payment dates.
+     *
+     * @return void No value; records which payment dates were reported before sending the reminder.
+     */
     public function handle(SubscriptionsAreOverdueForPayment $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

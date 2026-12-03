@@ -42,13 +42,26 @@ final class NewAccessToken extends Notification
 {
     use Queueable;
 
+    /**
+     * Leave the creation of an access token out of the array notification payload.
+     *
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
+     */
     public function toArray(User $notifiable): array
     {
         return [];
     }
 
     /**
+     * Format the creation of an access token for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return MailMessage Email containing the request details and an instance link.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -71,7 +84,13 @@ final class NewAccessToken extends Notification
     }
 
     /**
+     * Format the creation of an access token for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return PushoverMessage Pushover alert containing a token-creation subject and notice.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -79,7 +98,13 @@ final class NewAccessToken extends Notification
     }
 
     /**
+     * Format the creation of an access token for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return SlackMessage Slack message containing a token-creation notice.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -87,7 +112,13 @@ final class NewAccessToken extends Notification
     }
 
     /**
+     * Select the delivery channels for the creation of an access token.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
+     *
+     * @return array<int, string> Available delivery channel names or classes, with mail removed on demo sites.
      */
     public function via(User $notifiable): array
     {

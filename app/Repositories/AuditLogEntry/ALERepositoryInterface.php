@@ -44,9 +44,31 @@ use Illuminate\Support\Collection;
  */
 interface ALERepositoryInterface
 {
+    /**
+     * Find audit entries for a polymorphic model type and record ID.
+     *
+     * @param string $model Fully qualified model class as stored in auditable_type.
+     * @param int $modelId Database ID of the audited record within that model type.
+     *
+     * @return Collection<int, AuditLogEntry> Audit entries for the exact type and ID, empty if no changes have been recorded.
+     */
     public function getForId(string $model, int $modelId): Collection;
 
+    /**
+     * Find the audit trail for a model instance by its runtime class and ID.
+     *
+     * @param Model $model Persisted model whose class and database ID identify the audited object.
+     *
+     * @return Collection<int, AuditLogEntry> Audit entries associated with the model’s class and ID.
+     */
     public function getForObject(Model $model): Collection;
 
+    /**
+     * Record who changed an audited model and the before and after values.
+     *
+     * @param array{auditable: Model, changer: Model, action: string, before: mixed, after: mixed} $data Changed object, change actor, action or field name, previous value and replacement value.
+     *
+     * @return AuditLogEntry Persisted audit entry with both polymorphic associations set.
+     */
     public function store(array $data): AuditLogEntry;
 }

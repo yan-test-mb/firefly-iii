@@ -36,6 +36,8 @@ final class WebhookDelivery extends Model
      * Get the ID
      *
      * @SuppressWarnings("PHPMD.ShortMethodName")
+     *
+     * @return Attribute Eloquent attribute that yields or stores the integer enum key for this webhook delivery option.
      */
     public function key(): Attribute
     {

@@ -43,9 +43,15 @@ final class UserGroup extends Model
     protected $fillable = ['title'];
 
     /**
+     * Resolve the financial administration only for an authenticated user with at least read-only access or the site owner role.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route ID as a string or a financial administration model whose ID is rechecked for access.
+     *
+     * @return self Resolved financial administration; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -77,6 +83,8 @@ final class UserGroup extends Model
 
     /**
      * Link to accounts.
+     *
+     * @return HasMany One-to-many relationship for querying accounts associated with this financial administration.
      */
     public function accounts(): HasMany
     {
@@ -85,6 +93,8 @@ final class UserGroup extends Model
 
     /**
      * Link to attachments.
+     *
+     * @return HasMany One-to-many relationship for querying attachments associated with this financial administration.
      */
     public function attachments(): HasMany
     {
@@ -93,6 +103,8 @@ final class UserGroup extends Model
 
     /**
      * Link to bills.
+     *
+     * @return HasMany One-to-many relationship for querying available funds records for budget periods associated with this financial administration.
      */
     public function availableBudgets(): HasMany
     {
@@ -101,6 +113,8 @@ final class UserGroup extends Model
 
     /**
      * Link to bills.
+     *
+     * @return HasMany One-to-many relationship for querying bills associated with this financial administration.
      */
     public function bills(): HasMany
     {
@@ -109,6 +123,8 @@ final class UserGroup extends Model
 
     /**
      * Link to budgets.
+     *
+     * @return HasMany One-to-many relationship for querying budgets associated with this financial administration.
      */
     public function budgets(): HasMany
     {
@@ -117,6 +133,8 @@ final class UserGroup extends Model
 
     /**
      * Link to categories.
+     *
+     * @return HasMany One-to-many relationship for querying categories associated with this financial administration.
      */
     public function categories(): HasMany
     {
@@ -125,6 +143,8 @@ final class UserGroup extends Model
 
     /**
      * Link to currencies
+     *
+     * @return BelongsToMany Many-to-many relationship for querying currencies enabled for this administration, with their group_default flag and pivot timestamps.
      */
     public function currencies(): BelongsToMany
     {
@@ -133,17 +153,29 @@ final class UserGroup extends Model
 
     /**
      * Link to exchange rates.
+     *
+     * @return HasMany One-to-many relationship for querying exchange rates associated with this financial administration.
      */
     public function currencyExchangeRates(): HasMany
     {
         return $this->hasMany(CurrencyExchangeRate::class);
     }
 
+    /**
+     * Define the link to member records linking users to an administration role associated with this financial administration.
+     *
+     * @return HasMany One-to-many relationship for querying member records linking users to an administration role associated with this financial administration.
+     */
     public function groupMemberships(): HasMany
     {
         return $this->hasMany(GroupMembership::class);
     }
 
+    /**
+     * Define the link to object groups associated with this financial administration.
+     *
+     * @return HasMany One-to-many relationship for querying object groups associated with this financial administration.
+     */
     public function objectGroups(): HasMany
     {
         return $this->hasMany(ObjectGroup::class);
@@ -151,6 +183,8 @@ final class UserGroup extends Model
 
     /**
      * Link to accounts.
+     *
+     * @return HasMany One-to-many relationship for querying cached date-range statistics associated with this financial administration.
      */
     public function periodStatistics(): HasMany
     {
@@ -159,32 +193,59 @@ final class UserGroup extends Model
 
     /**
      * Link to piggy banks.
+     *
+     * @return HasManyThrough Indirect one-to-many relationship for querying piggy banks reached through the accounts in this administration.
      */
     public function piggyBanks(): HasManyThrough
     {
         return $this->hasManyThrough(PiggyBank::class, Account::class);
     }
 
+    /**
+     * Define the link to recurring transaction definitions associated with this financial administration.
+     *
+     * @return HasMany One-to-many relationship for querying recurring transaction definitions associated with this financial administration.
+     */
     public function recurrences(): HasMany
     {
         return $this->hasMany(Recurrence::class);
     }
 
+    /**
+     * Define the link to rule groups associated with this financial administration.
+     *
+     * @return HasMany One-to-many relationship for querying rule groups associated with this financial administration.
+     */
     public function ruleGroups(): HasMany
     {
         return $this->hasMany(RuleGroup::class);
     }
 
+    /**
+     * Define the link to rules associated with this financial administration.
+     *
+     * @return HasMany One-to-many relationship for querying rules associated with this financial administration.
+     */
     public function rules(): HasMany
     {
         return $this->hasMany(Rule::class);
     }
 
+    /**
+     * Define the link to tags associated with this financial administration.
+     *
+     * @return HasMany One-to-many relationship for querying tags associated with this financial administration.
+     */
     public function tags(): HasMany
     {
         return $this->hasMany(Tag::class);
     }
 
+    /**
+     * Define the link to transaction groups associated with this financial administration.
+     *
+     * @return HasMany One-to-many relationship for querying transaction groups associated with this financial administration.
+     */
     public function transactionGroups(): HasMany
     {
         return $this->hasMany(TransactionGroup::class);
@@ -192,12 +253,19 @@ final class UserGroup extends Model
 
     /**
      * Link to transaction journals.
+     *
+     * @return HasMany One-to-many relationship for querying transaction journals associated with this financial administration.
      */
     public function transactionJournals(): HasMany
     {
         return $this->hasMany(TransactionJournal::class);
     }
 
+    /**
+     * Define the link to webhooks associated with this financial administration.
+     *
+     * @return HasMany One-to-many relationship for querying webhooks associated with this financial administration.
+     */
     public function webhooks(): HasMany
     {
         return $this->hasMany(Webhook::class);

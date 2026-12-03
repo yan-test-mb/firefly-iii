@@ -43,6 +43,16 @@ final class NoBudgetRepository implements NoBudgetRepositoryInterface, UserGroup
 {
     use UserGroupTrait;
 
+    /**
+     * Collect withdrawal journals that are not assigned to a budget.
+     *
+     * @param Carbon $start Start of the journal date range.
+     * @param Carbon $end End of the journal date range.
+     * @param Collection<int, Account>|null $accounts Accounts to match on either side; null or an empty collection leaves account selection unrestricted.
+     * @param TransactionCurrency|null $currency Currency passed to the journal collector, or null to leave currency unrestricted.
+     *
+     * @return array Extracted unbudgeted journal arrays containing amounts, dates and budget information.
+     */
     #[Override]
     public function collectExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?TransactionCurrency $currency = null): array
     {
@@ -62,6 +72,15 @@ final class NoBudgetRepository implements NoBudgetRepositoryInterface, UserGroup
         return $collector->getExtractedJournals();
     }
 
+    /**
+     * Group withdrawals without a budget by currency and a display date bucket.
+     *
+     * @param Collection<int, Account> $accounts Accounts whose withdrawal journals to include.
+     * @param Carbon $start Start of the query range, also used to select the date-bucket format.
+     * @param Carbon $end End of the query range, also used to select the date-bucket format.
+     *
+     * @return array Currency-ID keyed no-budget report rows with currency metadata and signed withdrawal amounts accumulated by formatted date.
+     */
     #[Override]
     #[Deprecated]
     public function getNoBudgetPeriodReport(Collection $accounts, Carbon $start, Carbon $end): array
@@ -103,6 +122,16 @@ final class NoBudgetRepository implements NoBudgetRepositoryInterface, UserGroup
         return $data;
     }
 
+    /**
+     * Total withdrawals without a budget for the date range.
+     *
+     * @param Carbon $start Start of the journal date range.
+     * @param Carbon $end End of the journal date range.
+     * @param Collection<int, Account>|null $accounts Accounts to match on either side; null or empty omits that filter.
+     * @param TransactionCurrency|null $currency Currency to pass to the journal collector, or null to omit the filter.
+     *
+     * @return array Currency-ID keyed withdrawal totals with currency metadata for unbudgeted journals.
+     */
     #[Override]
     public function sumExpenses(Carbon $start, Carbon $end, ?Collection $accounts = null, ?TransactionCurrency $currency = null): array
     {

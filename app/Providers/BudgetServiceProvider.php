@@ -44,6 +44,8 @@ final class BudgetServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap the application services.
+     *
+     * @return void No value; this provider has no boot-time setup.
      */
     public function boot(): void {}
 
@@ -51,6 +53,8 @@ final class BudgetServiceProvider extends ServiceProvider
      * Register the application services.
      *
      * @SuppressWarnings("PHPMD.ExcessiveMethodLength")
+     *
+     * @return void No value; binds the repositories for budgets, limits, available amounts, unbudgeted transactions and budget operations.
      */
     #[Override]
     public function register(): void

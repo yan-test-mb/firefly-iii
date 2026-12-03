@@ -38,11 +38,15 @@ final class TagServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap the application services.
+     *
+     * @return void No value; this provider has no boot-time setup.
      */
     public function boot(): void {}
 
     /**
      * Register the application services.
+     *
+     * @return void No value; binds the tag and tag operations repositories to the container.
      */
     #[Override]
     public function register(): void

@@ -39,12 +39,23 @@ final class UnknownUserLoginAttempt extends Notification
 {
     use Queueable;
 
+    /**
+     * Capture the information used to report an unrecognized login attempt.
+     *
+     * @param string $address Unrecognized email address submitted at login.
+     */
     public function __construct(
         private string $address
     ) {}
 
     /**
+     * Leave an unrecognized login attempt out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -52,7 +63,13 @@ final class UnknownUserLoginAttempt extends Notification
     }
 
     /**
+     * Format an unrecognized login attempt for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
+     *
+     * @return MailMessage Email containing the submitted address, client IP, hostname, user agent, time and instance link.
      */
     public function toMail(OwnerNotifiable $notifiable): MailMessage
     {
@@ -92,7 +109,13 @@ final class UnknownUserLoginAttempt extends Notification
     //    }
 
     /**
+     * Format an unrecognized login attempt for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
+     *
+     * @return PushoverMessage Pushover alert containing the submitted address and client IP.
      */
     public function toPushover(OwnerNotifiable $notifiable): PushoverMessage
     {
@@ -104,7 +127,13 @@ final class UnknownUserLoginAttempt extends Notification
     }
 
     /**
+     * Format an unrecognized login attempt for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
+     *
+     * @return SlackMessage Slack message containing the submitted address and client IP.
      */
     public function toSlack(OwnerNotifiable $notifiable): SlackMessage
     {
@@ -114,7 +143,13 @@ final class UnknownUserLoginAttempt extends Notification
     }
 
     /**
+     * Select the delivery channels for an unrecognized login attempt.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice for whom channels are selected; this method does not inspect recipient fields.
+     *
+     * @return array<int, string> Available delivery channel names or classes, with mail removed on demo sites.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

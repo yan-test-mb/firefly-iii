@@ -50,30 +50,52 @@ final class PiggyBankEvent extends Model
 
     /**
      * Get the amount
+     *
+     * @return Attribute Eloquent attribute that yields or stores the signed amount added to or removed from the piggy bank, as a decimal string.
      */
     public function amount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Define the link to the piggy bank referenced by this piggy-bank balance change.
+     *
+     * @return BelongsTo Inverse relationship for querying the piggy bank referenced by this piggy-bank balance change.
+     */
     public function piggyBank(): BelongsTo
     {
         return $this->belongsTo(PiggyBank::class);
     }
 
+    /**
+     * Normalize the identifier of the piggy bank on this piggy-bank balance change.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the piggy bank as an integer.
+     */
     public function piggyBankId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     /**
+     * Store the signed piggy-bank balance change as a string.
+     *
      * @param mixed $value
+     *
+     *
+     * @return void No value; updates the amount attribute on this model.
      */
     public function setAmountAttribute($value): void
     {
         $this->attributes['amount'] = (string) $value;
     }
 
+    /**
+     * Define the link to the journal associated with this balance change, if one was recorded.
+     *
+     * @return BelongsTo Inverse relationship for querying the journal associated with this balance change, if one was recorded.
+     */
     public function transactionJournal(): BelongsTo
     {
         return $this->belongsTo(TransactionJournal::class);

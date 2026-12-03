@@ -40,6 +40,13 @@ final class RuleAction extends Model
     #[Override]
     protected $fillable = ['rule_id', 'action_type', 'action_value', 'order', 'active', 'stop_processing'];
 
+    /**
+     * Resolve the stored action text against a transaction journal when expression evaluation is enabled.
+     *
+     * @param array<string, mixed> $journal Journal fields exposed to the expression evaluator, with date supplied as a Carbon object.
+     *
+     * @return string Evaluated action value; the configured text is used when evaluation is disabled or fails with a syntax error, and a backslash before an initial equals sign escapes a literal.
+     */
     public function getValue(array $journal): string
     {
         if (false === AppConfiguration::get('enable_expression_engine', false)->data) {
@@ -65,16 +72,31 @@ final class RuleAction extends Model
         return $result;
     }
 
+    /**
+     * Normalize the rule action’s position in execution order.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the integer execution order.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to the rule referenced by this rule action.
+     *
+     * @return BelongsTo Inverse relationship for querying the rule referenced by this rule action.
+     */
     public function rule(): BelongsTo
     {
         return $this->belongsTo(Rule::class);
     }
 
+    /**
+     * Normalize the identifier of the rule that this component belongs to on this rule action.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the rule that this component belongs to as an integer.
+     */
     public function ruleId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

@@ -42,11 +42,21 @@ final class RecurrenceMeta extends Model
     #[Override]
     protected $table    = 'recurrences_meta';
 
+    /**
+     * Define the link to the recurring transaction definition referenced by this recurrence metadata record.
+     *
+     * @return BelongsTo Inverse relationship for querying the recurring transaction definition referenced by this recurrence metadata record.
+     */
     public function recurrence(): BelongsTo
     {
         return $this->belongsTo(Recurrence::class);
     }
 
+    /**
+     * Normalize the identifier of the recurrence definition on this recurrence metadata record.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the recurrence definition as an integer.
+     */
     public function recurrenceId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

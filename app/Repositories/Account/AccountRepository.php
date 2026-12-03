@@ -60,6 +60,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 {
     use UserGroupTrait;
 
+    /**
+     * Count accounts owned by the repository user whose stored account type is in the supplied list.
+     *
+     * @param list<string> $types Stored account type names to include, such as Asset account or Expense account; an empty list matches none.
+     *
+     * @return int Number of matching accounts, including inactive ones.
+     */
     #[Override]
     public function count(array $types): int
     {
@@ -68,6 +75,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Moved here from account CRUD.
+     *
+     * @param Account $account Account to remove.
+     * @param Account|null $moveTo Replacement account for transactions that can be moved, or null to supply no replacement.
+     *
+     * @return true True once the destruction service completes; failures can throw instead of returning false.
      */
     #[Override]
     public function destroy(Account $account, ?Account $moveTo): bool
@@ -81,6 +93,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Find account with same name OR same IBAN or both, but not the same type or ID.
+     *
+     * @param Collection<int, Account> $accounts Accounts to keep and check by exact name, then by IBAN when no same-name account exists.
+     *
+     * @return Collection<int, Account> Input accounts with each first matching duplicate inserted directly after its original; duplicate rows are not deduplicated.
      */
     #[Override]
     public function expandWithDoubles(Collection $accounts): Collection
@@ -112,7 +128,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     }
 
     /**
+     * Look up an account by ID within the repository user's accounts.
+     *
      * @deprecated
+     *
+     * @param int $accountId Database ID of the account.
+     *
+     * @return Account|null Account if owned by the repository user, otherwise null.
      */
     #[Override]
     public function find(int $accountId): ?Account
@@ -121,6 +143,14 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $this->user->accounts()->find($accountId);
     }
 
+    /**
+     * Match a user’s active account by its exact account-number metadata.
+     *
+     * @param string $number Account number to compare against the stored JSON-encoded account_number value.
+     * @param list<string> $types Stored account type names to allow; empty means any type.
+     *
+     * @return Account|null First active account with the exact number and an allowed type, or null if none matches.
+     */
     #[Override]
     public function findByAccountNumber(string $number, array $types): ?Account
     {
@@ -143,6 +173,14 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $dbQuery->first(['accounts.*']);
     }
 
+    /**
+     * Find a user account with an exact, nonempty IBAN after removing spaces from the input.
+     *
+     * @param string $iban IBAN to normalize and compare with the stored value.
+     * @param list<string> $types Stored account type names to allow; empty means any type.
+     *
+     * @return Account|null First matching account, including inactive accounts, or null if none has that IBAN and type.
+     */
     #[Override]
     public function findByIbanNull(string $iban, array $types): ?Account
     {
@@ -158,6 +196,14 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->where('iban', $iban)->first(['accounts.*']);
     }
 
+    /**
+     * Find a user account with the supplied name and optional type restriction.
+     *
+     * @param string $name Account name to match using database equality.
+     * @param list<string> $types Stored account type names to allow; empty means any type.
+     *
+     * @return Account|null First account matching the name and allowed types, regardless of active status, or null when none matches.
+     */
     #[Override]
     public function findByName(string $name, array $types): ?Account
     {
@@ -183,6 +229,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $account;
     }
 
+    /**
+     * Resolve an account ID across the current financial administration.
+     *
+     * @param int $accountId Database ID of the account to find in the user group.
+     *
+     * @return Account|null Matching account in the repository’s user group, or null if missing or outside the group.
+     */
     #[Override]
     public function findForGroup(int $accountId): ?Account
     {
@@ -190,6 +243,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $this->userGroup->accounts()->find($accountId);
     }
 
+    /**
+     * Resolve the currency configured in a compatible account’s metadata.
+     *
+     * @param Account $account Account whose type and currency_id metadata determine whether it has a configured currency.
+     *
+     * @return TransactionCurrency|null Configured currency, or null when the type does not support this metadata or no positive currency ID is available.
+     */
     #[Override]
     public function getAccountCurrency(Account $account): ?TransactionCurrency
     {
@@ -208,6 +268,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return null;
     }
 
+    /**
+     * List the repository user’s accounts for a set of IDs.
+     *
+     * @param list<int> $accountIds Database account IDs to include; empty selects every account owned by the user.
+     *
+     * @return Collection<int, Account> Matching accounts ordered by display order, active status and name.
+     */
     #[Override]
     public function getAccountsById(array $accountIds): Collection
     {
@@ -223,6 +290,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
+    /**
+     * List accounts for a set of IDs across the current financial administration.
+     *
+     * @param list<int> $accountIds Database account IDs to include; empty selects all accounts belonging to the group.
+     *
+     * @return Collection<int, Account> Matching group accounts ordered by display order, active status and name.
+     */
     #[Override]
     public function getAccountsByIdForGroup(array $accountIds): Collection
     {
@@ -238,6 +312,16 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
+    /**
+     * List the repository user’s accounts with optional type, status, text and object-group filters.
+     *
+     * @param list<string> $types Stored account type names; empty does not restrict type.
+     * @param list<array{string, string}>|null $sort Column and direction pairs; invalid columns are ignored and null, empty or entirely invalid sorting uses the default order.
+     * @param array<string, mixed>|null $filter Field-keyed filters such as name text, account_number_and_iban text, or object_group_id (zero for ungrouped); null applies no text or group filters.
+     * @param bool|null $filterActive True for active only, false for inactive only, or null for both.
+     *
+     * @return Collection<int, Account> User accounts satisfying the supplied filters in the requested or default order.
+     */
     #[Override]
     public function getAccountsByType(array $types, ?array $sort = [], ?array $filter = [], ?bool $filterActive = null): Collection
     {
@@ -327,6 +411,14 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
+    /**
+     * List accounts by type across the repository’s financial administration.
+     *
+     * @param list<string> $types Stored account type names; empty means all types.
+     * @param list<array{string, string}> $sort Column and direction pairs; an empty or entirely invalid list uses the default order. The declared null input is not handled by count().
+     *
+     * @return Collection<int, Account> Group accounts of the selected types, sorted as requested or by the default order.
+     */
     #[Override]
     public function getAccountsByTypeForGroup(array $types, ?array $sort = []): Collection
     {
@@ -368,6 +460,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Return account type or null if not found.
+     *
+     * @param string $type Account type name; its initial character is uppercased before querying.
+     *
+     * @return AccountType|null Type record with that name, or null if the type is not defined.
      */
     #[Override]
     public function getAccountTypeByType(string $type): ?AccountType
@@ -375,6 +471,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return AccountType::whereType(ucfirst($type))->first();
     }
 
+    /**
+     * List active accounts of the specified types for the repository user.
+     *
+     * @param list<string> $types Stored type names to select; empty allows every type.
+     *
+     * @return Collection<int, Account> Active matching accounts with role metadata and attachments loaded, sorted by type, order and name.
+     */
     #[Override]
     public function getActiveAccountsByType(array $types): Collection
     {
@@ -397,6 +500,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
+    /**
+     * Read an account’s attachments with note and file status information.
+     *
+     * @param Account $account Account whose file attachments should be loaded.
+     *
+     * @return Collection<int, Attachment> Account attachments augmented with file_exists and notes_text for display.
+     */
     #[Override]
     public function getAttachments(Account $account): Collection
     {
@@ -415,7 +525,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     }
 
     /**
+     * Resolve or create the repository user's cash account.
+     *
      * @throws FireflyException
+     *
+     * @return Account The user’s Cash account model, created if it did not already exist.
      */
     #[Override]
     public function getCashAccount(): Account
@@ -430,6 +544,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $factory->findOrCreate('Cash account', $type->type);
     }
 
+    /**
+     * Find the transaction group containing the account’s liability-credit journal.
+     *
+     * @param Account $account Account used to locate a posting in a liability-credit journal.
+     *
+     * @return TransactionGroup|null Group for the first matching journal, or null if no such journal or group is available.
+     */
     #[Override]
     public function getCreditTransactionGroup(Account $account): ?TransactionGroup
     {
@@ -442,6 +563,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $journal?->transactionGroup;
     }
 
+    /**
+     * List inactive accounts of the specified types for the repository user.
+     *
+     * @param list<string> $types Stored type names to select; empty allows every type.
+     *
+     * @return Collection<int, Account> Inactive matching accounts with role metadata loaded, sorted by type, order and name.
+     */
     #[Override]
     public function getInactiveAccountsByType(array $types): Collection
     {
@@ -461,6 +589,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $query->get(['accounts.*']);
     }
 
+    /**
+     * Read the first saved location on an account.
+     *
+     * @param Account $account Account whose polymorphic locations are queried.
+     *
+     * @return Location|null First location record, or null when none is attached.
+     */
     #[Override]
     public function getLocation(Account $account): ?Location
     {
@@ -470,6 +605,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Return meta value for account. Null if not found.
+     *
+     * @param Account $account Account holding the metadata entries.
+     * @param string $field Metadata name, such as currency_id or account_role, matched case-insensitively.
+     *
+     * @return string|null The matching value as a string if exactly one entry matches; null for zero or multiple matches.
      */
     #[Override]
     public function getMetaValue(Account $account, string $field): ?string
@@ -487,6 +627,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Get note text or null.
+     *
+     * @param Account $account Account whose attached notes are queried.
+     *
+     * @return string|null First attached note’s text, or null when there is no note.
      */
     #[Override]
     public function getNoteText(Account $account): ?string
@@ -494,6 +638,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $account->notes()->first()?->text;
     }
 
+    /**
+     * Find the first opening-balance journal with a posting for the account.
+     *
+     * @param Account $account Account whose postings identify the opening-balance journal.
+     *
+     * @return TransactionJournal|null Journal with the opening-balance transaction type, or null if none is found.
+     */
     #[Override]
     public function getOpeningBalance(Account $account): ?TransactionJournal
     {
@@ -506,6 +657,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Returns the amount of the opening balance for this account.
+     *
+     * @param Account $account Account whose posting supplies the amount.
+     * @param bool $convertToPrimary Whether to read the posting’s primary-currency amount rather than its original amount.
+     *
+     * @return string|null Signed amount as a decimal string; primary-currency mode uses '0' if the converted amount is missing. Null means no journal or account posting was found.
      */
     #[Override]
     public function getOpeningBalanceAmount(Account $account, bool $convertToPrimary): ?string
@@ -531,6 +687,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Return date of opening balance as string or null.
+     *
+     * @param Account $account Account whose opening-balance or liability-credit posting is used.
+     *
+     * @return string|null Journal date formatted as YYYY-MM-DD HH:MM:SS, or null if no such journal exists.
      */
     #[Override]
     public function getOpeningBalanceDate(Account $account): ?string
@@ -543,6 +703,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         ;
     }
 
+    /**
+     * Resolve the group containing the account’s opening-balance journal.
+     *
+     * @param Account $account Account whose opening-balance posting should be located.
+     *
+     * @return TransactionGroup|null Opening-balance transaction group, or null if the opening journal or its group does not exist.
+     */
     #[Override]
     public function getOpeningBalanceGroup(Account $account): ?TransactionGroup
     {
@@ -551,6 +718,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $journal?->transactionGroup;
     }
 
+    /**
+     * List piggy banks linked to the account.
+     *
+     * @param Account $account Account whose piggy-bank relationship is queried.
+     *
+     * @return Collection<int, PiggyBank> Savings goals funded through this account, empty when none are linked.
+     */
     #[Override]
     public function getPiggyBanks(Account $account): Collection
     {
@@ -558,7 +732,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     }
 
     /**
+     * Resolve or create the currency-specific companion account used to reconcile an asset account.
+     *
      * @throws FireflyException
+     *
+     * @param Account $account Asset account to reconcile; other account types raise FireflyException.
+     *
+     * @return Account Existing or newly created reconciliation account for the asset account and its currency, defaulting to the primary currency if unset.
      */
     #[Override]
     public function getReconciliation(Account $account): Account
@@ -595,6 +775,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $factory->create($data);
     }
 
+    /**
+     * Resolve currency records for the account’s existing postings.
+     *
+     * @param Account $account Account whose ordinary transaction_currency_id values are examined.
+     *
+     * @return Collection<int, TransactionCurrency> Distinct currencies used as the main currency on the account’s postings; foreign-currency IDs alone do not qualify.
+     */
     #[Override]
     public function getUsedCurrencies(Account $account): Collection
     {
@@ -608,6 +795,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return TransactionCurrency::query()->whereIn('id', $currencyIds)->get();
     }
 
+    /**
+     * Determine whether an account belongs to a supported liability type.
+     *
+     * @param Account $account Account whose related type is checked.
+     *
+     * @return bool True for credit-card, loan, debt or mortgage accounts; false for any other type.
+     */
     #[Override]
     public function isLiability(Account $account): bool
     {
@@ -618,6 +812,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         );
     }
 
+    /**
+     * Find the largest display position in the account type’s ordering group.
+     *
+     * @param string $type Stored account type name that selects the related ordering group, with special accounts as the fallback.
+     *
+     * @return int Largest order in the selected group for the repository user, or zero if no accounts match.
+     */
     #[Override]
     public function maxOrder(string $type): int
     {
@@ -665,6 +866,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Returns the date of the very first transaction in this account.
+     *
+     * @param Account $account Account whose transaction postings are searched.
+     *
+     * @return TransactionJournal|null Earliest journal by date, breaking ties by descending order and ascending ID; null if none is found.
      */
     #[Override]
     public function oldestJournal(Account $account): ?TransactionJournal
@@ -689,6 +894,10 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
 
     /**
      * Returns the date of the very first transaction in this account.
+     *
+     * @param Account $account Account whose oldest journal is queried.
+     *
+     * @return Carbon|null Date of that journal as Carbon, or null when none is found.
      */
     #[Override]
     public function oldestJournalDate(Account $account): ?Carbon
@@ -698,6 +907,15 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $journal?->date;
     }
 
+    /**
+     * Fetch a projection of the account’s postings for an inclusive timestamp interval.
+     *
+     * @param Account $account Account whose transaction postings are selected.
+     * @param Carbon $start Inclusive lower bound on journal date and time.
+     * @param Carbon $end Inclusive upper bound on journal date and time.
+     *
+     * @return list<array<string, mixed>> Posting rows with the journal date and type, signed amounts, primary-currency amount, and main and foreign currency details.
+     */
     #[Override]
     public function periodCollection(Account $account, Carbon $start, Carbon $end): array
     {
@@ -738,6 +956,11 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         ;
     }
 
+    /**
+     * Normalize the repository user’s display order for assets and liabilities.
+     *
+     * @return void No value; saves consecutive order values for active accounts in each set and clears nonzero order for inactive or other applicable accounts.
+     */
     #[Override]
     public function resetAccountOrder(): void
     {
@@ -784,6 +1007,15 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         ;
     }
 
+    /**
+     * Find active accounts whose name contains every space-delimited search fragment.
+     *
+     * @param string $query Name search fragments; an empty string applies no name filter.
+     * @param list<string> $types Stored type names to allow; empty allows all types.
+     * @param int $limit Maximum number of matching accounts to fetch.
+     *
+     * @return Collection<int, Account> Active matches with account type loaded, capped at the requested limit.
+     */
     #[Override]
     public function searchAccount(string $query, array $types, int $limit): Collection
     {
@@ -811,6 +1043,15 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $dbQuery->take($limit)->get(['accounts.*']);
     }
 
+    /**
+     * Search account names without requiring an active account.
+     *
+     * @param string $query Name search fragments separated by spaces; all must match, or pass an empty string for all names.
+     * @param list<string> $types Stored type names to allow; empty allows all types.
+     * @param int $limit Maximum number of matching accounts to fetch.
+     *
+     * @return Collection<int, Account> Matching active and inactive accounts with account types loaded.
+     */
     #[Override]
     public function searchAccountIncludingInactive(string $query, array $types, int $limit): Collection
     {
@@ -836,6 +1077,15 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
         return $dbQuery->take($limit)->get(['accounts.*']);
     }
 
+    /**
+     * Search the user’s active accounts by fragments of IBAN or account-number metadata.
+     *
+     * @param string $query Space-delimited fragments; each must occur in the IBAN or account_number metadata, and an empty string skips the text filter.
+     * @param list<string> $types Stored account type names to allow; empty allows all types.
+     * @param int $limit Maximum number of matching accounts to fetch.
+     *
+     * @return Collection<int, Account> Distinct active matches with account type and metadata loaded.
+     */
     #[Override]
     public function searchAccountNr(string $query, array $types, int $limit): Collection
     {
@@ -871,7 +1121,13 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     }
 
     /**
+     * Create an account for the repository user through the account factory.
+     *
      * @throws FireflyException
+     *
+     * @param array<string, mixed> $data Account creation attributes, including name, type ID or name, and optional currency, account role, opening balance and metadata.
+     *
+     * @return Account Account persisted by the factory.
      */
     #[Override]
     public function store(array $data): Account
@@ -884,7 +1140,14 @@ final class AccountRepository implements AccountRepositoryInterface, UserGroupIn
     }
 
     /**
+     * Apply account changes through the account update service.
+     *
      * @throws FireflyException
+     *
+     * @param Account $account Persisted account to change.
+     * @param array<string, mixed> $data Change set keyed by account field, such as name, active, IBAN, currency ID or code, virtual balance, notes and grouping.
+     *
+     * @return Account Account after the service applies the supplied changes.
      */
     #[Override]
     public function update(Account $account, array $data): Account

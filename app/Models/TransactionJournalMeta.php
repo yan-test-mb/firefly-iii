@@ -47,6 +47,11 @@ final class TransactionJournalMeta extends Model
     #[Override]
     protected $table    = 'journal_meta';
 
+    /**
+     * Serialize transaction journal metadata for storage.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the decoded journal metadata on read and the encoded JSON column values on write.
+     */
     public function data(): Attribute
     {
         return Attribute::make(get: static fn ($value): mixed => json_decode((string) $value, false), set: static function ($value): array {
@@ -56,11 +61,21 @@ final class TransactionJournalMeta extends Model
         });
     }
 
+    /**
+     * Define the link to the transaction journal referenced by this journal metadata record.
+     *
+     * @return BelongsTo Inverse relationship for querying the transaction journal referenced by this journal metadata record.
+     */
     public function transactionJournal(): BelongsTo
     {
         return $this->belongsTo(TransactionJournal::class);
     }
 
+    /**
+     * Normalize the identifier of the parent transaction journal on this journal metadata record.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the parent transaction journal as an integer.
+     */
     public function transactionJournalId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

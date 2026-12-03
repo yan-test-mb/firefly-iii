@@ -39,6 +39,13 @@ use Illuminate\Support\Facades\Mail;
 
 final class NotifiesAboutNewInvitation implements ShouldQueue
 {
+    /**
+     * Notify the owner and email the invitee their registration link.
+     *
+     * @param NewInvitationCreated $event Newly recorded invitation with the invitee and registration information.
+     *
+     * @return void No value; sends the invitation and owner notification separately.
+     */
     public function handle(NewInvitationCreated $event): void
     {
         $this->sendInvitationNotification($event->invitee);

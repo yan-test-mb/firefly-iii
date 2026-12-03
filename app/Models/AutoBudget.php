@@ -42,6 +42,11 @@ final class AutoBudget extends Model
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
 
+    /**
+     * Read the automatic budget allocation without floating-point conversion.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the amount automatically allocated per period as a decimal string.
+     */
     public function amount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
@@ -50,21 +55,41 @@ final class AutoBudget extends Model
     #[Override]
     protected $fillable = ['budget_id', 'amount', 'period', 'native_amount'];
 
+    /**
+     * Define the link to the budget referenced by this automatic budget rule.
+     *
+     * @return BelongsTo Inverse relationship for querying the budget referenced by this automatic budget rule.
+     */
     public function budget(): BelongsTo
     {
         return $this->belongsTo(Budget::class);
     }
 
+    /**
+     * Normalize the identifier of the budget on this automatic budget rule.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the budget as an integer.
+     */
     public function budgetId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to the currency in which this automatic budget rule records amounts.
+     *
+     * @return BelongsTo Inverse relationship for querying the currency in which this automatic budget rule records amounts.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Normalize the identifier of the main transaction currency on this automatic budget rule.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the main transaction currency as an integer.
+     */
     public function transactionCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

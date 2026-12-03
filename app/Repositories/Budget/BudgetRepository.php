@@ -64,6 +64,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
 {
     use UserGroupTrait;
 
+    /**
+     * Sum the allocations of active budgets in the requested date interval, prorating partially overlapping limits.
+     *
+     * @param Carbon $start First day of the inclusive budget interval.
+     * @param Carbon $end Last day of the inclusive budget interval and the date used to resolve exchange rates.
+     *
+     * @return array Currency-code keyed totals with currency and primary-currency metadata, allocated amount and converted amount.
+     */
     #[Override]
     public function budgetedInPeriod(Carbon $start, Carbon $end): array
     {
@@ -137,6 +145,15 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $return;
     }
 
+    /**
+     * Sum budget limits in the interval for one budget, prorating partial overlaps.
+     *
+     * @param Budget $budget Budget whose limits to total.
+     * @param Carbon $start First day to include in the budget interval.
+     * @param Carbon $end Last day to include in the budget interval.
+     *
+     * @return array Currency-ID keyed allocations with currency metadata and a decimal sum for the applicable portion of the limits.
+     */
     #[Override]
     public function budgetedInPeriodForBudget(Budget $budget, Carbon $start, Carbon $end): array
     {
@@ -193,6 +210,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $return;
     }
 
+    /**
+     * Find active budgets whose names match a suffix.
+     *
+     * @param string $query Suffix to compare with a SQL LIKE pattern; empty matches all active budgets.
+     * @param int $limit Maximum number of matching budgets to fetch.
+     *
+     * @return Collection<int, Budget> Matching active user budgets in display order, then by name.
+     */
     #[Override]
     public function budgetEndsWith(string $query, int $limit): Collection
     {
@@ -205,6 +230,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $search->take($limit)->get();
     }
 
+    /**
+     * Find active budgets whose names match a prefix.
+     *
+     * @param string $query Prefix to compare with a SQL LIKE pattern; empty matches all active budgets.
+     * @param int $limit Maximum number of matching budgets to fetch.
+     *
+     * @return Collection<int, Budget> Matching active user budgets in display order, then by name.
+     */
     #[Override]
     public function budgetStartsWith(string $query, int $limit): Collection
     {
@@ -217,6 +250,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $search->take($limit)->get();
     }
 
+    /**
+     * Remove zero-amount limits and normalize the repository user’s budget display order.
+     *
+     * @return true True after cleanup; it does not use false to represent an error.
+     */
     #[Override]
     public function cleanupBudgets(): bool
     {
@@ -238,6 +276,13 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return true;
     }
 
+    /**
+     * Remove a budget with the budget destruction service.
+     *
+     * @param Budget $budget Persisted budget to remove.
+     *
+     * @return true True when the service finishes; failures can throw instead of returning false.
+     */
     #[Override]
     public function destroy(Budget $budget): bool
     {
@@ -250,6 +295,8 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
 
     /**
      * Destroy all budgets.
+     *
+     * @return void No value; removes the matching references and budget records.
      */
     #[Override]
     public function destroyAll(): void
@@ -275,6 +322,13 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         Log::channel('audit')->info('Delete all budgets through destroyAll');
     }
 
+    /**
+     * Delete all automatic allocation records for one budget.
+     *
+     * @param Budget $budget Budget whose auto-budget rules to remove.
+     *
+     * @return void No value; deletes the associated AutoBudget models.
+     */
     #[Override]
     public function destroyAutoBudget(Budget $budget): void
     {
@@ -288,6 +342,9 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
      * Find a budget or return NULL
      *
      * @param null|int $budgetId |null
+     *
+     *
+     * @return Budget|null Matching user-owned budget, or null when the ID is absent or does not match.
      */
     #[Override]
     public function find(?int $budgetId = null): ?Budget
@@ -296,6 +353,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $this->user->budgets()->find($budgetId);
     }
 
+    /**
+     * Resolve a budget by ID, falling back to a search by name.
+     *
+     * @param int|null $budgetId Preferred budget ID, or null when there is no ID to match.
+     * @param string|null $budgetName Name fragment to search if the ID fails; null or empty skips the fallback.
+     *
+     * @return Budget|null Budget resolved by ID or by the first matching name, otherwise null.
+     */
     #[Override]
     public function findBudget(?int $budgetId, ?string $budgetName): ?Budget
     {
@@ -316,6 +381,10 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
 
     /**
      * Find budget by name.
+     *
+     * @param string|null $name Search fragment wrapped in wildcards, or null to skip the lookup.
+     *
+     * @return Budget|null First matching budget, or null when the input is null or the search finds nothing.
      */
     #[Override]
     public function findByName(?string $name): ?Budget
@@ -332,6 +401,10 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
     /**
      * This method returns the oldest journal or transaction date known to this budget.
      * Will cache result.
+     *
+     * @param Budget $budget Budget whose journal dates should be inspected.
+     *
+     * @return Carbon|null Earliest linked journal date as Carbon, or null if the budget has not been used.
      */
     #[Override]
     public function firstUseDate(Budget $budget): ?Carbon
@@ -341,6 +414,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $journal?->date;
     }
 
+    /**
+     * List the repository user’s active budgets.
+     *
+     * @return Collection<int, Budget> Active user budgets in display order, breaking ties by name.
+     */
     #[Override]
     public function getActiveBudgets(): Collection
     {
@@ -352,6 +430,13 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         ;
     }
 
+    /**
+     * Read a budget’s attachment records for display.
+     *
+     * @param Budget $budget Budget whose files are queried through the polymorphic relationship.
+     *
+     * @return Collection<int, Attachment> Budget attachments with upload-file existence and note text added.
+     */
     #[Override]
     public function getAttachments(Budget $budget): Collection
     {
@@ -368,6 +453,13 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         });
     }
 
+    /**
+     * Resolve the first automatic allocation rule associated with a budget.
+     *
+     * @param Budget $budget Budget whose automatic allocation records should be searched.
+     *
+     * @return AutoBudget|null First AutoBudget configuration, or null if none is attached.
+     */
     #[Override]
     public function getAutoBudget(Budget $budget): ?AutoBudget
     {
@@ -375,6 +467,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $budget->autoBudgets()->first();
     }
 
+    /**
+     * List all budgets for the repository user or, when no user is set, the financial administration.
+     *
+     * @return Collection<int, Budget> Active and inactive budgets for the selected scope, ordered by display position and name.
+     */
     #[Override]
     public function getBudgets(): Collection
     {
@@ -387,6 +484,10 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
 
     /**
      * Get all budgets with these ID's.
+     *
+     * @param list<int> $budgetIds Database IDs of budgets to include; an empty list matches none.
+     *
+     * @return Collection<int, Budget> User-owned budgets with IDs in the input list.
      */
     #[Override]
     public function getByIds(array $budgetIds): Collection
@@ -394,6 +495,11 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $this->user->budgets()->whereIn('id', $budgetIds)->get();
     }
 
+    /**
+     * List budgets marked inactive by the repository user.
+     *
+     * @return Collection<int, Budget> Inactive user budgets in display order, breaking ties by name.
+     */
     #[Override]
     public function getInactiveBudgets(): Collection
     {
@@ -405,12 +511,24 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         ;
     }
 
+    /**
+     * Find the largest display position among the repository user’s budgets.
+     *
+     * @return int Highest stored order or zero if no budget contributes a value.
+     */
     #[Override]
     public function getMaxOrder(): int
     {
         return (int) $this->user->budgets()->max('order');
     }
 
+    /**
+     * Read the budget’s first associated note.
+     *
+     * @param Budget $budget Budget whose notes relationship to query.
+     *
+     * @return string|null First note’s text, or null if no note is attached.
+     */
     #[Override]
     public function getNoteText(Budget $budget): ?string
     {
@@ -419,6 +537,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $note?->text;
     }
 
+    /**
+     * Find active budgets by a fragment of their name.
+     *
+     * @param string $query Text to match anywhere in the budget name; empty requests all active budgets.
+     * @param int $limit Maximum number of budgets to return.
+     *
+     * @return Collection<int, Budget> Matching active user budgets in display order, then by name.
+     */
     #[Override]
     public function searchBudget(string $query, int $limit): Collection
     {
@@ -431,6 +557,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $search->take($limit)->get();
     }
 
+    /**
+     * Set the budget’s display position without firing model events.
+     *
+     * @param Budget $budget Budget whose order will be changed.
+     * @param int $order Display order value to save.
+     *
+     * @return void No value; quietly saves the new position on the budget.
+     */
     #[Override]
     public function setBudgetOrder(Budget $budget, int $order): void
     {
@@ -438,6 +572,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         $budget->saveQuietly();
     }
 
+    /**
+     * Sum budgeted withdrawals in the requested period, excluding transfers to credit-direction liabilities.
+     *
+     * @param Carbon $start First day to include, normalized to the start of the day.
+     * @param Carbon $end Last day to include, normalized to the end of the day.
+     *
+     * @return array Currency-ID keyed negative withdrawal totals with currency metadata, including foreign amounts where present.
+     */
     #[Override]
     public function spentInPeriod(Carbon $start, Carbon $end): array
     {
@@ -502,6 +644,15 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
         return $array;
     }
 
+    /**
+     * Sum withdrawals charged to a single budget, excluding credit-direction liability destinations.
+     *
+     * @param Budget $budget Budget whose linked withdrawal journals to collect.
+     * @param Carbon $start First day to include, normalized to the start of the day.
+     * @param Carbon $end Last day to include, normalized to the end of the day.
+     *
+     * @return array Currency-ID keyed negative withdrawal totals for that budget, with currency metadata.
+     */
     #[Override]
     public function spentInPeriodForBudget(Budget $budget, Carbon $start, Carbon $end): array
     {
@@ -567,9 +718,15 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
     }
 
     /**
+     * Create a budget, then create its automatic allocation and initial limit when configured.
+     *
      * @throws FireflyException
      *
      * @SuppressWarnings("PHPMD.NPathComplexity")
+     *
+     * @param array<string, mixed> $data Required name; optional activity, notes and webhook flag; automatic budgets also use auto_budget_type, auto_budget_amount, auto_budget_period and currency ID or code.
+     *
+     * @return Budget Newly created user budget, optionally with an automatic budget rule and its current limit.
      */
     #[Override]
     public function store(array $data): Budget
@@ -666,7 +823,14 @@ final class BudgetRepository implements BudgetRepositoryInterface, UserGroupInte
     }
 
     /**
+     * Update a budget’s details and automatically adjust references to any renamed budget.
+     *
      * @throws FireflyException
+     *
+     * @param Budget $budget Persisted budget to modify.
+     * @param array<string, mixed> $data Optional name, active, notes and fire_webhooks values plus automatic-budget and currency fields passed to the auto-budget updater.
+     *
+     * @return Budget Saved budget after applying the supplied changes and updating its automatic allocation settings.
      */
     #[Override]
     public function update(Budget $budget, array $data): Budget

@@ -56,9 +56,15 @@ final class Tag extends Model
     protected $hidden   = ['zoomLevel', 'zoom_level', 'latitude', 'longitude'];
 
     /**
+     * Resolve the tag from the current user’s tags.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a tag ID as a string, or an already-bound tag model.
+     *
+     * @return self Resolved tag; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -83,26 +89,51 @@ final class Tag extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Define the link to attachments associated with this tag.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this tag.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
     }
 
+    /**
+     * Define the link to locations associated with this tag.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying locations associated with this tag.
+     */
     public function locations(): MorphMany
     {
         return $this->morphMany(Location::class, 'locatable');
     }
 
+    /**
+     * Define the link to statistics where this tag is the primary object.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying statistics where this tag is the primary object.
+     */
     public function primaryPeriodStatistics(): MorphMany
     {
         return $this->morphMany(PeriodStatistic::class, 'primary_statable');
     }
 
+    /**
+     * Define the link to transaction journals associated with this tag.
+     *
+     * @return BelongsToMany Many-to-many relationship for querying transaction journals associated with this tag.
+     */
     public function transactionJournals(): BelongsToMany
     {
         return $this->belongsToMany(TransactionJournal::class);
     }
 
+    /**
+     * Define the link to the user who owns this tag.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who owns this tag.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

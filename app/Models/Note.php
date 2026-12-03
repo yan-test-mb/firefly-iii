@@ -40,12 +40,19 @@ final class Note extends Model
 
     /**
      * Get all the owning noteable models.
+     *
+     * @return MorphTo Polymorphic inverse relationship for querying the model to which this note is attached.
      */
     public function noteable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Normalize the identifier of the model the note belongs to on this note.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the model the note belongs to as an integer.
+     */
     public function noteableId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

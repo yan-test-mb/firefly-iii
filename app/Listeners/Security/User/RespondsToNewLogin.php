@@ -34,6 +34,13 @@ use InvalidArgumentException;
 
 final class RespondsToNewLogin implements ShouldQueue
 {
+    /**
+     * Check whether the sole user should be an owner and reset a demo user's language to English.
+     *
+     * @param Login $event Laravel login event whose authenticated principal must be a Firefly III User.
+     *
+     * @return void No value; applies the applicable post-login account adjustments.
+     */
     public function handle(Login $event): void
     {
         $user = $event->user;

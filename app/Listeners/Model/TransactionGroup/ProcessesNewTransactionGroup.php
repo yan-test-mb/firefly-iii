@@ -36,6 +36,13 @@ final class ProcessesNewTransactionGroup implements ShouldQueue
 {
     use SupportsGroupProcessingTrait;
 
+    /**
+     * Process newly created and previously unfinished journals, unless batch processing defers the event.
+     *
+     * @param CreatedSingleTransactionGroup|UserRequestedBatchProcessing $event Creation or batch-processing context with affected objects and flags for rules, credit, webhooks and batching.
+     *
+     * @return void No value; marks the processed journals as complete after applying side effects.
+     */
     public function handle(CreatedSingleTransactionGroup|UserRequestedBatchProcessing $event): void
     {
         Log::debug(sprintf('Running event handler for %s', get_class($event)));

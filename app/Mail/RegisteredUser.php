@@ -38,7 +38,11 @@ final class RegisteredUser extends Mailable
     use SerializesModels;
 
     /**
+     * Store the email address displayed in the registration notice.
+     *
      * Create a new message instance.
+     *
+     * @param string $address Email address of the newly registered user.
      */
     public function __construct(
         public string $address

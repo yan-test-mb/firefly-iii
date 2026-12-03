@@ -39,9 +39,15 @@ final class WebhookAttempt extends Model
     use SoftDeletes;
 
     /**
+     * Resolve the webhook delivery attempt only when its message belongs to the authenticated user’s webhook.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route ID as a string or a webhook delivery attempt model whose ID is rechecked for access.
+     *
+     * @return self Resolved webhook delivery attempt; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -66,11 +72,21 @@ final class WebhookAttempt extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Define the link to the webhook message referenced by this webhook delivery attempt.
+     *
+     * @return BelongsTo Inverse relationship for querying the webhook message referenced by this webhook delivery attempt.
+     */
     public function webhookMessage(): BelongsTo
     {
         return $this->belongsTo(WebhookMessage::class);
     }
 
+    /**
+     * Normalize the identifier of the webhook message being delivered on this webhook delivery attempt.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the webhook message being delivered as an integer.
+     */
     public function webhookMessageId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

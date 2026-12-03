@@ -44,14 +44,22 @@ final class SendWebhookMessage implements ShouldQueue
     use SerializesModels;
 
     /**
+     * Store the persisted webhook delivery to send when the queue runs this job.
+     *
      * Create a new job instance.
+     *
+     * @param WebhookMessage $message Webhook message record to pass to the sender.
      */
     public function __construct(
         private WebhookMessage $message
     ) {}
 
     /**
+     * Hand the queued webhook message to the configured webhook sender.
+     *
      * Execute the job.
+     *
+     * @return void No value; any delivery work is performed by the sender.
      */
     public function handle(): void
     {

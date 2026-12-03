@@ -40,9 +40,15 @@ final class TransactionJournalLink extends Model
     protected $table = 'journal_links';
 
     /**
+     * Resolve the journal link only when both linked journals belong to the current user.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a journal link ID as a string, or an already-bound journal link model.
+     *
+     * @return self Resolved journal link; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -69,21 +75,41 @@ final class TransactionJournalLink extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Define the link to the transaction journal referenced by this journal link.
+     *
+     * @return BelongsTo Inverse relationship for querying the transaction journal referenced by this journal link.
+     */
     public function destination(): BelongsTo
     {
         return $this->belongsTo(TransactionJournal::class, 'destination_id');
     }
 
+    /**
+     * Normalize the journal ID at the destination end.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the destination journal ID as an integer.
+     */
     public function destinationId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to the journal link type referenced by this journal link.
+     *
+     * @return BelongsTo Inverse relationship for querying the journal link type referenced by this journal link.
+     */
     public function linkType(): BelongsTo
     {
         return $this->belongsTo(LinkType::class);
     }
 
+    /**
+     * Normalize the identifier of the journal link type on this journal link.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the journal link type as an integer.
+     */
     public function linkTypeId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
@@ -91,17 +117,29 @@ final class TransactionJournalLink extends Model
 
     /**
      * Get all of the notes.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this journal link.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * Define the link to the transaction journal referenced by this journal link.
+     *
+     * @return BelongsTo Inverse relationship for querying the transaction journal referenced by this journal link.
+     */
     public function source(): BelongsTo
     {
         return $this->belongsTo(TransactionJournal::class, 'source_id');
     }
 
+    /**
+     * Normalize the journal ID at the source end.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the source journal ID as an integer.
+     */
     public function sourceId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

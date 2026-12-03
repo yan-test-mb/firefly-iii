@@ -43,7 +43,11 @@ final class NewIPAddressWarningMail extends Mailable
     public string $time;
 
     /**
+     * Prepare a warning about a login from an unfamiliar IP address.
+     *
      * OAuthTokenCreatedMail constructor.
+     *
+     * @param string $ipAddress Client IP address of the new login, displayed in the message and used for the hostname lookup.
      */
     public function __construct(
         public string $ipAddress

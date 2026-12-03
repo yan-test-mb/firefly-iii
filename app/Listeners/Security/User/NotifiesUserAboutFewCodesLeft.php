@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutFewCodesLeft implements ShouldQueue
 {
+    /**
+     * Warn a user before their multi-factor backup codes run out.
+     *
+     * @param UserHasFewMFABackupCodesLeft $event Affected user and count of unused backup codes to include in the warning.
+     *
+     * @return void No value; sends the warning to that user.
+     */
     public function handle(UserHasFewMFABackupCodesLeft $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

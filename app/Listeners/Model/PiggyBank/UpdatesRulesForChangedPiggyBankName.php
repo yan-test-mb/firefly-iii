@@ -32,6 +32,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 final class UpdatesRulesForChangedPiggyBankName implements ShouldQueue
 {
+    /**
+     * Retarget piggy-bank rule actions that still refer to the former name.
+     *
+     * @param PiggyBankNameIsChanged $event Renamed piggy bank and its old and new names; the linked accounts identify whose rules to update.
+     *
+     * @return void No value; saves matching update_piggy actions in place.
+     */
     public function handle(PiggyBankNameIsChanged $event): void
     {
         // loop all accounts, collect all user's rules.

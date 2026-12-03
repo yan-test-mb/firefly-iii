@@ -53,9 +53,15 @@ final class BudgetLimit extends Model
     protected $fillable = ['budget_id', 'start_date', 'end_date', 'start_date_tz', 'end_date_tz', 'amount', 'transaction_currency_id', 'native_amount'];
 
     /**
+     * Resolve the budget limit from budgets owned by the current user.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a budget limit ID as a string, or an already-bound budget limit model.
+     *
+     * @return self Resolved budget limit; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -81,17 +87,29 @@ final class BudgetLimit extends Model
 
     /**
      * Get the amount
+     *
+     * @return Attribute Eloquent attribute that yields or stores the budget cap for the period as a decimal string.
      */
     public function amount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Define the link to the budget referenced by this budget limit.
+     *
+     * @return BelongsTo Inverse relationship for querying the budget referenced by this budget limit.
+     */
     public function budget(): BelongsTo
     {
         return $this->belongsTo(Budget::class);
     }
 
+    /**
+     * Normalize the identifier of the budget on this budget limit.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the budget as an integer.
+     */
     public function budgetId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
@@ -99,17 +117,29 @@ final class BudgetLimit extends Model
 
     /**
      * Get all the notes.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this budget limit.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * Define the link to the currency in which this budget limit records amounts.
+     *
+     * @return BelongsTo Inverse relationship for querying the currency in which this budget limit records amounts.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Normalize the identifier of the main transaction currency on this budget limit.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the main transaction currency as an integer.
+     */
     public function transactionCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

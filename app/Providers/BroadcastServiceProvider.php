@@ -32,7 +32,11 @@ use Illuminate\Support\ServiceProvider;
 final class BroadcastServiceProvider extends ServiceProvider
 {
     /**
+     * Load the broadcast routes and channel authorizers.
+     *
      * Bootstrap any application services.
+     *
+     * @return void No value; registers broadcast routes and loads routes/channels.php.
      */
     public function boot(): void
     {

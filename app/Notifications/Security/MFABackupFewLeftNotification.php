@@ -38,13 +38,25 @@ final class MFABackupFewLeftNotification extends Notification
 {
     use Queueable;
 
+    /**
+     * Capture the information used to report a low supply of unused multi-factor backup codes.
+     *
+     * @param User $user Account whose unused backup code supply is low.
+     * @param int $count Number of unused backup codes remaining.
+     */
     public function __construct(
         private User $user,
         private int $count
     ) {}
 
     /**
+     * Leave a low supply of unused multi-factor backup codes out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
@@ -52,7 +64,13 @@ final class MFABackupFewLeftNotification extends Notification
     }
 
     /**
+     * Format a low supply of unused multi-factor backup codes for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return MailMessage Email containing the affected user, remaining code count and request details.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -87,7 +105,13 @@ final class MFABackupFewLeftNotification extends Notification
     //    }
 
     /**
+     * Format a low supply of unused multi-factor backup codes for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return PushoverMessage Pushover alert containing the account address and remaining count.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -98,7 +122,13 @@ final class MFABackupFewLeftNotification extends Notification
     }
 
     /**
+     * Format a low supply of unused multi-factor backup codes for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return SlackMessage Slack message containing the account address and remaining count.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -108,7 +138,13 @@ final class MFABackupFewLeftNotification extends Notification
     }
 
     /**
+     * Select the delivery channels for a low supply of unused multi-factor backup codes.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
+     *
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
      */
     public function via(User $notifiable): array
     {

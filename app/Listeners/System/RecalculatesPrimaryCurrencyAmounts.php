@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Log;
 
 final class RecalculatesPrimaryCurrencyAmounts
 {
+    /**
+     * Recalculate converted amounts after the primary currency changes, if conversion is enabled.
+     *
+     * @param UserGroupChangedPrimaryCurrency $event User-group primary-currency change signal that initiates a recalculation.
+     *
+     * @return void No value; the recalculation service writes the converted amounts.
+     */
     public function handle(UserGroupChangedPrimaryCurrency $event): void
     {
         // fire laravel command to recalculate them all.

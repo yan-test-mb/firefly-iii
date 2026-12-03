@@ -35,6 +35,14 @@ use NotificationChannels\Pushover\PushoverChannel;
 
 final class ReturnsAvailableChannels
 {
+    /**
+     * Resolve delivery drivers for the instance owner or a specific user.
+     *
+     * @param string $type Recipient scope: owner for instance settings or user for account preferences; other values fall back to mail.
+     * @param User|null $user Recipient whose preferences to read in user scope; null leaves mail as the fallback in user scope.
+     *
+     * @return list<string> Laravel channel names or class names: mail plus Slack or Pushover when permitted and configured.
+     */
     public static function returnChannels(string $type, ?User $user = null): array
     {
         $channels = ['mail'];

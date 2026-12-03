@@ -38,9 +38,15 @@ final class TransactionType extends Model
     use SoftDeletes;
 
     /**
+     * Resolve the transaction type by record ID after checking authentication.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a transaction type ID as a string, or an already-bound transaction type model.
+     *
+     * @return self Resolved transaction type; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -61,26 +67,51 @@ final class TransactionType extends Model
     #[Override]
     protected $fillable = ['type'];
 
+    /**
+     * Identify whether the transaction type represents a deposit.
+     *
+     * @return bool True for a deposit; false for any other transaction type. Compares the stored type name with the deposit enum value.
+     */
     public function isDeposit(): bool
     {
         return TransactionTypeEnum::DEPOSIT->value === $this->type;
     }
 
+    /**
+     * Identify whether the transaction type represents a opening balance.
+     *
+     * @return bool True for a opening balance; false for any other transaction type. Compares the stored type name with the opening balance enum value.
+     */
     public function isOpeningBalance(): bool
     {
         return TransactionTypeEnum::OPENING_BALANCE->value === $this->type;
     }
 
+    /**
+     * Identify whether the transaction type represents a transfer.
+     *
+     * @return bool True for a transfer; false for any other transaction type. Compares the stored type name with the transfer enum value.
+     */
     public function isTransfer(): bool
     {
         return TransactionTypeEnum::TRANSFER->value === $this->type;
     }
 
+    /**
+     * Identify whether the transaction type represents a withdrawal.
+     *
+     * @return bool True for a withdrawal; false for any other transaction type. Compares the stored type name with the withdrawal enum value.
+     */
     public function isWithdrawal(): bool
     {
         return TransactionTypeEnum::WITHDRAWAL->value === $this->type;
     }
 
+    /**
+     * Define the link to transaction journals associated with this transaction type.
+     *
+     * @return HasMany One-to-many relationship for querying transaction journals associated with this transaction type.
+     */
     public function transactionJournals(): HasMany
     {
         return $this->hasMany(TransactionJournal::class);

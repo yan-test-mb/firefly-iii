@@ -60,7 +60,11 @@ final class DownloadExchangeRates implements ShouldQueue
     private User $user;
 
     /**
+     * Resolve the currency repository and optionally set the download week.
+     *
      * Create a new job instance.
+     *
+     * @param Carbon|null $date Date identifying the exchange-rate feed's year and ISO week; null leaves the date unset until setDate().
      */
     public function __construct(?Carbon $date)
     {
@@ -76,7 +80,11 @@ final class DownloadExchangeRates implements ShouldQueue
     }
 
     /**
+     * Download and store the week's exchange rates for the currencies returned by the repository.
+     *
      * Execute the job.
+     *
+     * @return void No value; rates are written during processing rather than returned to the queue worker.
      */
     public function handle(): void
     {
@@ -90,6 +98,13 @@ final class DownloadExchangeRates implements ShouldQueue
         }
     }
 
+    /**
+     * Select the exchange-rate feed's year and ISO week.
+     *
+     * @param Carbon $date Date identifying the download week; a copy is normalized to the start of the day.
+     *
+     * @return void No value; updates the date used in feed URLs.
+     */
     public function setDate(Carbon $date): void
     {
         $newDate    = clone $date;
@@ -98,6 +113,13 @@ final class DownloadExchangeRates implements ShouldQueue
         Log::debug(sprintf('Date overruled to be %s', $newDate->format('Y-m-d')));
     }
 
+    /**
+     * Scope currency lookup to the user and their financial administration.
+     *
+     * @param User $user User whose currency repository context and user group are used during the download.
+     *
+     * @return void No value; updates both the job and its currency repository.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;

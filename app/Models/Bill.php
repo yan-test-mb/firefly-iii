@@ -84,9 +84,15 @@ final class Bill extends Model
     protected $hidden   = ['amount_min_encrypted', 'amount_max_encrypted', 'name_encrypted', 'match_encrypted'];
 
     /**
+     * Resolve the bill from the current user’s bills.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a bill ID as a string, or an already-bound bill model.
+     *
+     * @return self Resolved bill; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -113,6 +119,8 @@ final class Bill extends Model
 
     /**
      * Get the max amount
+     *
+     * @return Attribute Eloquent attribute that yields or stores the maximum amount for matching a payment as a decimal string.
      */
     public function amountMax(): Attribute
     {
@@ -121,12 +129,19 @@ final class Bill extends Model
 
     /**
      * Get the min amount
+     *
+     * @return Attribute Eloquent attribute that yields or stores the minimum amount for matching a payment as a decimal string.
      */
     public function amountMin(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Define the link to attachments associated with this bill.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this bill.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
@@ -134,6 +149,8 @@ final class Bill extends Model
 
     /**
      * Get all of the notes.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this bill.
      */
     public function notes(): MorphMany
     {
@@ -142,19 +159,31 @@ final class Bill extends Model
 
     /**
      * Get all the tags for the post.
+     *
+     * @return MorphToMany Polymorphic many-to-many relationship for querying object groups associated with this bill.
      */
     public function objectGroups(): MorphToMany
     {
         return $this->morphToMany(ObjectGroup::class, 'object_groupable');
     }
 
+    /**
+     * Normalize the bill’s position in display order.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the integer display order.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
     /**
+     * Store the bill’s upper payment threshold as a string.
+     *
      * @param mixed $value
+     *
+     *
+     * @return void No value; updates the amount_max attribute on this model.
      */
     public function setAmountMaxAttribute($value): void
     {
@@ -162,7 +191,12 @@ final class Bill extends Model
     }
 
     /**
+     * Store the bill’s lower payment threshold as a string.
+     *
      * @param mixed $value
+     *
+     *
+     * @return void No value; updates the amount_min attribute on this model.
      */
     public function setAmountMinAttribute($value): void
     {
@@ -171,27 +205,49 @@ final class Bill extends Model
 
     /**
      * Get the skip
+     *
+     * @return Attribute Eloquent attribute that yields or stores the number of intervals to skip between expected payments as an integer.
      */
     public function skip(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to the currency in which this bill records amounts.
+     *
+     * @return BelongsTo Inverse relationship for querying the currency in which this bill records amounts.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Normalize the identifier of the main transaction currency on this bill.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the main transaction currency as an integer.
+     */
     public function transactionCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to transaction journals associated with this bill.
+     *
+     * @return HasMany One-to-many relationship for querying transaction journals associated with this bill.
+     */
     public function transactionJournals(): HasMany
     {
         return $this->hasMany(TransactionJournal::class);
     }
 
+    /**
+     * Define the link to the user who owns this bill.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who owns this bill.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

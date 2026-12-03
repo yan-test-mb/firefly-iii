@@ -65,9 +65,15 @@ final class Account extends Model
     private bool $joinedAccountTypes = false;
 
     /**
+     * Resolve the account from the current user’s accounts, including its account type.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws AuthenticationException|NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing an account ID as a string, or an already-bound account model.
+     *
+     * @return self Resolved account; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -92,11 +98,21 @@ final class Account extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Normalize the account ID for integer comparisons.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the account_id attribute as an integer.
+     */
     public function accountId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to key/value account metadata records associated with this account.
+     *
+     * @return HasMany One-to-many relationship for querying key/value account metadata records associated with this account.
+     */
     public function accountMeta(): HasMany
     {
         return $this->hasMany(AccountMeta::class);
@@ -104,6 +120,8 @@ final class Account extends Model
 
     /**
      * Get the account number.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the account number stored in account metadata, or an empty string when no number is set.
      */
     public function accountNumber(): Attribute
     {
@@ -115,19 +133,36 @@ final class Account extends Model
         });
     }
 
+    /**
+     * Define the link to the account type referenced by this account.
+     *
+     * @return BelongsTo Inverse relationship for querying the account type referenced by this account.
+     */
     public function accountType(): BelongsTo
     {
         return $this->belongsTo(AccountType::class);
     }
 
     /**
+     * Normalize the identifier of the account type on this account.
+     *
      * Get the user ID
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the account type as an integer.
      */
     public function accountTypeId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Restrict the account query to selected account types.
+     *
+     * @param EloquentBuilder $query Account query to join to account_types if needed and filter in place.
+     * @param list<string> $types Stored account type names, such as Asset account or Expense account.
+     *
+     * @return void No value; adds the account type conditions to the supplied builder.
+     */
     #[Scope]
     public function accountTypeIn(EloquentBuilder $query, array $types): void
     {
@@ -138,11 +173,21 @@ final class Account extends Model
         $query->whereIn('account_types.type', $types);
     }
 
+    /**
+     * Define the link to attachments associated with this account.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this account.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
     }
 
+    /**
+     * Declare how Eloquent converts account attributes.
+     *
+     * @return array<string, string> Cast names keyed by column, including created_at (datetime), updated_at (datetime), user_id (integer), user_group_id (integer), deleted_at (datetime), active (boolean), encrypted (boolean), virtual_balance (string), native_virtual_balance (string).
+     */
     #[Override]
     public function casts(): array
     {
@@ -159,6 +204,11 @@ final class Account extends Model
         ];
     }
 
+    /**
+     * Hide the stored name of cash accounts from the editable name field.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the account name for edit forms, or an empty string for cash accounts.
+     */
     public function editName(): Attribute
     {
         return Attribute::make(get: function () {
@@ -171,11 +221,21 @@ final class Account extends Model
         });
     }
 
+    /**
+     * Normalize spacing when reading the account’s IBAN.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the IBAN without spaces, or null if unset.
+     */
     public function iban(): Attribute
     {
         return Attribute::make(get: static fn ($value): ?string => null === $value ? null : trim(str_replace(' ', '', (string) $value)));
     }
 
+    /**
+     * Define the link to locations associated with this account.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying locations associated with this account.
+     */
     public function locations(): MorphMany
     {
         return $this->morphMany(Location::class, 'locatable');
@@ -183,6 +243,8 @@ final class Account extends Model
 
     /**
      * Get all the notes.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this account.
      */
     public function notes(): MorphMany
     {
@@ -191,27 +253,51 @@ final class Account extends Model
 
     /**
      * Get all the tags for the post.
+     *
+     * @return MorphToMany Polymorphic many-to-many relationship for querying object groups associated with this account.
      */
     public function objectGroups(): MorphToMany
     {
         return $this->morphToMany(ObjectGroup::class, 'object_groupable');
     }
 
+    /**
+     * Normalize the account’s position in display order.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the integer display order.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to piggy banks associated with this account.
+     *
+     * @return BelongsToMany Many-to-many relationship for querying piggy banks associated with this account.
+     */
     public function piggyBanks(): BelongsToMany
     {
         return $this->belongsToMany(PiggyBank::class);
     }
 
+    /**
+     * Define the link to statistics where this account is the primary object.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying statistics where this account is the primary object.
+     */
     public function primaryPeriodStatistics(): MorphMany
     {
         return $this->morphMany(PeriodStatistic::class, 'primary_statable');
     }
 
+    /**
+     * Store the account’s virtual balance adjustment as a string.
+     *
+     * @param mixed $value Amount to store for the account’s virtual balance adjustment, converted to a string. An empty string becomes 0.
+     *
+     * @return void No value; updates the virtual_balance attribute on this model. An empty string becomes 0.
+     */
     public function setVirtualBalanceAttribute(mixed $value): void
     {
         $value                               = (string) $value;
@@ -221,16 +307,31 @@ final class Account extends Model
         $this->attributes['virtual_balance'] = $value;
     }
 
+    /**
+     * Define the link to individual transaction postings associated with this account.
+     *
+     * @return HasMany One-to-many relationship for querying individual transaction postings associated with this account.
+     */
     public function transactions(): HasMany
     {
         return $this->hasMany(Transaction::class);
     }
 
+    /**
+     * Define the link to the user who owns this account.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who owns this account.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * Define the link to the financial administration to which this account belongs.
+     *
+     * @return BelongsTo Inverse relationship for querying the financial administration to which this account belongs.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);
@@ -238,6 +339,8 @@ final class Account extends Model
 
     /**
      * Get the virtual balance
+     *
+     * @return Attribute Eloquent attribute that yields or stores the virtual balance adjustment as a string.
      */
     public function virtualBalance(): Attribute
     {

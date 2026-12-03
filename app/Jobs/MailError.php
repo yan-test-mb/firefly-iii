@@ -49,7 +49,14 @@ final class MailError extends Job implements ShouldQueue
     use SerializesModels;
 
     /**
+     * Capture the failing request's context for an error report and log a reduced payload.
+     *
      * MailError constructor.
+     *
+     * @param array<string, mixed> $userData Request user details, including an id greater than zero for an authenticated user.
+     * @param string $destination Site-owner address supplied when queuing the report; the handler reads the destination from configuration when sending.
+     * @param string $ipAddress Client IP address of the request that raised the error.
+     * @param array<string, mixed> $exception Exception and request details for the report, including the exception class, message, stack trace and HTTP context.
      */
     public function __construct(
         protected array $userData,
@@ -64,7 +71,11 @@ final class MailError extends Job implements ShouldQueue
     }
 
     /**
+     * Send a diagnostic email to the configured site owner if rate and retry limits allow it.
+     *
      * Execute the job.
+     *
+     * @return void No value; mail is sent through the mailer and delivery problems are logged.
      */
     public function handle(): void
     {

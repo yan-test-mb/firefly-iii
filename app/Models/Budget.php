@@ -50,9 +50,15 @@ final class Budget extends Model
     protected $hidden   = ['encrypted'];
 
     /**
+     * Resolve the budget from the current user’s budgets.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a budget ID as a string, or an already-bound budget model.
+     *
+     * @return self Resolved budget; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -77,16 +83,31 @@ final class Budget extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Define the link to attachments associated with this budget.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this budget.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
     }
 
+    /**
+     * Define the link to automatic funding rules associated with this budget.
+     *
+     * @return HasMany One-to-many relationship for querying automatic funding rules associated with this budget.
+     */
     public function autoBudgets(): HasMany
     {
         return $this->hasMany(AutoBudget::class);
     }
 
+    /**
+     * Define the link to budget limits associated with this budget.
+     *
+     * @return HasMany One-to-many relationship for querying budget limits associated with this budget.
+     */
     public function budgetlimits(): HasMany
     {
         return $this->hasMany(BudgetLimit::class);
@@ -94,32 +115,59 @@ final class Budget extends Model
 
     /**
      * Get all of the notes.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this budget.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * Normalize the budget’s position in display order.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the integer display order.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to cached date-range statistics associated with this budget.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying cached date-range statistics associated with this budget.
+     */
     public function primaryPeriodStatistics(): MorphMany
     {
         return $this->morphMany(PeriodStatistic::class, 'primary_statable');
     }
 
+    /**
+     * Define the link to transaction journals associated with this budget.
+     *
+     * @return BelongsToMany Many-to-many relationship for querying transaction journals associated with this budget.
+     */
     public function transactionJournals(): BelongsToMany
     {
         return $this->belongsToMany(TransactionJournal::class, 'budget_transaction_journal', 'budget_id');
     }
 
+    /**
+     * Define the link to individual transaction postings associated with this budget.
+     *
+     * @return BelongsToMany Many-to-many relationship for querying individual transaction postings associated with this budget.
+     */
     public function transactions(): BelongsToMany
     {
         return $this->belongsToMany(Transaction::class, 'budget_transaction', 'budget_id');
     }
 
+    /**
+     * Define the link to the user who owns this budget.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who owns this budget.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

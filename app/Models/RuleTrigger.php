@@ -36,16 +36,31 @@ final class RuleTrigger extends Model
     #[Override]
     protected $fillable = ['rule_id', 'trigger_type', 'trigger_value', 'order', 'active', 'stop_processing'];
 
+    /**
+     * Normalize the rule trigger’s position in execution order.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the integer execution order.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to the rule referenced by this rule trigger.
+     *
+     * @return BelongsTo Inverse relationship for querying the rule referenced by this rule trigger.
+     */
     public function rule(): BelongsTo
     {
         return $this->belongsTo(Rule::class);
     }
 
+    /**
+     * Normalize the identifier of the rule that this component belongs to on this rule trigger.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the rule that this component belongs to as an integer.
+     */
     public function ruleId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

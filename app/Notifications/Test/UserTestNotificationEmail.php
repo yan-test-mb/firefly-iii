@@ -38,13 +38,26 @@ final class UserTestNotificationEmail extends Notification
     use Queueable;
 
     /**
+     * Leave a Email delivery test out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
         return [];
     }
 
+    /**
+     * Format a Email delivery test for email delivery.
+     *
+     * @param User $notifiable User receiving the notice whose email address is shown in the test message.
+     *
+     * @return MailMessage Email containing the account address and an instance link.
+     */
     public function toMail(User $notifiable): MailMessage
     {
         $address = (string) $notifiable->email;
@@ -57,7 +70,13 @@ final class UserTestNotificationEmail extends Notification
     }
 
     /**
+     * Select the delivery channels for a Email delivery test.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice for whom channels are selected; this method does not inspect recipient fields.
+     *
+     * @return list<string> The mail channel only, or an empty list on demo sites.
      */
     public function via(User $notifiable): array
     {

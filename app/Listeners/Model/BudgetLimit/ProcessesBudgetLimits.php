@@ -39,6 +39,13 @@ use Illuminate\Support\Facades\Log;
 
 final class ProcessesBudgetLimits implements ShouldQueue
 {
+    /**
+     * Recalculate available budgets for the affected period and optionally generate webhook messages.
+     *
+     * @param CreatedBudgetLimit|DestroyedBudgetLimit|UpdatedBudgetLimit $event Saved limit or deletion context identifying the budget, period and whether to generate webhooks.
+     *
+     * @return void No value; creates or recalculates available-budget records and may generate messages.
+     */
     public function handle(CreatedBudgetLimit|DestroyedBudgetLimit|UpdatedBudgetLimit $event): void
     {
         Log::debug(sprintf('Now in ProcessesBudgetLimits::handle for event %s', get_class($event)));

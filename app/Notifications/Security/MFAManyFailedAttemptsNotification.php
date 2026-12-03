@@ -38,18 +38,37 @@ final class MFAManyFailedAttemptsNotification extends Notification
 {
     use Queueable;
 
+    /**
+     * Capture the information used to report repeated multi-factor authentication failures.
+     *
+     * @param User $user Account on which multi-factor authentication repeatedly failed.
+     * @param int $count Number of failed multi-factor authentication attempts.
+     */
     public function __construct(
         private User $user,
         private int $count
     ) {}
 
+    /**
+     * Leave repeated multi-factor authentication failures out of the array notification payload.
+     *
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
+     */
     public function toArray(User $notifiable): array
     {
         return [];
     }
 
     /**
+     * Format repeated multi-factor authentication failures for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return MailMessage Email containing the affected user, failure count and request details.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -84,7 +103,13 @@ final class MFAManyFailedAttemptsNotification extends Notification
     //    }
 
     /**
+     * Format repeated multi-factor authentication failures for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return PushoverMessage Pushover alert containing the account address and failure count.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -95,7 +120,13 @@ final class MFAManyFailedAttemptsNotification extends Notification
     }
 
     /**
+     * Format repeated multi-factor authentication failures for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return SlackMessage Slack message containing the account address and failure count.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -105,7 +136,13 @@ final class MFAManyFailedAttemptsNotification extends Notification
     }
 
     /**
+     * Select the delivery channels for repeated multi-factor authentication failures.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
+     *
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
      */
     public function via(User $notifiable): array
     {

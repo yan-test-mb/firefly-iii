@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesAboutExtensionOrRenewal implements ShouldQueue
 {
+    /**
+     * Send a subscription owner their extension or renewal reminder if enabled.
+     *
+     * @param SubscriptionNeedsExtensionOrRenewal $event Subscription, relevant date field and number of days until that date.
+     *
+     * @return void No value; the owner's reminder preference controls whether a notification is sent.
+     */
     public function handle(SubscriptionNeedsExtensionOrRenewal $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

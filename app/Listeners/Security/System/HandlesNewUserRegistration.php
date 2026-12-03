@@ -21,6 +21,13 @@ final class HandlesNewUserRegistration implements ShouldQueue
 {
     use HandlesUserRegistrationTrait;
 
+    /**
+     * Set up a registered user's role, group membership and exchange rates and send the registration notices.
+     *
+     * @param NewUserRegistered $event Newly registered user and the instance owner to notify about the registration.
+     *
+     * @return void No value; registration setup and notification delivery are performed by the listener.
+     */
     public function handle(NewUserRegistered $event): void
     {
         $this->sendRegistrationMail($event->user);

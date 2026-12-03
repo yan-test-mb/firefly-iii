@@ -38,7 +38,13 @@ final class ConfirmEmailChangeMail extends Mailable
     use SerializesModels;
 
     /**
+     * Supply the old and new addresses and verification link to the change-confirmation email.
+     *
      * ConfirmEmailChangeMail constructor.
+     *
+     * @param string $newEmail Proposed replacement email address.
+     * @param string $oldEmail Email address on the account before the change.
+     * @param string $url Link the recipient follows to confirm the new address.
      */
     public function __construct(
         public string $newEmail,

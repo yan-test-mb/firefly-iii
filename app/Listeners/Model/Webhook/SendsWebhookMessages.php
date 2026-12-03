@@ -33,6 +33,13 @@ use Illuminate\Support\Facades\Log;
 
 final class SendsWebhookMessages implements ShouldQueue
 {
+    /**
+     * Dispatch up to five eligible unsent webhook messages and prune sent records older than 14 days.
+     *
+     * @param WebhookMessagesRequestSending $event Signal to scan the webhook queue; individual messages are selected from storage, not the event.
+     *
+     * @return void No value; messages are queued for sending after the response when webhooks are enabled.
+     */
     public function handle(WebhookMessagesRequestSending $event): void
     {
         Log::debug(sprintf('Now in %s for %s', __METHOD__, get_class($event)));

@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutUsedBackupCode implements ShouldQueue
 {
+    /**
+     * Notify the account holder that a multi-factor backup code was used.
+     *
+     * @param UserHasUsedBackupCode $event Backup-code usage event identifying the user who receives the alert.
+     *
+     * @return void No value; sends a usage notice without returning the code.
+     */
     public function handle(UserHasUsedBackupCode $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

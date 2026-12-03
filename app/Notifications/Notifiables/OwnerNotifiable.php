@@ -56,6 +56,11 @@ final class OwnerNotifiable
         };
     }
 
+    /**
+     * Resolve the instance owner's Pushover destination from encrypted configuration.
+     *
+     * @return PushoverReceiver Receiver built with the configured Pushover user key and application token, which default to empty strings.
+     */
     public function routeNotificationForPushover(): PushoverReceiver
     {
         Log::debug('Return settings for routeNotificationForPushover');
@@ -65,6 +70,11 @@ final class OwnerNotifiable
         return PushoverReceiver::withUserKey($pushoverUserToken)->withApplicationToken($pushoverAppToken);
     }
 
+    /**
+     * Resolve the instance owner's Slack webhook from encrypted configuration.
+     *
+     * @return string Owner's webhook URL, or an empty string if no URL is configured or configuration returns an array.
+     */
     public function routeNotificationForSlack(): string
     {
         $res = AppConfiguration::getEncrypted('slack_webhook_url', '')->data;

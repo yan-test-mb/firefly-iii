@@ -66,9 +66,15 @@ final class PiggyBank extends Model
     ];
 
     /**
+     * Resolve the piggy bank through an account owned by the current user.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a piggy bank ID as a string, or an already-bound piggy bank model.
+     *
+     * @return self Resolved piggy bank; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -93,21 +99,41 @@ final class PiggyBank extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Define the link to the account referenced by the piggy bank’s account_id.
+     *
+     * @return BelongsTo Inverse relationship for querying the account referenced by the piggy bank’s account_id.
+     */
     public function account(): BelongsTo
     {
         return $this->belongsTo(Account::class);
     }
 
+    /**
+     * Normalize the identifier of the linked account on this piggy bank.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the linked account as an integer.
+     */
     public function accountId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to the accounts contributing funds to this piggy bank, with current_amount and native_current_amount on the pivot.
+     *
+     * @return BelongsToMany Many-to-many relationship for querying the accounts contributing funds to this piggy bank, with current_amount and native_current_amount on the pivot.
+     */
     public function accounts(): BelongsToMany
     {
         return $this->belongsToMany(Account::class)->withPivot(['current_amount', 'native_current_amount']);
     }
 
+    /**
+     * Define the link to attachments associated with this piggy bank.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this piggy bank.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
@@ -115,6 +141,8 @@ final class PiggyBank extends Model
 
     /**
      * Get all the piggy bank's notes.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this piggy bank.
      */
     public function notes(): MorphMany
     {
@@ -123,29 +151,51 @@ final class PiggyBank extends Model
 
     /**
      * Get all the tags for the post.
+     *
+     * @return MorphToMany Polymorphic many-to-many relationship for querying object groups associated with this piggy bank.
      */
     public function objectGroups(): MorphToMany
     {
         return $this->morphToMany(ObjectGroup::class, 'object_groupable');
     }
 
+    /**
+     * Normalize the piggy bank’s position in display order.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the integer display order.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to recorded piggy-bank balance changes associated with this piggy bank.
+     *
+     * @return HasMany One-to-many relationship for querying recorded piggy-bank balance changes associated with this piggy bank.
+     */
     public function piggyBankEvents(): HasMany
     {
         return $this->hasMany(PiggyBankEvent::class);
     }
 
+    /**
+     * Define the link to piggy-bank saving periods associated with this piggy bank.
+     *
+     * @return HasMany One-to-many relationship for querying piggy-bank saving periods associated with this piggy bank.
+     */
     public function piggyBankRepetitions(): HasMany
     {
         return $this->hasMany(PiggyBankRepetition::class);
     }
 
     /**
+     * Store the piggy bank’s savings target as a string.
+     *
      * @param mixed $value
+     *
+     *
+     * @return void No value; updates the target_amount attribute on this model.
      */
     public function setTargetAmountAttribute($value): void
     {
@@ -154,12 +204,19 @@ final class PiggyBank extends Model
 
     /**
      * Get the max amount
+     *
+     * @return Attribute Eloquent attribute that yields or stores the savings goal amount as a decimal string.
      */
     public function targetAmount(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Define the link to the currency in which this piggy bank records amounts.
+     *
+     * @return BelongsTo Inverse relationship for querying the currency in which this piggy bank records amounts.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);

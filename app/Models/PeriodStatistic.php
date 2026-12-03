@@ -42,26 +42,51 @@ final class PeriodStatistic extends Model
 {
     use ReturnsIntegerUserIdTrait;
 
+    /**
+     * Read the aggregate item count for the period.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the number of records represented by the statistic as an integer.
+     */
     public function count(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to the primary model represented in this statistic.
+     *
+     * @return MorphTo Polymorphic inverse relationship for querying the primary model represented in this statistic.
+     */
     public function primaryStatable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Define the link to the optional second model represented in this statistic.
+     *
+     * @return MorphTo Polymorphic inverse relationship for querying the optional second model represented in this statistic.
+     */
     public function secondaryStatable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Define the link to the optional third model represented in this statistic.
+     *
+     * @return MorphTo Polymorphic inverse relationship for querying the optional third model represented in this statistic.
+     */
     public function tertiaryStatable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Define the link to the financial administration to which this period statistic belongs.
+     *
+     * @return BelongsTo Inverse relationship for querying the financial administration to which this period statistic belongs.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);

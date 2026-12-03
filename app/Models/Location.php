@@ -40,6 +40,10 @@ final class Location extends Model
 
     /**
      * Add rules for locations.
+     *
+     * @param array<string, mixed> $rules Existing request rules indexed by input field.
+     *
+     * @return array<string, mixed> Rule map with latitude, longitude and zoom_level constraints added or replaced.
      */
     public static function requestRules(array $rules): array
     {
@@ -50,6 +54,11 @@ final class Location extends Model
         return $rules;
     }
 
+    /**
+     * Define the link to accounts associated with this location.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying accounts associated with this location.
+     */
     public function accounts(): MorphMany
     {
         return $this->morphMany(Account::class, 'locatable');
@@ -57,17 +66,29 @@ final class Location extends Model
 
     /**
      * Get all the owning attachable models.
+     *
+     * @return MorphTo Polymorphic inverse relationship for querying the model that owns these coordinates.
      */
     public function locatable(): MorphTo
     {
         return $this->morphTo();
     }
 
+    /**
+     * Normalize the identifier of the model that owns the coordinates on this location.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the model that owns the coordinates as an integer.
+     */
     public function locatableId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to transaction journals associated with this location.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying transaction journals associated with this location.
+     */
     public function transactionJournals(): MorphMany
     {
         return $this->morphMany(TransactionJournal::class, 'locatable');

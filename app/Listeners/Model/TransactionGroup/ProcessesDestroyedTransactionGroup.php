@@ -33,6 +33,13 @@ final class ProcessesDestroyedTransactionGroup implements ShouldQueue
 {
     use SupportsGroupProcessingTrait;
 
+    /**
+     * Refresh affected balances and statistics after deleting a transaction group.
+     *
+     * @param DestroyedSingleTransactionGroup $event Deleted transaction context with its groups, journals, accounts and credit/webhook flags.
+     *
+     * @return void No value; invalidates statistics and runs the enabled deletion side effects.
+     */
     public function handle(DestroyedSingleTransactionGroup $event): void
     {
         Log::debug(sprintf('User called %s', get_class($event)));

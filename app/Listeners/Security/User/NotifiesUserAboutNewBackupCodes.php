@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutNewBackupCodes implements ShouldQueue
 {
+    /**
+     * Alert the account holder that their multi-factor backup codes were regenerated.
+     *
+     * @param UserHasGeneratedNewBackupCodes $event Code-generation event identifying the affected user.
+     *
+     * @return void No value; sends the alert without returning the backup codes.
+     */
     public function handle(UserHasGeneratedNewBackupCodes $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

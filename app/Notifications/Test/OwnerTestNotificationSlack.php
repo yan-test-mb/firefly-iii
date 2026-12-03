@@ -39,7 +39,13 @@ final class OwnerTestNotificationSlack extends Notification
     use Queueable;
 
     /**
+     * Leave a Slack delivery test out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(OwnerNotifiable $notifiable): array
     {
@@ -47,7 +53,13 @@ final class OwnerTestNotificationSlack extends Notification
     }
 
     /**
+     * Format a Slack delivery test for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice; message content does not read recipient fields.
+     *
+     * @return SlackMessage Slack message containing the localized test text as its message content.
      */
     public function toSlack(OwnerNotifiable $notifiable): SlackMessage
     {
@@ -57,7 +69,13 @@ final class OwnerTestNotificationSlack extends Notification
     }
 
     /**
+     * Select the delivery channels for a Slack delivery test.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param OwnerNotifiable $notifiable Instance owner receiving the notice for whom channels are selected; this method does not inspect recipient fields.
+     *
+     * @return list<string> The Slack channel only.
      */
     public function via(OwnerNotifiable $notifiable): array
     {

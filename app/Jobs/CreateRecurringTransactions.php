@@ -68,7 +68,11 @@ final class CreateRecurringTransactions implements ShouldQueue
     private User $user;
 
     /**
+     * Initialize the recurring-transaction run and its repositories.
+     *
      * Create a new job instance.
+     *
+     * @param Carbon|null $date Run date, normalized to the start of that day; null uses the start of today.
      */
     public function __construct(?Carbon $date)
     {
@@ -94,13 +98,22 @@ final class CreateRecurringTransactions implements ShouldQueue
         // Log::debug(sprintf('Created new CreateRecurringTransactions("%s")', $this->date->format('Y-m-d')));
     }
 
+    /**
+     * Collect the transaction groups produced by this job.
+     *
+     * @return Collection<int, TransactionGroup> Groups created so far, empty before any occurrence is generated.
+     */
     public function getGroups(): Collection
     {
         return $this->groups;
     }
 
     /**
+     * Generate due recurring transactions and request per-user reports.
+     *
      * Execute the job.
+     *
+     * @return void No value; the generated transaction groups are available via getGroups().
      */
     public function handle(): void
     {
@@ -156,6 +169,13 @@ final class CreateRecurringTransactions implements ShouldQueue
         Preferences::mark();
     }
 
+    /**
+     * Override the day for which recurring transactions are generated.
+     *
+     * @param Carbon $date Run date; a copy is normalized to midnight without changing the caller's object.
+     *
+     * @return void No value; updates this job's run date.
+     */
     public function setDate(Carbon $date): void
     {
         $newDate    = clone $date;
@@ -164,16 +184,37 @@ final class CreateRecurringTransactions implements ShouldQueue
         $this->date = $newDate;
     }
 
+    /**
+     * Control whether to repeat occurrences that would normally be skipped as already generated or past their repetition limit.
+     *
+     * @param bool $force Whether to bypass previous-run and repetition-count checks.
+     *
+     * @return void No value; updates the forced-run flag.
+     */
     public function setForce(bool $force): void
     {
         $this->force = $force;
     }
 
+    /**
+     * Supply the recurring transaction definitions to process.
+     *
+     * @param Collection<int, Recurrence> $recurrences Definitions to use instead of querying the repository; an empty collection leaves repository lookup enabled.
+     *
+     * @return void No value; replaces the job's input definitions.
+     */
     public function setRecurrences(Collection $recurrences): void
     {
         $this->recurrences = $recurrences;
     }
 
+    /**
+     * Scope the fallback recurrence lookup to a user.
+     *
+     * @param User $user Owner whose recurring transaction definitions should be loaded when none are supplied.
+     *
+     * @return void No value; records the user for the repository lookup.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;

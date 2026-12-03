@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutDisabledMFA implements ShouldQueue
 {
+    /**
+     * Warn the account holder that multi-factor authentication was disabled.
+     *
+     * @param UserHasDisabledMFA $event MFA-disable event identifying the affected user and notification recipient.
+     *
+     * @return void No value; submits the security alert to the notification sender.
+     */
     public function handle(UserHasDisabledMFA $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

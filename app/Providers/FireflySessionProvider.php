@@ -34,7 +34,11 @@ use Override;
 final class FireflySessionProvider extends ServiceProvider
 {
     /**
+     * Register Firefly III's session middleware, manager and configured session store.
+     *
      * Register the service provider.
+     *
+     * @return void No value; binds session services as container singletons.
      */
     #[Override]
     public function register(): void

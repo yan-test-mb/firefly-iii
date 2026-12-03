@@ -41,7 +41,13 @@ final class InvitationMail extends Mailable
     public string $host;
 
     /**
+     * Prepare an invitation and derive the instance hostname from its registration link.
+     *
      * OAuthTokenCreatedMail constructor.
+     *
+     * @param string $invitee Email address of the person being invited.
+     * @param string $admin Email address of the administrator issuing the invitation.
+     * @param string $url Registration URL for this invitation; its host identifies the Firefly III instance.
      */
     public function __construct(
         public string $invitee,

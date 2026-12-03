@@ -53,7 +53,11 @@ final class WarnAboutBills implements ShouldQueue
     private User $user;
 
     /**
+     * Initialize the run date for checking active bills.
+     *
      * Create a new job instance.
+     *
+     * @param Carbon|null $date Day to compare bill schedules against, normalized to midnight; null uses today.
      */
     public function __construct(?Carbon $date)
     {
@@ -73,7 +77,11 @@ final class WarnAboutBills implements ShouldQueue
     }
 
     /**
+     * Check active bills for overdue payments and approaching end or extension dates.
+     *
      * Execute the job.
+     *
+     * @return void No value; qualifying warnings are sent to the user.
      */
     public function handle(): void
     {
@@ -102,6 +110,13 @@ final class WarnAboutBills implements ShouldQueue
         Log::debug('Done with handle()');
     }
 
+    /**
+     * Override the reference day for evaluating bill schedules.
+     *
+     * @param Carbon $date Reference date; the job stores a copy normalized to the start of the day.
+     *
+     * @return void No value; updates the date used by the warning checks.
+     */
     public function setDate(Carbon $date): void
     {
         $newDate    = clone $date;
@@ -109,11 +124,25 @@ final class WarnAboutBills implements ShouldQueue
         $this->date = $newDate;
     }
 
+    /**
+     * Store a forced-run flag; the current warning checks do not consult it.
+     *
+     * @param bool $force Flag to store without changing the warning criteria in this job.
+     *
+     * @return void No value; changes only the stored flag.
+     */
     public function setForce(bool $force): void
     {
         $this->force = $force;
     }
 
+    /**
+     * Select whose active bills to check and who receives the warnings.
+     *
+     * @param User $user Bill owner and recipient of overdue alerts.
+     *
+     * @return void No value; stores the user for the bill lookup.
+     */
     public function setUser(User $user): void
     {
         $this->user = $user;

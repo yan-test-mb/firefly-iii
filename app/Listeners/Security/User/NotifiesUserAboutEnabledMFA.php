@@ -32,6 +32,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutEnabledMFA implements ShouldQueue
 {
+    /**
+     * Confirm to the account holder that multi-factor authentication was enabled.
+     *
+     * @param UserHasEnabledMFA $event MFA-enable event identifying the user whose account was changed.
+     *
+     * @return void No value; submits the confirmation to the notification sender.
+     */
     public function handle(UserHasEnabledMFA $event): void
     {
         Log::debug(sprintf('Now in %s', __METHOD__));

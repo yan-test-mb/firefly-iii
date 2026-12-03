@@ -47,6 +47,11 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 {
     use UserGroupTrait;
 
+    /**
+     * Remove duplicate available-budget periods and records for currencies no longer used by the user’s budget limits.
+     *
+     * @return void No value; keeps the first record for each currency and date pair, then deletes records for unused currencies.
+     */
     #[Override]
     public function cleanup(): void
     {
@@ -85,6 +90,8 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Delete all available budgets.
+     *
+     * @return void No value; deletes the records through the user’s available-budget relationship.
      */
     #[Override]
     public function destroyAll(): void
@@ -93,6 +100,13 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         $this->user->availableBudgets()->delete();
     }
 
+    /**
+     * Delete a single available-budget period.
+     *
+     * @param AvailableBudget $availableBudget Persisted available-budget record to remove.
+     *
+     * @return void No value; deletes the supplied model.
+     */
     #[Override]
     public function destroyAvailableBudget(AvailableBudget $availableBudget): void
     {
@@ -101,6 +115,12 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Find existing AB.
+     *
+     * @param TransactionCurrency $currency Currency whose ID identifies the budget record.
+     * @param Carbon $start Exact start date, compared as YYYY-MM-DD.
+     * @param Carbon $end Exact end date, compared as YYYY-MM-DD.
+     *
+     * @return AvailableBudget|null User’s available-budget record for that combination, or null when no record matches.
      */
     #[Override]
     public function find(TransactionCurrency $currency, Carbon $start, Carbon $end): ?AvailableBudget
@@ -114,6 +134,13 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         ;
     }
 
+    /**
+     * Resolve an available-budget ID among the repository user’s records.
+     *
+     * @param int $id Database ID of the available-budget record.
+     *
+     * @return AvailableBudget|null Matching user-owned record, or null if no such record exists.
+     */
     #[Override]
     public function findById(int $id): ?AvailableBudget
     {
@@ -121,6 +148,15 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $this->user->availableBudgets->find($id);
     }
 
+    /**
+     * Find available-budget periods with either boundary inside the requested interval.
+     *
+     * @param TransactionCurrency $currency Currency whose available-budget records to query.
+     * @param Carbon $start Inclusive lower bound for either period boundary.
+     * @param Carbon $end Inclusive upper bound for either period boundary.
+     *
+     * @return Collection<int, AvailableBudget> User records in that currency whose start or end lies inside the interval; periods strictly enclosing it are not selected.
+     */
     #[Override]
     public function findInRange(TransactionCurrency $currency, Carbon $start, Carbon $end): Collection
     {
@@ -138,6 +174,11 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Return a list of all available budgets (in all currencies) (for the selected period).
+     *
+     * @param Carbon|null $start Exact opening date to match when both boundaries are given; null leaves all dates unfiltered.
+     * @param Carbon|null $end Exact closing date to match when both boundaries are given; null leaves all dates unfiltered.
+     *
+     * @return Collection<int, AvailableBudget> User’s available-budget records, restricted to the exact period only when both dates are present.
      */
     #[Override]
     public function get(?Carbon $start = null, ?Carbon $end = null): Collection
@@ -155,6 +196,15 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $result;
     }
 
+    /**
+     * Read the amount saved for an exact currency and period.
+     *
+     * @param TransactionCurrency $currency Currency of the amount to retrieve.
+     * @param Carbon $start Exact opening date of the available-budget record.
+     * @param Carbon $end Exact closing date of the available-budget record.
+     *
+     * @return string Stored decimal amount, or the string '0' if the record does not exist.
+     */
     #[Override]
     #[Deprecated]
     public function getAvailableBudget(TransactionCurrency $currency, Carbon $start, Carbon $end): string
@@ -177,6 +227,10 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Returns all available budget objects.
+     *
+     * @param TransactionCurrency $currency Currency whose ID is used to filter periods.
+     *
+     * @return Collection<int, AvailableBudget> All user periods in that currency, independent of their dates.
      */
     #[Override]
     public function getAvailableBudgetsByCurrency(TransactionCurrency $currency): Collection
@@ -186,6 +240,11 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Returns all available budget objects.
+     *
+     * @param Carbon|null $start Earliest permitted period start; null does not restrict the start.
+     * @param Carbon|null $end Latest permitted period end; null does not restrict the end.
+     *
+     * @return Collection<int, AvailableBudget> User records whose dates satisfy the supplied inclusive bounds, across all currencies.
      */
     #[Override]
     public function getAvailableBudgetsByDate(?Carbon $start, ?Carbon $end): Collection
@@ -204,6 +263,11 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
 
     /**
      * Returns all available budget objects.
+     *
+     * @param Carbon $start Exact opening date, compared as YYYY-MM-DD.
+     * @param Carbon $end Exact closing date, compared as YYYY-MM-DD.
+     *
+     * @return Collection<int, AvailableBudget> User period records with both dates matching.
      */
     #[Override]
     public function getAvailableBudgetsByExactDate(Carbon $start, Carbon $end): Collection
@@ -211,6 +275,14 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $this->user->availableBudgets()->where('start_date', '=', $start->format('Y-m-d'))->where('end_date', '=', $end->format('Y-m-d'))->get();
     }
 
+    /**
+     * Sum the available-budget amounts for the exact period, grouping by reporting currency.
+     *
+     * @param Carbon $start Exact period start date.
+     * @param Carbon $end Exact period end date.
+     *
+     * @return array<int, string> Decimal totals keyed by currency ID; when enabled, non-primary amounts are taken from native_amount and merged into the primary currency.
+     */
     #[Override]
     public function getAvailableBudgetWithCurrency(Carbon $start, Carbon $end): array
     {
@@ -239,6 +311,15 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $return;
     }
 
+    /**
+     * Find one available-budget record by the period and currency combination.
+     *
+     * @param Carbon $start Exact period start date.
+     * @param Carbon $end Exact period end date.
+     * @param TransactionCurrency $currency Currency of the available-budget record.
+     *
+     * @return AvailableBudget|null Matching record owned by the repository user, or null if the exact combination is not present.
+     */
     #[Override]
     public function getByCurrencyDate(Carbon $start, Carbon $end, TransactionCurrency $currency): ?AvailableBudget
     {
@@ -251,6 +332,13 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         ;
     }
 
+    /**
+     * Rebuild an available-budget amount from overlapping budget limits in the same currency.
+     *
+     * @param AvailableBudget $availableBudget Available-budget record supplying the calculation dates and currency.
+     *
+     * @return void No value; saves the calculated amount or deletes the record when the total is zero.
+     */
     #[Override]
     public function recalculateAmount(AvailableBudget $availableBudget): void
     {
@@ -283,6 +371,16 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         $this->update($availableBudget, ['amount' => $newAmount]);
     }
 
+    /**
+     * Create or update the amount for an exact available-budget period and currency.
+     *
+     * @param TransactionCurrency $currency Currency in which the available amount is stated.
+     * @param Carbon $start Opening date used to identify or create the period.
+     * @param Carbon $end Closing date used to identify or create the period.
+     * @param string $amount Decimal amount to persist in the supplied currency.
+     *
+     * @return AvailableBudget Existing or newly created available-budget record with the saved amount.
+     */
     #[Override]
     #[Deprecated]
     public function setAvailableBudget(TransactionCurrency $currency, Carbon $start, Carbon $end, string $amount): AvailableBudget
@@ -309,6 +407,13 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $availableBudget;
     }
 
+    /**
+     * Insert an available-budget period for the repository user and their administration.
+     *
+     * @param array{start: Carbon, end: Carbon, currency_id: int|string, amount: string} $data Period boundaries, transaction currency ID and decimal amount; the dates are normalized to the start and end of their days.
+     *
+     * @return AvailableBudget Newly persisted available-budget period.
+     */
     #[Override]
     public function store(array $data): AvailableBudget
     {
@@ -333,6 +438,14 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         ]);
     }
 
+    /**
+     * Apply an amount-only update to an available-budget record.
+     *
+     * @param AvailableBudget $availableBudget Persisted available-budget record to save.
+     * @param array{amount?: string, ...} $data New decimal amount if supplied; other keys are ignored.
+     *
+     * @return AvailableBudget Same available-budget record after saving.
+     */
     #[Override]
     public function update(AvailableBudget $availableBudget, array $data): AvailableBudget
     {
@@ -344,6 +457,14 @@ final class AvailableBudgetRepository implements AvailableBudgetRepositoryInterf
         return $availableBudget;
     }
 
+    /**
+     * Apply supplied period, currency or amount changes to an available-budget record.
+     *
+     * @param AvailableBudget $availableBudget Persisted available-budget record to update.
+     * @param array<string, mixed> $data Optional start and end Carbon dates, currency_id and decimal amount; omitted keys leave their fields unchanged.
+     *
+     * @return AvailableBudget Same available-budget record after applying the changes.
+     */
     #[Override]
     public function updateAvailableBudget(AvailableBudget $availableBudget, array $data): AvailableBudget
     {

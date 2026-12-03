@@ -47,41 +47,81 @@ final class CurrencyExchangeRate extends Model
     #[Override]
     protected $fillable = ['user_id', 'user_group_id', 'from_currency_id', 'to_currency_id', 'date', 'date_tz', 'rate'];
 
+    /**
+     * Define the link to the base currency being converted.
+     *
+     * @return BelongsTo Inverse relationship for querying the base currency being converted.
+     */
     public function fromCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class, 'from_currency_id');
     }
 
+    /**
+     * Normalize the identifier of the base currency on this exchange rate.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the base currency as an integer.
+     */
     public function fromCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Read the exchange rate from the base currency to the target currency.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the recorded conversion factor as a decimal string.
+     */
     public function rate(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);
     }
 
+    /**
+     * Define the link to the currency obtained by converting from the base currency.
+     *
+     * @return BelongsTo Inverse relationship for querying the currency obtained by converting from the base currency.
+     */
     public function toCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class, 'to_currency_id');
     }
 
+    /**
+     * Normalize the identifier of the target currency on this exchange rate.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the target currency as an integer.
+     */
     public function toCurrencyId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to the user who owns this exchange rate.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who owns this exchange rate.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * Define the link to the financial administration to which this exchange rate belongs.
+     *
+     * @return BelongsTo Inverse relationship for querying the financial administration to which this exchange rate belongs.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);
     }
 
+    /**
+     * Read the user-specific rate without converting it to a float.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the user-provided conversion factor as a string, empty if the stored value is null.
+     */
     public function userRate(): Attribute
     {
         return Attribute::make(get: static fn ($value): string => (string) $value);

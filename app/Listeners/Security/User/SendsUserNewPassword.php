@@ -31,6 +31,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 final class SendsUserNewPassword implements ShouldQueue
 {
+    /**
+     * Notify a user with the link they need to reset their password.
+     *
+     * @param UserRequestedNewPassword $event Password-reset request containing the recipient and the token used in the reset route.
+     *
+     * @return void No value; sends the reset link without changing the password.
+     */
     public function handle(UserRequestedNewPassword $event): void
     {
         NotificationSender::send($event->user, new UserNewPassword(route('password.reset', [$event->token])));

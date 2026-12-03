@@ -38,7 +38,11 @@ final class OAuthTokenCreatedMail extends Mailable
     use SerializesModels;
 
     /**
+     * Prepare the email announcing a newly created OAuth client.
+     *
      * OAuthTokenCreatedMail constructor.
+     *
+     * @param Client $client Passport OAuth client record to display in the creation notice.
      */
     public function __construct(
         public Client $client

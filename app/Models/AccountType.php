@@ -32,6 +32,11 @@ final class AccountType extends Model
 {
     use ReturnsIntegerIdTrait;
 
+    /**
+     * Define the link to accounts classified under this account type.
+     *
+     * @return HasMany One-to-many relationship for querying accounts classified under this account type.
+     */
     public function accounts(): HasMany
     {
         return $this->hasMany(Account::class);

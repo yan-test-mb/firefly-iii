@@ -41,13 +41,26 @@ final class UserLogin extends Notification
 {
     use Queueable;
 
+    /**
+     * Leave a login from a new IP address out of the array notification payload.
+     *
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
+     */
     public function toArray(User $notifiable): array
     {
         return [];
     }
 
     /**
+     * Format a login from a new IP address for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return MailMessage Email containing the IP, hostname, user agent, time and instance link.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -83,7 +96,13 @@ final class UserLogin extends Notification
     //    }
 
     /**
+     * Format a login from a new IP address for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return PushoverMessage Pushover alert containing the IP address and hostname.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -96,7 +115,13 @@ final class UserLogin extends Notification
     }
 
     /**
+     * Format a login from a new IP address for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return SlackMessage Slack message containing the IP address and hostname.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -107,7 +132,13 @@ final class UserLogin extends Notification
     }
 
     /**
+     * Select the delivery channels for a login from a new IP address.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
+     *
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
      */
     public function via(User $notifiable): array
     {

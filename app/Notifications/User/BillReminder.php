@@ -40,6 +40,13 @@ final class BillReminder extends Notification
 {
     use Queueable;
 
+    /**
+     * Capture the information used to report a subscription’s upcoming end or extension date.
+     *
+     * @param Bill $bill Subscription to remind the recipient about.
+     * @param string $field Date field that triggered the reminder: end_date or extension_date.
+     * @param int $diff Days until the relevant date; zero means the date is today.
+     */
     public function __construct(
         private Bill $bill,
         private string $field,
@@ -47,7 +54,13 @@ final class BillReminder extends Notification
     ) {}
 
     /**
+     * Leave a subscription’s upcoming end or extension date out of the array notification payload.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; this representation does not use recipient data.
+     *
+     * @return array{} Empty payload; no data is serialized for this notification.
      */
     public function toArray(User $notifiable): array
     {
@@ -55,7 +68,13 @@ final class BillReminder extends Notification
     }
 
     /**
+     * Format a subscription’s upcoming end or extension date for email delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return MailMessage Email containing the subscription, its relevant date field and the days remaining.
      */
     public function toMail(User $notifiable): MailMessage
     {
@@ -77,7 +96,13 @@ final class BillReminder extends Notification
     //    }
 
     /**
+     * Format a subscription’s upcoming end or extension date for pushover alert delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return PushoverMessage Pushover alert containing the date-specific subject and an action prompt.
      */
     public function toPushover(User $notifiable): PushoverMessage
     {
@@ -85,7 +110,13 @@ final class BillReminder extends Notification
     }
 
     /**
+     * Format a subscription’s upcoming end or extension date for slack message delivery.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice; message content does not read recipient fields.
+     *
+     * @return SlackMessage Slack message containing the date-specific subject and a link to the subscription.
      */
     public function toSlack(User $notifiable): SlackMessage
     {
@@ -102,7 +133,13 @@ final class BillReminder extends Notification
     }
 
     /**
+     * Select the delivery channels for a subscription’s upcoming end or extension date.
+     *
      * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     *
+     * @param User $notifiable User receiving the notice whose preferences determine available channels.
+     *
+     * @return list<string> Available mail, Slack and Pushover channel names or classes.
      */
     public function via(User $notifiable): array
     {

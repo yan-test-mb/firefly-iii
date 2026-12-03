@@ -34,6 +34,13 @@ use Illuminate\Support\Facades\Log;
 
 final class NotifiesUserAboutFailedRuleAction implements ShouldQueue
 {
+    /**
+     * Notify a rule owner about an action failure if they have enabled those alerts.
+     *
+     * @param RuleActionFailedOnArray|RuleActionFailedOnObject $event Failed action, error text and affected journal, supplied either as an array or an object.
+     *
+     * @return void No value; the notification includes links to the rule and affected transaction group.
+     */
     public function handle(RuleActionFailedOnArray|RuleActionFailedOnObject $event): void
     {
         $ruleAction  = $event->ruleAction;

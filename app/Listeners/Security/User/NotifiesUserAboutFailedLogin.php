@@ -31,6 +31,13 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 final class NotifiesUserAboutFailedLogin implements ShouldQueue
 {
+    /**
+     * Notify a known user of a failed attempt to log in to their account.
+     *
+     * @param UserFailedLoginAttempt $event Failed-login event identifying the account holder to alert.
+     *
+     * @return void No value; sends a failed-login notification rather than reporting login status.
+     */
     public function handle(UserFailedLoginAttempt $event): void
     {
         NotificationSender::send($event->user, new NotificationFailedLoginAttempt($event->user));

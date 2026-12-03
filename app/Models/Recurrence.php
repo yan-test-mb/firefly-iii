@@ -76,9 +76,15 @@ final class Recurrence extends Model
     protected $table    = 'recurrences';
 
     /**
+     * Resolve the recurring transaction definition from the current user’s recurring transaction definitions.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a recurring transaction definition ID as a string, or an already-bound recurring transaction definition model.
+     *
+     * @return self Resolved recurring transaction definition; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -103,6 +109,11 @@ final class Recurrence extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Define the link to attachments associated with this recurring transaction definition.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying attachments associated with this recurring transaction definition.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, 'attachable');
@@ -110,42 +121,79 @@ final class Recurrence extends Model
 
     /**
      * Get all the notes.
+     *
+     * @return MorphMany Polymorphic one-to-many relationship for querying notes associated with this recurring transaction definition.
      */
     public function notes(): MorphMany
     {
         return $this->morphMany(Note::class, 'noteable');
     }
 
+    /**
+     * Define the link to stored recurrence metadata records associated with this recurring transaction definition.
+     *
+     * @return HasMany One-to-many relationship for querying stored recurrence metadata records associated with this recurring transaction definition.
+     */
     public function recurrenceMeta(): HasMany
     {
         return $this->hasMany(RecurrenceMeta::class);
     }
 
+    /**
+     * Define the link to repetition schedules associated with this recurring transaction definition.
+     *
+     * @return HasMany One-to-many relationship for querying repetition schedules associated with this recurring transaction definition.
+     */
     public function recurrenceRepetitions(): HasMany
     {
         return $this->hasMany(RecurrenceRepetition::class);
     }
 
+    /**
+     * Define the link to transaction templates used when generating occurrences associated with this recurring transaction definition.
+     *
+     * @return HasMany One-to-many relationship for querying transaction templates used when generating occurrences associated with this recurring transaction definition.
+     */
     public function recurrenceTransactions(): HasMany
     {
         return $this->hasMany(RecurrenceTransaction::class);
     }
 
+    /**
+     * Define the link to the currency in which this recurring transaction definition records amounts.
+     *
+     * @return BelongsTo Inverse relationship for querying the currency in which this recurring transaction definition records amounts.
+     */
     public function transactionCurrency(): BelongsTo
     {
         return $this->belongsTo(TransactionCurrency::class);
     }
 
+    /**
+     * Define the link to the transaction type referenced by this recurring transaction definition.
+     *
+     * @return BelongsTo Inverse relationship for querying the transaction type referenced by this recurring transaction definition.
+     */
     public function transactionType(): BelongsTo
     {
         return $this->belongsTo(TransactionType::class);
     }
 
+    /**
+     * Normalize the identifier of the transaction type on this recurring transaction definition.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the transaction type as an integer.
+     */
     public function transactionTypeId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to the user who owns this recurring transaction definition.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who owns this recurring transaction definition.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

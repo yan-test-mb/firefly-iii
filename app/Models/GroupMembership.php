@@ -43,21 +43,41 @@ final class GroupMembership extends Model
     #[Override]
     protected $fillable = ['user_id', 'user_group_id', 'user_role_id'];
 
+    /**
+     * Define the link to the user who holds this membership.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who holds this membership.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * Define the link to the financial administration to which this financial administration membership belongs.
+     *
+     * @return BelongsTo Inverse relationship for querying the financial administration to which this financial administration membership belongs.
+     */
     public function userGroup(): BelongsTo
     {
         return $this->belongsTo(UserGroup::class);
     }
 
+    /**
+     * Define the link to the role assigned by this membership.
+     *
+     * @return BelongsTo Inverse relationship for querying the role assigned by this membership.
+     */
     public function userRole(): BelongsTo
     {
         return $this->belongsTo(UserRole::class);
     }
 
+    /**
+     * Normalize the identifier of the administration role assigned by the membership on this financial administration membership.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the administration role assigned by the membership as an integer.
+     */
     public function userRoleId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

@@ -53,9 +53,15 @@ final class RuleGroup extends Model
     protected $fillable = ['user_id', 'user_group_id', 'stop_processing', 'order', 'title', 'description', 'active'];
 
     /**
+     * Resolve the rule group from the current user’s rule groups.
+     *
      * Route binder. Converts the key in the URL to the specified object (or throw 404).
      *
      * @throws NotFoundHttpException
+     *
+     * @param self|string $value Route parameter containing a rule group ID as a string, or an already-bound rule group model.
+     *
+     * @return self Resolved rule group; no model is returned when lookup or authentication raises an exception.
      */
     public static function routeBinder(self|string $value): self
     {
@@ -80,16 +86,31 @@ final class RuleGroup extends Model
         throw new AuthenticationException();
     }
 
+    /**
+     * Normalize the rule group’s position in execution order.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the integer execution order.
+     */
     public function order(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Define the link to rules associated with this rule group.
+     *
+     * @return HasMany One-to-many relationship for querying rules associated with this rule group.
+     */
     public function rules(): HasMany
     {
         return $this->hasMany(Rule::class);
     }
 
+    /**
+     * Define the link to the user who owns this rule group.
+     *
+     * @return BelongsTo Inverse relationship for querying the user who owns this rule group.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

@@ -36,6 +36,11 @@ final class RecurrenceRepetition extends Model
     use ReturnsIntegerIdTrait;
     use SoftDeletes;
 
+    /**
+     * Define the link to the recurring transaction definition referenced by this recurrence schedule.
+     *
+     * @return BelongsTo Inverse relationship for querying the recurring transaction definition referenced by this recurrence schedule.
+     */
     public function recurrence(): BelongsTo
     {
         return $this->belongsTo(Recurrence::class);
@@ -47,16 +52,31 @@ final class RecurrenceRepetition extends Model
     #[Override]
     protected $table    = 'recurrences_repetitions';
 
+    /**
+     * Normalize the identifier of the recurrence definition on this recurrence schedule.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the ID of the recurrence definition as an integer.
+     */
     public function recurrenceId(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Read how many intervals the schedule skips between occurrences.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the recurrence’s interval skip setting as an integer.
+     */
     public function repetitionSkip(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);
     }
 
+    /**
+     * Read the template’s policy for occurrences that fall on a weekend.
+     *
+     * @return Attribute Eloquent attribute that yields or stores the integer code controlling weekend occurrences.
+     */
     public function weekend(): Attribute
     {
         return Attribute::make(get: static fn ($value): int => (int) $value);

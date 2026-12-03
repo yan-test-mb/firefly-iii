@@ -37,7 +37,11 @@ final class RequestedNewPassword extends Mailable
     use SerializesModels;
 
     /**
+     * Store the password-reset link for the email template.
+     *
      * RequestedNewPassword constructor.
+     *
+     * @param string $url URL the recipient follows to reset their password.
      */
     public function __construct(
         public string $url

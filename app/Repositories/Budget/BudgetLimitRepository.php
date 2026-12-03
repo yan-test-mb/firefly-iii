@@ -57,6 +57,13 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
     /**
      * Tells you which amount has been budgeted (for the given budgets)
      * in the selected query. Returns a positive amount as a string.
+     *
+     * @param Carbon $start First day of the inclusive allocation period.
+     * @param Carbon $end Last day of the inclusive allocation period.
+     * @param TransactionCurrency $currency Currency whose budget limits count toward the total.
+     * @param Collection<int, Budget>|null $budgets Budgets to include; null or an empty collection includes all active user budgets.
+     *
+     * @return string Decimal budgeted total, using matching full-period limits and daily rates for other overlaps, adjusted for prior spending where applicable; '0' if nothing contributes.
      */
     #[Override]
     public function budgeted(Carbon $start, Carbon $end, TransactionCurrency $currency, ?Collection $budgets = null): string
@@ -135,6 +142,8 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
 
     /**
      * Destroy all budget limits.
+     *
+     * @return void No value; deletes limits through each budget’s relationship without removing the budgets.
      */
     #[Override]
     public function destroyAll(): void
@@ -150,6 +159,10 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
 
     /**
      * Destroy a budget limit.
+     *
+     * @param BudgetLimit $budgetLimit Limit to delete, supplying the owning budget and date range for the deletion event.
+     *
+     * @return void No value; deletes the record and dispatches the webhook sending request.
      */
     #[Override]
     public function destroyBudgetLimit(BudgetLimit $budgetLimit): void
@@ -163,6 +176,16 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         event(new WebhookMessagesRequestSending());
     }
 
+    /**
+     * Find a budget limit for an exact start, end and currency combination.
+     *
+     * @param Budget $budget Parent budget whose limits are searched.
+     * @param TransactionCurrency $currency Currency whose ID identifies the limit.
+     * @param Carbon $start Exact limit start date.
+     * @param Carbon $end Exact limit end date.
+     *
+     * @return BudgetLimit|null Matching limit for that budget, or null if no limit matches all three fields.
+     */
     #[Override]
     public function find(Budget $budget, TransactionCurrency $currency, Carbon $start, Carbon $end): ?BudgetLimit
     {
@@ -176,6 +199,14 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         ;
     }
 
+    /**
+     * Read limits for the repository user’s active, non-deleted budgets.
+     *
+     * @param Carbon|null $start Start bound; null omits it, and two bounds select overlapping limits.
+     * @param Carbon|null $end End bound; null omits it, and two bounds select overlapping limits.
+     *
+     * @return Collection<int, BudgetLimit> User’s qualifying limits with their budgets loaded, without a currency filter.
+     */
     #[Override]
     public function getAllBudgetLimits(?Carbon $start = null, ?Carbon $end = null): Collection
     {
@@ -234,6 +265,15 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         ;
     }
 
+    /**
+     * Read active user budget limits restricted to one currency.
+     *
+     * @param TransactionCurrency $currency Currency whose ID each returned limit must reference.
+     * @param Carbon|null $start Optional start bound; used with the end bound to find overlapping limits.
+     * @param Carbon|null $end Optional end bound; used with the start bound to find overlapping limits.
+     *
+     * @return Collection<int, BudgetLimit> Limits of active, non-deleted user budgets that match the currency and date criteria.
+     */
     #[Override]
     public function getAllBudgetLimitsByCurrency(TransactionCurrency $currency, ?Carbon $start = null, ?Carbon $end = null): Collection
     {
@@ -242,6 +282,15 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         );
     }
 
+    /**
+     * Read a single budget’s limits with currency information.
+     *
+     * @param Budget $budget Budget whose limit relationship to query.
+     * @param Carbon|null $start Optional start bound; when both bounds are present, selects overlapping limits.
+     * @param Carbon|null $end Optional end bound; when both bounds are present, selects overlapping limits.
+     *
+     * @return Collection<int, BudgetLimit> Matching limits for the budget, ordered by decreasing start date.
+     */
     #[Override]
     public function getBudgetLimits(Budget $budget, ?Carbon $start = null, ?Carbon $end = null): Collection
     {
@@ -291,6 +340,13 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         ;
     }
 
+    /**
+     * Divide the limit amount by the number of calendar days in its inclusive date range.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit supplying the amount and first and last dates.
+     *
+     * @return string Decimal amount per day to 12 fractional places.
+     */
     #[Override]
     public function getDailyAmount(BudgetLimit $budgetLimit): string
     {
@@ -308,12 +364,27 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
         return $amount;
     }
 
+    /**
+     * Read the first note attached to a budget limit.
+     *
+     * @param BudgetLimit $budgetLimit Budget limit whose notes are queried.
+     *
+     * @return string Attached note text, or an empty string if there is no note.
+     */
     #[Override]
     public function getNoteText(BudgetLimit $budgetLimit): string
     {
         return (string) $budgetLimit->notes()->first()?->text;
     }
 
+    /**
+     * Replace or delete the first note attached to a budget limit.
+     *
+     * @param BudgetLimit $budgetLimit Limit whose note will be changed.
+     * @param string $text Replacement note, trimmed on save; an empty string deletes the note.
+     *
+     * @return void No value; creates, updates or deletes the associated note.
+     */
     #[Override]
     public function setNoteText(BudgetLimit $budgetLimit, string $text): void
     {
@@ -332,7 +403,13 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
     }
 
     /**
+     * Create a limit for an owned budget and publish the creation event.
+     *
      * @throws FireflyException
+     *
+     * @param array<string, mixed> $data Budget ID, start_date and end_date as Carbon dates, amount, optional currency ID or code, notes, generation flag, period and webhook preference.
+     *
+     * @return BudgetLimit Newly persisted budget limit; a missing budget or duplicate period and currency raises FireflyException.
      */
     #[Override]
     public function store(array $data): BudgetLimit
@@ -398,7 +475,14 @@ final class BudgetLimitRepository implements BudgetLimitRepositoryInterface, Use
     }
 
     /**
+     * Apply supplied fields to an existing limit and dispatch the update events.
+     *
      * @throws FireflyException
+     *
+     * @param BudgetLimit $budgetLimit Persisted budget limit to modify.
+     * @param array<string, mixed> $data Optional amount, budget ID, start and end Carbon dates, currency ID or code, notes and webhook preference.
+     *
+     * @return BudgetLimit Same budget limit after updates and currency resolution.
      */
     #[Override]
     public function update(BudgetLimit $budgetLimit, array $data): BudgetLimit

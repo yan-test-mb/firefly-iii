@@ -36,6 +36,11 @@ final class Role extends Model
     #[Override]
     protected $fillable = ['name', 'display_name', 'description'];
 
+    /**
+     * Define the link to users associated with this site role.
+     *
+     * @return BelongsToMany Many-to-many relationship for querying users associated with this site role.
+     */
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class);
